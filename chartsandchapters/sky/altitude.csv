@@ -1,0 +1,9 @@
+band,mid_km,active
+Under 400 km,350,600
+400–500 km,450,2900
+500–600 km,550,10200
+600–800 km,700,1450
+"800–1,200 km",1000,950
+"1,200–2,000 km",1600,520
+Medium orbit (navigation),20000,150
+Geostationary,35786,546

@@ -1,0 +1,792 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.dw{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.dw-brand{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.dw-brand b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.dw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 8px}
+.dw-dek{font-size:17px;line-height:1.5;max-width:68ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md)}
+.dw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.dw-kpi-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-kpi-v{font-family:var(--font-anthropic-serif);font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.dw-kpi-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px;line-height:1.25}
+.dw-sub{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md);max-width:72ch}
+.dw-fig{position:relative;min-height:300px;width:100%}
+.dw-fig.sm{min-height:150px}
+.dw-svg{display:block;overflow:visible}
+.dw-svg text{font-size:12px;fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans)}
+.dw-svg .dw-grid{stroke:var(--cds-chart-grid);stroke-width:1}
+.dw-svg .dw-ref{stroke:var(--cds-chart-reference);stroke-dasharray:3 3}
+.dw-svg .dw-note{fill:var(--color-fg);font-size:12px;paint-order:stroke;stroke:var(--color-panel);stroke-width:4px}
+.dw-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:2}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-lg)}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--cds-gap-md)}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.dw-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.dw-btn{border-radius:var(--cds-radius);background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw-in:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.dw-guessrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:var(--cds-gap-sm)}
+.dw-guessrow input[type=range]{flex:1 1 180px;accent-color:var(--color-fg);min-height:40px}
+.dw-guessrow output{font-family:var(--font-anthropic-serif);font-size:26px;min-width:3.2em;font-variant-numeric:tabular-nums}
+.dw-result{font-size:16px;min-height:3em;margin:0 0 var(--cds-gap-sm)}
+.dw-mults{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:var(--cds-gap-md)}
+.dw-mult h4{margin:0;font-size:14px;font-weight:var(--cds-font-weight-medium)}
+.dw-mult p{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-group{font-size:14px;font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 var(--cds-gap-sm)}
+.dw-scroll{overflow-x:auto}
+.dw-table{width:100%;border-collapse:collapse;font-size:14px}
+.dw-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.dw-table td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:middle}
+.dw-table .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-bar{display:flex;align-items:center;gap:8px;min-width:150px}
+.dw-bar i{display:block;height:10px;border-radius:2px}
+.dw-muted{color:var(--color-fg-muted)}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.dw-lookup{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:var(--cds-gap-md)}
+.dw-lookup label{display:grid;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);width:12em}
+.dw-foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-foot summary{cursor:pointer}
+</style>
+<style>
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--cds-gap-md)}
+.dw-about>div{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md,14px) var(--cds-pad-lg)}
+.dw-about h3{font-size:14px;font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.dw-about p{margin:0;font-size:14px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:0;margin:0;font-size:14px}
+.dw-steps>span{color:var(--color-fg-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--color-border-line);border-radius:999px;color:var(--color-fg);text-decoration:none}
+.dw-steps a:hover{border-color:var(--color-fg)}
+.dw-steps a i{font-style:normal;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.dw-take{margin:var(--cds-gap-md) 0 0;font-size:15px;line-height:1.55;max-width:78ch}
+.dw-take b{font-weight:var(--cds-font-weight-medium)}
+.dw-step{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 2px}
+
+.dw-banner{border:1px dashed var(--color-border-line);border-radius:var(--cds-radius);padding:10px 14px;font-size:14px;color:var(--color-fg-muted)}
+.dw-banner b{color:var(--color-fg)}
+.dw-units{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:360px;width:100%}
+.dw-units i{aspect-ratio:1;border-radius:3px;display:block;transition:background-color .4s}
+.dw-unitwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--cds-gap-lg);align-items:center}
+.dw-keyrow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--color-border-line);font-size:14px}
+.dw-keyrow .n{margin-left:auto;font-variant-numeric:tabular-nums}
+.dw-alt{display:grid;gap:6px}
+.dw-altrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.dw-altrow i{display:block;height:14px;border-radius:2px}
+.dw-altrow .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-big{font-family:var(--font-anthropic-serif);font-size:clamp(40px,6vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.dw-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 14px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);margin-bottom:var(--cds-gap-md)}
+.dw-controls .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dw-controls .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-right:2px}
+.dw-year{display:flex;align-items:center;gap:10px;flex:1 1 260px}
+.dw-year input{flex:1;accent-color:var(--color-fg);min-height:36px}
+.dw-yearval{font-family:var(--font-anthropic-serif);font-size:28px;font-variant-numeric:tabular-nums;min-width:2.6em}
+.dw-chip.sm{min-height:34px;padding:0 11px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.dw-chip.sm i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.dw-chip[aria-pressed=false]{opacity:.55}
+.dw-chip.dw-op[aria-pressed=true]{background:var(--color-bg);color:var(--color-fg);border-color:var(--color-fg)}
+.dw-checks{display:grid;gap:8px}
+.dw-check{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);cursor:pointer;font-size:14px;background:var(--color-bg)}
+.dw-check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--color-fg)}
+.dw-check small{display:block;color:var(--color-fg-muted);font-size:12px;margin-top:2px}
+.dw-check .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-future{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--cds-gap-lg);align-items:start}
+.dw-cmp{display:grid;gap:14px}
+.dw-cmp .row{display:grid;gap:4px}
+.dw-cmp .row b{font-size:14px;font-weight:var(--cds-font-weight-medium)}
+.dw-cmp .bar{display:flex;height:26px;border-radius:4px;overflow:hidden;background:var(--cds-chart-grid)}
+.dw-cmp .bar i{display:block;height:100%;transition:width .4s}
+.dw-cmp .meta{font-size:13px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.dw-bands{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+@media (prefers-reduced-motion: reduce){.dw-units i,.dw-cmp .bar i{transition:none}}
+</style>
+<style>
+/* Sky Rush poster look: cream paper, ink outlines, arch tiles, a tapestry of squares. */
+.dw.dw-th{gap:calc(var(--cds-gap-lg) * 1.2)}
+.dw-th .dw-brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-fg-muted)}
+.dw-th .dw-brand b{color:#C9441E;font-weight:700}
+.dw-th .dw-title{font-size:clamp(46px,8vw,104px);line-height:.92;letter-spacing:-.02em;margin:10px 0 20px}
+.dw-th .dw-title em{font-style:italic;color:#C9441E}
+.dw-th .dw-dek{font-size:clamp(17px,1.7vw,20px);max-width:62ch;margin-top:22px}
+.dw-arches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);max-width:1100px}
+@media(max-width:760px){.dw-arches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dw-arch{border:2px solid var(--color-fg);border-radius:140px 140px 16px 16px;padding:clamp(30px,4vw,46px) 12px 18px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.dw-arch b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(32px,4.4vw,58px);line-height:1;font-variant-numeric:tabular-nums}
+.dw-arch span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;font-weight:700}
+.dw-arch.a{background:#1D2D3A;color:#F3E7CF}
+.dw-arch.b{background:#C9441E;color:#FFFFFF}
+.dw-arch.c{background:#E9B44C;color:#1D2D3A}
+.dw-arch.d{background:#17607D;color:#FFFFFF}
+.dw-th .dw-card{border:2px solid var(--color-fg);border-radius:18px}
+.dw-th .dw-about>div{border:2px solid var(--color-fg);border-radius:18px}
+.dw-th .dw-h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(24px,2.8vw,34px);line-height:1.1;margin-bottom:8px}
+.dw-th .dw-step{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#C9441E;font-weight:700}
+.dw-th .dw-kpi-l{letter-spacing:.1em;text-transform:uppercase;font-size:11px;font-weight:700}
+.dw-th .dw-kpi-v{font-size:clamp(30px,3.6vw,44px)}
+.dw-th #kpis .dw-card{border-radius:90px 90px 14px 14px;text-align:center;padding-top:26px}
+.dw-th .dw-chip,.dw-th .dw-in,.dw-th .dw-steps a{border:2px solid var(--color-fg);font-weight:600}
+.dw-th .dw-chip.dw-op[aria-pressed=true]{background:var(--color-panel)}
+.dw-th .dw-btn{background:#C9441E;border:2px solid var(--color-fg);color:#fff;border-radius:999px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;min-width:6.5em}
+.dw-th .dw-btn[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+.dw-th .dw-controls{border:2px solid var(--color-fg);background:var(--color-panel)}
+.dw-th .dw-steps a i{color:#C9441E;font-weight:800}
+.dw-th .dw-banner{border:2px dashed var(--color-fg)}
+.dw-th .dw-year input{accent-color:#C9441E}
+.dw-yrnote{font-family:var(--font-anthropic-serif);font-size:clamp(18px,1.9vw,23px);line-height:1.3;margin:var(--cds-gap-md) 0 6px;max-width:60ch;min-height:2.6em}
+/* Tapestry: one column of squares per year */
+.dw-tapkey{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--color-fg-muted);margin:0 0 12px}
+.dw-tapkey i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--color-fg);margin-right:6px;vertical-align:-1px}
+.dw-tap{display:grid;align-items:end;position:relative}
+.dw-col{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;opacity:.5;transition:opacity .2s;border-radius:6px;padding-top:4px}
+.dw-col:hover,.dw-col[aria-pressed=true]{opacity:1}
+.dw-col:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.dw-colsq{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:1px}
+.dw-colsq i,.dw-rowsq i{display:block;border-radius:1.5px}
+.dw-col small{font-size:11px;font-variant-numeric:tabular-nums;color:var(--color-fg-muted);white-space:nowrap;padding:2px 3px;border-radius:4px}
+.dw-col[aria-pressed=true] small{background:var(--color-fg);color:var(--color-bg);font-weight:700}
+.dw-tap.rows{display:grid;gap:3px;grid-template-columns:minmax(0,1fr)}
+.dw-tap.rows .dw-col{flex-direction:row;align-items:center;gap:8px;padding:0}
+.dw-tap.rows .dw-col small{width:3.4em;text-align:right;flex:none}
+.dw-rowsq{display:grid;grid-auto-flow:column;gap:1px}
+@media(max-width:560px){.dw-th #kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dw-th #kpis .dw-card{padding:20px 8px 12px;border-radius:70px 70px 12px 12px}.dw-th .dw-year{flex-wrap:wrap}.dw-th .dw-yearval{font-size:24px}}
+@media (prefers-reduced-motion: reduce){.dw-col{transition:none}}
+</style>
+
+
+<style>
+/* One fixed theme: the page paints its own palette whatever the reader's light/dark setting. */
+#dash-root{--dash-gutter:0}
+.dw.dw-th{--color-fg:#1D2D3A;--color-fg-muted:#5B5446;--color-bg:#F3E7CF;--color-panel:#FBF5E8;--color-border-line:#1D2D3A;--color-ok:#2F6B3A;--color-warn:#8A5A00;--color-bad:#B3361B;--cds-chart-grid:#E3D5B8;--cds-chart-axis:#B7A888;--cds-chart-reference:#5B5446;--cds-chart-muted:#17607D;--cds-chart-status-critical:#B3361B;--cds-text-secondary:#5B5446;--cds-surface-popover:#FBF5E8;--cds-border:#1D2D3A;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.25);--cds-radius:16px;--font-anthropic-sans:'Josefin Sans', Futura, 'Century Gothic', 'Avenir Next', 'Trebuchet MS', sans-serif;--font-anthropic-serif:'DM Serif Display', Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif;background:#F3E7CF;color:#1D2D3A;color-scheme:light;padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box}
+</style>
+
+<style>
+/* Explain drawer (Pattern C): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw{position:relative}
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-bg{margin:10px 0 0;font-size:14px;color:var(--color-fg-muted)}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:400 32px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:27px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+<style>.dw.dw-th{--cc-scrim:rgba(29,45,58,.28);--cc-acc:#E4572E;--cc-hl:rgba(233,180,76,.3);--cc-dot:#C9441E}</style>
+<div class="dw dw-th">
+  <header id="top">
+    <p class="dw-brand"><b>Charts &amp; Chapters presents</b> · Nº 2 · Who owns the sky · 2000–2026</p>
+    <h1 class="dw-title">The Great <em>Sky Rush</em></h1>
+    <div class="dw-arches" data-draw="arches" data-source="headline" aria-label="The sky rush in four numbers"></div>
+    <p class="dw-dek">Of the <b data-draw="d_total" data-source="now" data-field="total" data-row="0">—</b> <button type="button" class="cc-t" data-term="working" aria-haspopup="dialog" aria-expanded="false">working satellites</button> circling Earth, <b data-draw="d_star" data-source="now" data-field="starlink" data-row="0">—</b> belong to <button type="button" class="cc-t" data-term="starlink" aria-haspopup="dialog" aria-expanded="false">one company’s internet network</button>. In seven years, low orbit went from a shared commons to a near-monopoly. Scrub through time, switch operators on and off, and build your own future sky below.</p>
+  </header>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What's counted</h3><p><b><button type="button" class="cc-t" data-term="working" aria-haspopup="dialog" aria-expanded="false">Working satellites</button></b>: spacecraft orbiting Earth that are still operating, from every country and company. Dead satellites, spent rockets and fragments are not in these totals; they appear in the space-junk section at the bottom.</p></div>
+    <div><h3>Key terms</h3><p><b><button type="button" class="cc-t" data-term="starlink" aria-haspopup="dialog" aria-expanded="false">Starlink</button></b> is SpaceX's satellite internet service, built from thousands of small satellites. A <b><button type="button" class="cc-t" data-term="mega" aria-haspopup="dialog" aria-expanded="false">megaconstellation</button></b> is a network of hundreds or thousands of satellites working together. <b><button type="button" class="cc-t" data-term="leo" aria-haspopup="dialog" aria-expanded="false">Low orbit</button></b> means up to about 2,000 km above the ground; the <button type="button" class="cc-t" data-term="iss" aria-haspopup="dialog" aria-expanded="false">International Space Station</button> flies at about 400 km.</p></div>
+    <div><h3>Where it comes from</h3><p>The November 2026 totals come from astronomer <button type="button" class="cc-t" data-term="mcdowell" aria-haspopup="dialog" aria-expanded="false">Jonathan McDowell’s public satellite catalogue</button>. In this mockup the yearly breakdown, orbit heights, future plans and debris counts are rough estimates; the finished version will use the official <button type="button" class="cc-t" data-term="celestrak" aria-haspopup="dialog" aria-expanded="false">CelesTrak</button> catalogue.</p></div>
+  </section>
+
+  <p class="dw-banner" id="sample"><b>Mockup with sample data.</b> Only the November 2026 totals (17,316 working satellites, 11,177 of them Starlinks) are published counts. Everything else is estimated to show the design.</p>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Read it in six chapters:</span><a href="#takeover"><i>1</i>Time machine</a><a href="#hundred"><i>2</i>100 satellites</a><a href="#future"><i>3</i>Build the future</a><a href="#overhead"><i>4</i>Over your roof</a><a href="#altitude"><i>5</i>How high they fly</a><a href="#debris"><i>6</i>Space junk</a></nav>
+
+  <section class="dw-card" id="takeover">
+    <p class="dw-step">Chapter 1 · Time machine</p>
+    <h2 class="dw-h2">Watch the sky fill up: one network now outnumbers everyone else combined</h2>
+    <p class="dw-sub">Each column is one year, and <button type="button" class="cc-t" data-term="square" aria-haspopup="dialog" aria-expanded="false">each small square is 100 working satellites</button>. Press Play, drag the slider or tap a column to pick a year; the numbers below follow along. Switch operators on and off, and flip to "Share" to give every year the same 100 squares.</p>
+    <div class="dw-controls">
+      <div class="dw-year"><button type="button" class="dw-btn" id="dw-play" aria-label="Play through the years">Play</button><input type="range" id="dw-yr" min="2000" max="2026" step="1" value="2026" aria-label="Year"><span class="dw-yearval" data-draw="year_val">—</span></div>
+      <div class="grp" role="group" aria-label="Show as"><span class="lab">Show as</span><button type="button" class="dw-chip sm dw-mode" data-mode="count" aria-pressed="true">Count</button><button type="button" class="dw-chip sm dw-mode" data-mode="share" aria-pressed="false">Share</button></div>
+    </div>
+    <div class="dw-chips" role="group" aria-label="Operators shown" data-draw="op_chips"></div>
+    <div class="dw-kpis" id="kpis">
+      <div class="dw-card"><div class="dw-kpi-l">Working satellites, selected year</div><div class="dw-kpi-v" data-draw="k_total">—</div><div class="dw-kpi-s">All operators, all orbits</div></div>
+      <div class="dw-card"><div class="dw-kpi-l">Starlinks, selected year</div><div class="dw-kpi-v" data-draw="k_star">—</div><div class="dw-kpi-s">SpaceX's internet network</div></div>
+      <div class="dw-card"><div class="dw-kpi-l">Starlink share</div><div class="dw-kpi-v" data-draw="k_share">—</div><div class="dw-kpi-s">Of all working satellites that year</div></div>
+      <div class="dw-card"><div class="dw-kpi-l">Change from five years earlier</div><div class="dw-kpi-v" data-draw="k_growth">—</div><div class="dw-kpi-s">Times as many working satellites</div></div>
+    </div>
+    <p class="dw-yrnote" data-draw="year_note" aria-live="polite">—</p>
+    <div class="dw-fig" data-draw="stack" data-source="sky"></div>
+    <p class="dw-take"><b>What it shows:</b> For decades the number of satellites grew slowly. Since Starlink's first big launches in 2019, thousands have been added every year, more than all other operators combined. Try switching Starlink off to see how flat the rest of the industry looks.</p>
+  </section>
+
+  <section class="dw-card" id="hundred">
+    <p class="dw-step">Chapter 2 · Make it graspable</p>
+    <h2 class="dw-h2">If the sky held 100 satellites</h2>
+    <p class="dw-sub">Imagine shrinking the working satellites of the year you picked above down to 100. Each square is one of them, coloured by who owns it. Move the year slider and watch the colours take over.</p>
+    <div class="dw-unitwrap">
+      <div class="dw-units" data-draw="units" data-source="hundred" role="img" aria-label="100 squares showing each operator's share of working satellites in the selected year"></div>
+      <div data-draw="unit_key"></div>
+    </div>
+  </section>
+
+  <section class="dw-card" id="future">
+    <p class="dw-step">Chapter 3 · Build the future</p>
+    <h2 class="dw-h2">Build the future sky: tick the constellations you think will be finished</h2>
+    <p class="dw-sub">Companies and governments have <button type="button" class="cc-t" data-term="planned" aria-haspopup="dialog" aria-expanded="false">announced plans</button> for tens of thousands more satellites. Tick the ones you believe will actually be completed and see how the sky would change, and who would own it. Plan sizes are approximate public announcements.</p>
+    <div class="dw-future">
+      <div class="dw-checks" data-draw="plan_list" data-source="planned"></div>
+      <div>
+        <div class="dw-cmp" data-draw="future_cmp" data-source="planned sky"></div>
+        <p class="dw-take" data-draw="future_take">—</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dw-card" id="overhead">
+    <p class="dw-step">Chapter 4 · Bring it home</p>
+    <h2 class="dw-h2">How many are over your roof?</h2>
+    <p class="dw-sub">Satellites circle the whole planet, so at any moment only some are above your horizon. The angle is how high above the horizon you count: 0° is everything above the horizon, 90° straight overhead. Choose which orbit heights to count, too.</p>
+    <div class="dw-guessrow">
+      <label for="dw-elev">Count satellites at least</label>
+      <input type="range" id="dw-elev" min="0" max="5" step="1" value="0" aria-label="Minimum elevation above the horizon">
+      <output data-draw="elev_label" for="dw-elev">—</output>
+    </div>
+    <div class="dw-bands" role="group" aria-label="Orbit heights to count">
+      <button type="button" class="dw-chip sm dw-band" data-band="low" aria-pressed="true">Low orbit (under 2,000 km)</button>
+      <button type="button" class="dw-chip sm dw-band" data-band="mid" aria-pressed="true">Navigation (about 20,000 km)</button>
+      <button type="button" class="dw-chip sm dw-band" data-band="geo" aria-pressed="true">Geostationary (36,000 km)</button>
+    </div>
+    <div class="dw-big" data-draw="over_big" data-source="overhead">—</div>
+    <p class="dw-sub" style="margin-top:6px">satellites above that angle, on average, wherever you stand. Most are far too small and faint to see with the naked eye. Notice how few <button type="button" class="cc-t" data-term="geo" aria-haspopup="dialog" aria-expanded="false">geostationary satellites</button> there are, yet a big share of them is always in view: they sit so high that each one sees almost half the planet.</p>
+  </section>
+
+  <section class="dw-card" id="altitude">
+    <p class="dw-step">Chapter 5 · Where they fly</p>
+    <h2 class="dw-h2">Six in ten working satellites fly in one thin band, 500 to 600 km up</h2>
+    <p class="dw-sub">Working satellites grouped by how high they orbit. Internet satellites fly low to keep signals fast; navigation satellites such as GPS fly about 20,000 km up, and geostationary ones hover over one spot on the equator at about 36,000 km. Switch between counts and the share of all satellites.</p>
+    <div class="dw-chips" role="group" aria-label="Show altitude as"><button type="button" class="dw-chip sm dw-altmode" data-mode="count" aria-pressed="true">Count</button><button type="button" class="dw-chip sm dw-altmode" data-mode="share" aria-pressed="false">Share of all</button></div>
+    <div class="dw-alt" data-draw="alt_rows" data-source="altitude"></div>
+    <p class="dw-take"><b>What it shows:</b> That busy band is only 100 km deep. Crowding so many satellites into one layer is why collision risk and space-traffic rules are a growing worry.</p>
+  </section>
+
+  <section class="dw-card" id="debris">
+    <p class="dw-step">Chapter 6 · The mess left behind</p>
+    <h2 class="dw-h2">Debris ancestry: where the biggest clouds of tracked junk came from</h2>
+    <p class="dw-sub"><button type="button" class="cc-t" data-term="debris" aria-haspopup="dialog" aria-expanded="false">Space junk</button> is pieces of broken satellites and rockets. Radar tracks fragments bigger than about 10 cm. Filter by cause and sort the table. In a weapons test, a country deliberately destroyed a satellite with a missile to show it could.</p>
+    <div class="dw-controls">
+      <div class="grp" role="group" aria-label="Cause"><span class="lab">Cause</span>
+        <button type="button" class="dw-chip sm dw-cause" data-cause="all" aria-pressed="true">All</button>
+        <button type="button" class="dw-chip sm dw-cause" data-cause="Weapons test" aria-pressed="false">Weapons tests</button>
+        <button type="button" class="dw-chip sm dw-cause" data-cause="Collision" aria-pressed="false">Collisions</button>
+        <button type="button" class="dw-chip sm dw-cause" data-cause="breakup" aria-pressed="false">Breakups</button>
+      </div>
+      <label class="grp"><span class="lab">Sort by</span><select class="dash-select" id="dw-dsort"><option value="size">Most fragments</option><option value="year">Year</option></select></label>
+    </div>
+    <div class="dw-scroll">
+      <table class="dw-table" data-source="debris" data-row-key="event">
+        <thead><tr><th data-field="event">Event</th><th data-field="year">Year</th><th data-field="kind">Cause</th><th data-field="tracked_fragments">Tracked fragments</th></tr></thead>
+        <tbody data-draw="debris_rows"></tbody>
+      </table>
+    </div>
+    <p class="dw-take"><b>What it shows:</b> Two of the three biggest junk clouds were made on purpose. A single test can leave thousands of fragments circling for years, each one a hazard to working satellites.</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made, and what changes with real data</summary>
+    <p>Final version: the CelesTrak satellite catalogue (open, no login) for every object's owner, launch date, orbit and decay date, cross-checked with Jonathan McDowell's catalogue, plus ESA's annual space environment report for debris. Every count will carry its date, because counting methods differ between sources. The future builder adds each ticked plan's remaining satellites to today's fleet and ignores retirements. The overhead estimate uses each altitude band's visible fraction of the globe, (1 − cos λ) / 2, where λ is the Earth angle a satellite at that height covers above the chosen elevation.</p>
+  </details>
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-starlink">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="starlink" hidden><h2 id="cc-h-starlink">Starlink</h2><p class="cc-txt">SpaceX&#x27;s satellite internet service. Thousands of small satellites in low orbit beam internet to dishes on homes, ships, planes and phones. The first full batch of 60 went up in May 2019.</p><p class="cc-fact">11,177 working on 26 Nov 2026 · about 340–570 km up</p><p class="cc-src">Source: <a href="https://spaceflightnow.com/2019/05/24/spacexs-first-60-starlink-broadband-satellites-deployed/" target="_blank" rel="noopener">Spaceflight Now; Space.com</a></p></section>
+      <section class="cc-term" data-k="oneweb" hidden><h2 id="cc-h-oneweb">OneWeb</h2><p class="cc-txt">A satellite internet network that sells mainly to businesses, governments, airlines and ships, not to households. Owned by Paris-based Eutelsat since a 2023 merger, and run from London.</p><p class="cc-fact">Flies about 1,200 km up, higher than Starlink · 600+ satellites</p><p class="cc-src">Source: <a href="https://www.eutelsat.com/satellite-network/oneweb-leo-constellation" target="_blank" rel="noopener">Eutelsat</a></p></section>
+      <section class="cc-term" data-k="china" hidden><h2 id="cc-h-china">China&#x27;s megaconstellations</h2><p class="cc-txt">Two giant internet networks built to rival Starlink: Qianfan (&quot;Thousand Sails&quot;), run by a Shanghai-backed company, and Guowang (&quot;national network&quot;), run by a state-owned company. Each plans more than 10,000 satellites; a few hundred are up so far.</p><p class="cc-fact">First launches: Qianfan Aug 2024, Guowang Dec 2024</p><p class="cc-src">Source: <a href="https://www.space.com/china-first-launch-internet-satellite-megaconstellation" target="_blank" rel="noopener">Space.com</a></p></section>
+      <section class="cc-term" data-k="planet" hidden><h2 id="cc-h-planet">Planet</h2><p class="cc-txt">Not a planet: a company. Planet Labs, based in San Francisco, flies hundreds of shoebox-sized camera satellites called Doves that together photograph almost all of Earth&#x27;s land every day.</p><p class="cc-fact">First Doves launched April 2013</p><p class="cc-src">Source: <a href="https://www.eoportal.org/satellite-missions/planet" target="_blank" rel="noopener">eoPortal (ESA)</a></p></section>
+      <section class="cc-term" data-k="else" hidden><h2 id="cc-h-else">Everyone else</h2><p class="cc-txt">Every other working satellite: navigation (GPS, Galileo, BeiDou), weather, TV and phone satellites high over the equator, military and science missions, and smaller networks such as Iridium.</p><p class="cc-fact">GPS flies about 20,200 km up; TV satellites at 35,786 km</p><p class="cc-src">Source: <a href="https://www.ucs.org/resources/satellite-database" target="_blank" rel="noopener">Union of Concerned Scientists satellite database</a></p></section>
+      <section class="cc-term" data-k="working" hidden><h2 id="cc-h-working">Working satellites</h2><p class="cc-txt">Satellites that still do their job and can be controlled. Dead satellites, spent rocket stages and fragments count as space debris and are left out of these totals.</p><p class="cc-fact">17,316 working on 26 Nov 2026</p><p class="cc-src">Source: <a href="https://www.planet4589.org/space/stats/active.html" target="_blank" rel="noopener">Jonathan McDowell&#x27;s public satellite catalogue</a></p></section>
+      <section class="cc-term" data-k="mega" hidden><h2 id="cc-h-mega">Megaconstellation</h2><p class="cc-txt">A network of hundreds or thousands of satellites working together, usually to provide internet from low orbit. Starlink is the biggest; OneWeb, Amazon Leo and two Chinese networks are others.</p><p class="cc-fact">Starlink alone: 11,177 working satellites on 26 Nov 2026</p><p class="cc-src">Source: <a href="https://www.planet4589.org/space/stats/active.html" target="_blank" rel="noopener">Jonathan McDowell&#x27;s satellite statistics</a></p></section>
+      <section class="cc-term" data-k="planned" hidden><h2 id="cc-h-planned">Announced, not launched</h2><p class="cc-txt">Satellites still to go up in five announced networks: Starlink&#x27;s second generation, Guowang, Qianfan, Amazon Leo (formerly Project Kuiper) and Telesat Lightspeed. Announced is not the same as approved or funded.</p><p class="cc-fact">Starlink asked for 30,000 more; about 7,500 approved so far</p><p class="cc-src">Source: <a href="https://www.aboutamazon.com/md/news/amazon-leo/project-kuiper-becomes-amazon-leo" target="_blank" rel="noopener">company announcements and regulator filings</a></p></section>
+      <section class="cc-term" data-k="square" hidden><h2 id="cc-h-square">One square = 100 satellites</h2><p class="cc-txt">Each small square stands for 100 working satellites, rounded to the nearest hundred, so an operator with fewer than 50 satellites shows no square.</p></section>
+      <section class="cc-term" data-k="x2018" hidden><h2 id="cc-h-x2018">Why compare with 2018?</h2><p class="cc-txt">2018 is the last full year before SpaceX launched its first batch of 60 Starlinks. Counting from then shows how much of the growth came after Starlink began.</p><p class="cc-fact">Yearly counts before 2026 are rounded estimates in this mockup</p></section>
+      <section class="cc-term" data-k="leo" hidden><h2 id="cc-h-leo">Low Earth orbit</h2><p class="cc-txt">The zone closest to Earth, below about 2,000 km. Most satellites live here, circling the planet roughly every 90 to 120 minutes.</p><p class="cc-fact">ESA puts the ceiling at 2,000 km</p><p class="cc-src">Source: <a href="https://www.esa.int/Our_Activities/Launchers/Types_of_orbits" target="_blank" rel="noopener">European Space Agency</a></p></section>
+      <section class="cc-term" data-k="geo" hidden><h2 id="cc-h-geo">Geostationary orbit</h2><p class="cc-txt">At about 35,786 km above the equator, a satellite circles exactly as fast as Earth spins, so it seems to hang still in the sky. That is why satellite TV dishes can point at one fixed spot.</p><p class="cc-fact">Altitude: 35,786 km</p><p class="cc-src">Source: <a href="https://www.esa.int/Our_Activities/Launchers/Types_of_orbits" target="_blank" rel="noopener">European Space Agency</a></p></section>
+      <section class="cc-term" data-k="iss" hidden><h2 id="cc-h-iss">International Space Station</h2><p class="cc-txt">The ISS, where astronauts live, flies in the same low zone as Starlink. Thin air slowly drags it down, so it is regularly boosted back up.</p><p class="cc-fact">About 400–420 km up</p><p class="cc-src">Source: <a href="https://www.esa.int/articles/iss-international-space-station" target="_blank" rel="noopener">European Space Agency</a></p></section>
+      <section class="cc-term" data-k="debris" hidden><h2 id="cc-h-debris">Space debris</h2><p class="cc-txt">Everything human-made in orbit that no longer works: dead satellites, spent rocket stages and broken fragments.</p><p class="cc-fact">ESA estimates about 20,000 debris objects larger than 10 cm</p><p class="cc-src">Source: <a href="https://www.esa.int/Space_Safety/Space_Debris/FAQ_Frequently_asked_questions" target="_blank" rel="noopener">European Space Agency</a></p></section>
+      <section class="cc-term" data-k="mcdowell" hidden><h2 id="cc-h-mcdowell">Jonathan McDowell&#x27;s catalogue</h2><p class="cc-txt">Jonathan McDowell, an astrophysicist at the Harvard-Smithsonian Center for Astrophysics, has kept a free public list of every object launched into space for decades. Journalists and researchers use it to count satellites.</p><p class="cc-fact">Catalogue name: GCAT, the General Catalog of Artificial Space Objects</p><p class="cc-src">Source: <a href="https://planet4589.org/space/gcat/" target="_blank" rel="noopener">planet4589.org</a></p></section>
+      <section class="cc-term" data-k="celestrak" hidden><h2 id="cc-h-celestrak">CelesTrak</h2><p class="cc-txt">A free website, run by Dr. T.S. Kelso, that publishes where every tracked satellite is in orbit. Tracking apps and researchers use its data to follow satellites.</p><p class="cc-fact">Main data: US Space Surveillance Network tracking</p><p class="cc-src">Source: <a href="https://celestrak.org/NORAD/documentation/" target="_blank" rel="noopener">CelesTrak</a></p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="starlink">Starlink</button><button type="button" class="cc-chip" data-term="oneweb">OneWeb</button><button type="button" class="cc-chip" data-term="china">China&#x27;s megaconstellations</button><button type="button" class="cc-chip" data-term="planet">Planet</button><button type="button" class="cc-chip" data-term="else">Everyone else</button><button type="button" class="cc-chip" data-term="working">Working satellites</button><button type="button" class="cc-chip" data-term="mega">Megaconstellation</button><button type="button" class="cc-chip" data-term="planned">Announced, not launched</button><button type="button" class="cc-chip" data-term="square">One square = 100 satellites</button><button type="button" class="cc-chip" data-term="x2018">Why compare with 2018?</button><button type="button" class="cc-chip" data-term="leo">Low Earth orbit</button><button type="button" class="cc-chip" data-term="geo">Geostationary orbit</button><button type="button" class="cc-chip" data-term="iss">International Space Station</button><button type="button" class="cc-chip" data-term="debris">Space debris</button><button type="button" class="cc-chip" data-term="mcdowell">Jonathan McDowell&#x27;s catalogue</button><button type="button" class="cc-chip" data-term="celestrak">CelesTrak</button></div></div>
+    </aside>
+  </div>
+</div>
+
+
+<script>
+  // Fixed chart colours for the one theme: re-point the series colour variables on this page only.
+  (() => { const C = ["#E4572E", "#8E5B9F", "#E9B44C", "#6A994E", "#17607D", "#5B5446"];
+    document.querySelectorAll('.dw').forEach((el) => dash.colors.forEach((c, i) => { const m = /var\((--[^,)]+)/.exec(c); if (m && C[i % C.length]) el.style.setProperty(m[1], C[i % C.length]); }));
+  })();
+</script>
+<script>
+{
+  const num = d3.format(',');
+  window.dwNum = num;
+  window.dwPct = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+
+  // Line chart drawn at the element's real size, with a hover readout.
+  window.dwLine = function (el, o) {
+    el.replaceChildren();
+    const W = Math.max(200, el.clientWidth), H = o.height || Math.max(240, Math.min(340, W * 0.45));
+    const m = {t: o.top ?? 22, r: 14, b: 24, l: 0};
+    const pts = o.series.flatMap((s) => s.pts);
+    const x = d3.scaleLinear().domain(o.xDomain || d3.extent(pts, (p) => p.x));
+    const y = d3.scaleLinear().domain([0, (o.yMax || d3.max(pts, (p) => p.y) || 1)]).nice();
+    const yf = o.yFmt || (H < 200 ? d3.format('~s') : num);
+    const svg = d3.select(el).append('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', o.label || 'Line chart');
+    const yt = y.ticks(H < 200 ? 2 : 5);
+    let lw = 0;
+    const probe = svg.append('g');
+    yt.forEach((t) => { lw = Math.max(lw, probe.append('text').text(yf(t)).node().getComputedTextLength()); });
+    probe.remove();
+    m.l = Math.ceil(lw) + 8;
+    x.range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    const g = svg.append('g');
+    g.selectAll('.dw-grid').data(yt).join('line').attr('class', 'dw-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    g.selectAll('.yt').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(yf);
+    const xt = x.ticks(Math.max(2, Math.floor((W - m.l - m.r) / (o.xGap || 70)))).filter(Number.isInteger);
+    g.selectAll('.xt').data(xt).join('text').attr('x', x).attr('y', H - 6)
+      .attr('text-anchor', (d) => x(d) - m.l < 16 ? 'start' : W - m.r - x(d) < 16 ? 'end' : 'middle').text(o.xFmt || ((d) => d));
+    (o.notes || []).forEach((n) => {
+      const nx = x(n.x);
+      g.append('line').attr('class', 'dw-ref').attr('x1', nx).attr('x2', nx).attr('y1', m.t - 6).attr('y2', H - m.b);
+      if (n.label) {
+        const left = nx > (m.l + W - m.r) / 2;
+        g.append('text').attr('class', 'dw-note').attr('x', nx + (left ? -6 : 6)).attr('y', m.t + 4).attr('text-anchor', left ? 'end' : 'start').text(n.label);
+      }
+    });
+    o.series.forEach((s) => {
+      if (s.area) g.append('path').datum(s.pts).attr('d', d3.area().x((p) => x(p.x)).y0(y(0)).y1((p) => y(p.y))).style('fill', s.color).style('opacity', 0.14);
+      g.append('path').datum(s.pts).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', s.w || 2)
+        .attr('stroke-dasharray', s.dash || null).attr('stroke-linejoin', 'round').attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.y)));
+    });
+    (o.dots || []).forEach((d) => {
+      g.append('circle').attr('cx', x(d.x)).attr('cy', y(d.y)).attr('r', 4).style('fill', d.color);
+      if (d.label) g.append('text').attr('class', 'dw-note').attr('x', x(d.x) + (x(d.x) > W - 90 ? -8 : 8)).attr('y', y(d.y) - 8)
+        .attr('text-anchor', x(d.x) > W - 90 ? 'end' : 'start').text(d.label);
+    });
+    if (o.noTip) return;
+    const tip = document.createElement('div'); tip.className = 'dw-tip'; tip.hidden = true; el.appendChild(tip);
+    const rule = g.append('line').attr('class', 'dw-ref').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+    const marks = o.series.map((s) => g.append('circle').attr('r', 3.5).style('fill', s.color).style('opacity', 0));
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const xv = Math.round(x.invert(d3.pointer(ev)[0]));
+        const lines = [];
+        o.series.forEach((s, i) => {
+          const p = s.pts.find((q) => q.x === xv);
+          marks[i].style('opacity', p ? 1 : 0);
+          if (p) { marks[i].attr('cx', x(p.x)).attr('cy', y(p.y)); lines.push([s.label, (o.tipFmt || num)(p.y)]); }
+        });
+        if (!lines.length) return;
+        rule.attr('x1', x(xv)).attr('x2', x(xv)).style('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.textContent = (o.tipX || ((v) => v))(xv); tip.appendChild(hd);
+        lines.forEach(([l, v]) => { const r = document.createElement('div'); r.textContent = (l ? l + ': ' : ''); const b = document.createElement('b'); b.textContent = v; r.appendChild(b); tip.appendChild(r); });
+        tip.hidden = false;
+        const tx = x(xv), tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(0, tx + 10 + tw > W ? tx - tw - 10 : tx + 10), Math.max(0, W - tw)) + 'px';
+        tip.style.top = (m.t) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; rule.style('opacity', 0); marks.forEach((c) => c.style('opacity', 0)); });
+  };
+
+  window.dwSeries = (rows, name, from, to) => rows.filter((r) => r.name === name && +r.year >= from && +r.year <= to).map((r) => ({x: +r.year, y: +r.births}));
+}
+</script>
+<script>
+{
+  const OPS = ['SpaceX Starlink', 'Eutelsat OneWeb', 'Chinese megaconstellations', 'Planet', 'Everyone else'];
+  window.dwOps = OPS;
+  window.dwOpColor = (op) => op === 'Everyone else' ? 'var(--cds-chart-muted)' : dash.colors[OPS.indexOf(op)];
+  const st = window.dwS = {year: 2026, mode: 'count', ops: new Set(OPS), elev: 0, bands: new Set(['low', 'mid', 'geo']), plans: new Set(), altMode: 'count', cause: 'all', sort: 'size', playing: null};
+
+  dash.calc('by_year', {
+    title: 'Satellites by year', description: 'Total working satellites, Starlinks and Starlink share for each year.',
+    inputs: ['sky'],
+    fn: (sky) => [...new Set(sky.map((r) => +r.year))].sort((a, b) => a - b).map((year) => {
+      const rows = sky.filter((r) => +r.year === year), total = rows.reduce((a, r) => a + +r.active, 0);
+      const starlink = +(rows.find((r) => r.operator === 'SpaceX Starlink') || {}).active || 0;
+      return {year, total, starlink, starlink_share: Math.round(starlink / total * 1000) / 10};
+    }),
+  });
+
+  dash.calc('now', {
+    title: 'Satellites now', description: 'Totals for 2026 and the Starlink count.',
+    inputs: ['sky'],
+    fn: (sky) => {
+      const r = sky.filter((q) => +q.year === 2026);
+      return [{total: r.reduce((a, q) => a + +q.active, 0), starlink: +(r.find((q) => q.operator === 'SpaceX Starlink') || {}).active}];
+    },
+  });
+
+  dash.calc('hundred', {
+    title: 'Operator shares as 100 squares', description: 'Each operator\'s share of working satellites per year, rounded so the squares add to 100.',
+    inputs: ['sky'],
+    fn: (sky) => [...new Set(sky.map((r) => +r.year))].flatMap((year) => {
+      const rows = sky.filter((r) => +r.year === year).map((r) => ({year, operator: r.operator, active: +r.active}));
+      const t = rows.reduce((a, r) => a + r.active, 0);
+      rows.forEach((r) => { r.exact = r.active / t * 100; r.squares = Math.floor(r.exact); });
+      let left = 100 - rows.reduce((a, r) => a + r.squares, 0);
+      [...rows].sort((a, b) => (b.exact % 1) - (a.exact % 1)).forEach((r) => { if (left > 0) { r.squares++; left--; } });
+      return rows.map(({year, operator, active, squares}) => ({year, operator, active, squares}));
+    }),
+  });
+
+  dash.calc('overhead', {
+    title: 'Satellites above your horizon', description: 'Average number above each minimum elevation, per altitude band: band count times the share of the globe it can see.',
+    inputs: ['altitude'],
+    fn: (altitude) => {
+      const R = 6371, rad = Math.PI / 180;
+      return [0, 10, 20, 30, 45, 60].flatMap((e) => altitude.map((b) => {
+        const h = +b.mid_km, lam = Math.acos(R * Math.cos(e * rad) / (R + h)) - e * rad;
+        return {min_elev: e, band: b.band, mid_km: h, overhead: Math.round(+b.active * Math.max(0, (1 - Math.cos(lam)) / 2) * 10) / 10};
+      }));
+    },
+  });
+
+  dash.calc('headline', {
+    title: 'Sky Rush headline numbers',
+    description: 'Working satellites in the latest year, the Starlink share, growth since 2018 (the year before the first full Starlink batch), and satellites still to launch in the announced networks.',
+    inputs: ['sky', 'planned'],
+    fn: (sky, planned) => {
+      const last = Math.max(...sky.map((r) => +r.year));
+      const tot = (y) => sky.filter((r) => +r.year === y).reduce((a, r) => a + +r.active, 0);
+      const total = tot(last), starlink = +(sky.find((r) => +r.year === last && r.operator === 'SpaceX Starlink') || {}).active || 0;
+      return [{year: last, total, starlink, share: Math.round(starlink / total * 100), x2018: Math.round(total / tot(2018) * 10) / 10,
+        planned_more: planned.reduce((a, p) => a + Math.max(0, +p.planned_total - +p.in_orbit_2026_est), 0), networks: planned.length}];
+    },
+  });
+  dash.draw('arches', (el) => {
+    const d = dash.data('headline'); el.replaceChildren(); el.classList.toggle('dash-skeleton', d.status === 'loading');
+    const r = d.status === 'ok' ? d.data[0] : null;
+    [['total', r && dwNum(r.total), 'working satellites in orbit', 'a'],
+     ['share', r && r.share + '%', 'of them are Starlinks', 'b'],
+     ['x2018', r && r.x2018.toFixed(1) + '×', 'as many as in 2018, before Starlink', 'c'],
+     ['planned_more', r && '+' + dwNum(Math.round(r.planned_more / 100) * 100), r ? 'more announced by ' + r.networks + ' big networks' : 'more announced', 'd'],
+    ].forEach(([f, v, l, c]) => {
+      const tk = { total: 'working', share: 'starlink', x2018: 'x2018', planned_more: 'planned' }[f];
+      const t = document.createElement('div'); t.className = 'dw-arch ' + c;
+      const b = document.createElement('b'); b.textContent = v || '—';
+      if (v) { b.dataset.source = 'headline'; b.dataset.field = f; b.dataset.row = '0'; }
+      const s = document.createElement('span'); const q = Object.assign(document.createElement('button'), { type: 'button', className: 'cc-t', textContent: l }); q.dataset.term = tk; q.setAttribute('aria-haspopup', 'dialog'); q.setAttribute('aria-expanded', 'false'); s.append(q); t.append(b, s); el.appendChild(t);
+    });
+  });
+
+  const NOTES = [
+    [2012, 'A slow, steady sky: about a thousand working satellites, mostly run by governments and big telecom companies.'],
+    [2018, 'Small satellites arrive. Planet starts launching shoebox-sized Earth cameras in 2013.'],
+    [2019, 'May 2019: SpaceX launches its first full batch of 60 Starlinks.'],
+    [2022, 'Starlink adds a thousand or more satellites a year. OneWeb builds a network of its own.'],
+    [2023, 'Starlink now flies more working satellites than every other operator combined.'],
+    [2025, 'China\'s two megaconstellations, Qianfan and Guowang, start launching in earnest.'],
+    [2026, 'Today: about two in every three working satellites are Starlinks.'],
+  ];
+  dash.draw('year_note', (el) => { const n = NOTES.find(([y]) => st.year <= y); el.textContent = st.year + ' · ' + (n ? n[1] : ''); });
+
+  const yearRow = () => { const d = dash.data('by_year'); return d.status === 'ok' ? d.data.find((r) => r.year === st.year) : null; };
+  const markNum = (el, src, field, where, text) => {
+    el.replaceChildren(); el.classList.toggle('dash-skeleton', dash.data(src).status === 'loading');
+    if (text == null) { el.textContent = '—'; return; }
+    const s = document.createElement('span'); s.dataset.source = src; s.dataset.field = field; if (where) s.dataset.where = where; s.textContent = text; el.appendChild(s);
+  };
+  const okv = (id) => dash.data(id).status === 'ok';
+  dash.draw('d_total', (el) => { el.textContent = okv('now') ? dwNum(dash.data('now').data[0].total) : '—'; });
+  dash.draw('d_star', (el) => { el.textContent = okv('now') ? dwNum(dash.data('now').data[0].starlink) : '—'; });
+  dash.draw('year_val', (el) => { el.textContent = String(st.year); });
+  dash.draw('k_total', (el) => { const r = yearRow(); markNum(el, 'by_year', 'total', 'year=' + st.year, r && dwNum(r.total)); });
+  dash.draw('k_star', (el) => { const r = yearRow(); markNum(el, 'by_year', 'starlink', 'year=' + st.year, r && dwNum(r.starlink)); });
+  dash.draw('k_share', (el) => { const r = yearRow(); markNum(el, 'by_year', 'starlink_share', 'year=' + st.year, r && r.starlink_share.toFixed(1) + '%'); });
+  dash.draw('k_growth', (el) => {
+    const d = dash.data('by_year'); const a = d.status === 'ok' && d.data.find((r) => r.year === st.year - 5), b = yearRow();
+    el.textContent = a && b ? (b.total / a.total).toFixed(1) + '×' : (d.status === 'ok' ? 'n/a' : '—');
+  });
+
+  const redrawYear = () => ['year_val', 'year_note', 'k_total', 'k_star', 'k_share', 'k_growth', 'stack', 'units', 'unit_key'].forEach((n) => dash.draw(n));
+  const yr = document.getElementById('dw-yr');
+  const setYear = (y) => { st.year = y; if (yr) yr.value = String(y); redrawYear(); };
+  if (yr) yr.addEventListener('input', () => setYear(+yr.value));
+  const play = document.getElementById('dw-play');
+  if (play) play.addEventListener('click', () => {
+    if (st.playing) { clearInterval(st.playing); st.playing = null; play.setAttribute('aria-pressed', 'false'); return; }
+    let y = st.year >= 2026 ? 2000 : st.year; setYear(y); play.setAttribute('aria-pressed', 'true');
+    st.playing = setInterval(() => { y++; if (y > 2026) { clearInterval(st.playing); st.playing = null; play.setAttribute('aria-pressed', 'false'); return; } setYear(y); }, 450);
+  });
+  document.querySelectorAll('.dw-mode').forEach((b) => b.addEventListener('click', () => {
+    st.mode = b.dataset.mode; document.querySelectorAll('.dw-mode').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); dash.draw('stack');
+  }));
+
+  dash.draw('op_chips', (el) => {
+    el.replaceChildren(...OPS.map((op) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dw-chip sm dw-op'; b.setAttribute('aria-pressed', String(st.ops.has(op)));
+      const sw = document.createElement('i'); sw.style.background = dwOpColor(op); b.append(sw, op);
+      b.addEventListener('click', () => { if (st.ops.has(op) && st.ops.size > 1) st.ops.delete(op); else st.ops.add(op); dash.draw('op_chips'); dash.draw('stack'); });
+      return b;
+    }));
+  });
+
+  dash.draw('stack', (el) => {
+    const d = dash.data('sky');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The satellite data failed to load.' : '—'; return; }
+    const refocus = el.contains(document.activeElement);
+    el.replaceChildren();
+    const keys = [...OPS].reverse().filter((o) => st.ops.has(o)); // bottom of each column first
+    const years = [...new Set(d.data.map((r) => +r.year))].sort((a, b) => a - b);
+    const cols = years.map((y) => {
+      const v = {}; keys.forEach((op) => { v[op] = +(d.data.find((r) => +r.year === y && r.operator === op) || {}).active || 0; });
+      const t = keys.reduce((a, k) => a + v[k], 0); const n = {};
+      if (st.mode === 'share') {
+        let left = t ? 100 : 0;
+        keys.forEach((k) => { n[k] = t ? Math.floor(v[k] / t * 100) : 0; left -= n[k]; });
+        [...keys].sort((a, b) => (v[b] / t * 100 % 1) - (v[a] / t * 100 % 1)).forEach((k) => { if (left > 0) { n[k]++; left--; } });
+      } else keys.forEach((k) => { n[k] = Math.round(v[k] / 100); });
+      return {year: y, v, t, sq: keys.flatMap((k) => Array(n[k]).fill(k))};
+    });
+    const key = document.createElement('p'); key.className = 'dw-tapkey';
+    const ki = document.createElement('span'); ki.appendChild(document.createElement('i'));
+    ki.append(st.mode === 'share' ? 'Each year gets 100 squares: 1 square = 1% of that year\'s working satellites' : '1 square = 100 working satellites');
+    key.appendChild(ki); el.appendChild(key);
+    const W = Math.max(240, el.clientWidth), narrow = W < 560;
+    const maxSq = Math.max(1, ...cols.map((c) => c.sq.length));
+    const wrap = document.createElement('div'); wrap.className = 'dw-tap' + (narrow ? ' rows' : '');
+    wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Working satellites by year and operator; choose a year');
+    const tip = document.createElement('div'); tip.className = 'dw-tip'; tip.hidden = true;
+    let s, per, H, rowsTall = 4;
+    if (!narrow) {
+      const gap = W > 900 ? 6 : 3, cw = Math.floor((W - gap * (cols.length - 1)) / cols.length);
+      per = cw >= 30 ? 4 : cw >= 18 ? 3 : 2; s = Math.max(3, Math.min(11, Math.floor((cw - (per - 1)) / per)));
+      H = Math.ceil(maxSq / per) * (s + 1);
+      wrap.style.gridTemplateColumns = 'repeat(' + cols.length + ',minmax(0,1fr))'; wrap.style.columnGap = gap + 'px';
+    } else {
+      const need = Math.ceil(maxSq / rowsTall); s = Math.max(3, Math.min(10, Math.floor((W - 52 - (need - 1)) / need)));
+    }
+    const showTip = (btn, c) => {
+      tip.replaceChildren();
+      const hd = document.createElement('div'); hd.textContent = c.year + ': ' + dwNum(c.t) + (st.ops.size < OPS.length ? ' shown' : ' working satellites'); tip.appendChild(hd);
+      [...keys].reverse().forEach((op) => { if (!c.v[op]) return; const q = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'dw-sw'; sw.style.background = dwOpColor(op); sw.style.marginRight = '6px'; q.append(sw, op + ': '); const b = document.createElement('b'); b.textContent = dwNum(c.v[op]) + ' (' + (c.v[op] / c.t * 100).toFixed(0) + '%)'; q.appendChild(b); tip.appendChild(q); });
+      tip.hidden = false;
+      const wr = el.getBoundingClientRect(), br = btn.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+      if (narrow) { tip.style.left = Math.max(0, Math.min(W - tw, 52)) + 'px'; tip.style.top = (br.bottom - wr.top + 4) + 'px'; }
+      else { const cx = br.left - wr.left + br.width / 2; tip.style.left = Math.max(0, Math.min(W - tw, cx + 12 + tw > W ? cx - tw - 12 : cx + 12)) + 'px'; tip.style.top = Math.max(0, br.bottom - wr.top - th - 34) + 'px'; }
+    };
+    let selBtn = null;
+    cols.forEach((c, i) => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'dw-col'; btn.setAttribute('aria-pressed', String(c.year === st.year));
+      btn.setAttribute('aria-label', c.year + ': ' + dwNum(c.t) + ' working satellites' + (st.ops.size < OPS.length ? ' among operators shown' : ''));
+      const box = document.createElement('div'); box.className = narrow ? 'dw-rowsq' : 'dw-colsq';
+      if (narrow) { box.style.gridTemplateRows = 'repeat(' + rowsTall + ',' + s + 'px)'; box.style.gridAutoColumns = s + 'px'; box.style.minHeight = (rowsTall * (s + 1) - 1) + 'px'; }
+      else { box.style.width = (per * (s + 1) - 1) + 'px'; box.style.height = H + 'px'; }
+      c.sq.forEach((k) => { const q = document.createElement('i'); q.style.width = q.style.height = s + 'px'; q.style.background = dwOpColor(k); box.appendChild(q); });
+      const lab = document.createElement('small'); lab.textContent = narrow || i % 5 === 0 || c.year === st.year || i === cols.length - 1 ? String(c.year) : '\u2019' + String(c.year).slice(2);
+      if (narrow) btn.append(lab, box); else btn.append(box, lab);
+      btn.addEventListener('click', () => setYear(c.year));
+      btn.addEventListener('pointerenter', () => showTip(btn, c)); btn.addEventListener('focus', () => showTip(btn, c));
+      btn.addEventListener('pointerleave', () => { tip.hidden = true; }); btn.addEventListener('blur', () => { tip.hidden = true; });
+      if (c.year === st.year) selBtn = btn;
+      wrap.appendChild(btn);
+    });
+    el.append(wrap, tip);
+    if (refocus && selBtn) selBtn.focus({preventScroll: true});
+  });
+
+  dash.draw('units', (el) => {
+    const d = dash.data('hundred'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const rows = d.data.filter((r) => r.year === st.year);
+    const cols = rows.flatMap((r) => Array(r.squares).fill(dwOpColor(r.operator)));
+    if (el.children.length !== 100) el.replaceChildren(...Array.from({length: 100}, () => document.createElement('i')));
+    [...el.children].forEach((c, i) => { c.style.background = cols[i] || 'transparent'; });
+  });
+  dash.draw('unit_key', (el) => {
+    const d = dash.data('hundred'); el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const cap = document.createElement('div'); cap.className = 'dw-kpi-l'; cap.textContent = 'Out of every 100 working satellites in ' + st.year; el.appendChild(cap);
+    d.data.filter((r) => r.year === st.year).forEach((r) => {
+      const row = document.createElement('div'); row.className = 'dw-keyrow';
+      const sw = document.createElement('i'); sw.className = 'dw-sw'; sw.style.background = dwOpColor(r.operator);
+      const nm = document.createElement('span'); const ok = { 'SpaceX Starlink': 'starlink', 'Eutelsat OneWeb': 'oneweb', 'Chinese megaconstellations': 'china', 'Planet': 'planet', 'Everyone else': 'else' }[r.operator];
+      if (ok) { const q = Object.assign(document.createElement('button'), { type: 'button', className: 'cc-t', textContent: r.operator }); q.dataset.term = ok; q.setAttribute('aria-haspopup', 'dialog'); q.setAttribute('aria-expanded', 'false'); nm.append(q); } else nm.textContent = r.operator;
+      const n = document.createElement('span'); n.className = 'n'; n.dataset.source = 'hundred'; n.dataset.field = 'squares'; n.dataset.where = 'year=' + r.year + '&operator=' + r.operator; n.textContent = r.squares;
+      row.append(sw, nm, n); el.appendChild(row);
+    });
+  });
+
+  // Future builder: remaining satellites of each ticked plan are added to today's fleet.
+  const future = () => {
+    const P = dash.data('planned'), S = dash.data('sky');
+    if (P.status !== 'ok' || S.status !== 'ok') return null;
+    const now = Object.fromEntries(OPS.map((op) => [op, +(S.data.find((r) => +r.year === 2026 && r.operator === op) || {}).active || 0]));
+    const fut = {...now};
+    P.data.forEach((p) => { if (st.plans.has(p.constellation)) fut[p.operator] += Math.max(0, +p.planned_total - +p.in_orbit_2026_est); });
+    const sum = (o) => OPS.reduce((a, k) => a + o[k], 0);
+    return {now, fut, tn: sum(now), tf: sum(fut)};
+  };
+  dash.draw('plan_list', (el) => {
+    const P = dash.data('planned'); el.replaceChildren();
+    if (P.status !== 'ok') { el.textContent = '—'; return; }
+    P.data.forEach((p) => {
+      const lab = document.createElement('label'); lab.className = 'dw-check';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = st.plans.has(p.constellation);
+      cb.addEventListener('change', () => { if (cb.checked) st.plans.add(p.constellation); else st.plans.delete(p.constellation); dash.draw('future_cmp'); dash.draw('future_take'); });
+      const txt = document.createElement('span'); txt.textContent = p.constellation; const sm = document.createElement('small'); sm.textContent = p.status; txt.appendChild(sm);
+      const n = document.createElement('span'); n.className = 'n'; n.dataset.source = 'planned'; n.dataset.field = 'planned_total'; n.dataset.where = 'constellation=' + p.constellation; n.textContent = dwNum(+p.planned_total);
+      lab.append(cb, txt, n); el.appendChild(lab);
+    });
+  });
+  dash.draw('future_cmp', (el) => {
+    const f = future(); el.replaceChildren();
+    if (!f) { el.textContent = '—'; return; }
+    const max = Math.max(f.tn, f.tf);
+    [['Today (2026)', f.now, f.tn], ['Your future sky', f.fut, f.tf]].forEach(([label, o, t]) => {
+      const row = document.createElement('div'); row.className = 'row';
+      const b = document.createElement('b'); b.textContent = label + ': ' + dwNum(t) + ' satellites';
+      const bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = (t / max * 100) + '%';
+      OPS.forEach((op) => { if (!o[op]) return; const i = document.createElement('i'); i.style.width = (o[op] / t * 100) + '%'; i.style.background = dwOpColor(op); i.title = op + ': ' + dwNum(o[op]); bar.appendChild(i); });
+      const top = OPS.reduce((a, k) => (o[k] > o[a] ? k : a), OPS[0]);
+      const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = 'Largest owner: ' + top + ', ' + (o[top] / t * 100).toFixed(0) + '%';
+      row.append(b, bar, meta); el.appendChild(row);
+    });
+  });
+  dash.draw('future_take', (el) => {
+    const f = future(); if (!f) { el.textContent = '—'; return; }
+    if (!st.plans.size) { el.textContent = 'Tick a constellation on the left to add it to the sky.'; return; }
+    const mult = f.tf / f.tn, sl = f.fut['SpaceX Starlink'] / f.tf * 100, cn = f.fut['Chinese megaconstellations'] / f.tf * 100;
+    el.textContent = 'Your future sky holds ' + mult.toFixed(1) + ' times today\'s satellites. Starlink would own ' + sl.toFixed(0) + '% and Chinese networks ' + cn.toFixed(0) + '%. ' +
+      (cn > 30 ? 'Low orbit would become a two-superpower race.' : sl > 50 ? 'One company would still own most of the sky.' : 'Ownership would be more spread out than today.');
+  });
+
+  const ELEV = [0, 10, 20, 30, 45, 60];
+  const range = document.getElementById('dw-elev');
+  if (range) range.addEventListener('input', () => { st.elev = ELEV[+range.value] || 0; dash.draw('elev_label'); dash.draw('over_big'); });
+  document.querySelectorAll('.dw-band').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.band; if (st.bands.has(k) && st.bands.size > 1) st.bands.delete(k); else st.bands.add(k);
+    document.querySelectorAll('.dw-band').forEach((c) => c.setAttribute('aria-pressed', String(st.bands.has(c.dataset.band)))); dash.draw('over_big');
+  }));
+  const bandOf = (km) => km < 2000 ? 'low' : km < 30000 ? 'mid' : 'geo';
+  dash.draw('elev_label', (el) => { el.textContent = st.elev + '° up'; });
+  dash.draw('over_big', (el) => {
+    const d = dash.data('overhead');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const n = d.data.filter((r) => r.min_elev === st.elev && st.bands.has(bandOf(r.mid_km))).reduce((a, r) => a + r.overhead, 0);
+    el.textContent = dwNum(Math.round(n));
+  });
+
+  document.querySelectorAll('.dw-altmode').forEach((b) => b.addEventListener('click', () => {
+    st.altMode = b.dataset.mode; document.querySelectorAll('.dw-altmode').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); dash.draw('alt_rows');
+  }));
+  dash.draw('alt_rows', (el) => {
+    const d = dash.data('altitude'); el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The altitude data failed to load.' : '—'; return; }
+    const max = d3.max(d.data, (r) => +r.active), tot = d3.sum(d.data, (r) => +r.active);
+    d.data.forEach((r) => {
+      const row = document.createElement('div'); row.className = 'dw-altrow';
+      const l = document.createElement('span'); l.textContent = r.band;
+      const track = document.createElement('div'); const bar = document.createElement('i');
+      bar.style.width = (+r.active / max * 100) + '%'; bar.style.background = r.band === '500–600 km' ? dash.colors[0] : 'var(--cds-chart-muted)'; track.appendChild(bar);
+      const n = document.createElement('span'); n.className = 'n';
+      if (st.altMode === 'share') n.textContent = (+r.active / tot * 100).toFixed(1) + '%';
+      else { n.dataset.source = 'altitude'; n.dataset.field = 'active'; n.dataset.where = 'band=' + r.band; n.textContent = dwNum(+r.active); }
+      row.append(l, track, n); el.appendChild(row);
+    });
+  });
+
+  document.querySelectorAll('.dw-cause').forEach((b) => b.addEventListener('click', () => {
+    st.cause = b.dataset.cause; document.querySelectorAll('.dw-cause').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); dash.draw('debris_rows');
+  }));
+  const ds = document.getElementById('dw-dsort');
+  if (ds) ds.addEventListener('change', () => { st.sort = ds.value; dash.draw('debris_rows'); });
+  dash.draw('debris_rows', (el) => {
+    const d = dash.data('debris'); el.replaceChildren();
+    if (d.status !== 'ok') { const td = el.insertRow().insertCell(); td.colSpan = 4; td.textContent = d.status === 'error' ? 'The debris data failed to load.' : '—'; return; }
+    const max = d3.max(d.data, (r) => +r.tracked_fragments);
+    const rows = d.data.filter((r) => st.cause === 'all' || (st.cause === 'breakup' ? /breakup/i.test(r.kind) : r.kind === st.cause))
+      .sort((a, b) => st.sort === 'year' ? +a.year - +b.year : +b.tracked_fragments - +a.tracked_fragments);
+    rows.forEach((r) => {
+      const tr = el.insertRow();
+      const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; };
+      c(r.event); c(r.year, 'n'); c(r.kind, 'dw-muted');
+      const td = tr.insertCell(); const bar = document.createElement('div'); bar.className = 'dw-bar';
+      const i = document.createElement('i'); i.style.width = (+r.tracked_fragments / max * 110) + 'px'; i.style.background = r.kind === 'Weapons test' ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-muted)';
+      const v = document.createElement('span'); v.className = 'n'; v.textContent = dwNum(+r.tracked_fragments); bar.append(i, v); td.appendChild(bar);
+    });
+  });
+}
+</script>
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      // Frames that grow to fit the page cannot pin a fixed panel to the screen: anchor it near the word instead.
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>

@@ -1,0 +1,664 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.dw{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.dw-brand{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.dw-brand b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.dw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 8px}
+.dw-dek{font-size:17px;line-height:1.5;max-width:68ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md)}
+.dw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.dw-kpi-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-kpi-v{font-family:var(--font-anthropic-serif);font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.dw-kpi-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px;line-height:1.25}
+.dw-sub{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md);max-width:72ch}
+.dw-fig{position:relative;min-height:300px;width:100%}
+.dw-fig.sm{min-height:150px}
+.dw-svg{display:block;overflow:visible}
+.dw-svg text{font-size:12px;fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans)}
+.dw-svg .dw-grid{stroke:var(--cds-chart-grid);stroke-width:1}
+.dw-svg .dw-ref{stroke:var(--cds-chart-reference);stroke-dasharray:3 3}
+.dw-svg .dw-note{fill:var(--color-fg);font-size:12px;paint-order:stroke;stroke:var(--color-panel);stroke-width:4px}
+.dw-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:2}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-lg)}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--cds-gap-md)}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.dw-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.dw-btn{border-radius:var(--cds-radius);background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw-in:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.dw-guessrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:var(--cds-gap-sm)}
+.dw-guessrow input[type=range]{flex:1 1 180px;accent-color:var(--color-fg);min-height:40px}
+.dw-guessrow output{font-family:var(--font-anthropic-serif);font-size:26px;min-width:3.2em;font-variant-numeric:tabular-nums}
+.dw-result{font-size:16px;min-height:3em;margin:0 0 var(--cds-gap-sm)}
+.dw-mults{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:var(--cds-gap-md)}
+.dw-mult h4{margin:0;font-size:14px;font-weight:var(--cds-font-weight-medium)}
+.dw-mult p{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-group{font-size:14px;font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 var(--cds-gap-sm)}
+.dw-scroll{overflow-x:auto}
+.dw-table{width:100%;border-collapse:collapse;font-size:14px}
+.dw-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.dw-table td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:middle}
+.dw-table .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-bar{display:flex;align-items:center;gap:8px;min-width:150px}
+.dw-bar i{display:block;height:10px;border-radius:2px}
+.dw-muted{color:var(--color-fg-muted)}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.dw-lookup{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:var(--cds-gap-md)}
+.dw-lookup label{display:grid;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);width:12em}
+.dw-foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-foot summary{cursor:pointer}
+.dw-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 14px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);margin-bottom:var(--cds-gap-md)}
+.dw-filters .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dw-filters .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-right:2px}
+.dw-chip.sm{min-height:34px;padding:0 11px;font-size:13px}
+.dw-score{display:flex;flex-wrap:wrap;gap:6px;margin:var(--cds-gap-sm) 0 0}
+.dw-score span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--color-border-line);font-variant-numeric:tabular-nums}
+.dw-score span.done{border-color:var(--color-fg)}
+.dw-count{font-size:14px;color:var(--color-fg-muted);margin:0 0 8px}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--cds-gap-md)}
+.dw-about>div{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md,14px) var(--cds-pad-lg)}
+.dw-about h3{font-size:14px;font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.dw-about p{margin:0;font-size:14px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:0;margin:0;font-size:14px}
+.dw-steps>span{color:var(--color-fg-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--color-border-line);border-radius:999px;color:var(--color-fg);text-decoration:none}
+.dw-steps a:hover{border-color:var(--color-fg)}
+.dw-steps a i{font-style:normal;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.dw-take{margin:var(--cds-gap-md) 0 0;font-size:15px;line-height:1.55;max-width:78ch}
+.dw-take b{font-weight:var(--cds-font-weight-medium)}
+.dw-step{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 2px}
+</style>
+<style>
+/* Colorful look: name-tag stickers, chunky outlines, offset shadows, candy tiles. Base colours come from the dashboard look. */
+.dw.dw-th{gap:calc(var(--cds-gap-lg) * 1.15)}
+.dw-th .dw-brand b{background:var(--color-fg);color:var(--color-bg);padding:3px 10px;border-radius:999px}
+.dw-th .dw-title{font-weight:800;font-size:clamp(36px,5.8vw,66px);line-height:1;letter-spacing:-.035em;margin:10px 0 12px}
+.dw-th .dw-dek{font-size:clamp(17px,1.7vw,20px)}
+.dw-th .dw-dek b{background:#FFD23F;color:#1D1A3B;padding:0 6px;border-radius:6px}
+.dw-tag{float:right;width:min(300px,42%);margin:4px 0 12px 24px;transform:rotate(-4deg);border:3px solid var(--color-fg);border-radius:18px;overflow:hidden;background:#FFFFFF;color:#1D1A3B;box-shadow:7px 7px 0 var(--color-fg);text-align:center}
+.dw-tag b{display:block;background:#FF5C8A;padding:8px;font-size:clamp(20px,2.4vw,30px);font-weight:800;letter-spacing:.08em}
+.dw-tag span{display:block;font-size:14px;padding-top:4px}
+.dw-tag i{display:block;font-style:normal;font-weight:800;font-size:clamp(40px,5.4vw,68px);line-height:1.05;letter-spacing:-.03em;padding:0 8px 12px}
+@media(max-width:640px){.dw-tag{float:none;width:220px;margin:4px 0 14px 6px}}
+.dw-th .dw-card{border:3px solid var(--color-fg);box-shadow:6px 6px 0 var(--color-fg)}
+.dw-th .dw-kpis .dw-card{color:#1D1A3B;border-color:#1D1A3B}
+.dw-th .dw-kpis .dw-card:nth-child(4n+1){background:#FF8FB0}
+.dw-th .dw-kpis .dw-card:nth-child(4n+2){background:#FFD23F}
+.dw-th .dw-kpis .dw-card:nth-child(4n+3){background:#AFB0FF}
+.dw-th .dw-kpis .dw-card:nth-child(4n+4){background:#7FE6B5}
+.dw-th .dw-kpis .dw-kpi-l,.dw-th .dw-kpis .dw-kpi-s{color:#1D1A3B}
+.dw-th .dw-kpi-v{font-weight:800;font-size:clamp(34px,4.2vw,50px);letter-spacing:-.02em}
+.dw-th .dw-h2{font-weight:800;font-size:clamp(21px,2.4vw,28px);line-height:1.12;letter-spacing:-.015em}
+.dw-th .dw-step{display:inline-block;background:var(--color-fg);color:var(--color-bg);padding:3px 10px;border-radius:999px;font-weight:700;margin-bottom:8px}
+.dw-th .dw-chip,.dw-th .dw-in,.dw-th .dw-steps a{border:2.5px solid var(--color-fg);font-weight:700}
+.dw-th .dw-chip[aria-pressed=true]{background:#FF5C8A;color:#1D1A3B;border-color:var(--color-fg)}
+.dw-th .dw-btn{background:#FFD23F;color:#1D1A3B;border:3px solid var(--color-fg);border-radius:999px;font-weight:800;box-shadow:3px 3px 0 var(--color-fg)}
+.dw-th .dw-steps a i{background:#FFD23F;color:#1D1A3B;border-radius:999px;min-width:1.5em;text-align:center;font-weight:800}
+.dw-th .dw-about>div{border:2.5px solid var(--color-fg)}
+.dw-th .dw-filters{border:2.5px solid var(--color-fg)}
+.dw-th .dw-score span{border:2px solid var(--color-fg);font-weight:700}
+.dw-th .dw-score span.done{background:#7FE6B5;color:#1D1A3B}
+.dw-th .dw-guessrow output{font-weight:800}
+</style>
+
+<style>
+/* One fixed theme: the page paints its own palette whatever the reader's light/dark setting. */
+#dash-root{--dash-gutter:0}
+.dw.dw-th{--color-fg:#1D1A3B;--color-fg-muted:#4A4670;--color-bg:#FFF1DE;--color-panel:#FFFFFF;--color-border-line:#1D1A3B;--color-ok:#0B7A4B;--color-warn:#8A5A00;--color-bad:#C0264F;--cds-chart-grid:#EADBC4;--cds-chart-axis:#B8A98F;--cds-chart-reference:#4A4670;--cds-chart-muted:#B8A98F;--cds-chart-status-critical:#C0264F;--cds-text-secondary:#4A4670;--cds-surface-popover:#FFFFFF;--cds-border:#1D1A3B;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.25);--cds-radius:22px;--font-anthropic-sans:'Bricolage Grotesque', 'Avenir Next', Avenir, 'Segoe UI', Roboto, Arial, sans-serif;--font-anthropic-serif:'Bricolage Grotesque', 'Avenir Next', Avenir, 'Segoe UI', Roboto, Arial, sans-serif;background:#FFF1DE;color:#1D1A3B;color-scheme:light;padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box}
+</style>
+
+<style>
+/* Explain drawer (Pattern C): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw{position:relative}
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-bg{margin:10px 0 0;font-size:14px;color:var(--color-fg-muted)}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:400 32px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:27px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+<style>.dw.dw-th{--cc-scrim:rgba(29,26,59,.32);--cc-acc:#E8366E;--cc-hl:rgba(232,54,110,.14);--cc-dot:#E8366E}</style>
+<div class="dw dw-th">
+  <header id="top">
+    <div class="dw-tag" aria-hidden="true"><b>HELLO</b><span>my name is</span><i>Alexa</i></div>
+    <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 1 · US baby names, 1880–2024</p>
+    <h1 class="dw-title">The Name a Product Killed</h1>
+    <p class="dw-dek">In 2014, the year Amazon introduced its <button type="button" class="cc-t" data-term="alexa" aria-haspopup="dialog" aria-expanded="false">Alexa assistant</button>, <b data-draw="d_base" data-source="focus" data-field="births" data-where="name=Alexa&amp;year=2014">—</b> American girls were named Alexa. In 2024, just <b data-draw="d_now" data-source="focus" data-field="births" data-where="name=Alexa&amp;year=2024">—</b> were. Names die in two ways: some are killed by an event, but most of the steepest collapses are <button type="button" class="cc-t" data-term="fad" aria-haspopup="dialog" aria-expanded="false">fads</button> burning out.</p>
+  </header>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What's counted</h3><p>Every baby born in the <b>United States</b> who was given a Social Security number, from 1880 to 2024. That was <b data-draw="d_tot24" data-source="totals" data-field="births" data-where="year=2024">—</b> babies in 2024 alone. Other countries are not included.</p></div>
+    <div><h3>What's left out</h3><p>Names given to fewer than 5 babies in a year are hidden for privacy. Each spelling counts as its own name, so Hillary and Hilary are separate. <button type="button" class="cc-t" data-term="pre1937" aria-haspopup="dialog" aria-expanded="false">Years before about 1937 undercount</button>, because many people born then only got a number as adults.</p></div>
+    <div><h3>Where it comes from</h3><p>The <button type="button" class="cc-t" data-term="ssa" aria-haspopup="dialog" aria-expanded="false">US Social Security Administration</button> publishes these counts every spring as free public data. Every chart on this page uses the same files, listed at the foot of the page.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Read it in five chapters:</span><a href="#alexa"><i>1</i>The Alexa story</a><a href="#guess"><i>2</i>Guess the drop</a><a href="#shapes"><i>3</i>Killed or fad?</a><a href="#board"><i>4</i>Top 20 collapses</a><a href="#lookup"><i>5</i>Look up a name</a></nav>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card"><div class="dw-kpi-l">Girls named Alexa, 2014</div><div class="dw-kpi-v" data-draw="k_base" data-source="focus" data-field="births" data-where="name=Alexa&amp;year=2014">—</div><div class="dw-kpi-s">The year <button type="button" class="cc-t" data-term="alexa" aria-haspopup="dialog" aria-expanded="false">Amazon’s Echo and Alexa</button> launched</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Girls named Alexa, 2024</div><div class="dw-kpi-v" data-draw="k_now" data-source="focus" data-field="births" data-where="name=Alexa&amp;year=2024">—</div><div class="dw-kpi-s">Latest year of Social Security data</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Change, 2014 to 2024</div><div class="dw-kpi-v" data-draw="k_drop" data-source="alexa_stats" data-field="change_pct" data-row="0">—</div><div class="dw-kpi-s">Fall in Alexa births in ten years</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Fads among the 20 sharpest collapses</div><div class="dw-kpi-v" data-draw="k_fads" data-source="fad_share" data-field="fads" data-row="0">—</div><div class="dw-kpi-s">Names that shot up and then crashed, among the 20 steepest one-year drops since 1915</div></div>
+  </div>
+
+  <section class="dw-card" id="alexa">
+    <p class="dw-step">Chapter 1 · The headline case</p>
+    <h2 class="dw-h2">Alexa was already slipping, then the assistant arrived and it fell off a cliff</h2>
+    <p class="dw-sub">How many baby girls in the US were named Alexa each year, 1990–2024. The dashed line marks November 2014, when Amazon released the Echo, a smart speaker whose voice assistant answers to "Alexa". Hover over or tap the chart to see any year.</p>
+    <div class="dw-fig" data-draw="alexa_chart" data-source="focus"></div>
+    <p class="dw-take"><b>What it shows:</b> Alexa had been declining slowly since its 2006 peak. After 2015 it collapsed far faster. A likely reason is that parents didn't want their daughter confused with a speaker, but the data shows only the timing, not anyone's reasons. The one-year jump in 2015 is real in the data and unexplained.</p>
+  </section>
+
+  <section class="dw-card" id="guess">
+    <p class="dw-step">Chapter 2 · Test your instinct</p>
+    <h2 class="dw-h2">Guess first: how hard did each name fall?</h2>
+    <p class="dw-sub">Six names that suddenly became linked to something in the news. Pick one, then drag the slider to guess how much the number of babies given that name fell, comparing the year before the event with three years after it. Press Reveal to see the real line.</p>
+    <div class="dw-chips" role="group" aria-label="Choose a name">
+      <button type="button" class="dw-chip" data-name="Katrina" aria-pressed="true">Katrina · hurricane, 2005</button>
+      <button type="button" class="dw-chip" data-name="Isis" aria-pressed="false">Isis · militant group, 2014</button>
+      <button type="button" class="dw-chip" data-name="Hillary" aria-pressed="false">Hillary · campaign, 1992</button>
+      <button type="button" class="dw-chip" data-name="Monica" aria-pressed="false">Monica · scandal, 1998</button>
+      <button type="button" class="dw-chip" data-name="Siri" aria-pressed="false">Siri · iPhone, 2011</button>
+      <button type="button" class="dw-chip" data-name="Karen" aria-pressed="false">Karen · meme, 2020</button>
+    </div>
+    <p class="cc-bg">What happened: <button type="button" class="cc-t" data-term="katrina" aria-haspopup="dialog" aria-expanded="false">Hurricane Katrina</button> · <button type="button" class="cc-t" data-term="isis" aria-haspopup="dialog" aria-expanded="false">Isis</button> · <button type="button" class="cc-t" data-term="siri" aria-haspopup="dialog" aria-expanded="false">Siri</button> · <button type="button" class="cc-t" data-term="karen" aria-haspopup="dialog" aria-expanded="false">the “Karen” meme</button></p>
+    <div class="dw-guessrow">
+      <label for="dw-guess">My guess: births fell by</label>
+      <input type="range" id="dw-guess" min="0" max="100" step="1" value="40" aria-label="Guessed drop in percent">
+      <output data-draw="guess_readout" for="dw-guess">—</output>
+      <button type="button" class="dw-btn" id="dw-reveal">Reveal</button>
+    </div>
+    <p class="dw-result" id="dw-pre">The line stops at the event. Make your guess, then press Reveal.</p>
+    <p class="dw-result" id="dw-post" hidden>Births actually fell <b data-draw="g_actual">—</b>, from <b data-draw="g_from">—</b> to <b data-draw="g_to">—</b>. <span data-draw="g_verdict">—</span></p>
+    <div class="dw-fig" data-draw="guess_chart" data-source="focus guess_answers"></div>
+    <div class="dw-score" data-draw="guess_score" aria-live="polite"></div>
+    <p class="dw-take"><b>What it shows:</b> Every one of these names lost roughly half or more of its babies within three years of its moment in the news.</p>
+  </section>
+
+  <section class="dw-card" id="shapes">
+    <p class="dw-step">Chapter 3 · Two ways a name dies</p>
+    <h2 class="dw-h2">Killed names had been around for years; fads came from nowhere</h2>
+    <p class="dw-sub">Top row: names that had been common for years until an event changed what they brought to mind. Bottom row: fads, names that shot up after a TV show, song or celebrity and then fell just as fast. Each small chart shows babies per year, 12 years either side of the event (the dashed line). Each has its own scale, so compare the shapes, not the heights.</p>
+    <p class="dw-group">Established names hit by an event</p>
+    <div class="dw-mults">
+      <div class="dw-mult"><h4>Katrina</h4><p><button type="button" class="cc-t" data-term="katrina" aria-haspopup="dialog" aria-expanded="false">Hurricane, 2005</button></p><div class="dw-fig sm" data-draw="mult" data-name="Katrina" data-event="2005" data-source="focus"></div></div>
+      <div class="dw-mult"><h4>Monica</h4><p>Lewinsky scandal, 1998</p><div class="dw-fig sm" data-draw="mult" data-name="Monica" data-event="1998" data-source="focus"></div></div>
+      <div class="dw-mult"><h4>Hillary</h4><p>First Lady, 1993</p><div class="dw-fig sm" data-draw="mult" data-name="Hillary" data-event="1993" data-source="focus"></div></div>
+      <div class="dw-mult"><h4>Isis</h4><p><button type="button" class="cc-t" data-term="isis" aria-haspopup="dialog" aria-expanded="false">Militant group, 2014</button></p><div class="dw-fig sm" data-draw="mult" data-name="Isis" data-event="2014" data-source="focus"></div></div>
+    </div>
+    <p class="dw-group"><button type="button" class="cc-t" data-term="fad" aria-haspopup="dialog" aria-expanded="false">Fads</button> that faded</p>
+    <div class="dw-mults">
+      <div class="dw-mult"><h4>Katina</h4><p>Sudden spike, 1972</p><div class="dw-fig sm" data-draw="mult" data-name="Katina" data-event="1972" data-source="focus"></div></div>
+      <div class="dw-mult"><h4>Kizzy</h4><p>TV's Roots, 1977</p><div class="dw-fig sm" data-draw="mult" data-name="Kizzy" data-event="1977" data-source="focus"></div></div>
+      <div class="dw-mult"><h4>Ashanti</h4><p>Singer's debut, 2002</p><div class="dw-fig sm" data-draw="mult" data-name="Ashanti" data-event="2002" data-source="focus"></div></div>
+      <div class="dw-mult"><h4>Elsa</h4><p>Disney's Frozen, 2013</p><div class="dw-fig sm" data-draw="mult" data-name="Elsa" data-event="2014" data-source="focus"></div></div>
+    </div>
+    <p class="dw-take"><b>What it shows:</b> An established name drops off a cliff from a high plateau. A fad is a spike: up and down within a few years. The leaderboard below uses exactly this difference to sort names automatically.</p>
+  </section>
+
+  <section class="dw-card" id="board">
+    <p class="dw-step">Chapter 4 · The full ranking</p>
+    <h2 class="dw-h2">The sharpest one-year collapses since 1915</h2>
+    <p class="dw-sub">We took every US name given to at least 1,000 babies in a year and found its biggest fall from one year to the next, then kept the 200 steepest. Use the filters to slice them: only fads, only boys, only one era. "One-year drop" is how much smaller the count got: 78% means 100 babies became 22. "Coincides with" is our note on what was in the news at the time; it shows timing, not proof of cause. "Unexplained" means we don't know yet.</p>
+    <div class="dw-filters">
+      <div class="grp" role="group" aria-label="Pattern"><span class="lab">Pattern</span><button type="button" class="dw-chip sm dw-fk" data-k="all" aria-pressed="true">All</button><button type="button" class="dw-chip sm dw-fk" data-k="Fad that faded" aria-pressed="false">Fads</button><button type="button" class="dw-chip sm dw-fk" data-k="Established name collapsed" aria-pressed="false">Established</button></div>
+      <div class="grp" role="group" aria-label="Sex"><span class="lab">Babies</span><button type="button" class="dw-chip sm dw-fs" data-s="all" aria-pressed="true">All</button><button type="button" class="dw-chip sm dw-fs" data-s="F" aria-pressed="false">Girls</button><button type="button" class="dw-chip sm dw-fs" data-s="M" aria-pressed="false">Boys</button></div>
+      <label class="grp"><span class="lab">From</span><select class="dash-select" id="dw-from"><option value="1915">1915</option><option value="1950">1950</option><option value="1975">1975</option><option value="2000">2000</option></select></label>
+      <label class="grp"><span class="lab">To</span><select class="dash-select" id="dw-to"><option value="1949">1949</option><option value="1974">1974</option><option value="1999">1999</option><option value="2024" selected>2024</option></select></label>
+      <label class="grp"><span class="lab">Show</span><select class="dash-select" id="dw-top"><option value="10">Top 10</option><option value="20" selected>Top 20</option><option value="50">Top 50</option><option value="200">All 200</option></select></label>
+      <label class="grp"><span class="lab">Find</span><input class="dw-in" id="dw-find" placeholder="A name" style="width:8em" autocomplete="off"></label>
+    </div>
+    <p class="dw-count" data-draw="board_count">—</p>
+    <div class="dw-legend"><span><i class="dw-sw" data-sw="0"></i>Fad that faded (births had more than doubled in the years before)</span><span><i class="dw-sw" data-sw="1"></i>Established name collapsed</span></div>
+    <div class="dw-scroll">
+      <table class="dw-table" data-source="collapses" data-row-key="rank">
+        <thead><tr><th data-field="rank">#</th><th data-field="name">Name</th><th data-field="year">Year</th><th data-field="drop_pct">One-year drop</th><th data-field="kind">Pattern</th><th data-field="coincides_with">Coincides with</th></tr></thead>
+        <tbody data-draw="board_rows"></tbody>
+      </table>
+    </div>
+    <p class="dw-take"><b>What it shows:</b> <b data-draw="k_fadsn" data-source="fad_share" data-field="fads" data-row="0">—</b> of the 20 steepest collapses are fads running out of steam. Names truly "killed" by an event, like Hillary, are rarer than they seem.</p>
+  </section>
+
+  <section class="dw-card" id="lookup">
+    <p class="dw-step">Chapter 5 · Your turn</p>
+    <h2 class="dw-h2">Look up any name</h2>
+    <p class="dw-sub">Type up to four first names, separated by commas, to compare how many US babies got each one, or tap a ready-made comparison. Choose girls, boys or both, and the starting year. "<button type="button" class="cc-t" data-term="permillion" aria-haspopup="dialog" aria-expanded="false">Per million births</button>" shows the name's share of all babies, which compares old and new years fairly: the records hold <b data-draw="d_tot1880" data-source="totals" data-field="births" data-where="year=1880">—</b> births for 1880 but <b data-draw="d_tot24" data-source="totals" data-field="births" data-where="year=2024">—</b> for 2024. Only names given to at least 200 babies in some year are included.</p>
+    <form class="dw-lookup" id="dw-lookup-form">
+      <label>Names (up to 4, separated by commas)<input class="dw-in" id="dw-name" value="Alexa, Siri" autocomplete="off" spellcheck="false" style="width:16em"></label>
+      <label>Sex<select class="dash-select" id="dw-sex"><option value="B">Both</option><option value="F" selected>Girls</option><option value="M">Boys</option></select></label>
+      <label>Show<select class="dash-select" id="dw-unit"><option value="n">Births</option><option value="pm">Per million births</option></select></label>
+      <label>From<select class="dash-select" id="dw-yfrom"><option value="1880">1880</option><option value="1950">1950</option><option value="1990" selected>1990</option><option value="2010">2010</option></select></label>
+      <button class="dw-btn" type="submit">Show</button>
+    </form>
+    <div class="dw-chips" role="group" aria-label="Try a comparison">
+      <button type="button" class="dw-chip sm dw-preset" aria-pressed="false" data-names="Alexa, Siri">Voice assistants</button>
+      <button type="button" class="dw-chip sm dw-preset" aria-pressed="false" data-names="Katrina, Sandy, Harvey" data-sex="B">Hurricane names</button>
+      <button type="button" class="dw-chip sm dw-preset" aria-pressed="false" data-names="Hillary, Monica, Karen">In the headlines</button>
+      <button type="button" class="dw-chip sm dw-preset" aria-pressed="false" data-names="Mary, Emma, Olivia">Top girls' names</button>
+      <button type="button" class="dw-chip sm dw-preset" aria-pressed="false" data-names="Arya, Khaleesi, Elsa">Screen characters</button>
+    </div>
+    <p class="dw-result" data-draw="lookup_note">—</p>
+    <div class="dw-fig" data-draw="lookup_chart" data-source="lookup totals"></div>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Source: US Social Security Administration baby-name files (every Social Security card application, names with 5+ births in a year), 1880–2024, via the open usbabynames mirror. Counts before about 1937 are less complete, because many people born then applied for cards later. The leaderboard skips names that are 8-letter truncations in older files (such as "Christop"). An event in the data can only coincide with a drop; the data cannot show what caused it. "Fad" means the name's births the year before the drop were more than twice its average three to six years earlier.</p>
+  </details>
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-alexa">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="alexa" hidden><h2 id="cc-h-alexa">Amazon Echo and Alexa</h2><p class="cc-txt">In November 2014 Amazon introduced the Echo, a speaker you control by saying the wake word &quot;Alexa&quot;. The name became a household command, and within a few years far fewer parents chose it for their daughters.</p><p class="cc-fact">Echo announced 6 Nov 2014 · Alexa births jumped to 6,053 in 2015, then fell every year, to 2,002 by 2019</p><p class="cc-src">Source: <a href="https://techcrunch.com/2014/11/06/amazon-echo/" target="_blank" rel="noopener">TechCrunch (launch date); birth counts from the Social Security data on this page</a></p></section>
+      <section class="cc-term" data-k="katrina" hidden><h2 id="cc-h-katrina">Hurricane Katrina</h2><p class="cc-txt">Hurricane Katrina hit the US Gulf Coast in August 2005. It flooded New Orleans and became one of the deadliest and costliest disasters in US history, and the name became tied to the storm.</p><p class="cc-fact">Landfall 29 Aug 2005 near Buras, Louisiana, as a Category 3 storm</p><p class="cc-src">Source: <a href="https://www.weather.gov/lix/katrina_anniversary" target="_blank" rel="noopener">US National Weather Service</a></p></section>
+      <section class="cc-term" data-k="isis" hidden><h2 id="cc-h-isis">Isis</h2><p class="cc-txt">Isis is the name of an ancient Egyptian goddess and had been a modestly popular US girls&#x27; name. In 2014 a militant group known as ISIS seized large parts of Iraq and Syria and was constantly in the news, and parents stopped choosing the name.</p><p class="cc-fact">The big fall shows in the 2015 data: births dropped about 70% and the name left the top 1,000</p><p class="cc-src">Source: <a href="https://www.livescience.com/54703-isis-baby-name-popularity-plummets.html" target="_blank" rel="noopener">Live Science</a></p></section>
+      <section class="cc-term" data-k="siri" hidden><h2 id="cc-h-siri">Siri</h2><p class="cc-txt">Siri is the voice assistant Apple built into the iPhone 4S, announced in October 2011. It is why &quot;Siri&quot; became a word everyone knows.</p><p class="cc-fact">Announced 4 Oct 2011 with the iPhone 4S · a standalone Siri app existed from Feb 2010</p><p class="cc-src">Source: <a href="https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/" target="_blank" rel="noopener">Apple Newsroom</a></p></section>
+      <section class="cc-term" data-k="karen" hidden><h2 id="cc-h-karen">&quot;Karen&quot;</h2><p class="cc-txt">Around 2020, &quot;Karen&quot; became widespread slang for an entitled middle-aged white woman who makes angry public scenes, such as demanding to see the manager. The name was already out of fashion, and it fell faster after that.</p><p class="cc-fact">Karen peaked in 1965 at No. 3 · No. 660 in 2019, No. 831 in 2020</p><p class="cc-src">Source: <a href="https://www.merriam-webster.com/slang/karen" target="_blank" rel="noopener">Merriam-Webster</a></p></section>
+      <section class="cc-term" data-k="fad" hidden><h2 id="cc-h-fad">Fad</h2><p class="cc-txt">Here a fad is a name whose births in the year before its biggest drop were more than twice its average three to six years earlier. It shot up, often after a TV show, song or celebrity, then fell just as fast.</p><p class="cc-fact">Examples: Kizzy after TV&#x27;s Roots (1977), Elsa after Disney&#x27;s Frozen (2013)</p><p class="cc-src">Definition used on this page</p></section>
+      <section class="cc-term" data-k="permillion" hidden><h2 id="cc-h-permillion">Per million births</h2><p class="cc-txt">How many babies got the name for every million babies in the records that year. It compares years fairly, because the records hold far more babies for recent years than for the 1880s.</p><p class="cc-fact">Alexa, 2015: 6,053 girls, about 1,636 per million births</p><p class="cc-src">Source: <a href="https://www.ssa.gov/oact/babynames/background.html" target="_blank" rel="noopener">Calculated from Social Security data</a></p></section>
+      <section class="cc-term" data-k="ssa" hidden><h2 id="cc-h-ssa">Social Security baby-name data</h2><p class="cc-txt">Every year the US Social Security Administration publishes how many babies got each first name, based on applications for Social Security cards. It goes back to babies born in 1880.</p><p class="cc-fact">Names given to fewer than 5 babies in a year are left out, to protect privacy</p><p class="cc-src">Source: <a href="https://www.ssa.gov/oact/babynames/background.html" target="_blank" rel="noopener">US Social Security Administration</a></p></section>
+      <section class="cc-term" data-k="pre1937" hidden><h2 id="cc-h-pre1937">Why years before 1937 undercount</h2><p class="cc-txt">Social Security numbers were first handed out in late 1936. Many people born before then never applied for one, so older generations are under-represented in the name counts.</p><p class="cc-fact">The first Social Security cards were issued in November 1936</p><p class="cc-src">Source: <a href="https://www.ssa.gov/history/ssn/firstcard.html" target="_blank" rel="noopener">US Social Security Administration</a></p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="alexa">Amazon Echo and Alexa</button><button type="button" class="cc-chip" data-term="katrina">Hurricane Katrina</button><button type="button" class="cc-chip" data-term="isis">Isis</button><button type="button" class="cc-chip" data-term="siri">Siri</button><button type="button" class="cc-chip" data-term="karen">&quot;Karen&quot;</button><button type="button" class="cc-chip" data-term="fad">Fad</button><button type="button" class="cc-chip" data-term="permillion">Per million births</button><button type="button" class="cc-chip" data-term="ssa">Social Security baby-name data</button><button type="button" class="cc-chip" data-term="pre1937">Why years before 1937 undercount</button></div></div>
+    </aside>
+  </div>
+</div>
+
+
+<script>
+  // Fixed chart colours for the one theme: re-point the series colour variables on this page only.
+  (() => { const C = ["#E8366E", "#4646E0", "#0E9C66", "#D38F00", "#1D1A3B", "#8A4FD8"];
+    document.querySelectorAll('.dw').forEach((el) => dash.colors.forEach((c, i) => { const m = /var\((--[^,)]+)/.exec(c); if (m && C[i % C.length]) el.style.setProperty(m[1], C[i % C.length]); }));
+  })();
+</script>
+<script>
+{
+  const num = d3.format(',');
+  window.dwNum = num;
+  window.dwPct = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+
+  // Line chart drawn at the element's real size, with a hover readout.
+  window.dwLine = function (el, o) {
+    el.replaceChildren();
+    const W = Math.max(200, el.clientWidth), H = o.height || Math.max(240, Math.min(340, W * 0.45));
+    const m = {t: o.top ?? 22, r: 14, b: 24, l: 0};
+    const pts = o.series.flatMap((s) => s.pts);
+    const x = d3.scaleLinear().domain(o.xDomain || d3.extent(pts, (p) => p.x));
+    const y = d3.scaleLinear().domain([0, (o.yMax || d3.max(pts, (p) => p.y) || 1)]).nice();
+    const yf = o.yFmt || (H < 200 ? d3.format('~s') : num);
+    const svg = d3.select(el).append('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', o.label || 'Line chart');
+    const yt = y.ticks(H < 200 ? 2 : 5);
+    let lw = 0;
+    const probe = svg.append('g');
+    yt.forEach((t) => { lw = Math.max(lw, probe.append('text').text(yf(t)).node().getComputedTextLength()); });
+    probe.remove();
+    m.l = Math.ceil(lw) + 8;
+    x.range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    const g = svg.append('g');
+    g.selectAll('.dw-grid').data(yt).join('line').attr('class', 'dw-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    g.selectAll('.yt').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(yf);
+    const xt = x.ticks(Math.max(2, Math.floor((W - m.l - m.r) / (o.xGap || 70)))).filter(Number.isInteger);
+    g.selectAll('.xt').data(xt).join('text').attr('x', x).attr('y', H - 6)
+      .attr('text-anchor', (d) => x(d) - m.l < 16 ? 'start' : W - m.r - x(d) < 16 ? 'end' : 'middle').text(o.xFmt || ((d) => d));
+    (o.notes || []).forEach((n) => {
+      const nx = x(n.x);
+      g.append('line').attr('class', 'dw-ref').attr('x1', nx).attr('x2', nx).attr('y1', m.t - 6).attr('y2', H - m.b);
+      if (n.label) {
+        const left = nx > (m.l + W - m.r) / 2;
+        g.append('text').attr('class', 'dw-note').attr('x', nx + (left ? -6 : 6)).attr('y', m.t + 4).attr('text-anchor', left ? 'end' : 'start').text(n.label);
+      }
+    });
+    o.series.forEach((s) => {
+      if (s.area) g.append('path').datum(s.pts).attr('d', d3.area().x((p) => x(p.x)).y0(y(0)).y1((p) => y(p.y))).style('fill', s.color).style('opacity', 0.14);
+      g.append('path').datum(s.pts).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', s.w || 2)
+        .attr('stroke-dasharray', s.dash || null).attr('stroke-linejoin', 'round').attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.y)));
+    });
+    (o.dots || []).forEach((d) => {
+      g.append('circle').attr('cx', x(d.x)).attr('cy', y(d.y)).attr('r', 4).style('fill', d.color);
+      if (d.label) g.append('text').attr('class', 'dw-note').attr('x', x(d.x) + (x(d.x) > W - 90 ? -8 : 8)).attr('y', y(d.y) - 8)
+        .attr('text-anchor', x(d.x) > W - 90 ? 'end' : 'start').text(d.label);
+    });
+    if (o.noTip) return;
+    const tip = document.createElement('div'); tip.className = 'dw-tip'; tip.hidden = true; el.appendChild(tip);
+    const rule = g.append('line').attr('class', 'dw-ref').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+    const marks = o.series.map((s) => g.append('circle').attr('r', 3.5).style('fill', s.color).style('opacity', 0));
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const xv = Math.round(x.invert(d3.pointer(ev)[0]));
+        const lines = [];
+        o.series.forEach((s, i) => {
+          const p = s.pts.find((q) => q.x === xv);
+          marks[i].style('opacity', p ? 1 : 0);
+          if (p) { marks[i].attr('cx', x(p.x)).attr('cy', y(p.y)); lines.push([s.label, (o.tipFmt || num)(p.y)]); }
+        });
+        if (!lines.length) return;
+        rule.attr('x1', x(xv)).attr('x2', x(xv)).style('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.textContent = (o.tipX || ((v) => v))(xv); tip.appendChild(hd);
+        lines.forEach(([l, v]) => { const r = document.createElement('div'); r.textContent = (l ? l + ': ' : ''); const b = document.createElement('b'); b.textContent = v; r.appendChild(b); tip.appendChild(r); });
+        tip.hidden = false;
+        const tx = x(xv), tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(0, tx + 10 + tw > W ? tx - tw - 10 : tx + 10), Math.max(0, W - tw)) + 'px';
+        tip.style.top = (m.t) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; rule.style('opacity', 0); marks.forEach((c) => c.style('opacity', 0)); });
+  };
+
+  window.dwSeries = (rows, name, from, to) => rows.filter((r) => r.name === name && +r.year >= from && +r.year <= to).map((r) => ({x: +r.year, y: +r.births}));
+}
+</script>
+
+<script>
+{
+  dash.calc('alexa_stats', {
+    title: 'Alexa births, 2014 vs 2024',
+    description: 'Percent change in girls named Alexa from 2014 (Echo launch) to 2024.',
+    inputs: ['focus'],
+    fn: (focus) => {
+      const get = (y) => +(focus.find((r) => r.name === 'Alexa' && +r.year === y) || {}).births;
+      const a = get(2014), b = get(2024);
+      return [{base_year: 2014, base_births: a, latest_year: 2024, latest_births: b, change_pct: Math.round((b / a - 1) * 1000) / 10}];
+    },
+  });
+
+  dash.calc('fad_share', {
+    title: 'Fads among the top 20 collapses',
+    description: 'How many of the 20 sharpest one-year drops are fads that faded.',
+    inputs: ['collapses'],
+    fn: (collapses) => { const top = collapses.filter((r) => +r.rank <= 20); return [{fads: top.filter((r) => r.kind === 'Fad that faded').length, total: top.length}]; },
+  });
+
+  // Year before the event vs three years after. Event years are our editorial choice.
+  dash.calc('guess_answers', {
+    title: 'Drop after each event',
+    description: 'Births in the year before the event compared with three years after it.',
+    inputs: ['focus'],
+    fn: (focus) => {
+      const events = {Katrina: 2005, Isis: 2014, Hillary: 1992, Monica: 1998, Siri: 2011, Karen: 2020};
+      return Object.entries(events).map(([name, ev]) => {
+        const get = (y) => +(focus.find((r) => r.name === name && +r.year === y) || {}).births;
+        const a = get(ev - 1), b = get(ev + 3);
+        return {name, event_year: ev, base_year: ev - 1, base_births: a, after_year: ev + 3, after_births: b, drop_pct: Math.round((1 - b / a) * 1000) / 10};
+      });
+    },
+  });
+
+  const ok = (id) => dash.data(id).status === 'ok';
+  const cell = (el, id, f, v) => { el.textContent = ok(id) ? v() : '—'; el.classList.toggle('dash-skeleton', dash.data(id).status === 'loading'); };
+  const focusVal = (name, year) => +(dash.data('focus').data.find((r) => r.name === name && +r.year === year) || {}).births;
+
+  const tot = (y) => +(dash.data('totals').data.find((r) => +r.year === y) || {}).births;
+  dash.draw('d_tot24', (el) => cell(el, 'totals', 0, () => dwNum(tot(2024))));
+  dash.draw('d_tot1880', (el) => cell(el, 'totals', 0, () => dwNum(tot(1880))));
+  ['d_base', 'k_base'].forEach((n) => dash.draw(n, (el) => cell(el, 'focus', 0, () => dwNum(focusVal('Alexa', 2014)))));
+  ['d_now', 'k_now'].forEach((n) => dash.draw(n, (el) => cell(el, 'focus', 0, () => dwNum(focusVal('Alexa', 2024)))));
+  dash.draw('k_drop', (el) => cell(el, 'alexa_stats', 0, () => dwPct(dash.data('alexa_stats').data[0].change_pct)));
+  dash.draw('k_fadsn', (el) => cell(el, 'fad_share', 0, () => String(dash.data('fad_share').data[0].fads)));
+  dash.draw('k_fads', (el) => cell(el, 'fad_share', 0, () => { const r = dash.data('fad_share').data[0]; return r.fads + ' of ' + r.total; }));
+
+  dash.onData(() => {
+    document.querySelectorAll('[data-sw]').forEach((s) => { s.style.background = dash.colors[+s.dataset.sw]; });
+  });
+
+  dash.draw('alexa_chart', (el) => {
+    const d = dash.data('focus');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The name data failed to load.' : '—'; return; }
+    dwLine(el, {
+      label: 'Girls named Alexa per year, 1990 to 2024: a rise to about 6,000 in the 2000s, then a fall to 348 by 2024',
+      series: [{label: 'Alexa', pts: dwSeries(d.data, 'Alexa', 1990, 2024), color: dash.colors[0], area: true, w: 2.5}],
+      notes: [{x: 2014, label: 'Echo + Alexa launch, Nov 2014'}],
+      dots: [{x: 2024, y: focusVal('Alexa', 2024), color: dash.colors[0], label: dwNum(focusVal('Alexa', 2024)) + ' in 2024'}],
+      tipFmt: (v) => dwNum(v) + ' girls',
+    });
+  });
+}
+</script>
+
+<script>
+{
+  const st = window.dwG = {name: 'Katrina', guess: 40, revealed: false};
+  const range = document.getElementById('dw-guess');
+  const pre = document.getElementById('dw-pre'), post = document.getElementById('dw-post');
+  const redraw = () => { ['guess_readout', 'g_actual', 'g_from', 'g_to', 'g_verdict', 'guess_chart'].forEach((n) => dash.draw(n)); pre.hidden = st.revealed; post.hidden = !st.revealed; };
+  document.querySelectorAll('.dw-chip').forEach((b) => b.addEventListener('click', () => {
+    st.name = b.dataset.name; st.revealed = false;
+    document.querySelectorAll('.dw-chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    redraw();
+  }));
+  if (range) range.addEventListener('input', () => { st.guess = +range.value; st.revealed = false; redraw(); });
+  const rv = document.getElementById('dw-reveal');
+  st.scores = {};
+  if (rv) rv.addEventListener('click', () => { st.revealed = true; const a = ans(); if (a) st.scores[a.name] = Math.abs(st.guess - a.drop_pct); redraw(); dash.draw('guess_score'); });
+  dash.draw('guess_score', (el) => {
+    const names = ['Katrina', 'Isis', 'Hillary', 'Monica', 'Siri', 'Karen'], done = names.filter((n) => n in st.scores);
+    el.replaceChildren(...names.map((n) => { const s = document.createElement('span'); s.className = n in st.scores ? 'done' : ''; s.textContent = n + (n in st.scores ? ': off by ' + Math.round(st.scores[n]) : ': not tried'); return s; }));
+    const t = document.createElement('span'); t.className = 'done';
+    t.textContent = done.length ? 'Your average miss: ' + Math.round(done.reduce((a, n) => a + st.scores[n], 0) / done.length) + ' points over ' + done.length + ' of 6' : 'Try all six names to get your score';
+    el.appendChild(t);
+  });
+
+  const ans = () => { const d = dash.data('guess_answers'); return d.status === 'ok' ? d.data.find((r) => r.name === st.name) : null; };
+  const mark = (el, field, text) => {
+    const a = ans(); el.replaceChildren();
+    if (!a) { el.textContent = '—'; return; }
+    const s = document.createElement('span');
+    s.dataset.source = 'guess_answers'; s.dataset.field = field; s.dataset.where = 'name=' + a.name; s.className = 'dw-num';
+    s.textContent = text(a); el.appendChild(s);
+  };
+  dash.draw('guess_readout', (el) => { el.textContent = st.guess + '%'; });
+  dash.draw('g_actual', (el) => mark(el, 'drop_pct', (a) => a.drop_pct.toFixed(1) + '%'));
+  dash.draw('g_from', (el) => mark(el, 'base_births', (a) => dwNum(a.base_births) + ' in ' + a.base_year));
+  dash.draw('g_to', (el) => mark(el, 'after_births', (a) => dwNum(a.after_births) + ' in ' + a.after_year));
+  dash.draw('g_verdict', (el) => {
+    const a = ans(); if (!a) { el.textContent = '—'; return; }
+    const off = Math.round(st.guess - a.drop_pct);
+    el.textContent = Math.abs(off) <= 5 ? 'You nailed it, within 5 points.' : 'You guessed ' + st.guess + '%, ' + Math.abs(off) + ' points too ' + (off > 0 ? 'high.' : 'low.');
+  });
+  dash.draw('guess_chart', (el) => {
+    const d = dash.data('focus'), a = ans();
+    if (d.status !== 'ok' || !a) { el.textContent = d.status === 'error' ? 'The name data failed to load.' : '—'; return; }
+    const from = a.event_year - 12, to = Math.min(2024, a.event_year + 8);
+    const all = dwSeries(d.data, st.name, from, to);
+    const known = all.filter((p) => p.x <= a.base_year);
+    const series = [{label: st.name, pts: st.revealed ? all : known, color: dash.colors[0], w: 2.5}];
+    const dots = [];
+    if (!st.revealed) {
+      const gy = a.base_births * (1 - st.guess / 100);
+      series.push({label: 'Your guess', pts: [{x: a.base_year, y: a.base_births}, {x: a.after_year, y: Math.round(gy)}], color: dash.colors[1], dash: '5 4'});
+      dots.push({x: a.after_year, y: gy, color: dash.colors[1], label: 'Your guess'});
+    } else {
+      dots.push({x: a.after_year, y: a.after_births, color: dash.colors[0], label: dwNum(a.after_births) + ' in ' + a.after_year});
+    }
+    dwLine(el, {
+      label: 'Girls named ' + st.name + ' per year around ' + a.event_year,
+      series, dots, xDomain: [from, to], yMax: d3.max(all, (p) => p.y),
+      notes: [{x: a.event_year, label: 'Event, ' + a.event_year}],
+      tipFmt: (v) => dwNum(v) + ' girls',
+    });
+  });
+
+  dash.draw('mult', (el) => {
+    const d = dash.data('focus');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const ev = +el.dataset.event, nm = el.dataset.name;
+    dwLine(el, {
+      label: 'Girls named ' + nm + ' per year, ' + (ev - 12) + ' to ' + (ev + 12), height: 150, top: 8, xGap: 60,
+      series: [{label: nm, pts: dwSeries(d.data, nm, ev - 12, Math.min(2024, ev + 12)), color: dash.colors[0], area: true}],
+      xDomain: [ev - 12, ev + 12], notes: [{x: ev}], tipFmt: (v) => dwNum(v) + ' girls',
+    });
+  });
+
+  const F = window.dwF = {kind: 'all', sex: 'all', from: 1915, to: 2024, top: 20, find: ''};
+  window.dwMatch = (r) => { const q = F.find.trim().toLowerCase(); return (F.kind === 'all' || r.kind === F.kind) && (F.sex === 'all' || r.sex === F.sex) && +r.year >= F.from && +r.year <= F.to && (!q || r.name.toLowerCase().startsWith(q)); };
+  const reboard = () => { dash.draw('board_rows'); dash.draw('board_count'); };
+  const chips = (cls, key, attr) => document.querySelectorAll(cls).forEach((b) => b.addEventListener('click', () => {
+    F[key] = b.dataset[attr]; document.querySelectorAll(cls).forEach((c) => c.setAttribute('aria-pressed', String(c === b))); reboard();
+  }));
+  chips('.dw-fk', 'kind', 'k'); chips('.dw-fs', 'sex', 's');
+  [['dw-from', 'from'], ['dw-to', 'to'], ['dw-top', 'top']].forEach(([id, k]) => { const e = document.getElementById(id); if (e) e.addEventListener('change', () => { F[k] = +e.value; reboard(); }); });
+  const fi = document.getElementById('dw-find'); if (fi) fi.addEventListener('input', () => { F.find = fi.value; reboard(); });
+  dash.draw('board_count', (el) => {
+    const d = dash.data('collapses'); if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const m = d.data.filter(window.dwMatch), nf = m.filter((r) => r.kind === 'Fad that faded').length;
+    el.textContent = m.length ? m.length + ' of the 200 names match; showing up to ' + F.top + '. ' + Math.round(nf / m.length * 100) + '% of the matches are fads.' : 'No matches.';
+  });
+  dash.draw('board_rows', (el) => {
+    const d = dash.data('collapses');
+    el.replaceChildren();
+    if (d.status !== 'ok') {
+      const tr = el.insertRow(), td = tr.insertCell(); td.colSpan = 6;
+      td.textContent = d.status === 'error' ? 'The leaderboard failed to load.' : '—'; return;
+    }
+    const f = window.dwF, max = d3.max(d.data, (r) => +r.drop_pct);
+    const rows = d.data.filter(window.dwMatch);
+    if (!rows.length) { const td = el.insertRow().insertCell(); td.colSpan = 6; td.textContent = 'No names match these filters. Try widening the years.'; return; }
+    rows.slice(0, f.top).forEach((r) => {
+      const tr = el.insertRow();
+      const fad = r.kind === 'Fad that faded';
+      const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      c(r.rank, 'n'); c(r.name); c(r.year, 'n');
+      const td = tr.insertCell(); const bar = document.createElement('div'); bar.className = 'dw-bar';
+      const i = document.createElement('i'); i.style.width = (+r.drop_pct / max * 90) + 'px'; i.style.background = dash.colors[fad ? 0 : 1];
+      const v = document.createElement('span'); v.className = 'n'; v.textContent = (+r.drop_pct).toFixed(1) + '%';
+      bar.append(i, v); td.appendChild(bar);
+      c(r.kind, 'dw-muted');
+      c(r.coincides_with || 'Unexplained', r.coincides_with ? '' : 'dw-muted');
+    });
+  });
+}
+</script>
+
+<script>
+{
+  const st = window.dwL = {names: ['Alexa', 'Siri'], sex: 'F', unit: 'n', from: 1990, missing: []};
+  const capn = (r) => r ? r[0].toUpperCase() + r.slice(1).toLowerCase() : '';
+  const form = document.getElementById('dw-lookup-form');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    st.names = (document.getElementById('dw-name').value || '').split(',').map((x) => capn(x.trim())).filter(Boolean).slice(0, 4);
+    st.sex = document.getElementById('dw-sex').value; st.unit = document.getElementById('dw-unit').value; st.from = +document.getElementById('dw-yfrom').value;
+    dash.draw('lookup_note'); dash.draw('lookup_chart');
+  });
+  ['dw-sex', 'dw-unit', 'dw-yfrom'].forEach((id) => { const s = document.getElementById(id); if (s) s.addEventListener('change', () => form.requestSubmit()); });
+  document.querySelectorAll('.dw-preset').forEach((b) => b.addEventListener('click', () => { const i = document.getElementById('dw-name'); if (i) i.value = b.dataset.names; const sx = document.getElementById('dw-sex'); if (sx) sx.value = b.dataset.sex || 'F'; document.querySelectorAll('.dw-preset').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); form.requestSubmit(); }));
+
+  const build = () => {
+    const L = dash.data('lookup'), T = dash.data('totals');
+    if (L.status !== 'ok' || T.status !== 'ok') return null;
+    const tot = new Map(T.data.map((r) => [+r.year, +r.births]));
+    const out = [];
+    st.missing = [];
+    st.names.forEach((nm) => { let found = false; ['F', 'M'].forEach((sx) => {
+      if (st.sex !== 'B' && st.sex !== sx) return;
+      const r = L.data.find((q) => q.name === nm && q.sex === sx);
+      if (!r) return; found = true;
+      const vals = String(r.births).split(',').map(Number);
+      out.push({nm, sx, pts: vals.map((v, i) => { const yr = +r.start + i; return {x: yr, y: st.unit === 'pm' ? Math.round(v / tot.get(yr) * 1e7) / 10 : v}; }).filter((p) => p.x >= st.from)});
+    }); if (!found) st.missing.push(nm); });
+    return out;
+  };
+  dash.draw('lookup_note', (el) => {
+    const s = build();
+    if (!s) { el.textContent = dash.data('lookup').status === 'error' ? 'The name list failed to load.' : '—'; return; }
+    const miss = st.missing.length ? ' No match for ' + st.missing.join(', ') + ' (the list holds names given to at least 200 babies in some year).' : '';
+    if (!s.length) { el.textContent = miss.trim() || 'Type a name above.'; return; }
+    el.textContent = s.filter((q) => q.pts.length).map((q) => {
+      const pk = q.pts.reduce((a, b) => (b.y > a.y ? b : a)); const last = q.pts[q.pts.length - 1];
+      const u = st.unit === 'pm' ? ' per million births' : (q.sx === 'F' ? ' girls' : ' boys');
+      return q.nm + (q.sx === 'F' ? ' (girls)' : ' (boys)') + ' peaked in ' + pk.x + ' at ' + dwNum(pk.y) + u + '; in ' + last.x + ': ' + dwNum(last.y) + '.';
+    }).join(' ') + miss;
+  });
+  dash.draw('lookup_chart', (el) => {
+    const s = build();
+    const s2 = s && s.filter((q) => q.pts.length);
+    if (!s2 || !s2.length) { el.textContent = s ? '' : '—'; return; }
+    dwLine(el, {
+      label: 'Babies named ' + st.names.join(', ') + ' per year, ' + st.from + ' to 2024', xDomain: [st.from, 2024], xGap: 80,
+      series: s2.map((q, i) => ({label: q.nm + (st.sex === 'B' ? (q.sx === 'F' ? ' (girls)' : ' (boys)') : ''), pts: q.pts, color: dash.colors[i % dash.colors.length], area: s2.length === 1})),
+      dots: s2.length > 1 ? s2.map((q, i) => ({x: q.pts[q.pts.length - 1].x, y: q.pts[q.pts.length - 1].y, color: dash.colors[i % dash.colors.length], label: q.nm})) : [],
+      tipFmt: st.unit === 'pm' ? (v) => dwNum(v) + ' per million' : dwNum,
+    });
+  });
+}
+</script>
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      // Frames that grow to fit the page cannot pin a fixed panel to the screen: anchor it near the word instead.
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>

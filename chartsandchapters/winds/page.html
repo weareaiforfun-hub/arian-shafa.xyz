@@ -1,0 +1,638 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.dw{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.dw-brand{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.dw-brand b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.dw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 8px}
+.dw-dek{font-size:17px;line-height:1.5;max-width:68ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md)}
+.dw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.dw-kpi-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-kpi-v{font-family:var(--font-anthropic-serif);font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.dw-kpi-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px;line-height:1.25}
+.dw-sub{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md);max-width:72ch}
+.dw-fig{position:relative;min-height:300px;width:100%}
+.dw-fig.sm{min-height:150px}
+.dw-svg{display:block;overflow:visible}
+.dw-svg text{font-size:12px;fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans)}
+.dw-svg .dw-grid{stroke:var(--cds-chart-grid);stroke-width:1}
+.dw-svg .dw-ref{stroke:var(--cds-chart-reference);stroke-dasharray:3 3}
+.dw-svg .dw-note{fill:var(--color-fg);font-size:12px;paint-order:stroke;stroke:var(--color-panel);stroke-width:4px}
+.dw-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:2}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-lg)}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--cds-gap-md)}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.dw-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.dw-btn{border-radius:var(--cds-radius);background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw-in:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.dw-guessrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:var(--cds-gap-sm)}
+.dw-guessrow input[type=range]{flex:1 1 180px;accent-color:var(--color-fg);min-height:40px}
+.dw-guessrow output{font-family:var(--font-anthropic-serif);font-size:26px;min-width:3.2em;font-variant-numeric:tabular-nums}
+.dw-result{font-size:16px;min-height:3em;margin:0 0 var(--cds-gap-sm)}
+.dw-mults{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:var(--cds-gap-md)}
+.dw-mult h4{margin:0;font-size:14px;font-weight:var(--cds-font-weight-medium)}
+.dw-mult p{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-group{font-size:14px;font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 var(--cds-gap-sm)}
+.dw-scroll{overflow-x:auto}
+.dw-table{width:100%;border-collapse:collapse;font-size:14px}
+.dw-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.dw-table td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:middle}
+.dw-table .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-bar{display:flex;align-items:center;gap:8px;min-width:150px}
+.dw-bar i{display:block;height:10px;border-radius:2px}
+.dw-muted{color:var(--color-fg-muted)}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.dw-lookup{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:var(--cds-gap-md)}
+.dw-lookup label{display:grid;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);width:12em}
+.dw-foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-foot summary{cursor:pointer}
+</style>
+<style>
+.dw-banner{border:1px dashed var(--color-border-line);border-radius:var(--cds-radius);padding:10px 14px;font-size:14px;color:var(--color-fg-muted)}
+.dw-banner b{color:var(--color-fg)}
+.dw-map{position:relative;width:100%;min-height:160px;overflow:hidden}
+.dw-map .dw-svg{overflow:hidden}
+.dw-map canvas,.dw-map svg{position:absolute;inset:0}
+.dw-map .dw-land{fill:var(--cds-chart-grid);stroke:none}
+.dw-map .dw-arrow{stroke:var(--color-fg);fill:none;stroke-linecap:round}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--cds-gap-md)}
+.dw-about>div{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md,14px) var(--cds-pad-lg)}
+.dw-about h3{font-size:14px;font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.dw-about p{margin:0;font-size:14px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:0;margin:0;font-size:14px}
+.dw-steps>span{color:var(--color-fg-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--color-border-line);border-radius:999px;color:var(--color-fg);text-decoration:none}
+.dw-steps a:hover{border-color:var(--color-fg)}
+.dw-steps a i{font-style:normal;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.dw-take{margin:var(--cds-gap-md) 0 0;font-size:15px;line-height:1.55;max-width:78ch}
+.dw-take b{font-weight:var(--cds-font-weight-medium)}
+.dw-step{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 2px}
+.dw-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 14px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);margin-bottom:var(--cds-gap-md)}
+.dw-controls .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dw-controls .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-right:2px}
+.dw-chip.sm{min-height:34px;padding:0 11px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.dw-chip.sm i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.dw-chip.dw-nat[aria-pressed=true]{background:var(--color-bg);color:var(--color-fg);border-color:var(--color-fg)}
+.dw-chip[aria-pressed=false]{opacity:.6}
+.dw-controls input[type=range]{accent-color:var(--color-fg);min-height:34px;width:130px}
+.dw-mapnote{font-size:14px;color:var(--color-fg-muted);margin:8px 0 0}
+.dw-map{cursor:crosshair}
+.dw-dumb{display:grid;gap:10px}
+.dw-dumbrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.dw-dumbtrack{position:relative;height:18px}
+.dw-dumbtrack b{position:absolute;top:8px;height:2px;background:var(--cds-chart-muted)}
+.dw-dumbtrack i{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+@media(max-width:600px){.dw-dumbrow{grid-template-columns:minmax(0,1fr) auto}.dw-dumbtrack{grid-column:1/-1;grid-row:2}}
+.dw-dumbrow .n{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--color-fg-muted);font-size:13px}
+</style>
+<style>
+/* Confident look: big display headline, bold tiles, the map as the hero. Colours come from the dashboard look. */
+.dw.dw-th{gap:calc(var(--cds-gap-lg) * 1.15)}
+.dw-th .dw-brand{letter-spacing:.08em;text-transform:uppercase}
+.dw-th .dw-title{font-weight:800;font-size:clamp(34px,5.6vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:20ch;margin:6px 0 12px}
+.dw-th .dw-title .dw-acc{color:var(--dw-accent,var(--color-fg))}
+.dw-th .dw-dek{font-size:clamp(17px,1.6vw,19px);max-width:60ch}
+.dw-th .dw-card{border-radius:var(--cds-radius)}
+.dw-th .dw-kpi-v{font-weight:800;font-size:clamp(32px,4vw,46px);color:var(--dw-accent,var(--color-fg))}
+.dw-th .dw-kpi-l{text-transform:uppercase;letter-spacing:.06em}
+.dw-th .dw-h2{font-family:var(--font-anthropic-serif);font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.15;letter-spacing:-.01em}
+.dw-th #map{padding:clamp(14px,2.4vw,28px)}
+.dw-th #map .dw-h2{font-size:clamp(22px,2.8vw,32px)}
+.dw-th .dw-chip,.dw-th .dw-btn{border-radius:999px}
+.dw-th .dw-btn{background:var(--dw-accent,var(--color-fg));border-color:var(--dw-accent,var(--color-fg));color:var(--color-bg)}
+.dw-th .dw-step{text-transform:uppercase;letter-spacing:.08em;color:var(--dw-accent,var(--color-fg-muted))}
+.dw-th .dw-steps a i{color:var(--dw-accent,var(--color-fg-muted));font-weight:800}
+.dw-th .dw-map .dw-arrow{stroke-width:1.6}
+</style>
+
+
+<style>
+/* One fixed theme: the page paints its own palette whatever the reader's light/dark setting. */
+#dash-root{--dash-gutter:0}
+.dw.dw-th{--color-fg:#EEF3FA;--color-fg-muted:#9FB3CC;--color-bg:#08172C;--color-panel:#0F2440;--color-border-line:#1F3656;--color-ok:#5EE6A8;--color-warn:#FFC83D;--color-bad:#FF7A59;--cds-chart-grid:#1A2E4D;--cds-chart-axis:#3A5578;--cds-chart-reference:#9FB3CC;--cds-chart-muted:#3A5578;--cds-chart-status-critical:#FF7A59;--cds-text-secondary:#9FB3CC;--cds-surface-popover:#0F2440;--cds-border:#1F3656;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.25);--cds-radius:14px;--font-anthropic-sans:Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;--font-anthropic-serif:Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;background:#08172C;color:#EEF3FA;color-scheme:dark;padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box}
+</style>
+
+<style>
+/* Explain drawer (Pattern C): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw{position:relative}
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-bg{margin:10px 0 0;font-size:14px;color:var(--color-fg-muted)}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:400 32px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:27px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+<style>.dw.dw-th{--cc-scrim:rgba(0,0,0,.5);--cc-edge:#3A5578;--cc-acc:#FFC83D;--cc-hl:rgba(255,200,61,.18);--cc-dot:#FFC83D;--cc-ring:#FFC83D}</style>
+<div class="dw dw-th">
+  <header id="top">
+    <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 3 · Logbook Winds · Ship logbooks, 1750–1854</p>
+    <h1 class="dw-title">Sailors mapped the winds <span class="dw-acc">without ever seeing them.</span></h1>
+    <p class="dw-dek">Every noon, captains wrote down where they were and how the wind blew. Put <b data-draw="d_obs" data-source="stats" data-field="observations" data-row="0">—</b> of those notes on one map and the planet's wind belts draw themselves: <button type="button" class="cc-t" data-term="trades" aria-haspopup="dialog" aria-expanded="false">trade winds</button>, <button type="button" class="cc-t" data-term="doldrums" aria-haspopup="dialog" aria-expanded="false">doldrums</button> and the <button type="button" class="cc-t" data-term="forties" aria-haspopup="dialog" aria-expanded="false">Roaring Forties</button>, mapped by people who never saw the whole picture.</p>
+  </header>
+
+  <p class="dw-banner" id="sample"><b>Mockup with sample data.</b> The routes follow real sailing lanes, but every position and wind reading here is generated to show the design. The finished story will use <button type="button" class="cc-t" data-term="cliwoc" aria-haspopup="dialog" aria-expanded="false">CLIWOC</button>, a database of about 280,000 daily logbook entries from Dutch, British, Spanish and French ships, which is open to download.</p>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What's a logbook?</h3><p>Sailing ships kept a daily diary. Every day at noon an officer wrote down the ship's position and the wind: which direction it came from and how strong it was. Thousands of these books survive in European archives.</p></div>
+    <div><h3>What's counted</h3><p>Voyages by Dutch, British, Spanish and French ships across the world's oceans, 1750–1854. In this mockup the positions and winds are generated along real sailing routes, as the dashed box below explains.</p></div>
+    <div><h3>Key terms</h3><p><b><button type="button" class="cc-t" data-term="beaufort" aria-haspopup="dialog" aria-expanded="false">Beaufort scale</button></b>: wind strength from 0 (calm) to 12 (hurricane); 4 is a moderate breeze, 8 a gale. <b><button type="button" class="cc-t" data-term="trades" aria-haspopup="dialog" aria-expanded="false">Trade winds</button></b>: steady tropical winds that sailors relied on. <b><button type="button" class="cc-t" data-term="doldrums" aria-haspopup="dialog" aria-expanded="false">Doldrums</button></b>: the calm belt near the equator. <b><button type="button" class="cc-t" data-term="forties" aria-haspopup="dialog" aria-expanded="false">Roaring Forties</button></b>: fierce westerly winds between 40° and 50° south.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Read it in four chapters:</span><a href="#map"><i>1</i>The map</a><a href="#rose"><i>2</i>Wind by region</a><a href="#decades"><i>3</i>Who was sailing</a><a href="#thennow"><i>4</i>Then and now</a></nav>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card"><div class="dw-kpi-l">Noon observations</div><div class="dw-kpi-v" data-draw="k_obs" data-source="stats" data-field="observations" data-row="0">—</div><div class="dw-kpi-s">Position, wind direction and force</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Voyages</div><div class="dw-kpi-v" data-draw="k_voy" data-source="stats" data-field="voyages" data-row="0">—</div><div class="dw-kpi-s">Four navies and trading companies</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Years covered</div><div class="dw-kpi-v" data-draw="k_span" data-source="stats" data-field="span" data-row="0">—</div><div class="dw-kpi-s">From the age of sail to early steam</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Strongest belt</div><div class="dw-kpi-v" data-draw="k_belt" data-source="stats" data-field="windiest_mean" data-row="0">—</div><div class="dw-kpi-s">Mean force in the Roaring Forties, <button type="button" class="cc-t" data-term="beaufort" aria-haspopup="dialog" aria-expanded="false">Beaufort scale</button></div></div>
+  </div>
+
+  <section class="dw-card" id="map">
+    <p class="dw-step">Chapter 1 · The big picture</p>
+    <h2 class="dw-h2">Thousands of noon positions trace the sailing lanes, and the winds that shaped them</h2>
+    <p class="dw-sub">Each dot is one ship's position at noon on one day, coloured by nation. Each arrow is the average wind those ships logged in a <button type="button" class="cc-t" data-term="square5" aria-haspopup="dialog" aria-expanded="false">5° square</button> of ocean (about 550 km across): it points the way the wind was blowing, and a longer arrow means a stronger wind. Use the controls to filter by nation, decade or wind strength, press Play to watch the decades go by, and click anywhere on the ocean to see that spot's winds in Step 2.</p>
+    <div class="dw-controls">
+      <div class="grp" role="group" aria-label="Map layers"><span class="lab">Layers</span>
+        <button type="button" class="dw-chip sm" data-layer="ships" aria-pressed="true">Ship positions</button>
+        <button type="button" class="dw-chip sm" data-layer="winds" aria-pressed="true">Wind arrows</button></div>
+      <div class="grp" role="group" aria-label="Nations" data-draw="nat_chips"></div>
+      <label class="grp"><span class="lab">Decade</span><select class="dash-select" id="dw-dec"><option value="all">All years</option></select></label>
+      <button type="button" class="dw-btn" id="dw-lapse">Play time-lapse</button>
+      <label class="grp"><span class="lab">Only winds of at least</span><input type="range" id="dw-force" min="0" max="8" step="1" value="0" aria-label="Minimum Beaufort force"><b data-draw="force_val">—</b></label>
+    </div>
+    <div class="dw-map" data-draw="map" data-source="land obs wind_grid"></div>
+    <p class="dw-mapnote" data-draw="map_note">—</p>
+    <p class="dw-take"><b>What it shows:</b> No captain saw more than his own route, yet together the logs reveal the global wind belts: easterly trade winds in the tropics, calm near the equator and strong <button type="button" class="cc-t" data-term="westerlies" aria-haspopup="dialog" aria-expanded="false">westerlies</button> in the far south. Ships chose routes that rode these winds, which is why the lanes loop far out into the ocean instead of hugging the coast.</p>
+  </section>
+
+  <div class="dw-two">
+    <section class="dw-card" id="rose">
+      <p class="dw-step">Chapter 2 · Zoom into one region</p>
+      <h2 class="dw-h2">Where the wind came from, region by region</h2>
+      <p class="dw-sub">This is a <button type="button" class="cc-t" data-term="rose" aria-haspopup="dialog" aria-expanded="false">wind rose</button>. Each wedge points toward a compass direction the wind came from, and the longer the wedge, the more often it blew from there. Pick a region, or click any spot on the map above to get its own wind rose. The nation and decade filters from the map apply here too.</p>
+      <div class="dw-chips" role="group" aria-label="Region">
+        <button type="button" class="dw-chip dw-rc" data-region="North Atlantic trades" aria-pressed="true">North Atlantic trades</button>
+        <button type="button" class="dw-chip dw-rc" data-region="Doldrums" aria-pressed="false">Doldrums</button>
+        <button type="button" class="dw-chip dw-rc" data-region="Roaring Forties" aria-pressed="false">Roaring Forties</button>
+        <button type="button" class="dw-chip dw-rc" data-region="North Atlantic westerlies" aria-pressed="false">Westerlies</button>
+        <button type="button" class="dw-chip dw-rc" data-region="custom" aria-pressed="false" hidden id="dw-custom-chip">Your spot</button>
+      </div>
+      <div class="dw-fig" data-draw="rose_chart" data-source="rose"></div>
+      <p class="dw-take"><b>What it shows:</b> In the trade-wind belt most readings come from the northeast, steady enough to plan a voyage around. In the doldrums the wedges are short and scattered: weak winds from any side, which could leave a ship stuck for weeks.</p>
+    </section>
+
+    <section class="dw-card" id="decades">
+      <p class="dw-step">Chapter 3 · Who was sailing</p>
+      <h2 class="dw-h2">Who was writing: voyages per decade by nation</h2>
+      <p class="dw-sub">How many voyages in the collection sailed in each decade, coloured by nation. Click a decade to show only that decade on the map; click it again to show all years.</p>
+      <div class="dw-legend" data-draw="nation_legend2"></div>
+      <div class="dw-fig" data-draw="decade_chart" data-source="decades"></div>
+      <p class="dw-take"><b>Why it matters:</b> The map can only show where and when ships actually sailed, so quiet decades and empty oceans are gaps in what we know, not calm weather.</p>
+    </section>
+  </div>
+
+  <section class="dw-card" id="thennow">
+    <p class="dw-step">Chapter 4 · Then and now</p>
+    <h2 class="dw-h2">Then and now: how logbook winds compare with modern measurements</h2>
+    <p class="dw-sub">Average wind strength (Beaufort scale) in each band of latitude, meaning distance north or south of the equator. Each row compares the old logbooks with modern data from satellites and weather stations. If sailors' estimates match modern instruments, old logbooks can help rebuild the climate of the past. <b>These values are placeholders</b> until the real logbook and modern data (<button type="button" class="cc-t" data-term="era5" aria-haspopup="dialog" aria-expanded="false">ERA5</button>) are compared.</p>
+    <div class="dw-legend"><span><i class="dw-sw" data-sw="0"></i>Logbooks, 1750–1854</span><span><i class="dw-sw" data-sw="1"></i>Modern, 1991–2020</span></div>
+    <div class="dw-dumb" data-draw="dumb" data-source="thennow"></div>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this will be made</summary>
+    <p>CLIWOC 2.1 (open, GeoPackage or TSV) supplies each logbook entry's date, position, nation, wind direction and force. Old wind terms such as "fresh gale" map to the Beaufort scale using CLIWOC's own dictionary. <button type="button" class="cc-t" data-term="icoads" aria-haspopup="dialog" aria-expanded="false">ICOADS</button> adds later marine records, and ERA5 (free with registration) gives modern winds for the same calendar months. Arrows show the vector average of readings in each 5° square with at least 8 readings.</p>
+  </details>
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-beaufort">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="beaufort" hidden><h2 id="cc-h-beaufort">Beaufort scale</h2><p class="cc-txt">Rates wind from 0 to 12 by what you can see, such as how the sea looks, so sailors could record wind without instruments. Royal Navy officer Francis Beaufort created it around 1805–06.</p><p class="cc-fact">0 calm · 4 moderate breeze · 8 gale · 12 hurricane force</p><p class="cc-src">Source: <a href="https://www.britannica.com/science/Beaufort-scale" target="_blank" rel="noopener">Britannica</a></p></section>
+      <section class="cc-term" data-k="trades" hidden><h2 id="cc-h-trades">Trade winds</h2><p class="cc-txt">Steady winds that blow toward the equator from the east, in the tropics on both sides of it. Sailing ships relied on them to cross oceans.</p><p class="cc-fact">From the northeast north of the equator, from the southeast south of it</p><p class="cc-src">Source: <a href="https://oceanservice.noaa.gov/facts/tradewinds.html" target="_blank" rel="noopener">NOAA</a></p></section>
+      <section class="cc-term" data-k="doldrums" hidden><h2 id="cc-h-doldrums">Doldrums</h2><p class="cc-txt">A calm belt near the equator where the trade winds from both hemispheres meet and the air rises. Sailing ships could be stuck there without wind for days or weeks. Scientists call it the Intertropical Convergence Zone.</p><p class="cc-fact">Roughly 5° north to 5° south, shifting with the seasons</p><p class="cc-src">Source: <a href="https://oceanservice.noaa.gov/facts/doldrums.html" target="_blank" rel="noopener">NOAA</a></p></section>
+      <section class="cc-term" data-k="westerlies" hidden><h2 id="cc-h-westerlies">Westerlies</h2><p class="cc-txt">Prevailing winds that blow from west to east in the middle latitudes. Ships used them to sail back east across the oceans.</p><p class="cc-fact">Roughly 30° to 60° north and south of the equator</p><p class="cc-src">Source: <a href="https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html" target="_blank" rel="noopener">NOAA</a></p></section>
+      <section class="cc-term" data-k="forties" hidden><h2 id="cc-h-forties">Roaring Forties</h2><p class="cc-txt">Very strong westerly winds between about 40° and 50° south, where there is little land to slow them. Sailors named the stormier bands further south the Furious Fifties and Screaming Sixties.</p><p class="cc-fact">Between about 40° and 50° south</p><p class="cc-src">Source: <a href="https://www2.hawaii.edu/~dennis/GeoBook/chapter_4/globalw.htm" target="_blank" rel="noopener">University of Hawaiʻi</a></p></section>
+      <section class="cc-term" data-k="cliwoc" hidden><h2 id="cc-h-cliwoc">CLIWOC</h2><p class="cc-txt">A database built from old ships&#x27; logbooks. Researchers copied out the daily wind and weather notes that British, Dutch, French and Spanish sailors wrote between 1750 and 1854, so scientists can see ocean winds from before weather instruments were common.</p><p class="cc-fact">More than 280,000 daily observations, mostly taken at local noon</p><p class="cc-src">Source: <a href="https://doi.pangaea.de/10.1594/PANGAEA.611088" target="_blank" rel="noopener">PANGAEA</a></p></section>
+      <section class="cc-term" data-k="icoads" hidden><h2 id="cc-h-icoads">ICOADS</h2><p class="cc-txt">The world&#x27;s biggest collection of weather readings taken at sea, from ships, buoys and other platforms, used to study how ocean climate has changed.</p><p class="cc-fact">Covers 1662 to today</p><p class="cc-src">Source: <a href="https://www.ncei.noaa.gov/products/international-comprehensive-ocean-atmosphere-data-set" target="_blank" rel="noopener">NOAA NCEI</a></p></section>
+      <section class="cc-term" data-k="era5" hidden><h2 id="cc-h-era5">ERA5</h2><p class="cc-txt">A reconstruction of the world&#x27;s weather, hour by hour, made by combining millions of past measurements with a weather model. It is how modern winds are measured for this comparison.</p><p class="cc-fact">Made by ECMWF for the EU Copernicus programme · covers 1940 to today</p><p class="cc-src">Source: <a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels" target="_blank" rel="noopener">Copernicus Climate Data Store</a></p></section>
+      <section class="cc-term" data-k="square5" hidden><h2 id="cc-h-square5">5° square</h2><p class="cc-txt">The map is divided into squares 5 degrees of latitude by 5 degrees of longitude. Each arrow averages every reading inside one square that has at least 8 readings.</p><p class="cc-fact">About 550 km across at the equator, narrower toward the poles</p><p class="cc-src">Method used on this page</p></section>
+      <section class="cc-term" data-k="rose" hidden><h2 id="cc-h-rose">Wind rose</h2><p class="cc-txt">A round chart of where the wind came from. Each wedge points to a compass direction, and the longer the wedge, the more often the wind blew from there.</p><p class="cc-fact">Wedges show how often, not how strong</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="beaufort">Beaufort scale</button><button type="button" class="cc-chip" data-term="trades">Trade winds</button><button type="button" class="cc-chip" data-term="doldrums">Doldrums</button><button type="button" class="cc-chip" data-term="westerlies">Westerlies</button><button type="button" class="cc-chip" data-term="forties">Roaring Forties</button><button type="button" class="cc-chip" data-term="cliwoc">CLIWOC</button><button type="button" class="cc-chip" data-term="icoads">ICOADS</button><button type="button" class="cc-chip" data-term="era5">ERA5</button><button type="button" class="cc-chip" data-term="square5">5° square</button><button type="button" class="cc-chip" data-term="rose">Wind rose</button></div></div>
+    </aside>
+  </div>
+</div>
+
+
+<script>
+  // Fixed chart colours for the one theme: re-point the series colour variables on this page only.
+  (() => { const C = ["#FFC83D", "#7FB2F0", "#FF7A59", "#5EE6A8", "#C9A7FF", "#9FB3CC"];
+    document.querySelectorAll('.dw').forEach((el) => dash.colors.forEach((c, i) => { const m = /var\((--[^,)]+)/.exec(c); if (m && C[i % C.length]) el.style.setProperty(m[1], C[i % C.length]); }));
+  })();
+</script>
+<script>
+{
+  const num = d3.format(',');
+  window.dwNum = num;
+  window.dwPct = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+
+  // Line chart drawn at the element's real size, with a hover readout.
+  window.dwLine = function (el, o) {
+    el.replaceChildren();
+    const W = Math.max(200, el.clientWidth), H = o.height || Math.max(240, Math.min(340, W * 0.45));
+    const m = {t: o.top ?? 22, r: 14, b: 24, l: 0};
+    const pts = o.series.flatMap((s) => s.pts);
+    const x = d3.scaleLinear().domain(o.xDomain || d3.extent(pts, (p) => p.x));
+    const y = d3.scaleLinear().domain([0, (o.yMax || d3.max(pts, (p) => p.y) || 1)]).nice();
+    const yf = o.yFmt || (H < 200 ? d3.format('~s') : num);
+    const svg = d3.select(el).append('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', o.label || 'Line chart');
+    const yt = y.ticks(H < 200 ? 2 : 5);
+    let lw = 0;
+    const probe = svg.append('g');
+    yt.forEach((t) => { lw = Math.max(lw, probe.append('text').text(yf(t)).node().getComputedTextLength()); });
+    probe.remove();
+    m.l = Math.ceil(lw) + 8;
+    x.range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    const g = svg.append('g');
+    g.selectAll('.dw-grid').data(yt).join('line').attr('class', 'dw-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    g.selectAll('.yt').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(yf);
+    const xt = x.ticks(Math.max(2, Math.floor((W - m.l - m.r) / (o.xGap || 70)))).filter(Number.isInteger);
+    g.selectAll('.xt').data(xt).join('text').attr('x', x).attr('y', H - 6)
+      .attr('text-anchor', (d) => x(d) - m.l < 16 ? 'start' : W - m.r - x(d) < 16 ? 'end' : 'middle').text(o.xFmt || ((d) => d));
+    (o.notes || []).forEach((n) => {
+      const nx = x(n.x);
+      g.append('line').attr('class', 'dw-ref').attr('x1', nx).attr('x2', nx).attr('y1', m.t - 6).attr('y2', H - m.b);
+      if (n.label) {
+        const left = nx > (m.l + W - m.r) / 2;
+        g.append('text').attr('class', 'dw-note').attr('x', nx + (left ? -6 : 6)).attr('y', m.t + 4).attr('text-anchor', left ? 'end' : 'start').text(n.label);
+      }
+    });
+    o.series.forEach((s) => {
+      if (s.area) g.append('path').datum(s.pts).attr('d', d3.area().x((p) => x(p.x)).y0(y(0)).y1((p) => y(p.y))).style('fill', s.color).style('opacity', 0.14);
+      g.append('path').datum(s.pts).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', s.w || 2)
+        .attr('stroke-dasharray', s.dash || null).attr('stroke-linejoin', 'round').attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.y)));
+    });
+    (o.dots || []).forEach((d) => {
+      g.append('circle').attr('cx', x(d.x)).attr('cy', y(d.y)).attr('r', 4).style('fill', d.color);
+      if (d.label) g.append('text').attr('class', 'dw-note').attr('x', x(d.x) + (x(d.x) > W - 90 ? -8 : 8)).attr('y', y(d.y) - 8)
+        .attr('text-anchor', x(d.x) > W - 90 ? 'end' : 'start').text(d.label);
+    });
+    if (o.noTip) return;
+    const tip = document.createElement('div'); tip.className = 'dw-tip'; tip.hidden = true; el.appendChild(tip);
+    const rule = g.append('line').attr('class', 'dw-ref').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+    const marks = o.series.map((s) => g.append('circle').attr('r', 3.5).style('fill', s.color).style('opacity', 0));
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const xv = Math.round(x.invert(d3.pointer(ev)[0]));
+        const lines = [];
+        o.series.forEach((s, i) => {
+          const p = s.pts.find((q) => q.x === xv);
+          marks[i].style('opacity', p ? 1 : 0);
+          if (p) { marks[i].attr('cx', x(p.x)).attr('cy', y(p.y)); lines.push([s.label, (o.tipFmt || num)(p.y)]); }
+        });
+        if (!lines.length) return;
+        rule.attr('x1', x(xv)).attr('x2', x(xv)).style('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.textContent = (o.tipX || ((v) => v))(xv); tip.appendChild(hd);
+        lines.forEach(([l, v]) => { const r = document.createElement('div'); r.textContent = (l ? l + ': ' : ''); const b = document.createElement('b'); b.textContent = v; r.appendChild(b); tip.appendChild(r); });
+        tip.hidden = false;
+        const tx = x(xv), tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(0, tx + 10 + tw > W ? tx - tw - 10 : tx + 10), Math.max(0, W - tw)) + 'px';
+        tip.style.top = (m.t) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; rule.style('opacity', 0); marks.forEach((c) => c.style('opacity', 0)); });
+  };
+
+  window.dwSeries = (rows, name, from, to) => rows.filter((r) => r.name === name && +r.year >= from && +r.year <= to).map((r) => ({x: +r.year, y: +r.births}));
+}
+</script>
+<script>
+{
+  const NATS = ['Dutch', 'British', 'Spanish', 'French'];
+  const REGIONS = {
+    'North Atlantic trades': [-40, -15, 10, 25], 'Doldrums': [-35, -15, -3, 5],
+    'Roaring Forties': [20, 100, -45, -35], 'North Atlantic westerlies': [-45, -10, 36, 50],
+  };
+  const SECT = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+
+  dash.calc('stats', {
+    title: 'Logbook totals', description: 'Observation and voyage counts, years covered and the mean force in 35–50°S.',
+    inputs: ['obs'],
+    fn: (obs) => {
+      const yrs = obs.map((r) => +r.year), deep = obs.filter((r) => +r.lat <= -35 && +r.lat >= -50);
+      return [{observations: obs.length, voyages: new Set(obs.map((r) => r.voyage)).size, first: d3.min(yrs), last: d3.max(yrs),
+        span: d3.max(yrs) - d3.min(yrs) + 1, windiest_mean: Math.round(d3.mean(deep, (r) => +r.beaufort) * 10) / 10}];
+    },
+  });
+
+  dash.calc('wind_grid', {
+    title: 'Average wind per 5° square', description: 'Vector mean of logged wind direction and Beaufort force in each 5° square with 8+ readings.',
+    inputs: ['obs'],
+    fn: (obs) => {
+      const cells = new Map(), rad = Math.PI / 180;
+      obs.forEach((r) => {
+        const k = Math.floor(+r.lon / 5) * 5 + ',' + Math.floor(+r.lat / 5) * 5;
+        const to = (+r.wind_from_deg + 180) * rad, f = +r.beaufort;
+        const c = cells.get(k) || {u: 0, v: 0, f: 0, n: 0};
+        c.u += Math.sin(to) * f; c.v += Math.cos(to) * f; c.f += f; c.n++; cells.set(k, c);
+      });
+      return [...cells].filter(([, c]) => c.n >= 8).map(([k, c]) => {
+        const [lon, lat] = k.split(',').map(Number);
+        return {lon: lon + 2.5, lat: lat + 2.5, u: c.u / c.n, v: c.v / c.n, mean_force: Math.round(c.f / c.n * 10) / 10, readings: c.n};
+      });
+    },
+  });
+
+  dash.calc('rose', {
+    title: 'Wind direction by region', description: 'Share of readings from each of 16 compass directions inside four regional boxes.',
+    inputs: ['obs'],
+    fn: (obs) => Object.entries(REGIONS).flatMap(([region, [x0, x1, y0, y1]]) => {
+      const inR = obs.filter((r) => +r.lon >= x0 && +r.lon < x1 && +r.lat >= y0 && +r.lat < y1);
+      return SECT.map((s, i) => ({region, sector: s, share: Math.round(inR.filter((r) => Math.round(+r.wind_from_deg / 22.5) % 16 === i).length / Math.max(1, inR.length) * 1000) / 10}));
+    }),
+  });
+
+  dash.calc('decades', {
+    title: 'Voyages per decade by nation', description: 'Distinct voyages counted by the decade they sailed and their nation.',
+    inputs: ['obs'],
+    fn: (obs) => {
+      const seen = new Map();
+      obs.forEach((r) => seen.set(r.voyage, {decade: Math.floor(+r.year / 10) * 10, nation: r.nation}));
+      const out = d3.rollups([...seen.values()], (v) => v.length, (v) => v.decade, (v) => v.nation);
+      return out.flatMap(([decade, ns]) => ns.map(([nation, voyages]) => ({decade, nation, voyages}))).sort((a, b) => a.decade - b.decade);
+    },
+  });
+
+  const ok = (id) => dash.data(id).status === 'ok';
+  const fill = (el, id, f) => { el.classList.toggle('dash-skeleton', dash.data(id).status === 'loading'); el.textContent = ok(id) ? f(dash.data(id).data[0]) : '—'; };
+  ['d_obs', 'k_obs'].forEach((n) => dash.draw(n, (el) => fill(el, 'stats', (r) => dwNum(r.observations))));
+  dash.draw('k_voy', (el) => fill(el, 'stats', (r) => dwNum(r.voyages)));
+  dash.draw('k_span', (el) => fill(el, 'stats', (r) => String(r.span)));
+  dash.draw('k_belt', (el) => fill(el, 'stats', (r) => r.windiest_mean.toFixed(1)));
+
+  const legend = (el) => el.replaceChildren(...NATS.map((n, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'dw-sw'; sw.style.background = dash.colors[i]; s.append(sw, n); return s; }));
+  dash.draw('nation_legend', legend); dash.draw('nation_legend2', legend);
+  dash.onData(() => document.querySelectorAll('[data-sw]').forEach((s) => { s.style.background = dash.colors[+s.dataset.sw]; }));
+
+  const st = window.dwW = {ships: true, winds: true, region: 'North Atlantic trades', nats: new Set(NATS), dec: 'all', force: 0, custom: null, timer: null};
+  const keep = (r) => st.nats.has(r.nation) && (st.dec === 'all' || Math.floor(+r.year / 10) * 10 === st.dec) && +r.beaufort >= st.force;
+  const redrawAll = () => ['map', 'map_note', 'rose_chart', 'decade_chart'].forEach((n) => dash.draw(n));
+  document.querySelectorAll('[data-layer]').forEach((b) => b.addEventListener('click', () => {
+    st[b.dataset.layer] = !st[b.dataset.layer]; b.setAttribute('aria-pressed', String(st[b.dataset.layer])); dash.draw('map');
+  }));
+  document.querySelectorAll('.dw-rc').forEach((b) => b.addEventListener('click', () => {
+    st.region = b.dataset.region; document.querySelectorAll('.dw-rc').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); dash.draw('rose_chart'); dash.draw('map');
+  }));
+  dash.draw('nat_chips', (el) => {
+    el.replaceChildren(...NATS.map((n, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dw-chip sm dw-nat'; b.setAttribute('aria-pressed', String(st.nats.has(n)));
+      const sw = document.createElement('i'); sw.style.background = dash.colors[i]; b.append(sw, n);
+      b.addEventListener('click', () => { if (st.nats.has(n) && st.nats.size > 1) st.nats.delete(n); else st.nats.add(n); dash.draw('nat_chips'); redrawAll(); });
+      return b;
+    }));
+  });
+  const decSel = document.getElementById('dw-dec');
+  const setDec = (v) => { st.dec = v; if (decSel) decSel.value = String(v); redrawAll(); };
+  dash.onData(() => {
+    const O = dash.data('obs'); if (O.status !== 'ok' || !decSel || decSel.options.length > 1) return;
+    [...new Set(O.data.map((r) => Math.floor(+r.year / 10) * 10))].sort((a, b) => a - b).forEach((d) => decSel.add(new Option(d + 's', String(d))));
+  });
+  if (decSel) decSel.addEventListener('change', () => setDec(decSel.value === 'all' ? 'all' : +decSel.value));
+  const lapse = document.getElementById('dw-lapse');
+  if (lapse) lapse.addEventListener('click', () => {
+    if (st.timer) { clearInterval(st.timer); st.timer = null; lapse.setAttribute('aria-pressed', 'false'); return; }
+    const decs = decSel ? [...decSel.options].slice(1).map((o) => +o.value) : [];
+    if (!decs.length) return;
+    let i = 0; setDec(decs[0]); lapse.setAttribute('aria-pressed', 'true');
+    st.timer = setInterval(() => { i++; if (i >= decs.length) { clearInterval(st.timer); st.timer = null; lapse.setAttribute('aria-pressed', 'false'); setDec('all'); return; } setDec(decs[i]); }, 900);
+  });
+  const force = document.getElementById('dw-force');
+  if (force) force.addEventListener('input', () => { st.force = +force.value; dash.draw('force_val'); redrawAll(); });
+  dash.draw('force_val', (el) => { el.textContent = st.force ? 'Beaufort ' + st.force : 'any strength'; });
+
+  const gridOf = (rows) => {
+    const cells = new Map(), rad = Math.PI / 180;
+    rows.forEach((r) => {
+      const k = Math.floor(+r.lon / 5) * 5 + ',' + Math.floor(+r.lat / 5) * 5;
+      const to = (+r.wind_from_deg + 180) * rad, f = +r.beaufort;
+      const c = cells.get(k) || {u: 0, v: 0, n: 0}; c.u += Math.sin(to) * f; c.v += Math.cos(to) * f; c.n++; cells.set(k, c);
+    });
+    return [...cells].filter(([, c]) => c.n >= 8).map(([k, c]) => { const [lon, lat] = k.split(',').map(Number); return {lon: lon + 2.5, lat: lat + 2.5, u: c.u / c.n, v: c.v / c.n}; });
+  };
+
+  dash.draw('map_note', (el) => {
+    const O = dash.data('obs'); if (O.status !== 'ok') { el.textContent = '—'; return; }
+    const rows = O.data.filter(keep);
+    el.textContent = 'Showing ' + dwNum(rows.length) + ' of ' + dwNum(O.data.length) + ' noon observations' + (st.dec === 'all' ? '' : ' from the ' + st.dec + 's') + (st.force ? ', winds of Beaufort ' + st.force + ' or more' : '') + '.';
+  });
+
+  dash.draw('map', (el) => {
+    const L = dash.data('land'), O = dash.data('obs');
+    if (L.status !== 'ok' || O.status !== 'ok') { el.textContent = (L.status === 'error' || O.status === 'error') ? 'The map data failed to load.' : '—'; return; }
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth), H = Math.round(W * 0.5);
+    el.style.height = H + 'px';
+    const frame = {type: 'MultiPoint', coordinates: [[-150, -50], [140, -50], [-150, 58], [140, 58], [-5, 60], [-5, -52]]};
+    const proj = d3.geoNaturalEarth1().rotate([-10, 0]).fitExtent([[4, 4], [W - 4, H - 4]], frame);
+    const path = d3.geoPath(proj);
+    const svg = d3.select(el).append('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'World map of ship noon positions and average logged winds');
+    svg.append('path').datum(L.data).attr('class', 'dw-land').attr('d', path);
+    const rows = O.data.filter(keep);
+    if (st.ships) {
+      const cv = document.createElement('canvas'); const dpr = window.devicePixelRatio || 1;
+      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; el.appendChild(cv);
+      const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+      const probe = document.createElement('span'); el.appendChild(probe);
+      const col = NATS.map((n, i) => { probe.style.color = dash.colors[i]; return getComputedStyle(probe).color; }); probe.remove();
+      ctx.globalAlpha = 0.5; const r = W < 500 ? 0.9 : 1.3;
+      rows.forEach((d) => { const p = proj([+d.lon, +d.lat]); if (!p) return; ctx.fillStyle = col[NATS.indexOf(d.nation)] || col[0]; ctx.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); });
+    }
+    const top = d3.select(el).append('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H).attr('aria-hidden', 'true');
+    if (st.winds) {
+      const k = W / 900 * 3.2;
+      gridOf(rows).forEach((c) => {
+        const p = proj([c.lon, c.lat]); if (!p) return;
+        const dx = c.u * k, dy = -c.v * k, len = Math.hypot(dx, dy); if (len < 1.5) return;
+        const ex = p[0] + dx / 2, ey = p[1] + dy / 2, sx = p[0] - dx / 2, sy = p[1] - dy / 2, a = Math.atan2(dy, dx), h = Math.min(5, len * 0.4);
+        top.append('path').attr('class', 'dw-arrow').attr('stroke-width', W < 500 ? 1 : 1.4)
+          .attr('d', `M${sx},${sy}L${ex},${ey}M${ex - h * Math.cos(a - 0.5)},${ey - h * Math.sin(a - 0.5)}L${ex},${ey}L${ex - h * Math.cos(a + 0.5)},${ey - h * Math.sin(a + 0.5)}`);
+      });
+    }
+    const box = st.region === 'custom' ? st.custom : REGIONS[st.region];
+    if (box) {
+      const [x0, x1, y0, y1] = box;
+      const ring = {type: 'Polygon', coordinates: [[[x0, y0], [x0, y1], [x1, y1], [x1, y0], [x0, y0]]]};
+      top.append('path').attr('d', path(ring)).attr('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3');
+    }
+    top.style('pointer-events', 'none');
+    el.onclick = (ev) => {
+      const rect = el.getBoundingClientRect(); const ll = proj.invert([ev.clientX - rect.left, ev.clientY - rect.top]); if (!ll) return;
+      const [lon, lat] = ll; st.custom = [lon - 6, lon + 6, lat - 5, lat + 5]; st.region = 'custom';
+      const cc = document.getElementById('dw-custom-chip'); if (cc) cc.hidden = false;
+      document.querySelectorAll('.dw-rc').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.region === 'custom')));
+      dash.draw('map'); dash.draw('rose_chart');
+    };
+  });
+
+  dash.draw('rose_chart', (el) => {
+    const O = dash.data('obs');
+    if (O.status !== 'ok') { el.textContent = '—'; return; }
+    el.replaceChildren();
+    const box = st.region === 'custom' ? st.custom : REGIONS[st.region];
+    const [x0, x1, y0, y1] = box;
+    const inR = O.data.filter((r) => keep(r) && +r.lon >= x0 && +r.lon < x1 && +r.lat >= y0 && +r.lat < y1);
+    const W = Math.max(220, el.clientWidth), H = Math.min(340, Math.max(260, W * 0.8)), cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 22;
+    const svg = d3.select(el).append('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Wind rose');
+    if (inR.length < 10) {
+      svg.append('text').attr('class', 'dw-note').attr('x', cx).attr('y', cy).attr('text-anchor', 'middle').text(inR.length ? 'Only ' + inR.length + ' readings here: too few for a rose.' : 'No ship logged a reading here with these filters.');
+      return;
+    }
+    const rows = SECT.map((sct, i) => ({sector: sct, share: inR.filter((r) => Math.round(+r.wind_from_deg / 22.5) % 16 === i).length / inR.length * 100}));
+    const rs = d3.scaleSqrt().domain([0, Math.max(10, d3.max(rows, (r) => r.share))]).range([0, R]);
+    [10, 25, 50].filter((v) => rs(v) <= R).forEach((v) => {
+      svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', rs(v)).attr('fill', 'none').attr('class', 'dw-grid');
+      svg.append('text').attr('x', cx + 3).attr('y', cy - rs(v) - 2).text(v + '%');
+    });
+    const arc = d3.arc().innerRadius(0);
+    const tip = document.createElement('div'); tip.className = 'dw-tip'; tip.hidden = true; el.appendChild(tip);
+    rows.forEach((r, i) => {
+      svg.append('path').attr('transform', `translate(${cx},${cy})`).style('fill', dash.colors[0]).style('opacity', 0.85)
+        .attr('d', arc({outerRadius: rs(r.share), startAngle: (i - 0.42) * Math.PI / 8, endAngle: (i + 0.42) * Math.PI / 8}))
+        .on('pointerenter', (ev) => { tip.textContent = 'From ' + r.sector + ': ' + r.share.toFixed(1) + '% of readings'; tip.hidden = false; const [mx, my] = d3.pointer(ev, el); tip.style.left = Math.min(mx + 10, W - 170) + 'px'; tip.style.top = (my + 10) + 'px'; })
+        .on('pointerleave', () => { tip.hidden = true; });
+    });
+    [['N', 0, -1], ['E', 1, 0], ['S', 0, 1], ['W', -1, 0]].forEach(([t, x, y]) => svg.append('text').attr('x', cx + x * (R + 12)).attr('y', cy + y * (R + 12)).attr('dy', '0.32em').attr('text-anchor', 'middle').text(t));
+    const topS = rows.reduce((a, b) => (b.share > a.share ? b : a));
+    const where = st.region === 'custom' ? 'Your spot (' + dwNum(inR.length) + ' readings)' : st.region;
+    svg.append('text').attr('class', 'dw-note').attr('x', 4).attr('y', H - 22).text(where);
+    svg.append('text').attr('class', 'dw-note').attr('x', 4).attr('y', H - 4).text('Most often from ' + topS.sector + ': ' + topS.share.toFixed(1) + '%');
+  });
+
+  dash.draw('decade_chart', (el) => {
+    const d = dash.data('decades');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    el.replaceChildren();
+    const decs = [...new Set(d.data.map((r) => r.decade))].sort((a, b) => a - b);
+    const wide = decs.map((dc) => { const o = {decade: dc}; NATS.filter((n) => st.nats.has(n)).forEach((n) => { o[n] = (d.data.find((r) => r.decade === dc && r.nation === n) || {}).voyages || 0; }); return o; });
+    const ser = d3.stack().keys(NATS.filter((n) => st.nats.has(n)))(wide);
+    const W = Math.max(220, el.clientWidth), H = 280, m = {t: 10, r: 8, b: 24, l: 30};
+    const x = d3.scaleBand().domain(decs).range([m.l, W - m.r]).padding(0.18);
+    const y = d3.scaleLinear().domain([0, d3.max(ser[ser.length - 1], (p) => p[1])]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Stacked bars of voyages per decade by nation');
+    y.ticks(4).forEach((t) => { svg.append('line').attr('class', 'dw-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)); svg.append('text').attr('x', m.l - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t); });
+    ser.forEach((s, i) => s.forEach((p) => svg.append('rect').style('cursor', 'pointer').style('opacity', st.dec === 'all' || st.dec === p.data.decade ? 1 : 0.3).on('click', () => setDec(st.dec === p.data.decade ? 'all' : p.data.decade)).attr('x', x(p.data.decade)).attr('width', x.bandwidth()).attr('y', y(p[1])).attr('height', Math.max(0, y(p[0]) - y(p[1]))).style('fill', dash.colors[NATS.indexOf(s.key)])
+      .append('title').text(p.data.decade + 's, ' + s.key + ': ' + (p[1] - p[0]) + ' voyages')));
+    const every = W < 420 ? 3 : W < 640 ? 2 : 1;
+    decs.forEach((dc, i) => { if (i % every === 0) svg.append('text').attr('x', x(dc) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(dc + 's'); });
+  });
+
+  dash.draw('dumb', (el) => {
+    const d = dash.data('thennow'); el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const lo = 0, hi = 8, pos = (v) => ((v - lo) / (hi - lo) * 100) + '%';
+    d.data.forEach((r) => {
+      const a = +r.logbooks_1750_1854, b = +r.modern_1991_2020;
+      const row = document.createElement('div'); row.className = 'dw-dumbrow';
+      const l = document.createElement('span'); l.textContent = r.band;
+      const t = document.createElement('div'); t.className = 'dw-dumbtrack';
+      const line = document.createElement('b'); line.style.left = pos(Math.min(a, b)); line.style.width = (Math.abs(b - a) / (hi - lo) * 100) + '%';
+      const p1 = document.createElement('i'); p1.style.left = pos(a); p1.style.background = dash.colors[0];
+      const p2 = document.createElement('i'); p2.style.left = pos(b); p2.style.background = dash.colors[1];
+      t.append(line, p1, p2);
+      const n = document.createElement('span'); n.className = 'n';
+      const na = document.createElement('span'); na.dataset.source = 'thennow'; na.dataset.field = 'logbooks_1750_1854'; na.dataset.where = 'band=' + r.band; na.textContent = a.toFixed(1);
+      const nb = document.createElement('span'); nb.dataset.source = 'thennow'; nb.dataset.field = 'modern_1991_2020'; nb.dataset.where = 'band=' + r.band; nb.textContent = b.toFixed(1);
+      n.append(na, ' → ', nb);
+      row.append(l, t, n); el.appendChild(row);
+    });
+  });
+}
+</script>
+
+<script>
+  // Accent for headline words, tile numbers and step labels: the look's first series colour.
+  document.querySelectorAll('.dw').forEach((el) => el.style.setProperty('--dw-accent', dash.colors[0]));
+</script>
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      // Frames that grow to fit the page cannot pin a fixed panel to the screen: anchor it near the word instead.
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>

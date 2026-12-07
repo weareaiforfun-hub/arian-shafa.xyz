@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chartsandchapters.arian-shafa.xyz/sitemap.xml
