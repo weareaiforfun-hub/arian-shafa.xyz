@@ -58,6 +58,9 @@
       .btn { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); display: grid; place-items: center; padding: 0; }
       .btn:hover, .btn:focus-visible { border-color: var(--acc); outline: none; }
       .btn svg { width: 18px; height: 18px; }
+      /* In a site's header: a small labelled pill, so it reads as a button (a bare icon looked like a loading spinner). */
+      .btn.pill { width: auto; height: 30px; padding: 0 11px 0 9px; border-radius: 999px; grid-auto-flow: column; gap: 5px; font-size: 13px; white-space: nowrap; }
+      .btn.pill svg { width: 15px; height: 15px; }
       .float { position: fixed; z-index: 2147483000; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); box-shadow: 0 8px 24px rgb(0 0 0 / .25); width: 42px; height: 42px; }
       .badge { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--acc); color: var(--on); font-size: 11px; font-weight: 600; display: grid; place-items: center; }
       .badge[hidden], .btn.none { display: none; }
@@ -99,7 +102,7 @@
       .tip p { margin: 0; color: var(--fg2); }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>`;
-    const button = `<button class="btn${slot ? '' : ' float'}${NOBTN ? ' none' : ''}" aria-label="What’s new" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><span class="badge" hidden></span></button>`;
+    const button = `<button class="btn${slot ? ' pill' : ' float'}${NOBTN ? ' none' : ''}" aria-label="What’s new" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6L4.5 11l5.6-1.9z"/></svg>${slot ? '<span class="lbl">What’s new</span>' : ''}<span class="badge" hidden></span></button>`;
     const root = mount(document.body);
     root.innerHTML = css + `<div class="t">${slot ? '' : button}
       <div class="pop" role="dialog" aria-label="What’s new"><div class="hd"><b>What’s new</b><button class="link mark">Mark all read</button></div><div class="items"></div>
