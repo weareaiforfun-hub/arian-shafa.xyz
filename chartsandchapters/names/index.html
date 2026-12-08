@@ -12,6 +12,12 @@
 <meta property="og:site_name" content="Charts &amp; Chapters">
 <link rel="canonical" href="https://chartsandchapters.arian-shafa.xyz/names/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Charts &amp; Chapters">
+<link rel="stylesheet" href="../assets/help.css">
 <style>
 html,body{margin:0;background:#FFF1DE;color:#1D1A3B}
 body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -30,10 +36,12 @@ body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-
 .cc-foot ul{margin:0 0 18px;padding-left:18px}
 .cc-foot a{color:inherit;text-underline-offset:2px}
 .cc-foot p{margin:0 0 10px}
+:root{--hp-paper:#FFFFFF;--hp-card:#FFF1DE;--hp-ink:#1D1A3B;--hp-muted:#4A4670;--hp-line:rgba(29,26,59,.18);--hp-acc:#C0264F;--hp-on-acc:#FFFFFF;--hp-tint:rgba(29,26,59,.07);--hp-good:#0B7A4B}
+.cc-bar .cc-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header class="cc-bar"><a class="home" href="../">Charts &amp; Chapters</a><nav aria-label="Stories"><a href="../names/" aria-current="page">1 · The Name a Product Killed</a><a href="../sky/">2 · The Great Sky Rush</a><a href="../winds/">3 · Logbook Winds</a></nav></header>
+<header class="cc-bar"><a class="home" href="../">Charts &amp; Chapters</a><div class="cc-right"><nav aria-label="Stories"><a href="../names/" aria-current="page">1 · The Name a Product Killed</a><a href="../sky/">2 · The Great Sky Rush</a><a href="../winds/">3 · Logbook Winds</a></nav><button type="button" class="help-button" aria-label="Help, tour and everything Charts &amp; Chapters can do" title="Help and tour (?)">?</button></div></header>
 <main>
 <div id="dash-root"><p class="cc-load">Loading the story…</p></div>
 <noscript><p class="cc-load">This story is interactive and needs JavaScript.</p></noscript>
@@ -45,6 +53,8 @@ body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-
 </footer>
 <script src="../assets/d3.min.js"></script>
 <script src="../assets/runtime.js"></script>
+<script>window.CC_HELP = {"page": "story", "home": "../", "name": "Charts & Chapters", "whatTitle": "The Name a Product Killed", "whatBody": "In 2014 Amazon gave its voice assistant a girl’s name. Ten years later, 92% fewer American girls were named Alexa. Which other names did the news kill, and which were just fads? Part of Charts & Chapters: free data stories, told in chapters.", "tryThree": [["Guess first.", "In Chapter 2, pick a name and guess how far it fell before you reveal it."], ["Look up your name.", "Chapter 5 compares any four names since 1880."], ["Tap a dotted word,", "such as fads or Per million births, for a plain explanation."]], "features": [{"group": "Read the story", "title": "Chapters", "body": "The chapter bar near the top jumps to any chapter. Chapters are numbered in reading order, each built around one chart.", "target": ".dw-steps"}, {"group": "Read the story", "title": "Dotted words explain themselves", "body": "Tap or click any word with a dotted underline. A panel opens with what it means, one key fact and its source; on a phone it slides up from the bottom. Close it with ×, Esc or a tap outside.", "target": ".dw .cc-t", "demo": true}, {"group": "Read the story", "title": "Read exact values", "body": "Hover over a chart, or tap it on a phone, to see the exact number for any point.", "target": ".dw .dw-fig, .dw .dw-map"}, {"group": "Play with the data", "title": "Guess the drop", "body": "Pick a name, drag the slider to guess how far it fell after its moment in the news, then press Reveal to see the real line and your score.", "target": "#guess .dw-guessrow"}, {"group": "Play with the data", "title": "Filter the ranking", "body": "Show only fads or established names, girls or boys, one era, the top 10 to all 200, or find one name.", "target": "#board .dw-filters"}, {"group": "Play with the data", "title": "Look up any name", "body": "Compare up to four names since 1880, for girls, boys or both, as births or per million births. Ready-made comparisons sit below.", "target": "#dw-lookup-form"}, {"group": "Around the site", "title": "Other stories", "body": "The bar at the top switches between stories; Charts & Chapters takes you home.", "target": ".cc-bar nav"}, {"group": "Around the site", "title": "Sources and notes", "body": "Every story lists its sources and what to keep in mind at the foot of the page.", "target": ".cc-foot"}, {"group": "Around the site", "title": "Add to home screen, read offline", "body": "Put Charts & Chapters on your phone or computer like an app. It opens full screen, and every story works without internet. The steps for your device are under What is this?", "action": "home"}]};</script>
+<script src="../assets/help.js"></script>
 <script>ccMount({"page": "page.html", "data": {"focus": "focus.csv", "collapses": "collapses.csv", "totals": "totals.csv", "lookup": "lookup.json"}});</script>
 </body>
 </html>

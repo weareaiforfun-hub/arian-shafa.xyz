@@ -12,6 +12,12 @@
 <meta property="og:site_name" content="Charts &amp; Chapters">
 <link rel="canonical" href="https://chartsandchapters.arian-shafa.xyz/winds/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Charts &amp; Chapters">
+<link rel="stylesheet" href="../assets/help.css">
 <style>
 html,body{margin:0;background:#08172C;color:#EEF3FA}
 body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -30,10 +36,12 @@ body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-
 .cc-foot ul{margin:0 0 18px;padding-left:18px}
 .cc-foot a{color:inherit;text-underline-offset:2px}
 .cc-foot p{margin:0 0 10px}
+:root{--hp-paper:#0F2440;--hp-card:#08172C;--hp-ink:#EEF3FA;--hp-muted:#9FB3CC;--hp-line:#2A4468;--hp-acc:#FFC83D;--hp-on-acc:#08172C;--hp-tint:rgba(255,255,255,.07);--hp-good:#5EE6A8}
+.cc-bar .cc-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header class="cc-bar"><a class="home" href="../">Charts &amp; Chapters</a><nav aria-label="Stories"><a href="../names/">1 · The Name a Product Killed</a><a href="../sky/">2 · The Great Sky Rush</a><a href="../winds/" aria-current="page">3 · Logbook Winds</a></nav></header>
+<header class="cc-bar"><a class="home" href="../">Charts &amp; Chapters</a><div class="cc-right"><nav aria-label="Stories"><a href="../names/">1 · The Name a Product Killed</a><a href="../sky/">2 · The Great Sky Rush</a><a href="../winds/" aria-current="page">3 · Logbook Winds</a></nav><button type="button" class="help-button" aria-label="Help, tour and everything Charts &amp; Chapters can do" title="Help and tour (?)">?</button></div></header>
 <main>
 <div id="dash-root"><p class="cc-load">Loading the story…</p></div>
 <noscript><p class="cc-load">This story is interactive and needs JavaScript.</p></noscript>
@@ -45,6 +53,8 @@ body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-
 </footer>
 <script src="../assets/d3.min.js"></script>
 <script src="../assets/runtime.js"></script>
+<script>window.CC_HELP = {"page": "story", "home": "../", "name": "Charts & Chapters", "whatTitle": "Logbook Winds", "whatBody": "Every noon, captains wrote down where they were and how the wind blew. Put those notes on one map and the planet’s wind belts draw themselves. Part of Charts & Chapters: free data stories, told in chapters.", "tryThree": [["Press Play time-lapse", "to watch the voyages go by, decade by decade."], ["Click the ocean.", "Any spot on the map gets its own wind rose in Chapter 2."], ["Tap a dotted word,", "such as Roaring Forties or Beaufort scale."]], "features": [{"group": "Read the story", "title": "Chapters", "body": "The chapter bar near the top jumps to any chapter. Chapters are numbered in reading order, each built around one chart.", "target": ".dw-steps"}, {"group": "Read the story", "title": "Dotted words explain themselves", "body": "Tap or click any word with a dotted underline. A panel opens with what it means, one key fact and its source; on a phone it slides up from the bottom. Close it with ×, Esc or a tap outside.", "target": ".dw .cc-t", "demo": true}, {"group": "Read the story", "title": "Read exact values", "body": "Hover over a chart, or tap it on a phone, to see the exact number for any point.", "target": ".dw .dw-fig, .dw .dw-map"}, {"group": "Read the story", "title": "Sample data, labelled", "body": "This story is still a mockup. The banner says which numbers are real and which are estimates until the real-data update.", "target": "#sample"}, {"group": "Play with the data", "title": "Map filters", "body": "Switch ship positions and wind arrows on and off, pick nations and a decade, or show only strong winds.", "target": "#map .dw-controls"}, {"group": "Play with the data", "title": "Time-lapse", "body": "Press Play time-lapse to watch the voyages decade by decade.", "target": "#dw-lapse"}, {"group": "Play with the data", "title": "Winds at your spot", "body": "Click any spot on the ocean and Chapter 2 shows where the wind came from there.", "target": ".dw-map"}, {"group": "Play with the data", "title": "Wind by region", "body": "Compare the trade winds, doldrums, Roaring Forties and westerlies in one tap each.", "target": "#rose .dw-chips"}, {"group": "Play with the data", "title": "Who was sailing", "body": "Click a decade in the bars to show only that decade on the map; click again for all years.", "target": "#decades [data-draw=\"decade_chart\"]"}, {"group": "Around the site", "title": "Other stories", "body": "The bar at the top switches between stories; Charts & Chapters takes you home.", "target": ".cc-bar nav"}, {"group": "Around the site", "title": "Sources and notes", "body": "Every story lists its sources and what to keep in mind at the foot of the page.", "target": ".cc-foot"}, {"group": "Around the site", "title": "Add to home screen, read offline", "body": "Put Charts & Chapters on your phone or computer like an app. It opens full screen, and every story works without internet. The steps for your device are under What is this?", "action": "home"}]};</script>
+<script src="../assets/help.js"></script>
 <script>ccMount({"page": "page.html", "data": {"obs": "logbook_sample.csv", "land": "land.json", "thennow": "then_now_sample.csv"}});</script>
 </body>
 </html>

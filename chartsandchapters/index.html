@@ -11,13 +11,74 @@
 <link rel="canonical" href="https://chartsandchapters.arian-shafa.xyz/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Charts &amp; Chapters">
+<link rel="stylesheet" href="assets/help.css">
+<meta name="theme-color" content="#FAF6EE">
+<style>
+/* Explain drawer (Pattern C): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw{position:relative}
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-bg{margin:10px 0 0;font-size:14px;color:var(--color-fg-muted)}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:400 32px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:27px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(20px,4vw,40px)}
+.topbar .brand{font-weight:800;font-size:15px;letter-spacing:.01em}
+.wrap.dw{--color-panel:var(--paper);--color-fg:var(--ink);--color-fg-muted:var(--muted);--color-border-line:var(--line);--cc-acc:var(--acc);--cc-dot:var(--acc);--cc-ring:var(--acc);
+  --font-anthropic-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;--font-anthropic-sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.lede .cc-t,.about .cc-t{color:var(--ink)}
+.chap{margin:2px 0 0;padding:10px 0 0 22px;border-top:1px solid color-mix(in srgb,var(--i) 22%,transparent);font-size:14px;display:grid;gap:3px}
+.chap li::marker{color:var(--a);font-weight:800}
+:root{--hp-paper:var(--paper);--hp-card:#FFFFFF;--hp-ink:var(--ink);--hp-muted:var(--muted);--hp-line:var(--line);--hp-acc:#C9441E;--hp-on-acc:#FFFFFF;--hp-tint:rgba(27,26,34,.06);--hp-good:#2F7A3A}
+@media (prefers-color-scheme:dark){:root{--hp-card:#1D1C24;--hp-acc:#FF8A5C;--hp-on-acc:#1B1A22;--hp-tint:rgba(255,255,255,.07);--hp-good:#7BD88F}}
+</style>
 </head>
 <body>
-<main class="wrap">
+<main class="wrap dw">
+  <div class="topbar"><span class="brand">Charts &amp; Chapters</span><button type="button" class="help-button" aria-label="Help, tour and everything Charts &amp; Chapters can do" title="Help and tour (?)">?</button></div>
   <header class="mast">
     <p class="eyebrow">Interactive data stories</p>
     <h1>Charts <span class="amp">&amp;</span> Chapters</h1>
-    <p class="lede">Data stories told in chapters, with charts you can play with. Every story is a short book: several chapters, each with a chart to explore. Tap any <span class="dot">dotted word</span> for a plain-English explanation.</p>
+    <p class="lede">Data stories told in chapters, with charts you can play with. Every story is a short book: several <button type="button" class="cc-t" data-term="chapters" aria-haspopup="dialog" aria-expanded="false">chapters</button>, each with a chart to explore. Tap any <button type="button" class="cc-t" data-term="dotted" aria-haspopup="dialog" aria-expanded="false">dotted word</button> for a plain-English explanation.</p>
   </header>
   <section class="shelf" aria-label="Stories">
     <a class="story" href="names/" style="--g:#FFF1DE;--i:#1D1A3B;--a:#E8366E;--c:#FFFFFF;--e:#1D1A3B">
@@ -25,6 +86,7 @@
       <span class="kick">US baby names, 1880–2024</span>
       <span class="t">The Name a Product Killed</span>
       <span class="d">In 2014 Amazon gave its voice assistant a girl’s name. Ten years later, 92% fewer American girls were named Alexa. Which other names did the news kill, and which were just fads?</span>
+      <ol class="chap" aria-label="Chapters"><li>The Alexa story</li><li>Guess the drop</li><li>Killed or fad?</li><li>Top 20 collapses</li><li>Look up a name</li></ol>
       <span class="row"><span class="st">Real data</span><span class="go">Read the story <span aria-hidden="true">→</span></span></span>
     </a>
     <a class="story" href="sky/" style="--g:#F3E7CF;--i:#1D2D3A;--a:#E4572E;--c:#FBF5E8;--e:#1D2D3A">
@@ -32,6 +94,7 @@
       <span class="kick">Who owns the sky, 2000–2026</span>
       <span class="t">The Great Sky Rush</span>
       <span class="d">Of 17,316 working satellites, 11,177 belong to one company’s internet network. Watch low orbit go from a shared commons to a near-monopoly, then build your own future sky.</span>
+      <ol class="chap" aria-label="Chapters"><li>Time machine</li><li>100 satellites</li><li>Build the future</li><li>Over your roof</li><li>How high they fly</li><li>Space junk</li></ol>
       <span class="row"><span class="st">Mockup: sample data</span><span class="go">Read the story <span aria-hidden="true">→</span></span></span>
     </a>
     <a class="story" href="winds/" style="--g:#08172C;--i:#EEF3FA;--a:#FFC83D;--c:#0F2440;--e:#3A5578">
@@ -39,17 +102,73 @@
       <span class="kick">Ship logbooks, 1750–1854</span>
       <span class="t">Logbook Winds</span>
       <span class="d">Every noon, captains wrote down where they were and how the wind blew. Put those notes on one map and the planet’s wind belts draw themselves.</span>
+      <ol class="chap" aria-label="Chapters"><li>The map</li><li>Wind by region</li><li>Who was sailing</li><li>Then and now</li></ol>
       <span class="row"><span class="st">Mockup: sample data</span><span class="go">Read the story <span aria-hidden="true">→</span></span></span>
     </a>
   </section>
   <section class="about" id="about">
     <div><h2>How to read a story</h2><p>Start at the top and follow the chapters, or jump straight to one. Charts respond to hovering, tapping, sliders and buttons. Numbers on each page say where they come from.</p></div>
-    <div><h2>Sample data, labelled</h2><p>Two of the three stories are still mockups. They say so at the top, and the real-data versions will replace them. The baby-names story already uses the full Social Security records.</p></div>
+    <div><h2>Sample data, labelled</h2><p>Two of the three stories are still mockups with <button type="button" class="cc-t" data-term="sample" aria-haspopup="dialog" aria-expanded="false">sample data</button>. They say so at the top, and the real-data versions will replace them. The baby-names story already uses the full Social Security records.</p></div>
     <div id="corrections"><h2>Corrections</h2><p>Mistakes are fixed and listed here with the date. No corrections yet.</p></div>
   </section>
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-dotted">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="dotted" hidden><h2 id="cc-h-dotted">Dotted words</h2><p class="cc-txt">A word with a dotted underline has a short explanation behind it. Tap or click it and this panel opens: what the word means, one key fact, and where that fact comes from. On a phone it slides up from the bottom.</p><p class="cc-fact">Close it with ×, the Esc key or a tap outside</p></section>
+      <section class="cc-term" data-k="chapters" hidden><h2 id="cc-h-chapters">Chapters</h2><p class="cc-txt">Each story is split into short chapters that you read from top to bottom. Every chapter makes one point and has a chart to explore: hover or tap for exact values, and try its sliders and buttons.</p><p class="cc-fact">Story 1 has 5 chapters, Story 2 has 6, Story 3 has 4</p></section>
+      <section class="cc-term" data-k="sample" hidden><h2 id="cc-h-sample">Sample data</h2><p class="cc-txt">Two stories are still being built. Their charts use estimates or generated data to show the design, and a banner at the top of each says so. Real-data versions will replace them.</p><p class="cc-fact">Story 1 already uses the full US Social Security records, 1880–2024</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="dotted">Dotted words</button><button type="button" class="cc-chip" data-term="chapters">Chapters</button><button type="button" class="cc-chip" data-term="sample">Sample data</button></div></div>
+    </aside>
+  </div>
   <footer class="foot">
 <p><b>Independent and non-commercial.</b> Not affiliated with, or endorsed by, any company or organisation named in these stories. Company and product names are used only to identify them.</p><p><b>Privacy.</b> No cookies, no tracking, and nothing loaded from other websites.</p><p><b>Corrections.</b> Errors are fixed and listed on the <a href="#corrections">home page</a> with the date. Charts drawn with <a href="https://d3js.org">D3</a> (<a href="assets/D3-LICENSE.txt">ISC licence</a>). A project from <a href="https://arian-shafa.xyz">arian-shafa.xyz</a>.</p>
   </footer>
 </main>
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      // Frames that grow to fit the page cannot pin a fixed panel to the screen: anchor it near the word instead.
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>
+<script>window.CC_HELP = {"page": "home", "home": "", "name": "Charts & Chapters", "whatTitle": "Data stories, told in chapters.", "whatBody": "Charts & Chapters turns big public datasets into short illustrated stories you can explore. Each story is split into chapters, and each chapter has a chart to play with. Free, independent, no account.", "tryThree": [["Open a story", "and follow its chapters, or jump to one from the chapter bar."], ["Tap a dotted word", "for a plain explanation with its source."], ["Add it to your home screen", "below, so every story works offline."]], "slides": [{"kicker": "Welcome", "title": "Data stories, told in chapters.", "body": "Charts & Chapters turns big public datasets into short illustrated stories: baby names, satellites, and the winds in old ships’ logbooks. Free, no account."}, {"kicker": "Read", "title": "Every story is a short book.", "body": "Each story has several chapters, and each chapter has a chart you can play with: hover, tap, drag a slider or press Play."}, {"kicker": "Understand", "title": "Tap the dotted words.", "body": "Words with a dotted underline open a plain-English explanation, with one key fact and its source.", "demo": true}], "tour": [{"target": ".shelf", "title": "Three stories", "body": "Each card is one story, with its chapters listed. Tap a card to start reading."}, {"target": ".story .chap", "title": "Chapters", "body": "Every story is split into short chapters, each built around one chart you can play with."}, {"target": ".story .st", "title": "Real or sample data", "body": "The badge says whether a story uses real data yet, or sample data while it is being built."}, {"target": ".lede .cc-t[data-term=\"dotted\"]", "title": "Dotted words", "body": "Words with a dotted underline explain themselves. After the tour, tap this one to try it."}, {"target": ".help-button", "title": "Everything else is in the ?", "body": "Every feature with a Show me, this tour again, and Add to home screen, so all the stories work offline."}], "features": [{"group": "Find a story", "title": "The stories", "body": "Each card is one story: what it is about, how many chapters it has and what they are called.", "target": ".shelf"}, {"group": "Find a story", "title": "Real or sample data", "body": "The badge on each card says whether the story uses real data yet, or sample data while it is being built.", "target": ".story .st"}, {"group": "Read a story", "title": "Chapters", "body": "Stories are split into short chapters, each with one chart. Read in order, or jump with the chapter bar at the top of a story.", "target": ".story .chap"}, {"group": "Read a story", "title": "Dotted words explain themselves", "body": "Tap or click any word with a dotted underline. A panel opens with what it means, one key fact and its source; on a phone it slides up from the bottom. Close it with ×, Esc or a tap outside.", "target": ".lede .cc-t[data-term=\"dotted\"]", "demo": true}, {"group": "Read a story", "title": "Charts you can play with", "body": "Hover or tap for exact values. Sliders, buttons, Play controls and filters change what a chart shows. Each story’s ? lists its own."}, {"group": "Read a story", "title": "Sources and corrections", "body": "Every story lists its sources at the foot of the page. Mistakes are fixed and listed on this page with the date.", "target": "#corrections"}, {"group": "On your device", "title": "Add to home screen, read offline", "body": "Put Charts & Chapters on your phone or computer like an app. It opens full screen, and every story works without internet. The steps for your device are under What is this?", "action": "home"}, {"group": "On your device", "title": "Light or dark", "body": "This page follows your device’s light or dark setting. Each story keeps its own colours."}]};</script>
+<script src="assets/help.js"></script>
 </body>
 </html>
