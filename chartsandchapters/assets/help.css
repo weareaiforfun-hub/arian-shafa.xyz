@@ -116,3 +116,4 @@
   #dash-root button:not(.cc-t):not(p button), #dash-root select, #dash-root summary, #dash-root [role=tab], #dash-root .dw-steps a{min-height:40px}
   #dash-root button:not(.cc-t):not(p button){min-width:40px}
 }
+@media (pointer: coarse){ .cc-bar a.home{display:inline-flex;align-items:center;min-height:40px} }

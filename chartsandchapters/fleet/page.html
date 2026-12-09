@@ -28,6 +28,8 @@
   --fl-zone-fill:rgba(143,211,255,.16);
   --fl-eu:#C9B8FF;           /* EU waters outline (chapter 4) */
   --fl-trail:#56769A;        /* context squares: trawlers in other months, fishing outside a zone */
+  --fl-map-ink:#E8EEF4;      /* text drawn over the dark maps */
+  --fl-stripe:#C9CFD5;       /* light stripe in the 'unknown flag' bar */
   /* where a fleet fishes: home waters, other countries' waters, high seas (validated trio) */
   --fl-own:#00b894; --fl-for:#f47230; --fl-hs:#257de0;
   /* flags off a coast: home fleet, then foreign flags in fixed order, then other (validated order) */
@@ -167,7 +169,7 @@
 .fl-ramp{max-width:100%}
 .fl-key{display:inline-flex;align-items:center;gap:6px}
 .fl-key svg{flex:none}
-.fl-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#E8EEF4;font-size:15px}
+.fl-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--fl-map-ink);font-size:15px}
 
 /* HTML bar rows */
 .fl-bars{display:grid;gap:6px}
@@ -179,7 +181,7 @@
 .fl-track .bar{position:absolute;left:0;top:4px;height:18px;border-radius:0 4px 4px 0;background:var(--fl-barfill);transition:width .5s ease}
 .fl-brow.you .bar{background:var(--fl-barfill-you)}
 .fl-brow.ans .bar{background:var(--fl-barfill-ans)}
-.fl-brow.unk .bar{background:repeating-linear-gradient(135deg,var(--fl-c-unk) 0 4px,#C9CFD5 4px 7px)}
+.fl-brow.unk .bar{background:repeating-linear-gradient(135deg,var(--fl-c-unk) 0 4px,var(--fl-stripe) 4px 7px)}
 .fl-track .v{position:absolute;top:4px;line-height:18px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;transition:left .5s ease}
 @media(max-width:560px){.fl-brow{grid-template-columns:1fr;gap:0}.fl-brow .l small{display:inline;margin-left:6px}}
 @media (prefers-reduced-motion:reduce){.fl-track .bar,.fl-track .v{transition:none}}
@@ -317,8 +319,8 @@
       <button type="button" class="dw-chip" data-region="amer" aria-pressed="false">Americas</button>
     </div>
     <div class="fl-map" id="fl-map1" role="img" aria-label="World map of apparent fishing hours on a one-degree grid"></div>
-    <div class="fl-mapcap"><span class="fl-ramp"><span>1 h</span><i></i><span>10,000+ h per square</span></span><span class="fl-key"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5FA8D3" stroke-width="2" stroke-dasharray="4 3"/></svg><span data-k="m1_key">Your country’s 200-mile zone</span></span></div>
-    <p class="dw-try"><b>Try this:</b> tap <b>Squid jiggers</b>: almost all the light moves out to the high seas, off Argentina, Peru and in the north-west Pacific. Then press <b>Play</b> in the bar at the top and watch the map fill in as more vessels are tracked.</p>
+    <div class="fl-mapcap"><span class="fl-ramp"><span>1 h</span><i></i><span>10,000+ h per square</span></span><span class="fl-key"><svg width="32" height="14" aria-hidden="true"><rect width="32" height="14" rx="3" style="fill:var(--fl-sea)"/><line x1="4" y1="7" x2="28" y2="7" style="stroke:var(--fl-zone)" stroke-width="2" stroke-dasharray="4 3"/></svg><span data-k="m1_key">Your country’s 200-mile zone</span></span></div>
+    <p class="dw-try"><b>Try this:</b> tap <b>Squid jiggers</b>: most of the light moves out beyond the 200-mile zones, off Argentina and off Peru and Ecuador. Then press <b>Play</b> in the bar at the top and watch the map fill in as more vessels are tracked.</p>
     <p class="dw-take" data-k="t1">—</p>
   </section>
 
@@ -358,7 +360,7 @@
       <div>
         <h3 class="dw-h3" data-k="far_maph">Where it fished</h3>
         <div class="fl-map" id="fl-map3" role="img" aria-label="Map of the chosen fleet's fishing hours in 2024"></div>
-        <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m3_lo">—</span><i></i><span data-k="m3_hi">—</span></span><span class="fl-key"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5FA8D3" stroke-width="2" stroke-dasharray="4 3"/></svg>Its own 200-mile zones</span></div>
+        <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m3_lo">—</span><i></i><span data-k="m3_hi">—</span></span><span class="fl-key"><svg width="32" height="14" aria-hidden="true"><rect width="32" height="14" rx="3" style="fill:var(--fl-sea)"/><line x1="4" y1="7" x2="28" y2="7" style="stroke:var(--fl-zone)" stroke-width="2" stroke-dasharray="4 3"/></svg>Its own 200-mile zones</span></div>
       </div>
       <div>
         <h3 class="dw-h3" data-k="far_listh">Other countries’ waters it fished most</h3>
@@ -379,7 +381,7 @@
       <div class="fl-range"><label for="fl-month">Month</label><input type="range" id="fl-month" min="1" max="12" step="1" value="1" aria-label="Month of 2024"><output id="fl-month-out" for="fl-month">January</output><button type="button" class="dw-btn ghost" id="fl-mplay" aria-label="Play through the months of 2024">▶ Play months</button></div>
     </div>
     <div class="fl-map" id="fl-map4" role="img" aria-label="Map of where the chosen trawler fleet fished in the chosen month of 2024"></div>
-    <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m4_lo">—</span><i></i><span data-k="m4_hi">—</span></span><span class="fl-key"><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" fill="#56769A"/></svg>Fished in other months</span><span class="fl-key"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#C9B8FF" stroke-width="2" stroke-dasharray="4 3"/></svg>EU waters</span></div>
+    <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m4_lo">—</span><i></i><span data-k="m4_hi">—</span></span><span class="fl-key"><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" style="fill:var(--fl-trail)"/></svg>Fished in other months</span><span class="fl-key"><svg width="32" height="14" aria-hidden="true"><rect width="32" height="14" rx="3" style="fill:var(--fl-sea)"/><line x1="4" y1="7" x2="28" y2="7" style="stroke:var(--fl-eu)" stroke-width="2" stroke-dasharray="4 3"/></svg>EU waters</span></div>
     <div class="dw-two" style="margin-top:14px">
       <div>
         <h3 class="dw-h3">Fishing hours, month by month in 2024</h3>
@@ -392,7 +394,7 @@
     </div>
     <h3 class="dw-h3">The same fleet, 2012–2024</h3>
     <div class="dw-fig" id="fl-tyears" style="min-height:160px" role="img" aria-label="Yearly fishing hours of the chosen trawler fleet, 2012 to 2024"></div>
-    <p class="dw-try"><b>Try this:</b> pick <b>Netherlands, 80 m+</b> and press <b>Play months</b>: the fleet works the waters west of Britain and Ireland, then shifts down to West Africa.</p>
+    <p class="dw-try"><b>Try this:</b> pick <b>Netherlands, 80 m+</b> and press <b>Play months</b>: the fleet works in British and Irish waters in winter, moves much of its effort to Mauritania in May and June, then heads back north.</p>
     <p class="dw-take" data-k="t4">—</p>
   </section>
 
@@ -410,7 +412,7 @@
     <div id="fl-coast-warn"></div>
     <h3 class="dw-h3" data-k="coast_maph">—</h3>
     <div class="fl-map" id="fl-map5" role="img" aria-label="Map of the chosen coast's approximate 200-mile zone and the fishing seen in it"></div>
-    <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m5_lo">—</span><i></i><span data-k="m5_hi">—</span></span><span class="fl-key"><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" fill="#56769A"/></svg>Fishing outside the zone</span><span class="fl-key"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5FA8D3" stroke-width="2" stroke-dasharray="4 3"/></svg>Approximate 200-mile zone</span></div>
+    <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m5_lo">—</span><i></i><span data-k="m5_hi">—</span></span><span class="fl-key"><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" style="fill:var(--fl-trail)"/></svg>Fishing outside the zone</span><span class="fl-key"><svg width="32" height="14" aria-hidden="true"><rect width="32" height="14" rx="3" style="fill:var(--fl-sea)"/><line x1="4" y1="7" x2="28" y2="7" style="stroke:var(--fl-zone)" stroke-width="2" stroke-dasharray="4 3"/></svg>Approximate 200-mile zone</span></div>
     <p class="dw-try"><b>Try this:</b> pick <b>Mauritania</b>, then <b>Falkland Islands</b>. Off both, most of the fishing is by distant-water fleets, not the home flag.</p>
     <p class="dw-take" data-k="t5">—</p>
   </section>
@@ -1037,13 +1039,14 @@
     zEl.innerHTML = top.map(([z, h]) => '<div class="fl-brow"><div class="l">' + FL.esc(zl(z)) + (z >= 0 && FL.EU.has((FL.Z.get(z) || {}).own) ? ' <small>EU</small>' : '') + '</div><div class="fl-track"><i class="bar" style="width:' + Math.max(0.5, (h / mx) * 66).toFixed(1) + '%"></i><span class="v" style="left:calc(' + Math.max(0.5, (h / mx) * 66).toFixed(1) + '% + 6px)">' + FL.pct0(FL.share(h, G.tot)) + '</span></div></div>').join('') +
       '<div class="fl-brow you"><div class="l">All EU members’ waters</div><div class="fl-track"><i class="bar" style="width:' + Math.max(0.5, (G.eu / mx) * 66).toFixed(1) + '%"></i><span class="v" style="left:calc(' + Math.max(0.5, (G.eu / mx) * 66).toFixed(1) + '% + 6px)">' + FL.pct0(eu) + '</span></div></div>';
     let h;
-    if (S.g4 === 'all100') { const r = G.flags[0]; h = r[1] + ' of the world’s ' + G.n + ' trawlers of 100 m or more fly ' + FL.esc(FL.poss(FL.the(FL.nm(r[0])))) + ' flag; ' + FL.pct0(FL.share(z0[1], G.tot)) + ' of the group’s 2024 hours were in ' + FL.esc(zl(z0[0]) === 'High seas' ? 'the high seas' : FL.the(zl(z0[0]))) + (z0[0] >= 0 ? '’s waters' : ''); }
+    if (S.g4 === 'all100') { const r = G.flags[0]; h = r[1] + ' of the world’s ' + G.n + ' trawlers of 100 m or more fly ' + FL.esc(FL.poss(FL.the(FL.nm(r[0])))) + ' flag; ' + FL.pct0(FL.share(z0[1], G.tot)) + ' of the group’s 2024 hours were in ' + FL.esc(z0[0] >= 0 ? FL.poss(FL.the(zl(z0[0]))) + ' waters' : 'the high seas'); }
     else h = (S.g4 === 'nld80' ? 'The Netherlands’ ' + G.n + ' biggest trawlers' : 'The EU’s ' + G.n + ' biggest trawlers') + ' fished only ' + FL.pct0(eu) + ' of their 2024 hours in EU waters';
     FL.put('h4', h);
     const yrs = G.years, last = yrs[yrs.length - 1];
-    const af = G.zones.filter(([z]) => z >= 0 && ['MRT', 'SAH', 'MAR', 'SEN', 'GMB', 'GNB', 'GIN', 'SLE', 'LBR', 'NAM', 'AGO', 'CNR'].includes(FL.Z.get(z).code)).reduce((s, [, v]) => s + v, 0);
+    const afz = G.zones.filter(([z]) => z >= 0 && ['MRT', 'SAH', 'MAR', 'SEN', 'GMB', 'GNB', 'GIN', 'SLE', 'LBR', 'NAM', 'AGO', 'CNR'].includes(FL.Z.get(z).code)).sort((a, b) => b[1] - a[1]);
+    const af = afz.reduce((s, [, v]) => s + v, 0), afMain = afz.filter(([, v]) => v >= 0.25 * af).slice(0, 2).map(([z]) => FL.the(zl(z)));
     const uk = G.zones.filter(([z]) => z >= 0 && FL.Z.get(z).code === 'GBR').reduce((s, [, v]) => s + v, 0);
-    FL.put('t4', '<b>What it shows:</b> the ' + G.n + ' vessels in this group (median length ' + G.medlen + ' m) logged ' + FL.hrs(G.tot) + ' of fishing in 2024. ' + FL.pct0(FL.share(uk, G.tot)) + ' were in UK waters, which EU vessels may fish under the post-Brexit trade agreement, and ' + FL.pct0(FL.share(af, G.tot)) + ' off West and North-West Africa' + (S.g4 === 'all100' ? '' : ', mainly off Mauritania and Western Sahara') + '. These are group totals, so they say where the fleet worked, not what any one ship did. Fishing hours, not catch: the vessel-daily file gives no tonnes.');
+    FL.put('t4', '<b>What it shows:</b> the ' + G.n + ' vessels in this group (median length ' + G.medlen + ' m) logged ' + FL.hrs(G.tot) + ' of fishing in 2024. ' + FL.pct0(FL.share(uk, G.tot)) + ' were in UK waters, which EU vessels may fish under the post-Brexit trade agreement, and ' + FL.pct0(FL.share(af, G.tot)) + ' off West and North-West Africa' + (af > 0 && afMain.length ? ', mainly off ' + FL.esc(afMain.join(' and ')) : '') + '. These are group totals, so they say where the fleet worked, not what any one ship did. Fishing hours, not catch: the vessel-daily file gives no tonnes.');
   });
   FL.chart(document.getElementById('fl-map4'), (el) => {
     const g = S.g4, d = month(g, S.m4), fp = footprint(g);

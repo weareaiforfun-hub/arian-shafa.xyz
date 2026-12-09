@@ -340,7 +340,7 @@
     </div>
     <div class="dw-legend" id="sa-road-leg"></div>
     <div class="dw-fig" id="sa-road" role="img" aria-label="Measured world sea level since 1880 and projected sea level at your coast to 2150"></div>
-    <p class="dw-try"><b>Try this:</b> turn on <b>Show the speed-up</b>. The dashed lines continue the 20th-century pace and the pace since 1993; the projection bends far above both.</p>
+    <p class="dw-try"><b>Try this:</b> turn on <b>Show the speed-up</b>. The dashed lines continue the world’s 20th-century pace and its pace since 1993; the IPCC’s world projection climbs above both, even on the low path.</p>
     <p class="dw-take" data-k="t3">—</p>
   </section>
 
@@ -515,7 +515,7 @@
   SA.f = (mm, o = {}) => (o.sign && mm > 0.0001 ? '+' : '') + SA.v(mm, o.dec) + ' ' + S.unit;
   // rounded "about" form: mm to 10, cm and in to whole numbers
   SA.fr = (mm, o = {}) => { const v = mm * UF[S.unit]; const r = S.unit === 'mm' ? Math.round(v / 10) * 10 : Math.round(v); return (o.sign && r > 0 ? '+' : '') + minus(d3.format(',')(r)) + ' ' + S.unit; };
-  SA.range = (lo, hi) => SA.v(lo) + '–' + SA.v(hi) + ' ' + S.unit;
+  SA.range = (lo, hi) => SA.v(lo) + (lo < 0 || hi < 0 ? ' to ' : '–') + SA.v(hi) + ' ' + S.unit;
   SA.ticks = (lo, hi, n) => { const f = UF[S.unit]; return d3.ticks(lo * f, hi * f, n).map((v) => v / f); };
   SA.tf = (mm) => minus(d3.format(',')(Math.round(mm * UF[S.unit] * 100) / 100));
   SA.thLab = (h) => (S.unit === 'in' ? d3.format('.1f')(h / 25.4) + ' in' : S.unit === 'mm' ? d3.format(',')(h) + ' mm' : h / 10 + ' cm');
@@ -818,10 +818,14 @@
     const inside = C2.guess >= lo && C2.guess <= hi;
     const close = Math.abs(off) <= 50;
     return 'On ' + SA.pathName() + ', the IPCC’s middle estimate for <b>' + SA.gn() + '</b> in 2100 is <b>' + SA.f(med, { sign: true }) + '</b> (likely ' + SA.range(lo, hi) + '). ' +
-      (close ? 'Your guess of ' + SA.f(C2.guess) + ' is within 5 cm of it: spot on.' : 'You guessed ' + SA.f(C2.guess) + ': <b>' + SA.f(Math.abs(off)) + ' too ' + (off > 0 ? 'high' : 'low') + '</b>' + (inside ? ', but still inside the likely range.' : ', outside the likely range.'));
+      (close ? 'Your guess of ' + SA.f(C2.guess, { sign: true }) + ' is within ' + SA.f(50) + ' of it: spot on.' : 'You guessed ' + SA.f(C2.guess, { sign: true }) + ': <b>' + SA.f(Math.abs(off)) + ' too ' + (off > 0 ? 'high' : 'low') + '</b>' + (inside ? ', but still inside the likely range.' : ', outside the likely range.'));
   };
   SA.text(() => {
     if (C2.gid !== S.gid) { C2.gid = S.gid; if (C2.revealed) { C2.revealed = false; rev.hidden = false; again.hidden = true; res.innerHTML = 'New coast: make a fresh guess for ' + SA.gn() + ', then press Reveal.'; } }
+    // slider covers every path's likely range at this coast (at least -50 to +200 cm)
+    const all = SA.SSP.map((s) => SA.p(null, s, 't'));
+    const rMin = Math.min(-500, Math.floor((d3.min(all, (q) => q[0][I]) - 200) / 100) * 100), rMax = Math.max(2000, Math.ceil((d3.max(all, (q) => q[2][I]) + 200) / 100) * 100);
+    if (+range.min !== rMin || +range.max !== rMax) { range.min = rMin; range.max = rMax; C2.guess = Math.max(rMin, Math.min(rMax, C2.guess)); range.value = C2.guess; }
     out.textContent = SA.f(C2.guess, { sign: true });
     range.setAttribute('aria-valuetext', SA.f(C2.guess, { sign: true }));
     range.setAttribute('aria-label', 'My guess for the sea level at ' + SA.g().label + ' in 2100');

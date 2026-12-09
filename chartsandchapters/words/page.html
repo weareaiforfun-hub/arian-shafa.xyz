@@ -791,10 +791,9 @@
     WR.setK('f_corpus', 'English alone: ' + WR.big(WR.LM.eng.tokens) + ' words from 1800 to 2019. The smallest corpus here, Hebrew, has ' + WR.big(heb.tokens) + '.');
     let cov = 0; ENG.all(); for (let i = 0; i < ENG.words.length; i++) cov += ENG.cache[i][ENG.n - 1];
     WR.setK('f_vocab', 'The ' + WR.comma(ENG.words.length) + ' English words we track make up ' + Math.round(cov / 1e4) + '% of all words printed in English in ' + ENG.y1 + ' (punctuation and numbers count as words in Google’s totals).');
-    const chi = WR.LM.chi_sim, ct = (yr) => chi.tot[yr - 1800] / 10;
-    WR.setK('f_gaps', 'Chinese books dated 1968 hold just ' + ct(1968).toFixed(1) + ' million words in the corpus; those dated 1988 hold ' + Math.round(ct(1988)) + ' million.');
   }
   // Fact figures checked against Google's full-precision counts (see the data README).
+  WR.setK('f_gaps', 'From Google’s total-counts files: Chinese books dated 1968 hold just 0.75 million words, those dated 1988 hold 433 million and those dated 2015 under 14 million. Hebrew books dated 2012 hold 2.7 million words, against 163 million for 2000.');
   WR.setK('f_odd', 'КПСС, the name the Soviet Communist Party took in 1952, appears in Russian books dated 1917 about 49 times per million words: books with the wrong year. German “seyn”, an early-1800s spelling, is printed more in books dated 1968 (83 per million) than in 1918 (18).');
   WR.setK('f_longs', 'German “fich”, a misread “ſich”, averages 237 per million words in books dated 1800–1849 and is still at 264 in 1918. By 2019 it is down to 0.05.');
   WR.setK('f_spell', 'Crossings in the data: “teil” overtook “theil” in 1902, Russian “как” overtook “какъ” in 1918, and French “était” led “étoit” every year from 1811. German “dass” led “daß” from 1865 to 1902, lost the lead after the 1901 reform and took it back in 2003.');
@@ -843,8 +842,8 @@
     const L = WR.L(), m = WR.LM[L.id];
     WR.setK('k_tok_l', 'Words in ' + esc(L.name) + ' books, ' + L.y0 + '–' + L.y1);
     WR.setK('k_tok', WR.big(m.tokens));
-    const bi = S.born - 1800;
-    WR.setK('k_tok_s', S.born >= L.y0 && S.born <= L.y1 && !L.gaps.has(S.born) ? WR.big(m.tot[bi] * 1e5) + ' of them dated ' + S.born + ', your year' : 'Your year, ' + S.born + ', is outside the ' + esc(L.name) + ' years shown');
+    const bi = S.born - m.y0;
+    WR.setK('k_tok_s', S.born >= L.y0 && S.born <= L.y1 && !L.gaps.has(S.born) && m.tot[bi] != null ? WR.big(m.tot[bi] * 1e5) + ' of them dated ' + S.born + ', your year' : 'Your year, ' + S.born + ', is outside the ' + esc(L.name) + ' years shown');
     WR.setK('k_n', WR.comma(L.words.length));
     const up = WR.change(L, 'born', 'rose', S.born), dn = WR.change(L, 'born', 'fell', S.born);
     const u = pickTop(L, up.res, 1).out[0], d = pickTop(L, dn.res, 1).out[0];

@@ -13,7 +13,7 @@
   --s-grid:#E6E1D4;--s-axis:#8C8778;--s-tint:rgba(27,58,107,.06);--s-empty:#E9E4D8;
   --s-bar:rgba(255,255,255,.96);--s-shade:rgba(20,33,61,.16);--s-scrim:rgba(20,33,61,.34);
   --s-warn-bg:#FFF4D6;--s-warn-line:#E8C66E;--s-warn-ink:#5B4510;
-  --s-map-bg:#EDE8DC;--s-map-land:#FBF9F4;--s-map-edge:#B9B2A0;
+  --s-map-bg:#EDE8DC;--s-map-land:#FBF9F4;--s-map-edge:#857F70;
   --s-font:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --s-sign-font:'DIN Alternate','Bahnschrift','D-DIN','DIN 1451','Arial Narrow','Roboto Condensed',system-ui,sans-serif;
   --s-radius:12px;--s-shadow:0 1px 0 rgba(20,33,61,.05),0 10px 26px rgba(20,33,61,.06);
@@ -784,7 +784,7 @@
     $('#g-result').textContent = (aoff <= 2 ? 'Spot on. ' : 'You guessed ' + st.guess + '%: ' + Math.round(aoff) + ' points too ' + (off > 0 ? 'high. ' : 'low. ')) + c.city + ': ' + num(c.w) + ' of ' + num(c.n) + ' person-named streets honour women.';
     $('#g-big').textContent = ST.pct(c.share);
     const lower = L.filter((x) => x.share < c.share).length;
-    $('#g-cmp').textContent = 'Women’s share in ' + c.city + '. The middle city in view gives women ' + ST.pct(med) + '; ' + lower + ' of the ' + L.length + ' cities in view have a lower share than ' + c.city + (ST.inScope(c) ? '' : ' (which is not itself in view)') + '. For every woman, ' + c.city + ' honours ' + (c.w ? (c.m / c.w).toFixed(1) + ' men' : num(c.m) + ' men and no women') + '.';
+    $('#g-cmp').textContent = 'Women’s share in ' + c.city + '. The middle city in view gives women ' + ST.pct(med) + '; ' + lower + ' of the ' + L.length + ' cities in view have a lower share than ' + c.city + (ST.inScope(c) ? '' : ' (which is not itself in view)') + '. ' + (c.w ? 'For every woman, ' + c.city + ' honours ' + (c.m / c.w).toFixed(1) + ' men.' : c.city + ' honours ' + num(c.m) + ' men and no women so far.');
     const done = Object.keys(st.scores), avg = done.length ? d3.mean(done, (k) => Math.abs(st.scores[k])) : 0, hiN = done.filter((k) => st.scores[k] > 2).length;
     $('#g-take').innerHTML = '<b>What it shows:</b> ' + (done.length > 1 ? 'over ' + done.length + ' cities you missed by ' + avg.toFixed(0) + ' points on average, guessing too high ' + hiN + ' times. ' : '') + 'In ' + L.filter((x) => x.share <= 0.2).length + ' of the ' + L.length + ' cities in view, women get no more than one person-named street in five.';
   };
@@ -885,20 +885,23 @@
     $('#c-leg-part').hidden = S.scope !== 'all';
     // city chips for your country
     const mine = ST.scoped().filter((c) => c.cc === you.cc && c.n > 0).sort((a, b) => b.share - a.share);
-    $('#c-cities').innerHTML = '<span class="s-lab">' + ST.esc(you.country) + '</span>' + (mine.length ? mine.map((c) => '<button type="button" class="dw-chip sm" data-cid="' + c.id + '" aria-pressed="' + (c.id === you.id) + '">' + ST.esc(c.city) + '<i>' + ST.pct(c.share, 0) + '</i></button>').join('') : '<span class="s-note" style="margin:0">' + ST.esc(you.city) + ' is partly checked; switch the bar at the top to All ' + ST.cities.length + ' to see it here.</span>');
+    $('#c-cities').innerHTML = '<span class="s-lab">' + ST.esc(you.country) + '</span>' + mine.map((c) => '<button type="button" class="dw-chip sm" data-cid="' + c.id + '" aria-pressed="' + (c.id === you.id) + '">' + ST.esc(c.city) + '<i>' + ST.pct(c.share, 0) + '</i></button>').join('') + (ST.inScope(you) ? '' : '<span class="s-note" style="margin:0">' + ST.esc(you.city) + ' is partly checked, so it is not shown; switch the bar at the top to All ' + ST.cities.length + ' to see it.</span>');
     text(rows);
   };
   const text = () => {
-    const L = ST.scoped().filter((c) => c.n > 0), by = d3.group(L, (c) => c.cc), you = ST.city();
+    // headline and widest gap use the well-checked cities only, whatever the bar says: partly checked cities can swing either way
+    const L = ST.cities.filter((c) => c.well && c.n > 0), by = d3.group(L, (c) => c.cc), you = ST.city();
+    const nlS = ST.scoped().filter((c) => c.cc === 'NL' && c.n > 0);
     const pick = (cc) => { const l = (by.get(cc) || []).slice().sort((a, b) => a.share - b.share); return l.length >= 2 ? l : null; };
     let l = pick(you.cc);
     if (!l || l[l.length - 1].share - l[0].share < 0.05) { let g = -1; by.forEach((v, cc) => { const x = pick(cc); if (x && x[x.length - 1].share - x[0].share > g) { g = x[x.length - 1].share - x[0].share; l = x; } }); }
     if (l) { const hi = l[l.length - 1], lo = l[0]; $('#c-h').textContent = 'Same country, different choices: in ' + ST.inC(hi.country) + ', ' + hi.city + ' gives women ' + ST.pct(hi.share) + ' of its person-named streets, ' + lo.city + ' ' + ST.pct(lo.share); }
     let best = null;
     by.forEach((list) => { if (list.length < 2) return; const s = list.slice().sort((a, b) => a.share - b.share), gap = s[s.length - 1].share - s[0].share; if (!best || gap > best.gap) best = {gap, lo: s[0], hi: s[s.length - 1]}; });
-    const nl = (by.get('NL') || []).slice().sort((a, b) => a.share - b.share);
+    const nl = nlS.slice().sort((a, b) => a.share - b.share);
     let s = '<b>What it shows:</b> ';
-    if (best) s += 'the widest gap inside one country is in ' + ST.esc(ST.inC(best.hi.country)) + ': from ' + ST.pct(best.lo.share) + ' in ' + ST.esc(best.lo.city) + ' to ' + ST.pct(best.hi.share) + ' in ' + ST.esc(best.hi.city) + ', ' + (best.gap * 100).toFixed(1) + ' points apart. ';
+    if (best) s += 'among well-checked cities, the widest gap inside one country is in ' + ST.esc(ST.inC(best.hi.country)) + ': from ' + ST.pct(best.lo.share) + ' in ' + ST.esc(best.lo.city) + ' to ' + ST.pct(best.hi.share) + ' in ' + ST.esc(best.hi.city) + ', ' + (best.gap * 100).toFixed(1) + ' points apart. ';
+    if (S.scope === 'all') { const odd = ST.cities.filter((c) => !c.well && c.n >= 100).sort((a, b) => b.share - a.share)[0]; s += 'Partly checked cities (hollow) spread further' + (odd ? ': ' + ST.esc(odd.city) + ' shows ' + ST.pct(odd.share) + ' with only ' + Math.round(odd.link * 100) + '% of its names linked' : '') + ', and some, like Pau with ' + ST.byId.get('pau').n + ' streets, are too small to say much. '; }
     if (nl.length) s += 'In the Netherlands: ' + nl.map((c) => ST.esc(c.city) + ' ' + ST.pct(c.share) + (c.well ? '' : ' (partly checked)')).join(', ') + '. ';
     s += 'Street names are chosen locally, so a city’s own decisions and how thoroughly its volunteers have linked it both shape these numbers; the data cannot separate the two, or say why one city differs from another.';
     $('#c-take').innerHTML = s;
@@ -1060,7 +1063,8 @@
       rows = D.streets.filter((s) => s.refs.some((ix) => D.people[ix] && famous.has(D.people[ix].q)));
       rows = rows.filter((s) => s.grp === 'w').slice(0, 2).concat(rows.filter((s) => s.grp !== 'w').slice(0, 2));
       if (!rows.length) rows = D.streets.filter((s) => s.grp === 'w').slice(0, 3);
-      msg = raw.length === 1 ? 'Type at least two letters.' : 'Type to search ' + c.city + '’s ' + num(D.streets.length) + ' person-named streets. Some ' + (rows.length ? 'examples, named after people honoured in many cities:' : '');
+      if (!rows.length) rows = D.streets.filter((s) => s.refs.length).slice(0, 3);
+      msg = raw.length === 1 ? 'Type at least two letters.' : 'Type to search ' + c.city + '’s ' + num(D.streets.length) + ' person-named streets.' + (!rows.length ? '' : rows.some((s) => s.refs.some((ix) => D.people[ix] && famous.has(D.people[ix].q))) ? ' Some examples, named after people honoured in many cities:' : ' A few examples:');
     } else {
       const hits = [], esc = nq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const whole = new RegExp('(^|[^a-z0-9])' + esc + '($|[^a-z0-9])'), pre = new RegExp('(^|[^a-z0-9])' + esc);
@@ -1079,7 +1083,7 @@
   };
   const text = () => {
     const c = ST.city();
-    $('#l-h').textContent = 'In ' + c.city + ', ' + num(c.w) + ' person-named streets honour a woman and ' + num(c.m) + ' a man. Is yours one of them?';
+    $('#l-h').textContent = 'In ' + c.city + ', ' + (c.w ? num(c.w) + ' person-named ' + (c.w === 1 ? 'street honours' : 'streets honour') + ' a woman and ' + num(c.m) + ' a man. Is yours one of them?' : 'none of the person-named streets linked so far honours a woman; ' + num(c.m) + ' honour a man. Is yours one of them?');
     const agg = {w: new Map(), m: new Map()};
     ST.roleRows.forEach((r) => { if (r.i !== c.i || r.role === 'other') return; agg.w.set(r.role, (agg.w.get(r.role) || 0) + r.w); agg.m.set(r.role, (agg.m.get(r.role) || 0) + r.m); });
     const top = (mp) => [...mp.entries()].sort((a, b) => b[1] - a[1])[0];
@@ -1221,13 +1225,13 @@
   const text = () => {
     const c = ST.city(), f = (v) => v.toFixed(1).replace(/\.0$/, '') + ' km';
     let h;
-    if (c.dw == null || c.dm == null) h = 'In ' + c.city + ', ' + num(c.w) + ' streets for women and ' + num(c.m) + ' for men, street by street';
+    if (c.dw == null || c.dm == null) h = 'In ' + c.city + ', ' + num(c.w) + (c.w === 1 ? ' street' : ' streets') + ' for women and ' + num(c.m) + ' for men: too few to compare where they lie';
     else if (c.dw > c.dm * 1.1) h = 'In ' + c.city + ', streets named after women lie further from the middle: typically ' + f(c.dw) + ' away, against ' + f(c.dm) + ' for men';
     else if (c.dw < c.dm / 1.1) h = 'In ' + c.city + ', streets named after women lie closer to the middle: typically ' + f(c.dw) + ' away, against ' + f(c.dm) + ' for men';
     else h = 'In ' + c.city + ', streets named after women lie about as far from the middle as men’s: typically ' + f(c.dw) + ' against ' + f(c.dm);
     $('#m-h').textContent = h;
     const L = ST.scoped().filter((x) => x.dw != null && x.dm != null), fur = L.filter((x) => x.dw > x.dm).length;
-    $('#m-take').innerHTML = '<b>What it shows:</b> in ' + fur + ' of the ' + L.length + ' cities in view with enough streets to compare, the typical woman’s street lies further from the middle than the typical man’s' + (c.dw != null && c.dm != null && L.includes(c) ? '; ' + ST.esc(c.city) + (c.dw > c.dm ? ' is one of them' : c.dw === c.dm ? ' is level (' + c.dw.toFixed(2) + ' km each)' : ' is not one of them') : '') + '. The data has no naming dates, so it cannot say why. One possible explanation is that many women were honoured only recently, and new streets are mostly built at the edges of a city: the pattern goes with where new neighbourhoods are, and is not proof of it. Distances are medians, in straight lines.' + (c.dw == null ? ' ' + ST.esc(c.city) + ' has too few mapped streets named after women to compare.' : '');
+    $('#m-take').innerHTML = '<b>What it shows:</b> in ' + fur + ' of the ' + L.length + ' cities in view with enough streets to compare, the typical woman’s street lies further from the middle than the typical man’s' + (c.dw != null && c.dm != null && L.includes(c) ? '; ' + ST.esc(c.city) + (c.dw > c.dm ? ' is one of them' : c.dw === c.dm ? ' is level (' + c.dw.toFixed(2) + ' km each)' : ' is not one of them') : '') + '. The data has no naming dates, so it cannot say why. One possible explanation is that many women were honoured only recently, and new streets are mostly built at the edges of a city: the pattern goes with where new neighbourhoods are, and is not proof of it. Distances are medians, in straight lines.' + (c.dw == null ? ' ' + ST.esc(c.city) + ' has too few mapped person-named streets to compare.' : '');
   };
   const reset = () => { if (svg) svg.transition().duration(ST.dur(350)).call(zoom.transform, d3.zoomIdentity); };
   $('#m-in').addEventListener('click', () => { if (svg) svg.transition().duration(ST.dur(250)).call(zoom.scaleBy, 1.6); });
