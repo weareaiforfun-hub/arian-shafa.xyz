@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life by the Kilo · Charts &amp; Chapters</title>
+<meta name="description" content="Put every mammal on Earth on a scale and the wild ones barely move it. Zoom out to all life, see the farm take over the birds since 1850, look up any of 4,795 wild species, and weigh your own plate in land.">
+<meta name="theme-color" content="#F3F0E6">
+<meta property="og:title" content="Life by the Kilo">
+<meta property="og:description" content="Put every mammal on Earth on a scale and the wild ones barely move it. Zoom out to all life, see the farm take over the birds, and weigh your own plate in land.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Charts &amp; Chapters">
+<link rel="canonical" href="https://chartsandchapters.arian-shafa.xyz/kilo/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Charts &amp; Chapters">
+<link rel="stylesheet" href="../assets/help.css">
+<style>
+/* Page shell colours for this story. The story's own theme tokens live at the top of page.html. */
+:root{--sh-paper:#F3F0E6;--sh-ink:#1E2B24;--sh-muted:#56625A;--sh-line:rgba(30,43,36,.16);--sh-acc:#2F6B4F;
+  --hp-paper:#FFFDF7;--hp-card:#F3F0E6;--hp-ink:#1E2B24;--hp-muted:#56625A;--hp-line:rgba(30,43,36,.18);--hp-acc:#2F6B4F;--hp-on-acc:#FFFFFF;--hp-tint:rgba(30,43,36,.07);--hp-good:#2F6B4F}
+html,body{margin:0;background:var(--sh-paper);color:var(--sh-ink)}
+body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.cc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px clamp(16px,3vw,40px);border-bottom:1px solid var(--sh-line);font-size:14px}
+.cc-bar a{color:inherit;text-decoration:none}
+.cc-bar .home{font-weight:800;letter-spacing:.01em}
+.cc-bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.cc-bar nav a{padding:6px 10px;border-radius:999px;border:1px solid var(--sh-line);min-height:20px}
+.cc-bar nav a[aria-current]{background:var(--sh-ink);color:var(--sh-paper);border-color:var(--sh-ink)}
+.cc-bar a:focus-visible,.cc-foot a:focus-visible{outline:2px solid var(--sh-acc);outline-offset:2px}
+.cc-bar .cc-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cc-load{padding:80px 24px;text-align:center;color:var(--sh-muted)}
+.cc-ready .cc-load{display:none}
+.cc-fail{padding:60px 24px;text-align:center}
+.cc-foot{padding:28px clamp(16px,3vw,40px) 48px;border-top:1px solid var(--sh-line);font-size:14px;color:var(--sh-muted);max-width:980px}
+.cc-foot h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;color:var(--sh-ink)}
+.cc-foot ul{margin:0 0 18px;padding-left:18px}
+.cc-foot li{margin-bottom:4px}
+.cc-foot a{color:inherit;text-underline-offset:2px}
+.cc-foot p{margin:0 0 10px}
+</style>
+</head>
+<body>
+<header class="cc-bar"><a class="home" href="../">Charts &amp; Chapters</a><div class="cc-right"><nav aria-label="Stories"><a href="../names/">1 · The Name a Product Killed</a><a href="../sky/">2 · The Great Sky Rush</a><a href="../winds/">3 · Logbook Winds</a><a href="../tea/">4 · Tea or Cha</a><a href="../passport/">5 · The Passport Premium</a><a href="../air/">6 · The Air You Breathe</a><a href="../pension/">7 · Same Pension Age, Different Retirements</a><a href="../kilo/" aria-current="page">8 · Life by the Kilo</a><a href="../risk/">9 · Risk, Counted in People</a><a href="../compute/">10 · The Compute Mountain</a></nav><button type="button" class="help-button" aria-label="Help, tour and everything Charts &amp; Chapters can do" title="Help and tour (?)">?</button></div></header>
+<main>
+<div id="dash-root"><p class="cc-load">Loading the story…</p></div>
+<noscript><p class="cc-load">This story is interactive and needs JavaScript.</p></noscript>
+</main>
+<footer class="cc-foot">
+<h2>Sources</h2><ul>
+<li>Yinon M. Bar-On, Rob Phillips &amp; Ron Milo (2018), “The biomass distribution on Earth”, <i>PNAS</i> 115(25): 6506–6511. Summary table <a href="https://github.com/milo-lab/biomass_distribution">results.xlsx from the milo-lab/biomass_distribution repository</a>. Licence: MIT.</li>
+<li>Lior Greenspoon, Eyal Krieger, Ron Sender, Yuval Rosenberg, Yinon M. Bar-On, Uri Moran, Tomer Antman, Shai Meiri, Uri Roll, Elad Noor &amp; Ron Milo (2023), “The global biomass of wild mammals”, <i>PNAS</i> 120(10): e2204892120. Results files from the <a href="https://gitlab.com/milo-lab-public/mammal_biomass">mammal_biomass repository</a>. Licence: MIT.</li>
+<li>Lior Greenspoon, Noam Ramot, Uri Moran, Uri Roll, Rob Phillips, Elad Noor &amp; Ron Milo (2025), “The global biomass of mammals since 1850”, <i>Nature Communications</i>. Results and input files from the <a href="https://gitlab.com/milo-lab-public/mammal_biomass_since_1850">mammal_biomass_since_1850 repository</a>. Licence: MIT.</li>
+<li>FAO. 2025. FAOSTAT: <a href="https://www.fao.org/faostat/en/#data/QCL">Crops and livestock products</a> (live animal stocks, 1961–2024). FAO. 2026. FAOSTAT: <a href="https://www.fao.org/faostat/en/#data/FBS">Food Balances (2010–)</a> and <a href="https://www.fao.org/faostat/en/#data/RL">Land Use</a>. Accessed 9 December 2026 via the FAOSTAT bulk download service. Licence: CC BY 4.0.</li>
+<li>Joseph Poore &amp; Thomas Nemecek (2018), “Reducing food’s environmental impacts through producers and consumers”, <i>Science</i> 360(6392): 987–992. Land use per kilogram of food, as charted by <a href="https://ourworldindata.org/grapher/land-use-per-kg-poore">Our World in Data</a>. No licence is stated for these figures, so the page quotes the 38 values as cited figures and does not ship them as a data file.</li>
+</ul>
+<h2>Notes</h2><ul>
+<li>The two research groups weigh different things: Greenspoon et al. report <b>wet body mass</b> (Mt, million tonnes); Bar-On et al. report <b>carbon</b> (Gt C, billion tonnes of carbon). The units switch picks one; the page never mixes them in one chart.</li>
+<li>Wild animal numbers are model-based estimates, not a census, and some carry very wide error bars. Where the papers give ranges, the page shows them.</li>
+<li>Years between published estimates in the 1850–2021 chart are joined by straight lines, as in the paper’s own figures.</li>
+<li>FAOSTAT food supply is food available per person at retail level, including food wasted at home; meat is in carcass weight. Land per kilogram is a global average and does not describe any one farm. Diet and land use “go with” each other here; the chart does not model what would happen if diets changed.</li>
+<li>In the 2023 species file, the wild boar’s published 95% range does not contain its central estimate; both are shown as published.</li>
+</ul>
+<p><b>Independent and non-commercial.</b> Not affiliated with, or endorsed by, any company or organisation named in these stories. Company and product names are used only to identify them.</p><p><b>Privacy.</b> No cookies, no tracking, and nothing loaded from other websites.</p><p><b>Corrections.</b> Errors are fixed and listed on the <a href="../#corrections">home page</a> with the date. Charts drawn with <a href="https://d3js.org">D3</a> (<a href="../assets/D3-LICENSE.txt">ISC licence</a>). A project from <a href="https://arian-shafa.xyz">arian-shafa.xyz</a>.</p>
+</footer>
+<script src="../assets/d3.min.js"></script>
+<script src="../assets/runtime.js"></script>
+<script>window.CC_HELP = {"page": "story", "home": "../", "name": "Charts & Chapters", "whatTitle": "Life by the Kilo", "whatBody": "Put every mammal on Earth on a scale and the wild ones barely move it. Zoom out and life is mostly plants; zoom back in and the farm has taken over the birds, grown since 1850 and spread over much of the land. It ends on your own plate. Part of Charts & Chapters: free data stories, told in chapters.", "tryThree": [["Guess first.", "In Chapter 1, guess how much of all mammal weight is wild, then watch the scale tip."], ["Pick your country", "in the bar that follows you down the page: your herds, your flocks and your plate follow."], ["Weigh any species.", "Chapter 5 looks up any of 4,795 wild land mammals."]], "features": [{"group": "Read the story", "title": "Chapters", "body": "The chapter bar near the top jumps to any chapter. Each chapter is built around one chart, with a Try this and a What it shows.", "target": ".dw-steps"}, {"group": "Read the story", "title": "Dotted words explain themselves", "body": "Tap or click any word with a dotted underline. A panel opens with what it means, one key fact and its source; on a phone it slides up from the bottom. Close it with ×, Esc or a tap outside.", "target": ".dw .cc-t", "demo": true}, {"group": "Read the story", "title": "Your settings follow you", "body": "The bar that sticks to the top holds your country, the units (wet mass, carbon or in humans) and the year. Every chart that can use them changes with them.", "target": "#k-you"}, {"group": "Read the story", "title": "Read exact values, see links", "body": "Hover over a chart, or tap it on a phone, for exact numbers. Hovering one animal lights it up in the other chapters too.", "target": "#k4-stream"}, {"group": "Play with the data", "title": "Guess the wild share", "body": "Drag the slider to guess how much of all mammal weight is wild, then press Reveal. The scale tips and opens into a map of every group.", "target": "#weigh .k-guess"}, {"group": "Play with the data", "title": "The magnifier", "body": "The wild share is too small to read on the big map, so a magnifier shows it at full size. Tap an order, such as rodents, to split it into species.", "target": "#k1-inset"}, {"group": "Play with the data", "title": "Zoom through all life", "body": "Tap any group in the tree of life to zoom in, and the path above the chart to zoom out. Uncertainty shows as fuzzy edges.", "target": "#k2-map"}, {"group": "Play with the data", "title": "Play 1850 to today", "body": "Press Play or drag the year to watch wild mammals and farm mammals trade places.", "target": "#since .k4-ctl"}, {"group": "Play with the data", "title": "Look up a species", "body": "Type any wild land mammal, in English or Latin, to weigh it against farm animals and whole orders.", "target": "#k5-form"}, {"group": "Play with the data", "title": "Build your plate", "body": "Set your weekly portions; the square shows the land those foods go with in a year, as a range.", "target": "#k6-sliders"}, {"group": "Around the site", "title": "Other stories", "body": "The bar at the top switches between stories; Charts & Chapters takes you home.", "target": ".cc-bar nav"}, {"group": "Around the site", "title": "Sources and notes", "body": "Every story lists its sources and what to keep in mind at the foot of the page.", "target": ".cc-foot"}, {"group": "Around the site", "title": "Add to home screen, read offline", "body": "Put Charts & Chapters on your phone or computer like an app. It opens full screen, and every story works without internet. The steps for your device are under What is this?", "action": "home"}]};</script>
+<script src="../assets/help.js"></script>
+<script>ccMount({"page": "page.html", "data": {"mammals": "mammals.csv", "baron": "baron.json", "species": "species.csv", "since1850": "since1850.csv", "tracks": "tracks.csv", "herds": "herds.json", "diet": "diet.csv", "landuse": "landuse.csv"}});</script>
+</body>
+</html>

@@ -1,0 +1,1432 @@
+id,m,d,g,dm,c,cf,f,org,og,cty,cat,p,ds,hw,hq,th,mfu,cost,pw,ow
+0,Theseus,1950-07-02,O,Robotics,40,C,nf,Bell Laboratories,,US,I,40,40,,,,,,,
+1,Perceptron Mark I,1957-01-01,O,Other,6.95e5,L,nf,"Cornell Aeronautical Laboratory, Cornell University",,US,A,1e3,100,,,,,,,
+2,Pandemonium (morse),1959-02-01,L,Language,6e8,S,nf,Massachusetts Institute of Technology (MIT),mit,US,A,,,,,,,,,
+3,Samuel Neural Checkers,1959-07-01,O,Games,4.28e8,L,nf,IBM,ibm,US,I,16,,,,,,,,
+4,Perceptron (1960),1960-03-30,V,Vision,7.2e8,S,nf,Cornell Aeronautical Laboratory,,US,A,1e3,100,,,,,,,
+5,ADALINE,1960-06-30,V,Vision,6.6e3,C,nf,Stanford University,stanford,US,A,17,100,,,,,,,
+6,Linear Decision Functions,1962-06-01,S,Mathematics,1.56e6,S,nf,Bell Laboratories,,US,I,,500,,,0.438,,,,
+7,Print Recognition Logic,1963-01-01,V,Vision,2.25e7,S,nf,IBM,ibm,US,I,,,,,2.5,,,,
+8,Heuristic Reinforcement Learning,1965-10-01,O,Robotics,1.08e6,S,n,Purdue University,,US,A,,,,,3,,,,
+9,LTE speaker verification system,1966-11-01,O,Speech,1.06e8,L,nf,IBM,ibm,US,I,2.06e3,417,,,,,,,
+10,Cognitron,1975-09-01,O,Other,5.18e6,C,n,Biological Cybernetics,,JP,I,2.16e4,5,,,,,,,
+11,Neocognitron,1980-04-01,V,Vision,2.74e8,C,nf,NHK Broadcasting Science Research Laboratories,,JP,I,1.14e6,5,,,,,,,
+12,ASE+ACE,1983-09-01,O,Robotics,3.24e8,L,nf,University of Massachusetts Amherst,,US,A,324,5e5,,,2.8,,,,
+13,Distributed representation NN,1986-08-15,O,Other,3.89e8,C,nf,Carnegie Mellon University (CMU),cmu,US,A,432,100,,,,,,,
+14,MLP with back-propagation,1986-10-01,S,Mathematics,6.74e8,C,nf,"University of California San Diego, Carnegie Mellon University (CMU)",cmu,US,A,720,104,,,,,,,
+15,NetTalk (dictionary),1987-06-06,O,Speech,2.77e10,C,nf,Princeton University,,US,A,1.86e4,5e3,,,,,,,
+16,NetTalk (transcription),1987-06-06,O,Speech,2.83e10,C,nf,Princeton University,,US,A,1.86e4,5.12e3,,,,,,,
+17,Translation-invariant MLP,1987-06-15,O,,1.8e10,C,nf,Carnegie Mellon University (CMU),cmu,US,A,816,160,,,,,,,
+18,MLN-ASR,1988-08-01,O,Speech,2.96e8,C,n,McGill University,,CA,A,1e4,1.26e4,,,0.1,,,,
+19,Invariant image recognition,1989-06-18,V,Vision,2.7e10,C,nf,Complutense University of Madrid,,ES,A,,,,,6,,,,
+20,Handwritten digit recognition network,1989-11-27,V,Vision,1.81e11,C,nf,AT&T,,US,I,2.58e3,9.84e3,,,72,,,,
+21,Speaker-independent vowel classification,1989-11-27,O,Speech,7.49e9,C,n,University of Washington,,US,A,3.04e3,4.1e3,,,,,,,
+22,ALVINN,1989-12-01,O,Driving,1.05e10,C,,Carnegie Mellon University (CMU),cmu,US,A,3.66e4,5.52e4,,,,,,,
+23,Innervator,1989-12-01,S,Mathematics,1.2e8,C,,"Stanford University, California Institute of Technology",stanford,US,A,10,1.02e4,,,,,,,
+24,Zip CNN,1989-12-01,V,Vision,1.5e12,C,nf,"AT&T, Bell Laboratories",,US,I,9.76e3,7.29e3,,,,,,,
+25,NETtalk reimplementation,1990-06-01,O,Speech,3.58e10,C,nf,Oregon State University,,US,A,2.75e4,7.24e3,,,,,,,
+26,Bankruptcy-NN,1990-06-17,O,Other,3.06e9,C,n,,,,,36,74,,,24,,,,
+27,SexNet compression,1990-10-01,V,Vision,7.88e10,C,nf,,,,,7.29e4,8.1e4,,,,,,,
+28,Weight Decay,1991-12-02,O,Speech,7.55e10,C,nf,,,,,8.39e3,2.5e4,,,,,,,
+29,TD-Gammon,1992-05-01,O,Games,1.82e13,S,nf,IBM,ibm,US,I,2.5e4,6.3e6,,,,,,,
+30,Fuzzy NN,1992-09-01,O,Speech,1.4e9,C,,Indian Statistical Institute,,IN,A,1.17e3,436,,,,,,,
+31,Cancer drug mechanism prediction,1992-10-16,S,Medicine,5.35e7,L,n,National Cancer Institute,,US,O,594,141,,,,,,,
+32,Futures trading net,1993-01-01,O,Other,5.29e9,S,,,,,,,,,,35,,,,
+33,Siamese-TDNN,1993-08-01,V,Vision,1.29e13,L,nf,Bell Laboratories,,US,I,744,7.7e3,,,,,,,
+34,ANN Eye Tracker,1993-11-29,V,Vision,1.75e10,C,n,,,,,5.62e3,4e3,,,0.6,,,,
+35,Ceramic-MLP,1994-01-07,S,Materials science,4.53e9,L,n,Sapienza Università di Roma,,IT,A,1.89e3,80,,,,,,,
+36,JPMAX,1994-12-02,V,Vision,8.08e7,S,n,,,,,4.45e3,1.5e3,,,,,,,
+37,Mixture of linear models,1994-12-02,V,Vision,4.54e11,L,n,,,,,3.84e5,1.79e6,,,12,,,,
+38,NeuroChess,1994-12-02,O,Games,8.59e11,S,nf,,,,,7.23e4,9.6e6,,,,,,,
+39,Predictive Coding NN,1994-12-02,L,Language,1.86e13,C,nf,Technical University of Munich,,DE,A,2.07e5,6e5,,,,,,,
+40,LISSOM,1995-11-27,V,Vision,1.96e11,L,n,University of Texas at Austin,,US,A,4.33e5,2e3,,,,,,,
+41,MUSIC perceptron,1996-06-03,V,Vision,8.82e11,C,nf,,,,,1.36e4,8.1e4,,,,,,,
+42,System 11,1996-06-18,V,Vision,2.59e10,C,n,Carnegie Mellon University (CMU),cmu,US,A,6.45e3,2.38e4,,,,,,,
+43,SOM-CNN,1997-01-31,V,Vision,3.14e10,C,n,,,,,3.2e4,1.29e5,,,,,,,
+44,LSTM,1997-11-15,L,Language,3.15e13,C,nf,Technical University of Munich,,DE,A,1.05e4,8.53e5,,,,,,,
+45,RNN for speech,1998-05-15,O,Speech,2.27e11,,,National Chiao Tung University,,TW,A,7.51e3,,,,,,,,
+46,LeNet-5,1998-11-01,V,Vision,2.81e12,C,nf,AT&T,,US,I,6e4,6e4,,,,,,,
+47,RECONTRA-categorized,1999-06-02,L,Language,8.01e12,L,nf,,,,,6.68e4,4e4,,,,,,,
+48,RECONTRA-uncategorized,1999-06-02,L,Language,3.86e12,L,n,,,,,1.12e5,5.75e4,,,,,,,
+49,Credibilty Network,1999-07-01,V,Vision,5.44e6,S,,"University College London (UCL), University of Toronto",toronto,GB|CA,A,324,2.8e3,,,,,,,N
+50,Neural LM,2000-11-28,L,Language,6.34e15,C,nf,University of Montreal / Université de Montréal,,CA,A,6.91e6,3.2e7,,,,,,,
+51,PoE MNIST,2000-11-28,V,Vision,5.18e13,C,nf,University College London (UCL),,GB,A,3.93e6,5.4e4,,,,,,,
+52,Decision tree (classification),2001-12-08,V,Vision,6.3e13,L,nf,"Mitsubishi Electric Research Labs, Compaq CRL",,US,I,1.2e4,7.54e5,,,,,,,
+53,NPLM (AP News),2003-03-15,L,Language,1.67e15,C,nf,University of Montreal / Université de Montréal,,CA,A,1.19e7,1.4e7,,,,,,,
+54,NPLM (Brown),2003-03-15,L,Language,1.32e14,C,nf,University of Montreal / Université de Montréal,,CA,A,4.12e6,1.4e7,,,,,,,
+55,Invariant CNN,2004-06-27,V,Vision,9.74e11,C,n,New York University (NYU),,US,A,9.06e4,2.43e4,,,,,,,
+56,LMICA,2004-12-01,V,Vision,2.78e15,C,nf,,,,,4.1e6,1e5,,,,,,,
+57,Synergistic Face Detector,2004-12-01,V,Vision,5.26e13,C,,"NEC Laboratories, Courant Institute of Mathematical Sciences",,US,M,1.66e4,,Intel Pentium 4 2.40,,26,,,,N
+58,Hierarchical LM,2005-01-06,L,Language,1.16e14,C,nf,,,,,,9e5,,1,13.4,,,,
+59,BiLSTM for Speech,2005-08-01,O,Speech,2.41e13,L,,"IDSIA, Technical University of Munich",,CH|DE,A,1.52e5,,,,,,,,
+60,RankNet,2005-08-07,L,Search,3.48e12,C,n,"Microsoft Research, Microsoft",microsoft,US,I,5.71e3,3.46e6,,,5.85,,,,N
+61,Hybrid CNN/SVM Object Categorizer,2006-06-17,V,Vision,9.8e13,C,,Courant Institute of Mathematical Sciences,,US,A,3.59e6,2.92e5,,,51.8,,,,N
+62,SVM-CNN,2006-06-17,V,Vision,7.45e14,C,nf,New York University (NYU),,US,A,9.09e4,5.83e5,,1,,,,,N
+63,Sparse Vision Encoding,2006-11-01,V,Vision,9.6e12,L,,Stanford University,stanford,US,A,,,,,10,,,,N
+64,KN-LM,2007-06-22,L,Language,7.73e17,L,nf,Google,google,US,I,2.1e10,3.1e10,,400,48,,,,
+65,SB-LM,2007-06-22,L,Language,1.45e18,L,nf,Google,google,US,I,3e11,1.8e12,,1.5e3,24,,,,
+66,GNN,2008-12-09,O,Other,1.61e9,C,n,University of Siena,,IT,A,30,207,,1,,,,,Y
+67,Long-Range Autonomous Off-Road Driving System,2009-01-08,V,"Vision,Robotics,Driving",2.79e14,C,,Courant Institute of Mathematical Sciences,,US,A,1.24e4,4.5e5,,,,,,,N
+68,GPU DBNs,2009-06-15,O,Other,1e15,C,n,Stanford University,stanford,US,A,1e8,1.21e11,,,,,,,
+69,Conditional Maximum Entropy Model (Gigaworld),2009-07-01,L,Language,1e18,S,,Google,google,US,I,1e6,1e9,,,,,,,N
+70,ConvNet Processor,2009-08-31,V,Vision,3.06e14,L,,Courant Institute of Mathematical Sciences,,US,A,1.44e4,3e4,,,,,,,N
+71,Two Stage Feature Extraction (MNIST),2009-09-01,V,Vision,2.08e13,C,n,New York University (NYU),,US,A,2.59e5,5e4,,,,,,,N
+72,LCNP LabelMe,2009-11-22,V,Vision,3.3e15,C,nf,University of Bonn,,DE,A,1.37e7,4e4,,,,,,,
+73,LCNP MNIST,2009-11-22,V,Vision,4.18e15,C,nf,,,,,1.16e7,5e4,,,,,,,
+74,LCNP NORB,2009-11-22,V,Vision,2.45e15,C,n,,,,,1.68e7,2.43e4,,,,,,,
+75,6-layer MLP (MNIST),2010-03-01,V,Vision,1.31e14,L,,"IDSIA, University of Lugano, SUPSI",,CH,A,1.21e7,6e4,NVIDIA GeForce GTX 280,,2,,,,
+76,Feedforward NN,2010-05-13,V,Vision,3.5e14,C,n,University of Montreal / Université de Montréal,,CA,A,7.08e6,9e4,,,,,,,
+77,iCCCP,2010-06-13,V,Vision,1.08e15,C,n,Massachusetts Institute of Technology (MIT),mit,US,A,,1e4,,1,25,,,,N
+78,Pooling CNN (Caltech 101),2010-09-15,V,Vision,1.22e15,C,n,University of Bonn,,DE,A,2.95e5,3.06e3,,,,,,,N
+79,Pooling CNN (NORB),2010-09-15,V,Vision,1.46e15,C,n,University of Bonn,,DE,A,2.69e5,2.43e4,,,,,,,N
+80,KN5 LM + RNN 400/10 (WSJ),2010-09-26,O,Speech,1.7e16,C,f,"Brno University of Technology, Johns Hopkins University",,CZ|US,A,2.22e7,6.4e6,,,504,,,,
+81,RNN 1000/5 + RT09 LM (NIST RT05),2010-09-26,O,Speech,5e16,L,f,"Brno University of Technology, Johns Hopkins University",,CZ|US,A,7.7e7,5.4e6,,,1.2e3,,,,N
+82,RNN 500/10 + RT09 LM (NIST RT05),2010-09-26,O,Speech,1.25e16,C,,"Brno University of Technology, Johns Hopkins University",,CZ|US,A,1.92e7,5.4e6,,,,,,,
+83,RNN LM,2010-09-26,L,Language,5.4e16,S,nf,Johns Hopkins University,,US,A,7.03e7,6.4e6,,,504,,,,
+84,Deep Autoencoders,2011-04-29,V,Vision,3.67e16,C,nf,University of Toronto,toronto,CA,A,1.4e8,4.92e9,NVIDIA GeForce GTX 285,1,48,,,246,
+85,High Performance CNN (NORB),2011-07-16,V,Vision,2.58e16,L,n,"IDSIA, SUPSI",,CH,A,4.88e6,5e4,NVIDIA GeForce GTX 480,4,4,,,,N
+86,CNN Committee (MNIST),2011-09-18,V,Vision,5.2e16,L,nf,IDSIA,,CH,A,1.21e5,4.2e5,NVIDIA GeForce GTX 580,4,98,,,,N
+87,CNN Committee (NIST),2011-09-18,V,Vision,2.6e16,L,n,IDSIA,,CH,A,1.28e5,3.38e6,NVIDIA GeForce GTX 580,4,42,,,,N
+88,CNN committee (traffic sign),2011-10-03,V,Vision,9.92e14,L,n,IDSIA,,CH,A,1.39e6,5.33e4,NVIDIA GeForce GTX 580,4,,,,,N
+89,MCDNN (MNIST),2012-02-13,V,Vision,1.57e16,L,,"IDSIA, SUPSI",,CH,A,2.65e6,2.1e6,,,,,,,N
+90,Dropout (CIFAR),2012-06-03,V,Vision,4.27e15,C,n,University of Toronto,toronto,CA,A,,6e4,NVIDIA GeForce GTX 580,,1.5,,,,N
+91,Dropout (ImageNet),2012-06-03,V,Vision,2.73e17,C,nf,University of Toronto,toronto,CA,A,,2.6e6,NVIDIA GeForce GTX 580,,96,,7.95,,N
+92,Dropout (MNIST),2012-06-03,V,Vision,6.04e15,C,n,University of Toronto,toronto,CA,A,5.59e6,6e4,NVIDIA GeForce GTX 580,,,,,,N
+93,LBL,2012-06-27,L,Language,5.02e14,L,,University College London (UCL),,GB,A,2e6,9.29e5,,,,,,,N
+94,Unsupervised High-level Feature Learner,2012-07-12,V,Vision,6e17,L,nf,Google,google,US,I,1e9,1.2e12,,,72,,16,,
+95,LSTM LM,2012-09-09,L,Language,1.66e16,S,n,RWTH Aachen University,,DE,A,1.03e8,2.7e7,,,,,,,
+96,AlexNet,2012-09-30,V,Vision,4.7e17,C,nf,University of Toronto,toronto,CA,A,6e7,2.46e9,NVIDIA GeForce GTX 580,,132,0.31,15.6,,
+97,DNN EM segmentation,2012-12-03,V,Vision,4.78e17,C,nf,"IDSIA, SUPSI",,CH,A,2.19e5,3e6,NVIDIA GeForce GTX 580,4,17,,3.9,2.12e3,N
+98,DistBelief Speech,2012-12-03,O,Speech,3.11e17,S,n,Google,google,US,I,4.72e7,1.1e9,,,120,,,,
+99,DistBelief NNLM,2013-01-16,L,Language,2.61e18,L,nf,Google,google,US,I,,6e9,,180,336,,3.26e3,,
+100,ReLU-Speech,2013-05-26,O,Speech,1.28e17,L,n,"Google, University of Toronto, New York University (NYU)",google|toronto,US|CA,M,1.02e8,,,,168,,,,
+101,Fisher Vector image classifier,2013-06-12,V,Vision,9.08e13,C,,"Universidad Nacional de Cordoba, Inteligent Systems Lab Amsterdam, University of Amsterdam +3 more",,AR|NL|FR,M,,,,,2,,,,
+102,Hierarchical Scene Labeling (Stanford Background),2013-08-01,V,Vision,2.38e17,C,n,New York University (NYU),,US,A,5.16e7,7.14e7,,1,,,,,N
+103,RNN+weight noise+dynamic eval,2013-08-04,L,Language,4.21e15,C,,University of Toronto,toronto,CA,A,5.4e7,9.29e5,,,,,,,N
+104,Mitosis,2013-09-22,V,"Vision,Medicine",1.37e17,L,,IDSIA,,CH,A,3.72e4,1e6,,,24,,,,
+105,RCTM,2013-10-01,L,Language,9.33e15,L,n,University of Oxford,,GB,A,,4.5e6,,3,15,,,,
+106,RNTN,2013-10-01,L,Language,1.42e16,L,n,Stanford University,stanford,US,A,,1.55e5,,,5,,,,N
+107,Word2Vec (large),2013-10-16,L,Language,3.89e16,L,n,Google,google,US,I,6.92e8,3.3e11,,,24,,,,
+108,Visualizing CNNs,2013-11-12,V,Vision,5.32e17,C,nf,New York University (NYU),,US,A,,7.68e6,NVIDIA GeForce GTX 580,,,,13,,
+109,TransE,2013-12-05,L,Language,1.34e18,S,nf,"Universite de Technologie de Compiègne – CNRS, Google",google,FR|US,M,9.42e8,1.75e7,,,,,30,,
+110,DQN,2013-12-19,O,Games,2.85e15,C,n,DeepMind,google,GB,I,8.36e5,1.6e8,,,,,,,
+111,Image generation,2013-12-20,V,Vision,4.75e14,C,n,University of Amsterdam,,NL,A,7.84e5,4.7e7,,,,,,,
+112,GANs,2014-06-10,V,Image generation,5.18e17,S,n,University of Montreal / Université de Montréal,,CA,A,,1.2e5,,,,,,,
+113,SPPNet,2014-06-18,V,Vision,3.41e18,C,nf,"Microsoft, Xi’an Jiaotong University, University of Science and Technology of China (USTC)",microsoft,US|CN,M,,1.28e6,NVIDIA GeForce GTX TITAN,,672,,51.7,,
+114,SmooCT,2014-07-01,O,Games,6.9e16,L,n,University College London (UCL),,GB,A,,,,,48,,,,
+115,ACF-WIDER,2014-07-15,V,Vision,7.64e13,C,n,Chinese Academy of Sciences,,CN,A,6.14e3,1.44e5,,1,,,,,N
+116,RNNsearch-50*,2014-09-01,L,Language,1.56e18,C,nf,"Jacobs University Bremen, University of Montreal / Université de Montréal",,DE|CA,A,,2.32e8,NVIDIA Quadro K6000,,,,,,
+117,VGG16,2014-09-04,V,Vision,1.23e19,C,nf,University of Oxford,,GB,A,1.38e8,1.3e6,NVIDIA GeForce GTX Titan Black,4,504,,239,2.14e3,
+118,VGG19,2014-09-04,V,Vision,1.1e19,L,nf,University of Oxford,,GB,A,1.44e8,1.3e6,,,,,,,
+119,Large regularized LSTM,2014-09-08,L,Language,4.3e16,C,,"New York University (NYU), Google Brain",google,US,M,6.6e7,9.29e5,NVIDIA Tesla K20c,1,24,,,264,N
+120,Seq2Seq LSTM,2014-09-10,L,Language,5.6e19,C,nf,Google,google,US,I,1.92e9,8.7e8,,,240,,,,
+121,SPN-4+KN5,2014-09-14,L,Language,4.4e16,L,n,"Singapore University of Technology & Design, DSO National Laboratories",,SG,O,5e6,9.29e5,NVIDIA Tesla C2075,1,40,,,290,N
+122,GoogLeNet / InceptionV1,2014-09-17,V,Vision,1.51e18,C,n,"Google, University of Michigan, University of North Carolina",google,US,M,6.8e6,5.71e11,,,,,,,
+123,TA-CNN,2014-11-29,V,Vision,1.09e16,L,n,Chinese University of Hong Kong (CUHK),,HK,A,7.06e5,4.5e4,,1,3,,,,N
+124,SNM-skip,2014-12-03,L,Language,2.98e20,S,nf,Google,google,US,I,6.2e10,8e8,,,,,,,
+125,Fractional Max-Pooling,2014-12-18,V,Vision,1e17,L,n,University of Warwick,,GB,A,2.7e7,9.01e5,NVIDIA GeForce GTX 780,,18,,,,
+126,ADAM (CIFAR-10),2014-12-22,V,Vision,6.25e14,C,n,"University of Amsterdam, OpenAI, University of Toronto",openai|toronto,NL|US|CA,M,2.37e6,5e4,,,,,,,N
+127,"MSRA (C, PReLU)",2015-02-06,V,Vision,2.4e19,C,nf,Microsoft Research,microsoft,US,I,8.7e7,1.28e6,NVIDIA Tesla K40t,,588,,1.39e3,,
+128,genCNN + dyn eval,2015-03-17,L,Language,3.42e16,S,n,"Chinese Academy of Sciences, Huawei Noah's Ark Lab, Dublin City University",huawei,CN|IE,M,8e6,9.29e5,NVIDIA Tesla K40s,,48,,,,N
+129,TC-DNN-BLSTM-DNN,2015-04-06,O,Speech,1.94e17,C,n,Carnegie Mellon University (CMU),cmu,US,A,1.84e7,2.92e7,NVIDIA Tesla K20m,1,51,,,263,N
+130,U-Net,2015-05-18,V,Vision,5.08e16,C,n,University of Freiburg,,DE,A,3.77e7,7.86e6,,1,10,,,,Y
+131,Search-Proven Best LSTM,2015-07-06,L,Language,3.34e15,C,,Google,google,US,I,2e7,9.29e5,,,,,,,N
+132,DCNN,2015-08-07,V,Vision,4.81e17,C,n,"University of Maryland, Rutgers University",,US,A,5.01e6,4.9e5,NVIDIA Tesla K40c,1,216,,,286,N
+133,LSTM-Char-Large,2015-08-26,L,Language,2.65e15,C,,"Harvard University, New York University (NYU)",,US,A,1.9e7,9.29e5,,,,,,,N
+134,AlphaGo Fan,2015-10-01,O,Games,3.8e20,L,nf,DeepMind,google,GB,I,8.21e6,1.27e10,,,,,4.83e3,,N
+135,SAF R-CNN,2015-10-28,V,Vision,1.23e19,L,nf,"Beijing Institute of Technology, Sun Yat-sen University, Panasonic R&D +1 more",,CN|SG,M,1.38e8,3.5e5,NVIDIA GeForce GTX TITAN X,1,,,,291,N
+136,Inception v3,2015-12-02,V,Vision,1e20,L,nf,"Google, University College London (UCL)",google,US|GB,M,2.36e7,1.2e6,,,,,1.22e3,,
+137,DeepSpeech2 (English),2015-12-08,O,Speech,2.6e19,C,f,Baidu Research - Silicon Valley AI Lab,,US,I,3.8e7,7.16e8,NVIDIA GeForce GTX TITAN X,16,120,,214,8.46e3,
+138,ResNet-101 (ImageNet),2015-12-10,V,Vision,7e18,C,n,Microsoft,microsoft,US,I,4.45e7,1.28e6,,,,,,,Y
+139,ResNet-152 (ImageNet),2015-12-10,V,Vision,1.04e19,C,n,Microsoft,microsoft,US,I,6.02e7,1.28e6,,,,,,,
+140,"Variational (untied weights, MC) LSTM (Large)",2015-12-16,L,Language,5.89e15,C,n,University of Cambridge,,GB,A,6.6e7,9.29e5,,,,,,,N
+141,AlphaGo Lee,2016-01-27,O,Games,1.9e21,S,nf,DeepMind,google,GB,I,,3e8,,,696,,2.22e4,,N
+142,10 LSTMS + KN-5 (OPTIMAL WEIGHTS),2016-02-11,L,Language,8.79e19,L,,Google Brain,google,US,I,1.04e9,,NVIDIA Tesla K40s,32,,,,1.66e4,
+143,BIG LSTM+CNN INPUTS,2016-02-11,L,Language,1.02e20,L,f,Google Brain,google,US,I,1.04e9,,NVIDIA Tesla K40s,32,,,71.2,1.66e4,
+144,Named Entity Recognition model,2016-03-04,L,Language,9.69e16,C,n,Carnegie Mellon University (CMU),cmu,US,A,,2.05e5,NVIDIA GeForce GTX TITAN X,1,8,,,290,
+145,Part-of-sentence tagging model,2016-05-29,L,Language,1.45e17,C,,Carnegie Mellon University (CMU),cmu,US,A,,9.12e5,NVIDIA GeForce GTX TITAN X,1,12,,,290,
+146,R-FCN,2016-06-21,V,Vision,7.19e17,C,n,"Tsinghua University, Microsoft Research",microsoft|tsinghua,CN|US,M,,1.06e7,,,,,,,
+147,VD-RHN,2016-07-12,L,Language,3.57e15,C,,"ETH Zurich, IDSIA",,CH,A,3.2e7,9.29e5,,,,,,,N
+148,Variational RHN + WT (PTB),2016-07-12,L,Language,1.28e17,L,,"ETH Zurich, IDSIA",,CH,A,2.3e7,,,,,,,,N
+149,Attend-Infer-Repeat,2016-08-12,V,Vision,6.45e16,C,,Google DeepMind,google,US,I,8.21e7,,NVIDIA Quadro K4000,,48,,,,
+150,ResNet-200,2016-09-17,V,Vision,2.97e19,S,n,Microsoft Research Asia,microsoft,CN,I,,1.28e6,,,500,,,,N
+151,Knowledge distillation student model,2016-09-22,L,Language,1.01e17,S,,Harvard University,,US,A,8.4e7,1e8,,,,,,,
+152,GNMT,2016-09-26,L,Language,6.62e21,L,nf,Google,google,US,I,2.78e8,7.2e8,NVIDIA Tesla K80,,,,2.01e5,,N
+153,Pointer Sentinel-LSTM (WT2),2016-09-26,L,Language,1.6e15,C,,MetaMind Inc,,US,I,2.1e7,,,,,,,,N
+154,Pointer Sentinel-LSTM (medium),2016-09-26,L,Language,7.49e15,C,n,"MetaMind Inc, Salesforce",,US,I,2.1e7,9.29e5,,,,,,,N
+155,Zoneout + Variational LSTM (PTB),2016-09-26,L,Language,7.1e15,C,,MetaMind Inc,,US,I,2e7,,,,,,,,N
+156,Zoneout + Variational LSTM (WT2),2016-09-26,L,Language,1.61e16,C,,"MetaMind Inc, Salesforce",,US,I,2.1e7,2e6,NVIDIA Tesla K80,,,,,,N
+157,Xception,2016-10-07,V,Vision,4.36e20,C,nf,Google,google,US,I,2.29e7,3.5e8,NVIDIA Tesla K80,60,720,,1.31e4,3.78e4,
+158,SPIDER2,2016-10-28,S,Biology,1.82e16,L,n,"Griffith University, University of Iowa, Dezhou University",,AU|US|CN,A,4.1e5,1.39e7,,,,,,,Y
+159,VD-LSTM+REAL Large,2016-11-04,L,Language,2.13e16,C,n,"Salesforce Research, Stanford University",stanford,US,M,5.1e7,9.29e5,,,,,,,N
+160,BIDAF,2016-11-05,L,Language,3.47e18,C,n,"University of Washington, Allen Institute for AI",,US,O,2.6e6,8.79e5,NVIDIA GeForce GTX TITAN X,8,60,,41.3,4.2e3,Y
+161,NAS with base 8 and shared embeddings,2016-11-05,L,Language,1.05e16,C,n,Google Brain,google,US,I,5.4e7,9.29e5,,,,,,,N
+162,NASv3 (CIFAR-10),2016-11-05,V,Vision,2.2e21,L,nf,Google Brain,google,US,I,3.74e7,4.5e4,,800,,,2.12e4,,
+163,ResNeXt-101 (64×4d),2016-11-16,V,Vision,1.2e19,C,n,"University of California San Diego, Facebook",meta,US,M,8.3e7,1.28e6,,,,,,,Y
+164,PolyNet,2016-11-17,V,Vision,6.4e19,L,n,Chinese University of Hong Kong (CUHK),,HK,A,9.2e7,1.28e6,NVIDIA GeForce GTX TITAN X,32,,,617,1.68e4,
+165,HR-ResNet101,2016-12-13,V,Vision,7.08e18,C,n,Carnegie Mellon University (CMU),cmu,US,A,4.45e7,8.24e6,,,,,,,Y
+166,"GCRN-M1, dropout",2016-12-22,L,Language,3.04e15,C,,Ecole Polytechnique F´ed´erale de Lausanne (EPFL),,CH,A,4.2e7,9.29e5,,,,,,,N
+167,EnhanceNet,2016-12-23,V,Vision,1.31e17,C,n,Max Planck Institute for Intelligent Systems,,DE,A,8.14e5,9.83e9,NVIDIA Tesla K40c,1,24,,,282,Y
+168,DeepStack,2017-01-06,O,Games,1.45e19,S,n,"University of Alberta, Charles University, Czech Technical University",,CA|CZ,A,2.5e6,2.54e10,,20,218,,,,
+169,MoE-Multi,2017-01-23,L,Language,9.39e19,C,n,"Jagiellonian University, Google Brain",google,PL|US,M,8.7e9,8.7e10,NVIDIA Tesla K40t,64,288,,3.87e3,3.29e4,N
+170,VDCNN (on Amazon Review Full dataset),2017-01-27,L,Language,5.73e17,C,,"Facebook AI Research, University of Le Mans",meta,US|FR,M,7.8e6,,NVIDIA Tesla K40s,1,,,,282,
+171,AlexNet + coordinating filters,2017-03-28,V,Vision,4.7e17,C,,"University of Pittsburgh, Duke University",,US,A,6e7,,,,,,,,Y
+172,Transformer,2017-06-12,L,Language,7.42e18,C,n,"Google Research, Google Brain",google,US,I,2.13e8,8.32e8,NVIDIA P100,8,84,,438,4.18e3,N
+173,DeepLoc,2017-07-07,S,Biology,5.78e17,L,n,"Technical University of Denmark, University of Copenhagen",,DK,A,,,NVIDIA GeForce GTX TITAN X,1,80,,,287,N
+174,JFT,2017-07-10,V,Vision,8.43e20,C,nf,"Google Research, Carnegie Mellon University (CMU)",cmu|google,US,M,4.47e7,5.49e12,NVIDIA Tesla K80,50,1.44e3,,1.79e4,3.13e4,
+175,4 layer Densely Connected LSTM 14M (PTB),2017-07-19,L,Language,7.8e15,C,,Ghent University,,BE,A,1.4e7,,,,,,,,N
+176,Densely Connected LSTM + Var. Dropout,2017-07-19,L,Language,1.28e16,C,,Ghent University,,BE,A,2.3e7,9.29e5,,,,,,,N
+177,ConvS2S (ensemble of 8 models),2017-07-25,L,Language,5.64e19,L,n,Meta AI,meta,US,I,,1.18e9,NVIDIA M40,,,,,,
+178,AWD-LSTM - 3-layer LSTM (tied) + continuous cache pointer (PTB),2017-08-07,L,Language,1e17,C,,Salesforce Research,,US,I,2.4e7,,,,,,,,N
+179,AWD-LSTM - 3-layer LSTM (tied) + continuous cache pointer (WT2),2017-08-07,L,Language,2.97e17,C,n,Salesforce Research,,US,I,3.3e7,2e6,,,,,,,N
+180,RetinaNet-R101,2017-08-07,V,Vision,2.07e18,C,n,Facebook AI Research,meta,US|FR,I,5.3e7,1.15e5,NVIDIA M40,8,35,,,4.17e3,
+181,OpenAI TI7 DOTA 1v1,2017-08-11,O,Games,6.05e20,C,nf,OpenAI,openai,US,I,,,,,,,,,
+182,EI-REHN-1000D,2017-08-14,L,Language,1.06e16,C,n,Korea Advanced Institute of Science and Technology (KAIST),,KR,A,1.9e7,9.29e5,,,,,,,N
+183,Libratus,2017-08-19,O,Games,5.51e20,L,n,Carnegie Mellon University (CMU),cmu,US,A,,,,,,,,,N
+184,GL-LWGC-AWD-MoS-LSTM + dynamic evaluation (PTB),2017-08-29,L,Language,1.45e17,C,,Ben-Gurion University,,IL,A,2.6e7,9.29e5,,,,,,,N
+185,GL-LWGC-AWD-MoS-LSTM + dynamic evaluation (WT2),2017-08-29,L,Language,4.56e17,C,n,Ben-Gurion University of the Negev,,IL,A,3.8e7,2e6,,,,,,,N
+186,PyramidNet,2017-09-06,V,Vision,2.34e15,L,n,Korea Advanced Institute of Science and Technology (KAIST),,KR,A,2.6e7,1.28e6,,,,,,,Y
+187,ISS,2017-09-15,L,Language,3.4e15,C,n,"Duke University, Microsoft",microsoft,US,M,1.11e7,9.29e5,,,,,,,N
+188,AWD-LSTM+WT+Cache+IOG (WT2),2017-09-26,L,Language,3.18e15,C,n,NTT Communication Science Laboratories,,JP,I,5.3e7,2e6,,,,,,,N
+189,AlphaGo Zero,2017-10-18,O,Games,6.49e20,C,nf,DeepMind,google,GB,I,4.64e7,6.35e9,Google TPU v1,,480,,1.21e3,,N
+190,AlphaGo Master,2017-10-19,O,Games,3.41e20,L,n,DeepMind,google,GB,I,,,Google TPU v1,,72,,4.71e5,,N
+191,Fraternal dropout + AWD-LSTM 3-layer (PTB),2017-10-31,L,Language,6.95e16,C,,"University of Montreal / Université de Montréal, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",,CA,A,2.4e7,9.29e5,,,,,,,N
+192,Fraternal dropout + AWD-LSTM 3-layer (WT2),2017-10-31,L,Language,3.06e17,L,n,"Jagiellonian University, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms), University of Montreal / Université de Montréal",,PL|CA,A,3.4e7,2e6,,,,,,,N
+193,"AWD-LSTM-MoS + dynamic evaluation (WT2, 2017)",2017-11-10,L,Language,3.36e18,L,n,Carnegie Mellon University (CMU),cmu,US,A,3.5e7,2e6,,,,,,,N
+194,PNASNet-5,2017-12-02,V,Vision,6.63e19,L,,"Johns Hopkins University, Google AI, Stanford University",stanford,US,M,8.61e7,1.28e6,,,,,,,
+195,2-layer-LSTM+Deep-Gradient-Compression,2017-12-05,L,Language,1.34e15,L,,"Tsinghua University, Stanford University, Nvidia",nvidia|stanford|tsinghua,CN|US,M,6.02e6,9.29e5,,,,,,,N
+196,AlphaZero,2017-12-05,O,Games,1.06e20,L,n,DeepMind,google,GB,I,,3.52e9,Google TPU v2,5.06e3,24,,2.3e5,,N
+197,RNNLM + Dynamic KL Regularization,2018-01-01,L,Language,5.03e14,L,,Northwestern University,,US,A,1.33e7,,,,,,,,N
+198,Refined Part Pooling,2018-01-09,V,Vision,2.62e16,C,,"Tsinghua University, University of Technology Sydney, University of Texas at San Antonio",tsinghua,CN|AU|US,A,,7.76e4,NVIDIA TITAN Xp,2,1,,,1.04e3,
+199,ULM-FiT,2018-01-18,L,Language,2.73e17,S,,"University of San Francisco, Insight Centre NUI Galway, Fast.ai",,US|IE,A,4.41e8,1.03e8,,,,,,,Y
+200,ELMo,2018-02-01,L,Language,3.3e15,S,n,"University of Washington, Allen Institute for AI",,US,O,9.4e7,2e9,,,,,,,
+201,QRNN,2018-02-01,L,Language,6.89e17,L,n,Salesforce Research,,US,I,1.35e8,1.03e8,NVIDIA V100,,12,,,,N
+202,AmoebaNet-A (F=448),2018-02-05,V,Vision,3.85e20,C,,Google Brain,google,US,I,4.69e8,1.15e6,NVIDIA Tesla K40s,450,168,,1.18e4,2.29e5,N
+203,IMPALA,2018-02-05,O,Games,1.68e20,C,n,DeepMind,google,GB,I,1.6e6,1.14e10,NVIDIA P100,1,100,,53.4,286,N
+204,ENAS,2018-02-09,L,Language,2.01e16,C,,"Google Brain, Carnegie Mellon University (CMU), Stanford University",cmu|google|stanford,US,M,2.4e7,9.29e5,NVIDIA GeForce GTX 1080 Ti,,,,,,N
+205,4 layer QRNN (h=2500),2018-03-22,L,Language,5.92e17,L,n,Salesforce Research,,US,I,1.51e8,1.03e8,NVIDIA Quadro GP100,1,12,,,268,N
+206,"LSTM (Hebbian, Cache, MbPA)",2018-03-27,L,Language,3.33e19,C,,"DeepMind, University College London (UCL)",google,GB,M,5.3e8,1.75e8,NVIDIA P100,8,144,,591,4.15e3,N
+207,YOLOv3,2018-04-08,V,Vision,1.34e19,L,n,University of Washington,,US,A,5.69e7,5.43e6,NVIDIA M40,,,,,,N
+208,RNMT+,2018-04-26,L,Language,1.83e19,L,,Google AI,,US,I,3.79e8,,NVIDIA P100,32,120,,,1.66e4,N
+209,RNNLM + Dynamic KL Regularization (WT2),2018-04-27,L,Language,2.1e16,L,,Northwestern University,,US,A,8.76e7,2e6,,,,,,,N
+210,DNCON2,2018-05-01,S,Biology,9.5e16,L,,University of Missouri,,US,A,,4.44e8,,,12,,,,Y
+211,ResNeXt-101 32x48d,2018-05-02,V,Vision,8.74e21,C,nf,Facebook,meta,US,I,8.29e8,9.4e8,NVIDIA V100,336,496,,1.34e5,2.09e5,Y
+212,AWD-LSTM-MoS+Noisin+dynamic evaluation (PTB),2018-05-03,L,Language,4.9e16,C,,"Columbia University, New York University (NYU), Princeton University",,US,A,2.2e7,,,,,,,,N
+213,Dropout-LSTM+Noise(Bernoulli) (WT2),2018-05-03,L,Language,1.27e17,L,n,"Columbia University, New York University (NYU), Princeton University",,US,A,5.1e7,2e6,,,,,,,N
+214,Dropout-LSTM+Noise(Bernoulli) - large(PTB),2018-05-03,L,Language,5.68e16,C,,"Columbia University, New York University (NYU), Princeton University",,US,A,5.1e7,,,,,,,,N
+215,Dropout-LSTM+Noise(Laplace) - medium (WT2),2018-05-03,L,Language,3.12e16,C,,"Columbia University, New York University (NYU), Princeton University",,US,A,1.3e7,,,,,,,,N
+216,LSTM+Noise(Beta),2018-05-03,L,Language,1.27e17,L,,"Columbia University, New York University (NYU), Princeton University",,US,A,5.1e7,2e6,,,,,,,N
+217,aLSTM(depth-2)+RecurrentPolicy (PTB),2018-05-22,L,Language,2.4e16,L,,University of Manchester,,GB,A,2.4e7,,,,,,,,N
+218,aLSTM(depth-2)+RecurrentPolicy (WT2),2018-05-22,L,Language,7.3e16,C,n,"University of Manchester, Alan Turing Institute",,GB,O,3.2e7,2e6,,,,,,,N
+219,GPT-1,2018-06-01,L,Language,1.76e19,L,n,OpenAI,openai,US,I,1.17e8,1.33e9,NVIDIA Quadro P600,8,720,,,664,Y
+220,DARTS,2018-06-24,L,Language,3.24e17,S,,"DeepMind, Carnegie Mellon University (CMU)",cmu|google,GB|US,M,3.3e7,2e6,NVIDIA GeForce GTX 1080 Ti,1,72,,,285,N
+221,QT-Opt,2018-06-27,O,"Robotics,Vision",1.4e19,L,,"Google Brain, University of California (UC) Berkeley",berkeley|google,US,M,1.2e6,1.16e7,NVIDIA P100,,104,,1.32e3,,N
+222,FTW (For The Win),2018-07-03,O,Games,3.49e19,S,n,DeepMind,google,GB,I,1.26e8,2e9,,,,,,,N
+223,Big-Little Net,2018-07-10,V,Vision,2.46e17,L,n,IBM,ibm,US,I,7.74e7,1.28e6,NVIDIA Tesla K80,,,,,,Y
+224,Big-Little Net (speech),2018-07-10,O,Speech,4.29e17,S,n,IBM,ibm,US,I,3.32e6,7.2e8,,,,,,,Y
+225,Big-Little Net (vision),2018-07-10,V,Vision,6.3e19,C,,IBM,ibm,US,I,7.74e7,1.28e6,,,,,,,Y
+226,Dexterous In-Hand Manipulation [control policy],2018-08-01,O,Robotics,2.16e20,C,,OpenAI,openai,US,I,3.18e6,,NVIDIA V100,8,50,,,4.97e3,N
+227,RGC+ASQ (PTB),2018-08-13,L,Language,1.19e16,L,,"Tsinghua University, University of California Los Angeles (UCLA)",tsinghua,CN|US,A,5.35e7,,NVIDIA Titan V,8,,,,4.14e3,N
+228,AWD-LSTM-MoS+PDR + dynamic evaluation (PTB),2018-08-14,L,Language,4.07e17,L,,IBM,ibm,US,I,6.09e7,9.29e5,,,,,,,N
+229,Big Transformer for Back-Translation,2018-08-28,L,Language,4.78e20,L,n,"Facebook AI Research, Google Brain",google|meta,US|FR,I,,4.52e9,NVIDIA Tesla V100 DGXS 16 GB,128,27.7,,2.44e3,6.62e4,Y
+230,(ensemble): AWD-LSTM-DOC (fin) × 5 (WT2),2018-08-30,L,Language,6.66e17,C,n,"NTT Communication Science Laboratories, Tohoku University",,JP,M,1.85e8,2e6,,,,,,,Y
+231,AWD-LSTM-DOC (fin) (23M),2018-08-30,L,Language,4.32e16,C,,"NTT Communication Science Laboratories, Tohoku University",,JP,M,2.3e7,,,,,,,,Y
+232,Transformer + Simple Recurrent Unit,2018-09-17,L,Language,1.1e19,C,n,"ASAPP, Cornell University, Google +1 more",google,US,M,9e7,1.12e8,NVIDIA V100,8,,,45.4,4.96e3,N
+233,LSTM+NeuralCache,2018-09-24,L,Language,9.83e14,L,n,"KU Leuven, ESAT - PSI, Apple",apple,BE|US,M,2.1e6,2e6,,,,,,,N
+234,BigGAN-deep 512x512,2018-09-28,V,Image generation,1.8e21,L,f,"Heriot-Watt University, DeepMind",google,GB,M,1.13e8,5.84e8,Google TPU v3,256,48,,5.37e3,2.38e5,Y
+235,Transformer (Adaptive Input Embeddings) WT103,2018-09-28,L,Language,4.47e19,C,n,Facebook AI Research,meta,US|FR,I,2.47e8,1e8,NVIDIA V100,8,67,,2.88e3,4.96e3,Y
+236,BERT-Large,2018-10-11,L,Language,2.85e20,C,n,Google,google,US,I,3.4e8,2.65e9,Google TPU v2,64,96,0.28,1.75e3,3.7e4,Y
+237,TrellisNet,2018-10-15,L,Language,2.78e18,C,n,"Carnegie Mellon University (CMU), Bosch Center for Artificial Intelligence, Intel Labs",cmu,US|DE,M,1.8e8,1.03e8,,,,,,,N
+238,code2vec,2018-10-30,L,Language,3.16e17,C,,"Technion - Israel Institute of Technology, Facebook AI Research",meta,IL|US|FR,M,,1.42e7,NVIDIA Tesla K80,,36,,,,Y
+239,Mesh-TensorFlow Transformer 2.9B (translation),2018-11-05,L,Language,6.84e19,L,n,Google Brain,google,US,I,2.9e9,1.55e9,Google TPU v2,64,22,,396,3.7e4,N
+240,Mesh-TensorFlow Transformer 4.9B (language),2018-11-05,L,Language,1.62e20,C,n,Google Brain,google,US,I,4.9e9,5e9,Google TPU v2,256,13,,935,1.48e5,N
+241,Fine-tuned-AWD-LSTM-DOC (fin),2018-11-12,L,Language,5.19e16,C,n,Samsung R&D Institute Russia,,RU,I,4.6e7,1.04e6,,,,,,,N
+242,Multi-cell LSTM,2018-11-15,L,Language,2.01e15,L,n,University of Hyderabad,,IN,A,7.2e6,9.29e5,,,,,,,N
+243,Vine copula (breast cancer),2018-12-04,V,Vision,8.46e15,S,,"Massachusetts Institute of Technology (MIT), Rey Juan Carlos University",mit,US|ES,A,,,,,0.25,,,,
+244,Vine copula (crime),2018-12-04,O,,8.46e15,S,,"Massachusetts Institute of Technology (MIT), Rey Juan Carlos University",mit,US|ES,A,,,,,0.25,,,,
+245,Vine copula (wine quality),2018-12-04,O,,8.46e15,S,,"Massachusetts Institute of Technology (MIT), Rey Juan Carlos University",mit,US|ES,A,,,,,0.25,,,,
+246,StyleGAN,2018-12-12,V,Image generation,3.93e16,C,n,Nvidia,nvidia,US,I,2.62e7,5e7,NVIDIA V100,8,168,,,4.96e3,Y
+247,Decoupled weight decay regularization,2019-01-04,V,Vision,4.72e17,C,,University of Freiburg,,DE,A,3.65e7,5e4,,,,,,,Y
+248,Transformer-XL (257M),2019-01-09,L,Language,3.78e20,S,n,"Carnegie Mellon University (CMU), Google Brain",cmu|google,US,M,2.57e8,1.03e8,Google TPU v3,32,,,,2.97e4,Y
+249,Mono3D++,2019-01-11,V,"3D modeling,Vision",4.86e18,C,,"University of California Los Angeles (UCLA), Megvii Inc",,US|CN,M,,,NVIDIA GeForce GTX TITAN X,4,168,,,2.06e3,N
+250,Hanabi 4 player,2019-02-01,O,Games,4.3e18,C,n,"DeepMind, University of Oxford, Carnegie Mellon University (CMU) +1 more",cmu|google,GB|US,M,7.64e5,2e10,NVIDIA V100,,,,,,N
+251,Compress-LSTM (66M),2019-02-06,L,Language,3.31e16,C,,"Samsung R&D Institute Russia, National Research University Higher School of Economics",,RU,M,6.6e7,9.29e5,,,,,,,N
+252,GPT-2 (1.5B),2019-02-14,L,Language,1.92e21,S,n,OpenAI,openai,US,I,1.5e9,1.07e10,Google TPU v3,,,,4.35e3,,Y
+253,GPT-2 (124M),2019-02-14,L,Language,7.94e20,S,,OpenAI,openai,US,I,1.24e8,1.07e10,,,,,,,Y
+254,GPT-2 (355M),2019-02-14,L,Language,2.27e21,S,f,OpenAI,openai,US,I,3.55e8,1.07e10,,,,,8.65e3,,Y
+255,GPT-2 (774M),2019-02-14,L,Language,4.95e21,S,f,OpenAI,openai,US,I,7.74e8,1.07e10,,,,,1.89e4,,Y
+256,code2seq,2019-02-21,L,Language,1.15e19,C,,"Technion - Israel Institute of Technology, Facebook AI Research",meta,IL|US|FR,M,3.7e7,4.6e7,,,,,,,Y
+257,SSA,2019-02-22,S,Biology,1.3e19,C,,Massachusetts Institute of Technology (MIT),mit,US,A,,,NVIDIA V100,1,72,,,340,
+258,ProxylessNAS,2019-02-23,V,Vision,3.72e18,C,,Massachusetts Institute of Technology (MIT),mit,US,A,,1.23e6,NVIDIA V100,,,,123,,Y
+259,KataGo,2019-02-27,O,Games,2.32e19,S,n,Jane Street,,US,I,2.5e6,2.41e8,NVIDIA Tesla V100 DGXS 16 GB,,456,,105,,Y
+260,SciBERT,2019-03-26,L,Language,8.93e19,C,n,Allen Institute for AI,,US,O,1.1e8,3.17e9,Google TPU v3,4,168,,247,3.71e3,Y
+261,UniRep,2019-03-26,S,Biology,2.2e19,L,,Harvard University,,US,A,1.82e7,,NVIDIA Tesla K80,4,588,,,2.47e3,Y
+262,FAIRSEQ Adaptive Inputs,2019-04-01,L,Language,3.18e19,S,,"Facebook AI Research, Google Brain",google|meta,US|FR,I,2.47e8,1.03e8,NVIDIA V100,,,,,,N
+263,Cross-lingual alignment,2019-04-04,L,Language,2.56e18,S,n,"Tel Aviv University, Massachusetts Institute of Technology (MIT)",mit,IL|US,A,,,NVIDIA GeForce GTX 1080 Ti,,,,,,Y
+264,WeNet (PTB),2019-04-08,L,Language,3.53e18,L,,Amazon,amazon,US,I,2.3e7,,NVIDIA V100,1,120,,,339,N
+265,WeNet (Penn Treebank),2019-04-08,L,Language,7.3e17,L,n,Amazon,amazon,US,I,2.3e7,9.29e5,NVIDIA V100,1,24,,,339,N
+266,MEGNet (crystal band gap model),2019-04-10,S,Materials science,4.54e17,L,,University of California San Diego,,US,A,2.61e4,3.67e4,NVIDIA GeForce GTX 1080 Ti,1,28,,,283,
+267,MEGNet (crystal elasticity model),2019-04-10,S,Materials science,4.54e17,L,,University of California San Diego,,US,A,2.61e4,4.66e3,NVIDIA GeForce GTX 1080 Ti,,28,,,,
+268,MEGNet (crystal formation energy model),2019-04-10,S,Materials science,4.54e17,L,,University of California San Diego,,US,A,2.61e4,6e4,NVIDIA GeForce GTX 1080 Ti,,28,,,,
+269,MEGNet (molecule model),2019-04-10,S,Materials science,4.54e17,S,,University of California San Diego,,US,A,8.72e3,1.17e5,NVIDIA GeForce GTX 1080 Ti,1,28,,,283,
+270,BERT-Large-CAS (PTB+WT2+WT103),2019-04-20,L,Language,1.54e20,L,n,Amazon,amazon,US,I,3.95e8,1.3e9,,,,,,,N
+271,Sparse Transformer (Enwik8),2019-04-23,L,Language,4.1e18,C,,OpenAI,openai,US,I,9.5e7,9e7,NVIDIA V100,8,,,,4.94e3,N
+272,Sparse Transformer (ImageNet),2019-04-23,V,Image generation,1.45e21,C,,OpenAI,openai,US,I,1.52e8,,NVIDIA V100,64,168,,,3.95e4,N
+273,MuseNet,2019-04-25,O,Audio,2.21e20,L,n,OpenAI,openai,US,I,2.04e9,,,,,,,,N
+274,AWD-LSTM-DRILL + dynamic evaluation† (WT2),2019-05-14,L,Language,4.08e17,L,n,IDIAP,,CH,A,3.4e7,2e6,,,29,,,,Y
+275,Grover-Mega,2019-05-29,L,Language,4.64e21,C,f,University of Washington,,US,A,1.5e9,3.2e10,Google TPU v3,128,336,,1.57e4,1.18e5,Y
+276,MnasNet-A1 + SSDLite,2019-05-29,V,Vision,1.5e21,S,,Google,google,US,I,4.9e6,,Google TPU v3,256,108,,9.55e3,2.37e5,Y
+277,MnasNet-A3,2019-05-29,V,Vision,1.5e21,S,,Google,google,US,I,5.2e6,1.23e6,Google TPU v3,256,108,,9.55e3,2.37e5,Y
+278,DLRM-2020,2019-05-31,O,Recommendation,4e18,C,n,Facebook AI,,US,I,1e11,3.86e7,,,,,,,N
+279,XLNet,2019-06-01,L,Language,6.19e21,C,nf,"Carnegie Mellon University (CMU), Google Brain",cmu|google,US,M,3.4e8,3.29e10,Google TPU v3,,,,1.36e4,,Y
+280,Transformer-XL Large + Phrase Induction,2019-06-04,L,Language,3.78e20,S,n,"Massachusetts Institute of Technology (MIT), University of Illinois Urbana-Champaign (UIUC)",mit,US,A,2.57e8,1.03e8,,,,,,,N
+281,AWD-LSTM + MoS + Partial Shuffled,2019-06-10,L,Language,3.15e17,C,n,University of Texas at Austin,,US,A,3.5e7,2e6,,,,,,,Y
+282,SAGAN,2019-06-14,V,Image generation,2.24e20,L,,"Rutgers University, Google Research",google,US,M,,,,4,336,,,,N
+283,TAPE Transformer,2019-06-19,S,Biology,3e19,C,,"University of California (UC) Berkeley, Covariant, Google +1 more",berkeley|google,US,M,3.8e7,5.2e9,NVIDIA V100,4,168,,,2.47e3,Y
+284,Tensorized Transformer (257M),2019-06-24,L,Language,4.76e18,C,,"Tianjin University, Microsoft Research Asia, Beijing Institute of Technology",microsoft,CN,M,2.57e8,1.03e8,NVIDIA P40,2,,,,1.03e3,N
+285,Tensorized Transformer (OBW),2019-06-24,L,Language,2.39e19,C,,"Tianjin University, Microsoft Research Asia, Beijing Institute of Technology",microsoft,CN,M,1.6e8,,NVIDIA P40,2,,,,1.03e3,N
+286,Tensorized Transformer (PTB),2019-06-24,L,Language,2e15,C,,"Tianjin University, Microsoft Research Asia, Beijing Institute of Technology",microsoft,CN,M,1.2e7,,NVIDIA P40,2,,,,1.03e3,N
+287,Tensorized Transformer (W103),2019-06-24,L,Language,1.58e18,C,,"Tianjin University, Microsoft Research Asia, Beijing Institute of Technology",microsoft,CN,M,8.53e7,,NVIDIA P40,2,,,,1.03e3,N
+288,RoBERTa Base,2019-07-01,L,Language,1.54e21,C,,"Facebook, University of Washington",meta,US,M,1.25e8,,,,,,,,Y
+289,RoBERTa Large,2019-07-01,L,Language,8.51e21,C,nf,"Facebook, University of Washington",meta,US,M,3.55e8,4.27e10,NVIDIA Tesla V100 DGXS 32 GB,1.02e3,120,,8.54e4,5.26e5,Y
+290,All-attention network + adaptive span,2019-07-02,L,Language,1.17e19,L,,Facebook AI Research,meta,US|FR,I,1.33e8,1.03e8,NVIDIA V100,64,24,,,3.95e4,N
+291,Pluribus,2019-07-11,O,Games,6.6e16,L,n,Facebook AI Research,meta,US|FR,I,,,,,,,,,N
+292,R-Transformer,2019-07-12,L,Language,8.65e15,L,,"Michigan State University, TAL Education Group (Xueersi)",,US|CN,M,1.58e7,9.12e5,,,,,,,N
+293,trRosetta,2019-08-22,S,Biology,3.8e19,C,n,"Nankai University, University of Washington, Tianjin University +1 more",,CN|US,A,,,NVIDIA TITAN RTX,1,1.08e3,,,316,Y
+294,"DEQ-Transformer (Medium, Adaptive Embedding)",2019-09-03,L,Language,8.16e17,C,,"Carnegie Mellon University (CMU), Intel Labs",cmu,US,M,1.1e8,1.03e8,,,,,,,Y
+295,UDSMProt,2019-09-04,S,Biology,6.37e17,L,n,Fraunhofer Heinrich Hertz Institute,,DE,O,2.83e7,1.5e8,,,,,,,Y
+296,ResNet-152 + ObjectNet,2019-09-06,V,Vision,1.94e19,C,,Massachusetts Institute of Technology (MIT),mit,US,A,3.8e7,5e4,,,,,,,N
+297,Hide and Seek,2019-09-17,O,Games,1.15e18,C,,OpenAI,openai,US,I,1.6e6,1.2e11,,,,,,,N
+298,Megatron-BERT,2019-09-17,L,Language,2.2e22,C,nf,Nvidia,nvidia,US,I,3.9e9,6.96e9,NVIDIA Tesla V100S PCIe 32 GB,512,374,,1.72e5,2.63e5,N
+299,Megatron-LM (1.2B),2019-09-17,L,Language,1.13e21,C,n,Nvidia,nvidia,US,I,1.2e9,1.57e11,NVIDIA Tesla V100 SXM3 32 GB,1,,,,338,N
+300,Megatron-LM (2.5B),2019-09-17,L,Language,2.36e21,L,,Nvidia,nvidia,US,I,2.5e9,,NVIDIA V100,128,,,,7.88e4,N
+301,Megatron-LM (355M),2019-09-17,L,Language,3.35e20,C,,Nvidia,nvidia,US,I,3.55e8,4.64e10,,,,,,,Y
+302,Megatron-LM (8.3B),2019-09-17,L,Language,9.1e21,L,nf,Nvidia,nvidia,US,I,8.3e9,4.64e10,NVIDIA Tesla V100 DGXS 32 GB,512,327,,1.09e5,2.63e5,N
+303,AlphaX-1,2019-10-02,V,Vision,8.89e17,C,n,"Facebook AI Research, Brown University",meta,US|FR,M,5.4e6,6.13e7,NVIDIA GeForce GTX 1080 Ti,,,,,,N
+304,DistilBERT,2019-10-02,L,Language,1.24e19,C,n,Hugging Face,,US,I,6.6e7,4.95e8,NVIDIA Tesla V100 DGXS 16 GB,,,,,,Y
+305,Rubik's cube ADR robot,2019-10-15,O,Robotics,8.54e20,L,,OpenAI,openai,US,I,2.78e7,,NVIDIA Tesla V100 DGXS 32 GB,,,,,,N
+306,RMSNorm (Transformer-base),2019-10-16,L,Language,2.76e18,C,,"University of Edinburgh, University of Zurich",,GB|CH,A,6.5e7,7.5e9,NVIDIA V100,1,19.2,,,338,N
+307,LSTM(large)+Sememe+cell,2019-10-20,L,Language,2.3e16,L,,"Tsinghua University, Beijing University of Posts and Telecommunications, Huawei Noah's Ark Lab",huawei|tsinghua,CN,M,4.8e7,2e6,,,,,,,N
+308,T5-11B,2019-10-23,L,Language,3.3e22,C,nf,Google,google,US,I,1.1e10,3.4e10,Google TPU v3,512,482,,7.85e4,4.72e5,Y
+309,T5-3B,2019-10-23,L,Language,9e21,C,nf,Google,google,US,I,2.8e9,5.1e9,Google TPU v3,,,,1.74e4,,Y
+310,AlphaStar,2019-10-30,O,Games,1.08e23,C,nf,DeepMind,google,GB,I,1.39e8,,Google TPU v3,384,1.06e3,,1.31e5,3.54e5,N
+311,Base LM + kNN LM + Continuous Cache,2019-11-01,L,Language,3.05e19,L,n,"Stanford University, Facebook AI Research",meta|stanford,US|FR,M,2.47e8,1.03e8,,,,,,,N
+312,XLM-RoBERTa,2019-11-05,L,Language,2.08e22,C,nf,Facebook AI,,US,I,5.5e8,1.67e11,NVIDIA Tesla V100 DGXS 32 GB,500,,,7.79e4,2.56e5,Y
+313,Self-Attention and Convolutional Layers,2019-11-08,V,Vision,6.75e17,C,,Ecole Polytechnique F´ed´erale de Lausanne (EPFL),,CH,A,2.95e7,,,,,,,,N
+314,CamemBERT,2019-11-10,L,Language,8.3e20,C,n,"Facebook, INRIA, Sorbonne University",meta,US|FR,M,3.35e8,2.86e10,NVIDIA V100,,24,,2.32e3,,Y
+315,Sandwich Transformer,2019-11-10,L,Language,2.35e19,S,n,"Allen Institute for AI, Facebook AI Research",meta,US|FR,O,2.09e8,7e8,,,,,,,N
+316,Noisy Student (L2),2019-11-11,V,Vision,2.61e22,C,nf,"Carnegie Mellon University (CMU), Google",cmu|google,US,M,4.8e8,8.1e7,Google TPU v3,1.02e3,144,,4.56e4,9.44e5,N
+317,Long-range sequence Compressive Transformers,2019-11-13,L,Language,1.02e20,C,,DeepMind,google,GB,I,,,Google TPU v3,64,12,,,5.9e4,N
+318,MuZero,2019-11-19,O,Games,4.8e19,S,n,DeepMind,google,GB,I,3.69e7,1.23e10,,,,,,,N
+319,FastSpeech,2019-11-20,O,Speech,7.17e18,L,,"Zhejiang University (ZJU), Microsoft Research",microsoft,CN|US,M,3.01e7,,NVIDIA V100,4,,,,2.46e3,N
+320,Transformer-XL DeFINE (141M),2019-11-27,L,Language,1.74e18,S,n,"University of Washington, Allen Institute for AI",,US,O,1.41e8,1.03e8,,,,,,,N
+321,bRSM + cache,2019-12-02,L,Language,2.75e14,S,,"Numenta, Incubator 491",,US|AU,I,2.55e6,9.12e5,,,,,,,N
+322,MMLSTM (PTB),2019-12-05,L,Language,5.83e16,L,n,"Beijing University of Posts and Telecommunications, University of West London",,CN|GB,A,2.13e7,9.29e5,,,,,,,N
+323,MMLSTM (WT-103),2019-12-05,L,Language,2.32e18,L,,"Beijing University of Posts and Telecommunications, University of West London",,CN|GB,A,7.5e7,1.03e8,,,,,,,N
+324,MMLSTM (WT-2),2019-12-05,L,Language,1.94e17,L,n,"Beijing University of Posts and Telecommunications, University of West London",,CN|GB,A,3.23e7,2e6,,,,,,,N
+325,OpenAI Five,2019-12-13,O,Games,6.7e22,C,nf,OpenAI,openai,US,I,1.59e8,4.54e11,NVIDIA P100,1.54e3,7.1e3,,4.33e6,7.86e5,N
+326,OpenAI Five Rerun,2019-12-13,O,Games,1.3e22,C,n,OpenAI,openai,US,I,1.59e8,5.31e10,NVIDIA P100,512,,,3.21e5,2.62e5,N
+327,SeqVec,2019-12-17,S,Biology,4.1e19,C,,Technical University of Munich,,DE,A,9.3e7,,NVIDIA Titan V,5,508,,,2.56e3,Y
+328,DD-PPO,2019-12-19,O,Robotics,7.8e20,L,n,"Georgia Institute of Technology, Facebook AI Research, Oregon State University +1 more",meta,US|FR|CA,M,,2.5e9,NVIDIA V100,64,66,,1.93e3,3.93e4,N
+329,AlphaFold,2020-01-15,S,Biology,1e20,S,n,DeepMind,google,GB,I,1.63e7,6.62e9,,,120,,,,N
+330,ContextNet + Noisy Student,2020-01-19,O,Speech,8.16e21,C,n,Google,google,US,I,,,Google TPU v3,,1.44e3,,1.42e4,,N
+331,Meena,2020-01-28,L,Language,1.12e23,C,nf,Google Brain,google,US,I,2.6e9,5.33e10,Google TPU v3,1.02e3,720,,2.15e5,9.43e5,N
+332,TaLK Convolution,2020-02-08,L,Language,2.7e19,L,n,Carleton University,,CA,A,2.4e8,1.03e8,NVIDIA GeForce RTX 2080 Ti 11GB,8,,,,4.09e3,N
+333,ALBERT-xxlarge,2020-02-09,L,Language,2.39e21,S,n,"Toyota Technological Institute at Chicago, Google",google,US,M,2.35e8,3.3e9,Google TPU v3,512,32,,4.44e3,4.71e5,Y
+334,Turing-NLG,2020-02-13,L,Language,1.57e22,L,n,Microsoft,microsoft,US,I,1.7e10,4.64e10,NVIDIA Tesla V100 DGXS 32 GB,256,,,5.17e4,1.31e5,N
+335,FFN SwiGLU,2020-02-14,L,Language,3.37e19,C,n,Google,google,US,I,2.2e8,5.06e10,Google TPU v2,16,21.9,,,9.16e3,N
+336,Feedback Transformer,2020-02-21,L,Language,7.69e18,S,n,"LORIA, University of Lorraine, Facebook AI Research",meta,FR|US,M,1.26e8,1.03e8,,,84,,,,N
+337,LSTM-3-layer+Gadam,2020-03-02,L,Language,2.63e16,L,,"University of Oxford, University of Bristol, University of Cambridge",,GB,A,2.4e7,9.12e5,NVIDIA GeForce RTX 2080 Ti 11GB,1,,,,281,N
+338,TransformerXL + spectrum control,2020-03-11,L,Language,2.63e19,S,n,"University of California Los Angeles (UCLA), JD.com",,US|CN,M,1.51e8,1.03e8,NVIDIA V100,4,219,,,2.45e3,N
+339,ProGen,2020-03-13,S,Biology,3.7e20,L,,"Salesforce Research, Stanford University",stanford,US,M,1.2e9,,,,,,,,
+340,WDC20 / DLWP,2020-03-15,S,Earth science,2.44e18,C,,"University of Washington, Microsoft Research",microsoft,US,M,6.72e5,,NVIDIA Tesla V100 DGXS 32 GB,1,72,,,281,N
+341,Tensor-Transformer(1core)+PN (WT103),2020-03-17,L,Language,1.58e18,C,n,University of California (UC) Berkeley,berkeley,US,A,8.53e7,1.03e8,,,,,,,Y
+342,ELECTRA,2020-03-23,L,Language,3.1e21,L,n,"Stanford University, Google, Google Brain",google|stanford,US,M,3.35e8,3.3e10,,,,,,,Y
+343,MetNet,2020-03-24,S,Earth science,9.51e18,S,n,Google,google,US,I,2.25e8,7.05e9,Google TPU v3,256,,,,2.35e5,N
+344,AraBERT,2020-03-30,L,Language,3.18e19,C,,American University of Beirut,,LB,A,1.1e8,,Google TPU v2,8,96,,,4.58e3,Y
+345,AraBERT LArge v2,2020-03-30,L,Language,1.54e21,C,,American University of Beirut,,LB,A,3.71e8,,Google TPU v3,128,168,,,1.18e5,Y
+346,DiffStk-MRNN,2020-04-04,L,Language,2.76e14,L,,"Pennsylvania State University, Rochester Institute of Technology",,US,A,1.01e6,9.12e5,,,,,,,N
+347,Cube-Space AutoEncoder,2020-04-27,V,"Vision,Search",1.07e17,C,,MIT-IBM Watson AI Lab,,US,M,,4.24e9,NVIDIA Tesla K80,1,24,,,337,
+348,Once for All,2020-04-29,V,Vision,6.24e20,C,n,"MIT-IBM Watson AI Lab, Massachusetts Institute of Technology (MIT), IBM",ibm|mit,US,M,7.7e6,1.28e6,NVIDIA V100,,,,1.75e3,,Y
+349,"Segatron XL base, M=384",2020-04-30,L,Language,2.65e19,C,,"University of Waterloo, RSVP.ai, Peking University",,CA|CN,M,2.57e8,,,,,,,,Y
+350,"Segatron XL large, M=384",2020-04-30,L,Language,2.65e19,C,,"University of Waterloo, Peking University, RSVP.ai",,CA|CN,M,2.57e8,1.03e8,,,,,,,Y
+351,UnifiedQA,2020-05-02,L,Language,1.65e19,C,n,"Allen Institute for AI, University of Washington",,US,O,1.1e10,,Google TPU v3,8,36,,59.1,7.35e3,Y
+352,NAS+ESS (156M),2020-05-06,L,Language,2.89e18,C,,"Northeastern University (China), Chinese Academy of Sciences, NiuTrans Research +1 more",,CN,M,1.56e8,1.03e8,NVIDIA GeForce GTX 1080 Ti,1,,,,280,N
+353,ONLSTM-SYD,2020-05-12,L,Language,1.37e17,C,,"Westlake University, Institute for Advanced Study, McGill University +3 more",,CN|US|CA,O,2.5e7,9.12e5,,,,,,,N
+354,rTop-k(distributed setting),2020-05-21,L,Language,1.44e16,L,,Stanford University,stanford,US,A,6.9e7,9.12e5,,,,,,,N
+355,DETR,2020-05-26,V,Vision,4e20,C,n,Facebook,meta,US,I,6e7,8.26e5,NVIDIA V100,,,,960,,Y
+356,GPT-3 175B (davinci),2020-05-28,L,Language,3.14e23,C,nf,OpenAI,openai,US,I,1.75e11,2.38e11,NVIDIA Tesla V100 DGXS 32 GB,1e4,355,0.2,2.12e6,5.1e6,N
+357,GPT3-6.7B (rerun of original),2020-05-28,L,Language,1.2e22,C,,"Microsoft, OpenAI",microsoft|openai,US,I,6.7e9,3e11,NVIDIA V100,,,,,,N
+358,6-Layer-Tensor-Transformer+AdaHessian,2020-06-01,L,Language,1.58e18,C,,"NERSC, Lawrence Berkeley National Laboratory, University of California (UC) Berkeley",berkeley,US,O,8.55e7,1.03e8,,,,,,,N
+359,iGPT-L,2020-06-17,V,"Image generation,Vision",8.91e21,C,,OpenAI,openai,US,I,1.36e9,2.65e9,NVIDIA Tesla V100 DGXS 32 GB,,,,3.01e4,,Y
+360,iGPT-XL,2020-06-17,V,"Vision,Image generation",3.3e22,L,f,OpenAI,openai,US,I,6.8e9,4.72e9,NVIDIA Tesla V100 DGXS 32 GB,,,,1.01e5,,Y
+361,GPT-3 13B,2020-06-22,L,Language,2.31e22,C,,OpenAI,openai,US,I,1.28e10,3e11,NVIDIA Tesla V100 DGXS 32 GB,,,,,,
+362,GPT-3 2.7B,2020-06-22,L,Language,4.77e21,C,,OpenAI,openai,US,I,2.65e9,3e11,NVIDIA Tesla V100 DGXS 32 GB,,,,,,
+363,GPT-3 6.7B,2020-06-22,L,Language,1.2e22,C,,OpenAI,openai,US,I,6.66e9,3e11,NVIDIA Tesla V100 DGXS 32 GB,,,,,,
+364,GPT-3 Large,2020-06-22,L,Language,1.37e21,C,,OpenAI,openai,US,I,7.6e8,3e11,NVIDIA Tesla V100 DGXS 32 GB,,,,,,
+365,GPT-3 Medium,2020-06-22,L,Language,6.41e20,C,,OpenAI,openai,US,I,3.56e8,3e11,NVIDIA Tesla V100 DGXS 32 GB,,,,,,
+366,GPT-3 Small,2020-06-22,L,Language,2.25e20,C,,OpenAI,openai,US,I,1.25e8,3e11,NVIDIA Tesla V100 DGXS 32 GB,,,,,,
+367,GPT-3 XL,2020-06-22,L,Language,2.38e21,C,,OpenAI,openai,US,I,1.32e9,3e11,NVIDIA Tesla V100 DGXS 32 GB,,,,,,
+368,GShard (600B),2020-06-30,L,Language,1.33e22,C,,Google,google,US,I,6e11,1e12,Google TPU v3,,96,,,,N
+369,GShard (dense),2020-06-30,L,Language,4.77e22,C,nf,Google,google,US,I,2.3e9,3.47e11,Google TPU v3,1.02e3,1.01e3,,2.66e5,9.39e5,N
+370,DLRM-2021,2020-07-01,O,Recommendation,3e20,C,,Meta AI,meta,US,I,1e12,,,,,,,,N
+371,mBART-50,2020-08-02,L,Language,1.45e22,C,,Facebook AI,,US,I,6.1e8,,NVIDIA V100,256,420,,,1.56e5,Y
+372,DeLighT,2020-08-03,L,Language,3.8e18,L,n,"University of Washington, Allen Institute for AI, Facebook AI Research",meta,US|FR,M,9.9e7,1.03e8,NVIDIA V100,8,30,,,4.89e3,N
+373,ERNIE-GEN (large),2020-08-06,L,Language,2e20,S,n,Baidu,baidu,CN,I,3.4e8,1.15e11,,,,,,,Y
+374,Transformer+Recurrent Windows of Context,2020-08-16,L,Language,7.94e20,S,,"Toyota Technological Institute at Chicago, University of Chicago",,US,A,1.24e8,,,,,,,,N
+375,ESM1-43M,2020-08-31,S,Biology,2.8e19,C,,"Facebook AI Research, New York University (NYU)",meta,US|FR,M,4.26e7,2.78e10,NVIDIA V100,128,,,61.5,7.82e4,Y
+376,ESM1-670M (UR100),2020-08-31,S,Biology,1.4e20,C,,"Facebook AI Research, New York University (NYU)",meta,US|FR,M,6.69e8,1.28e11,NVIDIA V100,128,,,308,7.82e4,Y
+377,ESM1-670M (UR50/D),2020-08-31,S,Biology,4.8e20,C,,"Facebook AI Research, New York University (NYU)",meta,US|FR,M,6.69e8,3.38e10,NVIDIA V100,128,,,1.05e3,7.82e4,Y
+378,ESM1-670M (UR50/S),2020-08-31,S,Biology,4.4e20,C,,"Facebook AI Research, New York University (NYU)",meta,US|FR,M,6.69e8,2.78e10,NVIDIA V100,128,,,967,7.82e4,Y
+379,ESM1-85M,2020-08-31,S,Biology,5.6e19,C,,"Facebook AI Research, New York University (NYU)",meta,US|FR,M,8.51e7,2.78e10,NVIDIA V100,128,,,123,7.82e4,Y
+380,ProBERTa,2020-09-01,S,Biology,9.72e18,C,n,"University of Illinois Urbana-Champaign (UIUC), Reed College",,US,A,4.4e7,5.83e7,NVIDIA V100,4,18,,26.2,2.44e3,Y
+381,LUKE,2020-10-02,L,Language,1.81e22,L,n,"University of Washington, National Institute of Informatics",,US|JP,A,4.83e8,4.67e9,NVIDIA V100,16,720,,4.19e3,9.77e3,Y
+382,Memformer (4 encoder + 16 decoder),2020-10-14,L,Language,1.2e19,L,,"UC Davis, Westlake University, Facebook AI",,US|CN,M,7.62e7,1.03e8,NVIDIA Tesla V100 DGXS 16 GB,4,96,,,,N
+383,TinyBert,2020-10-16,L,Language,3.98e18,C,,"Huazhong University of Science and Technology, Huawei Noah's Ark Lab, Huawei",huawei,CN,M,6.7e7,3.3e9,,,,,,,Y
+384,Conformer + Wav2vec 2.0 + Noisy Student,2020-10-20,O,Speech,7.6e21,C,n,"Google, Google Research, Google Brain",google,US,I,1e9,,Google TPU v3,256,168,,9.45e3,2.34e5,N
+385,mT5-XXL,2020-10-20,L,Language,8.2e22,C,nf,"Google, Google Research",google,US,I,1.3e10,1e12,,,,,1.79e5,,Y
+386,GBERT-Large,2020-10-21,L,Language,2.24e21,L,,"deepset, Bayerische Staatsbibliothek Muenchen",,DE,O,3.35e8,5.46e9,Google TPU v3,64,264,,3.77e3,5.86e4,Y
+387,German ELECTRA Large,2020-10-21,L,Language,1.43e21,C,n,"deepset, Bayerische Staatsbibliothek Muenchen",,DE,O,3.35e8,3.64e10,Google TPU v3,64,168,,2.39e3,5.86e4,Y
+388,ViT-Huge/14,2020-10-22,V,Vision,4.26e21,C,n,"Google Brain, Google Research",google,US,I,6.32e8,3.03e8,Google TPU v3,,,0.32,6.72e3,,Y
+389,wave2vec 2.0 LARGE,2020-10-22,O,Speech,3.87e21,C,n,Facebook,meta,US,I,3.17e8,4.6e9,NVIDIA Tesla V100 DGXS 32 GB,,,,5.02e3,,Y
+390,ChemBERTa,2020-10-23,S,Biology,8.47e18,L,,"University of Toronto, Reverie Labs, DeepChem",toronto,CA|US,M,1.25e8,2.25e8,NVIDIA V100,1,48,,,335,Y
+391,AWD-FWM (WT2),2020-11-16,L,Language,7.1e17,C,,"IDSIA, Microsoft Research",microsoft,CH|US,M,3.7e7,2e6,,,,,,,N
+392,Machine learning a model for RNA structure prediction,2020-11-16,S,Biology,1.8e18,C,,"International School for Advanced Studies, Institute of Structural Biology, Technical University of Munich",,IT|DE,A,,,,,,,,,
+393,KEPLER,2020-11-23,L,Language,1.66e21,C,n,"Tsinghua University, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms), HEC +3 more",tsinghua,CN|CA|FR|US,O,1.25e8,3.53e9,,,,,,,N
+394,AlphaFold 2,2020-11-30,S,Biology,2.99e21,L,n,DeepMind,google,GB,I,9.3e7,5.72e9,Google TPU v3,,264,,3.84e3,,Y
+395,CPM-Large,2020-12-01,L,Language,2.61e20,C,n,"Tsinghua University, Beijing Academy of Artificial Intelligence / BAAI",tsinghua,CN,A,2.6e9,1.67e10,NVIDIA V100,64,336,,7.34e3,3.9e4,Y
+396,Profile Prediction,2020-12-01,S,Biology,5e20,C,,"University of Washington, Salesforce Research",,US,M,,,NVIDIA V100,8,,,,4.88e3,
+397,RoBERTa (PFAM),2020-12-05,S,Biology,1.23e19,L,,"IBM Research, ETH Zurich",ibm,US|CH,M,,,NVIDIA P100,4,,,,2.03e3,Y
+398,ESM1b,2020-12-15,S,Biology,5.1e21,C,n,"Facebook AI Research, New York University (NYU)",meta,US|FR,M,6.52e8,2.78e10,NVIDIA V100,128,,,924,7.8e4,Y
+399,DensePhrases,2020-12-23,L,Language,2.1e18,S,n,"Korea University, Princeton University",,KR|US,A,,5.8e7,NVIDIA TITAN Xp,8,20,,,4.06e3,Y
+400,CT-MoS (WT2),2020-12-25,L,Language,5.4e17,C,n,"Google, National Tsing Hua University",google,US|TW,M,4.5e7,2e6,NVIDIA GeForce GTX 1080 Ti,4,,,,2.03e3,N
+401,CT-MoS + DynamicEval (WT2),2020-12-25,L,Language,5.4e17,C,,"National Tsing Hua University, Google",google,TW|US,M,4.5e7,2e6,,,,,,,N
+402,AraGPT2-Mega,2020-12-31,L,Language,2e21,C,,American University of Beirut,,LB,A,1.5e9,,Google TPU v3,128,216,,,1.17e5,Y
+403,ERNIE-Doc (247M),2020-12-31,L,Language,3.03e19,C,n,Baidu,baidu,CN,I,2.47e8,1.03e8,,,,,,,Y
+404,"ERNIE-Doc Base (151M, WT103)",2020-12-31,L,Language,1.74e18,C,,Baidu,baidu,CN,I,1.51e8,,,,,,,,Y
+405,Shortformer,2020-12-31,L,Language,3.04e18,C,,"University of Washington, Facebook AI Research, Allen Institute for AI",meta,US|FR,M,2.47e8,1.03e8,,,,,,,N
+406,Subformer (122M),2021-01-01,L,Language,5.15e18,C,,"National Institute of Advanced Industrial Science and Technology (AIST), University of Tokyo",,JP,A,1.22e8,,NVIDIA V100,8,,,,4.87e3,N
+407,Subformer (83M),2021-01-01,L,Language,3.5e18,L,,"University of Tokyo, National Institute of Advanced Industrial Science and Technology (AIST)",,JP,A,8.3e7,,NVIDIA V100,8,,,,4.87e3,N
+408,Subformer (96M),2021-01-01,L,Language,4.05e18,L,,"University of Tokyo, National Institute of Advanced Industrial Science and Technology (AIST)",,JP,A,9.6e7,,NVIDIA V100,8,,,,4.87e3,N
+409,CLIP (ViT L/14@336px),2021-01-05,L,"Multimodal,Vision,Language,Video",1.05e22,C,n,OpenAI,openai,US,I,3.7e8,4e8,NVIDIA V100,256,288,,2.46e4,1.56e5,Y
+410,DALL-E,2021-01-05,V,Image generation,4.7e22,L,n,OpenAI,openai,US,I,1.2e10,3.2e11,NVIDIA Tesla V100 DGXS 16 GB,1.02e3,,,1.26e5,5.2e5,N
+411,Transformer-XL + AutoDropout (PTB),2021-01-05,L,Language,5.78e16,C,,Google Research,google,US,I,2.4e7,,Google TPU v2,4,0.66,,,2.27e3,N
+412,NVAE (CIFAR 10),2021-01-08,V,Image generation,5.94e19,C,,Nvidia,nvidia,US,I,,,NVIDIA Tesla V100 DGXS 16 GB,8,55,,,4.06e3,N
+413,NVAE (Celeba HQ),2021-01-08,V,Image generation,3.05e20,C,,Nvidia,nvidia,US,I,,,NVIDIA Tesla V100 DGXS 32 GB,24,94,,,1.22e4,N
+414,NVAE (FFHQ),2021-01-08,V,Image generation,5.18e20,C,,Nvidia,nvidia,US,I,,,NVIDIA Tesla V100 DGXS 32 GB,24,160,,,1.22e4,N
+415,Switch,2021-01-11,L,Language,8.22e22,C,nf,Google,google,US,I,1.57e12,8.64e10,Google TPU v3,1.02e3,648,,1.45e5,9.35e5,Y
+416,Wu Dao - Wen Yuan,2021-01-11,L,Language,6.5e20,C,,Beijing Academy of Artificial Intelligence / BAAI,,CN,A,2.6e9,,NVIDIA V100,64,336,,,3.9e4,N
+417,DeiT-B,2021-01-15,V,Vision,7.88e19,C,n,"Meta AI, Sorbonne University",meta,US|FR,M,8.6e7,3.84e6,NVIDIA V100,,53,,,,Y
+418,Selfish-RNN (SNT-ASGD) Stacked LSTMs,2021-01-22,L,Language,1.18e16,C,,"Eindhoven University of Technology, University of Twente",,NL,A,2.52e7,9.12e5,,,,,,,Y
+419,DLWP,2021-02-09,S,Earth science,5.68e18,C,n,"University of Washington, Microsoft Research",microsoft,US,M,2.68e6,,NVIDIA Tesla V100 DGXS 32 GB,1,168,,,279,N
+420,MSA Transformer,2021-02-13,S,Biology,5.49e21,L,n,"Facebook AI Research, University of California (UC) Berkeley, New York University (NYU)",berkeley|meta,US|FR,M,1e8,1.4e12,NVIDIA Tesla V100 DGXS 32 GB,32,,,1.33e4,1.62e4,Y
+421,Linear Transformer (large),2021-02-22,L,Language,3.89e18,C,,IDSIA,,CH,A,9e7,1.03e8,,,,,,,N
+422,Linear Transformer (small),2021-02-22,L,Language,1.73e18,C,,"IDSIA, SUPSI",,CH,A,4e7,1.03e8,NVIDIA V100,2,,,,1.22e3,N
+423,SRU++ Base,2021-02-24,L,Language,2.59e19,C,,ASAPP,,US,I,1.48e8,,NVIDIA V100,8,24,,,4.87e3,N
+424,SRU++ Large,2021-02-24,L,Language,2.12e19,C,n,ASAPP,,US,I,2.34e8,1.03e8,NVIDIA V100,,,,,,Y
+425,SRU++ Large only 2 attention layers (k=5) (WT103),2021-02-24,L,Language,3.56e19,C,,ASAPP,,US,I,2.25e8,,NVIDIA V100,8,33,,,4.87e3,N
+426,Meta Pseudo Labels,2021-03-01,V,Vision,4.79e22,L,n,"Google Brain, Google AI",google,US,I,4.8e8,1.31e8,Google TPU v3,1.02e3,264,,5.38e4,9.34e5,N
+427,Wu Dao - Wen Hui,2021-03-01,L,"Language,Multimodal,Video,Image generation",1.16e20,C,,Beijing Academy of Artificial Intelligence / BAAI,,CN,A,1.13e10,,NVIDIA V100,64,60,,,3.89e4,
+428,Wu Dao - Wen Lan,2021-03-01,L,"Multimodal,Vision,Language",7.2e21,C,,Beijing Academy of Artificial Intelligence / BAAI,,CN,A,1e9,,NVIDIA A100,128,168,,,1.04e5,
+429,RFA-GATE-Gaussian-Stateful Big,2021-03-03,L,Language,7.14e18,C,,"University of Washington, DeepMind, Allen Institute for AI +2 more",google,US|GB|IL|HK,M,2.42e8,1.03e8,Google TPU v3,16,3.36,,,1.46e4,N
+430,ProteinGAN,2021-03-04,S,Biology,4.3e18,C,,"Vilnius University, Chalmers University of Technology",,LT|SE,A,6e7,,NVIDIA P100,1,210,,,279,
+431,DCTransformer (ImageNet),2021-03-05,V,Image generation,4.43e21,C,,DeepMind,google,GB,I,7.36e8,1e12,Google TPU v3,128,,,,1.17e5,N
+432,Generative BST,2021-03-05,L,Language,1.45e22,C,n,Facebook AI Research,meta,US|FR,I,9.43e9,5.68e10,,,,,,,Y
+433,M6-T,2021-03-05,L,"Multimodal,Language,Vision",5.5e21,L,n,Alibaba,alibaba,CN,I,1e12,1.12e11,NVIDIA Tesla V100 DGXS 32 GB,480,,,1.32e4,2.43e5,N
+434,AraELECTRA,2021-03-07,L,Language,2.56e20,C,,American University of Beirut,,LB,A,1.36e8,,Google TPU v3,8,576,,,7.3e3,Y
+435,ResNet-RS,2021-03-13,V,Vision,1.76e22,C,,"Google Brain, University of California (UC) Berkeley",berkeley|google,US,M,1.92e8,,Google TPU v3,,,,,,Y
+436,Very Deep VAEs (ImageNet-64),2021-03-16,V,Image generation,1.81e21,C,,OpenAI,openai,US,I,1.25e8,,NVIDIA V100,32,420,,,1.95e4,Y
+437,GLM-10B,2021-03-18,L,Language,4.94e21,L,,"Tsinghua University, Beijing Academy of Artificial Intelligence / BAAI, Massachusetts Institute of Technology (MIT) +1 more",mit|tsinghua,CN|US,A,1e10,,NVIDIA V100,64,1.79e3,,,3.89e4,Y
+438,GPT-Neo-2.7B,2021-03-21,L,Language,7.9e21,C,,EleutherAI,,US,O,2.7e9,4.2e11,,,,,,,Y
+439,T2R + Pretrain,2021-03-24,L,Language,1.37e19,C,,"University of Washington, Microsoft, DeepMind",google|microsoft,US|GB,M,6.69e8,,NVIDIA V100,8,12.2,,,4.86e3,N
+440,T2R + Random Init,2021-03-24,L,Language,2.75e19,L,,"University of Washington, Microsoft, DeepMind +1 more",google|microsoft,US|GB,M,4.5e8,1.03e8,NVIDIA V100,8,,,,4.86e3,N
+441,T2R 75% + Pretrain (WT-103),2021-03-24,L,Language,1.35e19,C,,"University of Washington, Microsoft, DeepMind",google|microsoft,US|GB,M,6.69e8,,NVIDIA V100,8,11.8,,,4.86e3,N
+442,Transformer-C,2021-04-08,L,Language,1.89e18,C,,University of Massachusetts Amherst,,US,A,1.48e8,1.03e8,NVIDIA GeForce GTX 1080 Ti,4,40,,,2.03e3,N
+443,PLUG,2021-04-19,L,Language,3.6e22,C,n,Alibaba,alibaba,CN,I,2.7e10,6e10,NVIDIA A100,128,840,,1.09e5,1.04e5,N
+444,DiffQ Transformer (16L),2021-04-20,L,Language,3.02e19,C,,Meta AI,meta,US,I,2.47e8,1.03e8,NVIDIA V100,,,,,,N
+445,PanGu-α,2021-04-25,L,Language,5.11e22,L,,Huawei Noah's Ark Lab,huawei,CN,I,2.07e11,,Huawei Ascend 910,2.05e3,,,,1.29e6,N
+446,ViT + DINO,2021-04-29,V,Vision,2.1e20,C,,"INRIA, Facebook AI Research",meta,FR|US,M,8.5e7,1.28e6,NVIDIA V100,,,,380,,Y
+447,GPT-J-6B,2021-05-01,L,Language,1.5e22,C,,"EleutherAI, LAION",,US|DE,O,6.05e9,4e11,Google TPU v3,,840,,,,Y
+448,Transformer-XL + SIS,2021-05-03,L,Language,3.78e20,S,,INRIA,,FR,A,2.46e8,,,,,,,,N
+449,ProtBERT-BFD,2021-05-04,S,Biology,3.9e22,C,n,"Technical University of Munich, Nvidia, Seoul National University +3 more",google|nvidia,DE|US|KR|CN,M,4.2e8,5.9e10,Google TPU v3,1.02e3,,,4.54e4,9.33e5,Y
+450,ProtBERT-UniRef,2021-05-04,S,Biology,7.27e21,C,,"Technical University of Munich, Nvidia, Seoul National University +3 more",google|nvidia,DE|US|KR|CN,M,4.2e8,,Google TPU v3,512,,,,4.67e5,
+451,ProtT5-XL-U50,2021-05-04,S,Biology,1.87e22,C,n,"Technical University of Munich, Med AI Technology, Nvidia +3 more",google|nvidia,DE|CN|US|KR,M,3e9,1.96e10,,256,,,,,Y
+452,ProtT5-XXL,2021-05-04,S,Biology,7.37e22,C,,"Technical University of Munich, Med AI Technology, Nvidia +3 more",google|nvidia,DE|CN|US|KR,M,1.1e10,6.1e10,Google TPU v3,512,,,8.57e4,4.67e5,Y
+453,ProtT5-XXL-BFD,2021-05-04,S,Biology,3.7e22,C,,"Technical University of Munich, Med AI Technology, Nvidia +3 more",google|nvidia,DE|CN|US|KR,M,1.1e10,3.93e11,Google TPU v3,512,,,4.3e4,4.67e5,Y
+454,ADM,2021-05-11,V,Image generation,6.2e21,C,n,OpenAI,openai,US,I,5.59e8,1.3e14,NVIDIA V100,,,,1.13e4,,Y
+455,MedBERT,2021-05-20,S,Medicine,9.47e18,L,n,"Peng Cheng Laboratory, University of Texas at Houston",,CN|US,A,1.7e7,1.46e10,NVIDIA Tesla V100 DGXS 32 GB,1,168,,62.5,278,N
+456,ConSERT,2021-05-25,L,Language,2.8e20,C,,"Meituan University, Beijing University of Posts and Telecommunications",,CN,A,3.4e8,,NVIDIA Tesla V100S PCIe 32 GB,,0.1,,957,,Y
+457,CogView,2021-05-26,V,Image generation,2.68e22,L,n,"Tsinghua University, Alibaba DAMO Academy",alibaba|tsinghua,CN,M,4e9,9.65e11,NVIDIA Tesla V100 DGXS 16 GB,512,,,6.01e4,2.59e5,Y
+458,Transformer local-attention (NesT-B),2021-05-26,V,Vision,2.41e19,C,n,"Google Cloud, Google Research",google,US,I,9.01e7,1.28e6,,,,,,,Y
+459,ByT5-XXL,2021-05-28,L,Language,8.1e22,L,n,"Google, Google Research",google,US,I,1.29e10,1.05e12,Google TPU v3,,,,9.25e4,,Y
+460,Wu Dao 2.0,2021-05-31,L,"Multimodal,Language,Vision,Image generation",1.54e24,S,f,Beijing Academy of Artificial Intelligence / BAAI,,CN,A,1.75e12,4.9e12,,,,,2.87e6,,N
+461,GPT2-Large+LHOPT,2021-06-02,L,Language,4.95e21,S,,OpenAI,openai,US,I,7.6e8,1.03e8,,,,,,,N
+462,AFP+FPI (PTB),2021-06-04,L,Language,2.23e14,L,,University of Sheffield,,GB,A,2.04e6,9.12e5,,,,,,,N
+463,AFP+FPI (WT2),2021-06-04,L,Language,6.53e15,C,,University of Sheffield,,GB,A,1.36e7,,,,,,,,N
+464,ViT-G/14,2021-06-08,V,Vision,5.85e22,C,n,"Google Brain, Google Research",google,US,I,1.84e9,3e9,Google TPU v3,2.05e3,,,3.85e3,1.86e6,N
+465,CoAtNet,2021-06-09,V,Vision,4.27e22,C,n,"Google, Google Research, Google Brain",google,US,I,2.44e9,8.88e13,Google TPU v3,,,,1.89e3,,N
+466,EMDR,2021-06-09,L,Language,1.91e21,C,n,"Mila - Quebec AI (originally Montreal Institute for Learning Algorithms), McGill University, DeepMind",google,CA|GB,M,4.4e8,1.72e11,NVIDIA A100,,355,,2.77e3,,Y
+467,DeBERTa,2021-06-10,L,Language,2.59e22,C,n,Microsoft,microsoft,US,I,1.5e9,2.08e10,NVIDIA V100,256,720,,6.68e3,1.55e5,Y
+468,ALIGN,2021-06-11,L,"Multimodal,Vision,Language",2.6e22,C,n,Google Research,google,US,I,8.2e8,1.8e9,Google TPU v3,512,347,,3.29e4,4.66e5,N
+469,Delta RNN (+ full context),2021-06-11,L,Language,1.1e18,S,,"IDSIA, SUPSI, King Abdullah University of Science and Technology (KAUST)",,CH|SA,A,4.46e7,1.03e8,,,,,,,N
+470,Denoising Diffusion Probabilistic Models (LSUN Bedroom),2021-06-11,V,Vision,7.84e19,C,n,University of California (UC) Berkeley,berkeley,US,A,2.56e8,5.96e11,Google TPU v3,,,,436,,Y
+471,StyleGAN3-R,2021-06-21,V,Image generation,2.43e21,C,n,"Nvidia, Aalto University",nvidia,US|FI,M,1.58e6,5e7,NVIDIA V100,8,2.25e3,,,4.85e3,Y
+472,StyleGAN3-T,2021-06-21,V,Image generation,1.7e21,C,n,"Nvidia, Aalto University",nvidia,US|FI,M,2.23e6,5e7,NVIDIA V100,8,1.58e3,,,4.85e3,Y
+473,EfficientNetV2-XL,2021-06-23,V,Vision,9.56e19,C,n,"Google, Google Brain",google,US,I,2.08e8,,Google TPU v3,16,45,,104,1.46e4,Y
+474,CPM-2,2021-06-24,L,Language,3.6e22,L,,"Tsinghua University, Beijing Academy of Artificial Intelligence / BAAI",tsinghua,CN,A,1.1e10,6.96e10,,,,,,,
+475,Fold2Seq,2021-06-24,S,Biology,1.4e17,S,n,"IBM, Texas A&M",ibm,US,M,1.24e7,4.6e4,NVIDIA Tesla K80,2,,,,1.21e3,N
+476,Adaptive Input Transformer + RD,2021-06-28,L,Language,8.58e19,L,n,"Microsoft Research Asia, Soochow University",microsoft,CN|TW,M,2.47e8,1.03e8,NVIDIA V100,8,79.4,,,4.85e3,N
+477,DEQ-Transformer (Post-LN) + Jacobian Regularisation,2021-06-28,L,Language,2.9e19,L,,"Carnegie Mellon University (CMU), Intel Labs",cmu,US,M,9.8e7,,NVIDIA GeForce RTX 2080 Ti 11GB,4,250,,,2.02e3,Y
+478,GemNet-T (OC20),2021-07-01,S,Materials science,7.35e17,L,,Technical University of Munich,,DE,A,1.9e6,,NVIDIA GeForce GTX 1080 Ti,1,60,,,278,Y
+479,ERNIE 3.0,2021-07-05,L,Language,2.25e22,C,n,Baidu,baidu,CN,I,1e10,3.75e11,NVIDIA V100,384,,,3.91e4,2.33e5,Y
+480,Codex,2021-07-07,L,Language,7.34e22,L,n,OpenAI,openai,US,I,1.2e10,5.28e10,,,,,,,N
+481,GOAT,2021-07-27,O,Games,2.41e22,S,n,DeepMind,google,GB,I,3.47e6,7.99e14,Google TPU v3,,,,8.48e4,,N
+482,HuBERT,2021-07-27,O,Speech,5.54e21,S,n,Facebook AI Research,meta,US|FR,I,1e9,8.64e8,,,,,,,Y
+483,SEER,2021-07-29,V,Vision,1.8e22,C,n,"Facebook AI Research, INRIA",meta,US|FR,M,1.3e9,1e9,NVIDIA V100,512,196,,3.41e4,3.1e5,Y
+484,FMMformer (2-kernel fast weight + Band20),2021-08-05,L,Language,2.47e16,S,,"University of California Los Angeles (UCLA), University of Utah",,US,A,4e7,,NVIDIA GeForce RTX 3090 Ti,4,,,,3.64e3,N
+485,YOLOX-X,2021-08-06,V,Vision,6.34e20,L,n,Megvii Inc,,CN,I,9.91e7,2.5e6,NVIDIA V100,8,,,,4.85e3,Y
+486,Jurassic-1-Jumbo,2021-08-11,L,Language,3.7e23,C,nf,AI21 Labs,,IL,I,1.78e11,3e11,NVIDIA A100,,,,8.37e5,,N
+487,Zidong Taichu,2021-08-11,L,"Multimodal,Speech,Vision,Language",8.02e20,C,n,"Chinese Academy of Sciences, Wuhan AI Computing Center",,CN,O,3.2e9,,,,,,,,Y
+488,"GPT-2 (1.5B, Curriculum Learning 45K)",2021-08-13,L,Language,2.38e21,L,,Microsoft,microsoft,US,I,1.5e9,1.57e11,NVIDIA V100,128,155,,,7.76e4,N
+489,"GPT-2 (117M, SLW 110K)",2021-08-13,L,Language,1.1e20,C,,Microsoft,microsoft,US,I,1.17e8,,NVIDIA V100,128,,,,7.76e4,N
+490,DNABERT,2021-08-15,S,Biology,1.07e20,C,n,Northeastern University,,US,A,1.1e8,1.44e9,NVIDIA GeForce RTX 2080 Ti 11GB,,600,,,,Y
+491,ProteinLM,2021-08-17,S,Biology,1.6e22,C,,"Tsinghua University, Beijing Academy of Artificial Intelligence / BAAI, Tencent",tencent|tsinghua,CN,M,3e9,,NVIDIA V100,48,252,,,2.91e4,Y
+492,XLMR-XXL,2021-08-17,L,Language,3.37e22,C,n,Facebook AI Research,meta,US|FR,I,1.07e10,1.67e11,,,,,,,Y
+493,"ALiBi (L=3072, Lvalid = 3072)",2021-08-27,L,Language,8.1e20,C,,"University of Washington, Facebook AI Research, Allen Institute for AI",meta,US|FR,M,1.3e9,,,,,,,,Y
+494,$\infty$-former (SM),2021-09-01,L,Language,1.2e22,S,,"Universidade de Lisboa (ULisboa), DeepMind",google,PT|GB,M,1.24e8,2e8,NVIDIA GeForce RTX 2080 Ti 11GB,1,,,,277,N
+495,FLAN 137B,2021-09-03,L,Language,2.05e24,C,nf,Google Research,google,US,I,1.37e11,2.49e12,Google TPU v3,,,,,,N
+496,PermuteFormer,2021-09-06,L,Language,2.78e18,S,n,Peking University,,CN,A,1.5e8,1.03e8,NVIDIA V100,8,,,,4.85e3,N
+497,NLM,2021-09-09,L,Language,2.78e19,C,,"Carnegie Mellon University (CMU), University of California San Diego",cmu,US,A,2.47e8,,NVIDIA GeForce RTX 3090,1,,,,388,N
+498,HyperCLOVA 204B,2021-09-10,L,Language,2e23,S,nf,NAVER,,KR,I,2.04e11,5.6e11,NVIDIA A100,,,,4.42e5,,N
+499,HyperCLOVA 82B,2021-09-10,L,Language,1.48e23,C,,"NAVER, Search Solutions",,KR,I,8.2e10,3e11,NVIDIA A100,1.02e3,643,0.2,5.86e5,8.27e5,N
+500,MegaMolBART,2021-09-14,S,Biology,7.2e20,L,,Nvidia,nvidia,US,I,4.5e7,,NVIDIA V100,,80,,,,Y
+501,DLRM-2022,2021-09-15,O,Recommendation,1.1e21,C,,Facebook,meta,US,I,3e12,,NVIDIA Tesla V100 DGXS 32 GB,,,,,,N
+502,PLATO-XL,2021-09-20,L,Language,9.9e21,C,n,Baidu,baidu,CN,I,1.1e10,1.5e11,NVIDIA V100,256,,,,1.55e5,Y
+503,Turing ULRv5,2021-09-28,L,Language,2.9e22,C,n,Microsoft,microsoft,US,I,2.2e9,,NVIDIA A100,256,336,,,2.07e5,N
+504,AlphaFold-Multimer,2021-10-04,S,Biology,4.35e21,C,n,"Google DeepMind, DeepMind",google,US|GB,I,,5.66e7,Google TPU v3,64,384,,7.97e3,5.81e4,Y
+505,M6-10T,2021-10-08,L,"Multimodal,Language,Vision",5.53e21,C,,Alibaba,alibaba,CN,I,1e13,,,,,,,,N
+506,Megatron-Turing NLG 530B,2021-10-11,L,Language,8.59e23,C,nf,"Microsoft, Nvidia",microsoft|nvidia,US,I,5.3e11,2.7e11,NVIDIA A100 SXM4 80 GB,4.48e3,770,,3.85e6,3.62e6,N
+507,TOME,2021-10-12,L,Language,1.04e21,L,,"University of Southern California, Google",google,US,M,2.2e8,,,,,,,,N
+508,Yuan 1.0,2021-10-12,L,Language,3.54e23,C,nf,Inspur,,CN,I,2.46e11,1.8e11,,2.13e3,,,5.92e5,,N
+509,KnGPT2,2021-10-15,L,Language,7.94e20,S,,"Huawei Noah's Ark Lab, McGill University",huawei,CN|CA,M,8.3e7,8.53e8,,,6.5,,,,N
+510,T0-XXL,2021-10-15,L,Language,9.18e20,C,,"Hugging Face, Brown University",,US,M,1.1e10,,Google TPU v3,256,27,,1.17e4,2.32e5,Y
+511,GPT-2 (fine-tuned with HYDRA),2021-10-16,L,Language,1.92e21,C,,University of California San Diego,,US,A,1.54e9,,,,,,,,N
+512,MGK 4 heads (medium),2021-10-16,L,Language,8.9e18,C,,"FPT Software AI Center, University of California Los Angeles (UCLA), VinUniversity +3 more",,VN|US|FR,M,9e7,,NVIDIA A100,2,,,,1.61e3,N
+513,MGK 8 heads (small),2021-10-16,L,Language,2.97e18,C,,"FPT Software AI Center, University of California Los Angeles (UCLA), VinUniversity +3 more",,VN|US|FR,M,4e7,,NVIDIA A100,2,,,,1.61e3,N
+514,PAGnol-XL,2021-10-16,L,Language,2.59e20,C,,"LightOn, Laboratoire de Physique de l'Ecole Normale (LPENS), INRIA",,FR,M,1.5e9,,NVIDIA Tesla V100 SXM2,,,,,,N
+515,base LM+GNN+kNN,2021-10-17,L,Language,5.26e19,C,n,"Shannon.AI, Nanjing University, Nanyang Technological University +1 more",,CN|SG,M,2.74e8,1.03e8,,,,,,,Y
+516,PMLM-large,2021-10-21,S,Biology,3.81e21,C,,"Microsoft Research Asia, Nanyang Technological University, Xi’an Jiaotong University +1 more",microsoft,CN|SG,M,2.5e8,,NVIDIA V100,24,1.18e3,,,1.45e4,
+517,DALL-E mini,2021-10-26,V,Vision,3.8e19,L,,Craiyon,,US,I,,4.35e9,Google TPU v3,4,72,,,3.63e3,Y
+518,S4,2021-10-31,L,Language,7.83e19,L,n,Stanford University,stanford,US,A,2.49e8,1.03e8,NVIDIA A100,8,,,,6.45e3,Y
+519,CodeT5-base,2021-11-01,L,Language,1.56e21,L,n,"Salesforce, Nanyang Technological University",,US|SG,M,2.2e8,,NVIDIA A100,,288,,3.11e3,,Y
+520,Projected GAN,2021-11-01,V,Image generation,1.05e19,C,n,Heidelberg University,,DE,A,,3e6,NVIDIA V100,,,,,,Y
+521,GPT2+CoreLM+Fine-Tuning,2021-11-04,L,Language,1.17e20,L,,Aristotle University of Thessaloniki,,GR,A,1.32e8,,NVIDIA Titan V,1,8,,,277,N
+522,Masked Autoencoders ViT-H,2021-11-11,V,Vision,4.6e20,S,n,Facebook AI Research,meta,US|FR,I,6.32e8,,,,69,,,,Y
+523,A.X (Adot) 18B,2021-11-15,L,"Language,Speech",1.35e18,S,,SK Telecom,,KR,I,1.8e10,,NVIDIA A100 SXM4 80 GB,,,,,,
+524,EquiDock,2021-11-15,S,Biology,1.08e19,L,,"Massachusetts Institute of Technology (MIT), ETH Zurich, Tencent",mit|tencent,US|CH|CN,M,,3.99e4,,,,,,,Y
+525,ESM1v,2021-11-17,S,Biology,1.35e20,C,,"Facebook AI Research, New York University (NYU), University of California (UC) Berkeley",berkeley|meta,US|FR,M,6.5e8,2.2e10,NVIDIA V100,64,,,,3.87e4,Y
+526,DeBERTaV3large,2021-11-18,L,Language,1.07e20,L,,Microsoft Research,microsoft,US,I,4.18e8,4.27e10,,,,,,,Y
+527,Swin Transformer V2 (SwinV2-G),2021-11-18,V,"Vision,Video",1.1e21,C,n,Microsoft Research Asia,microsoft,CN,I,3e9,,NVIDIA A100 SXM4 40 GB,,,,2.33e3,,Y
+528,BASIC-L,2021-11-19,V,Vision,4.12e22,L,n,Google,google,US,I,3.07e9,8.91e12,Google TPU v4,,,,1.68e3,,N
+529,Florence,2021-11-22,V,Vision,4.83e22,C,n,Microsoft,microsoft,US,I,8.93e8,7.5e9,NVIDIA A100 SXM4 40 GB,512,240,,1.07e5,4.13e5,N
+530,NÜWA,2021-11-24,L,"Multimodal,Vision,Image generation,Video,Language",7.25e21,C,n,"Microsoft Research, Peking University",microsoft,US|CN,M,8.7e8,5.55e9,NVIDIA A100,,,,,,N
+531,GPT-2-Medium+Pixelfly,2021-11-30,L,Language,1.25e19,C,,"Stanford University, SambaNova Systems, Inc +3 more",stanford,US|CN,M,2.03e8,1.03e8,NVIDIA V100,,,,,,N
+532,GPT-2-Small+Pixelfly,2021-11-30,L,Language,4.2e18,C,,"Stanford University, SambaNova Systems, Inc +3 more",stanford,US|CN,M,6.8e7,1.03e8,NVIDIA V100,,,,,,N
+533,CTR-BERT,2021-12-06,O,Recommendation,6.47e19,L,,Amazon,amazon,US,I,7e7,1.2e9,NVIDIA A100,8,,,,6.45e3,N
+534,Student of Games,2021-12-06,O,Games,3.67e22,S,n,DeepMind,google,GB,I,,2.46e11,,,,,,,N
+535,Gopher (280B),2021-12-08,L,Language,6.31e23,C,nf,DeepMind,google,GB,I,2.8e11,3e11,Google TPU v3,4.1e3,920,0.38,6.41e5,3.71e6,N
+536,GLaM,2021-12-13,L,Language,3.64e23,C,n,Google,google,US,I,1.2e12,6e11,Google TPU v4,1.02e3,1.37e3,0.29,5.41e5,7.01e5,N
+537,EXAONE 1.0,2021-12-14,L,"Multimodal,Language,Vision",1.7e24,S,f,LG,,KR,I,3e11,,,,,,2.7e6,,N
+538,Contriever,2021-12-16,L,Language,1.57e20,L,n,"Meta AI, University College London (UCL), PSL University +1 more",meta,US|GB|FR,M,1.1e8,2.62e11,,,,,,,Y
+539,HSO,2021-12-16,L,Language,2.27e21,S,,Toyota Technological Institute at Chicago,,US,A,3.45e8,0,,,,,,,N
+540,Fairseq-dense 13B,2021-12-20,L,Language,3.27e22,L,,Meta AI,meta,US,I,1.3e10,1.12e11,NVIDIA A100,,,,,,Y
+541,GLIDE,2021-12-20,V,Image generation,4.7e22,S,,OpenAI,openai,US,I,3.5e9,7.6e12,,,,,,,Y
+542,MoE-1.1T,2021-12-20,L,Language,2.23e22,C,,Meta AI,meta,US,I,1.1e12,1.12e11,NVIDIA A100,,,,,,Y
+543,XGLM-7.5B,2021-12-20,L,Language,2.25e22,C,n,"Meta AI, Facebook AI Research",meta,US|FR,I,7.5e9,5e11,NVIDIA A100,256,504,,1.04e5,2.06e5,Y
+544,ERNIE 3.0 Titan,2021-12-23,L,Language,1.04e24,C,nf,"Baidu, Peng Cheng Laboratory",baidu,CN,M,2.6e11,6.68e11,NVIDIA Tesla V100 DGXS 32 GB,1.92e3,,,,,N
+545,Detic,2022-01-07,V,Vision,2.34e19,S,n,"Meta AI, University of Texas at Austin",meta,US,M,8.8e7,,NVIDIA V100,32,24,,191,1.93e4,Y
+546,Primer (GPT-3 XL-like 1.9B),2022-01-24,L,Language,2.2e22,C,,Google Brain,google,US,I,1.9e9,2e12,Google TPU v4,512,140,,,3.5e5,N
+547,InstructGPT 175B,2022-01-27,L,Language,3.19e23,C,n,OpenAI,openai,US,I,1.75e11,1.7e7,,,,,,,N
+548,DARK,2022-01-28,S,Biology,9.7e18,S,,University College London (UCL),,GB,A,,5e7,NVIDIA V100,,,,,,
+549,AlphaCode,2022-02-02,L,Language,2.38e23,C,n,DeepMind,google,GB,I,4.11e10,9.67e11,Google TPU v4,3.75e3,147,0.44,,2.57e6,N
+550,RETRO-7B,2022-02-07,L,Language,1.68e22,C,n,DeepMind,google,GB,I,7.5e9,4.19e11,,,,,,,N
+551,GPT-NeoX-20B,2022-02-09,L,Language,9.32e22,C,n,EleutherAI,,US,O,2e10,3.41e11,NVIDIA A100 SXM4 40 GB,96,2.16e3,,1.84e5,7.73e4,Y
+552,LaMDA,2022-02-10,L,Language,3.55e23,C,n,Google,google,US,I,1.37e11,2.08e12,Google TPU v3,1.02e3,1.38e3,,2.3e5,9.27e5,N
+553,ProteinBERT,2022-02-10,S,Biology,6.5e19,C,n,"Hebrew University of Jerusalem, Ben-Gurion University of the Negev, Deep Trading",,IL|US,M,1.6e7,3.76e10,NVIDIA Quadro RTX 5000,1,672,,,254,Y
+554,ST-MoE,2022-02-17,L,Language,2.9e23,L,n,"Google, Google Brain, Google Research",google,US,I,2.69e11,1.5e12,,,,,,,N
+555,FourCastNet,2022-02-22,S,Earth science,3.45e20,C,n,"Nvidia, NERSC, Lawrence Berkeley National Laboratory +4 more",nvidia,US,M,,,NVIDIA A100,64,16,,,5.15e4,N
+556,PolyCoder,2022-02-26,L,Language,1.1e21,L,n,Carnegie Mellon University (CMU),cmu,US,A,2.7e9,3.93e10,NVIDIA Quadro RTX 8000,,1e3,,,,Y
+557,Statement Curriculum Learning,2022-03-02,L,"Language,Mathematics",1.79e22,L,n,OpenAI,openai,US,I,7.74e8,3.72e11,NVIDIA A100,,,,,,N
+558,RQ-Transformer (1.4B params ImageNet dataset),2022-03-03,V,"Vision,Image generation",1.06e20,L,,"Kakao, POSTECH",,KR,M,1.39e9,3.28e8,NVIDIA A100,8,78.4,,,6.44e3,
+559,RQ-Transformer (3.8B params ImageNet dataset),2022-03-03,V,"Vision,Image generation",2.91e20,L,,"Kakao, POSTECH",,KR,M,3.82e9,3.28e8,NVIDIA A100,4,108,,,3.22e3,
+560,RQ-Transformer (LSUN-cat dataset),2022-03-03,V,Image generation,2.91e18,L,,"Kakao, POSTECH",,KR,M,6.12e8,1.06e8,NVIDIA A100,4,216,,,3.22e3,
+561,GPT3-6.7B + muP,2022-03-07,L,Language,1.28e22,C,,"Microsoft, OpenAI",microsoft|openai,US,I,6.7e9,3e11,,,,,,,N
+562,ViT-G (model soup),2022-03-10,V,Vision,3.4e21,C,n,"University of Washington, Columbia University, Google +2 more",google|meta,US|IL,M,1.84e9,1.75e9,,,,,,,Y
+563,GPT-3.5 (davinci-002),2022-03-15,L,Language,2.58e24,S,nf,OpenAI,openai,US,I,,,NVIDIA A100 SXM4 40 GB,,,,4.9e6,,N
+564,"Segatron -XL base, M=150 + HCP",2022-03-21,L,Language,1.74e18,C,,"Microsoft Research, University of Waterloo",microsoft,US|CA,M,1.51e8,1.03e8,,,,,,,N
+565,"Segatron-XL large, M=384 + HCP",2022-03-21,L,Language,2.65e19,C,n,"Microsoft Research, University of Waterloo",microsoft,US|CA,M,2.57e8,1.03e8,,,,,,,N
+566,Transformer Large + HCP,2022-03-21,L,Language,6.06e18,C,,"University of Waterloo, Microsoft Research",microsoft,CA|US,M,2.57e8,1.03e8,,,,,,,N
+567,MemSizer (language modeling),2022-03-23,L,Language,7.3e18,L,,"Meta AI, Chinese University of Hong Kong (CUHK)",meta,US|HK,M,3.57e8,1.03e8,,,,,,,N
+568,GraSR,2022-03-24,S,Biology,3.8e18,L,,"Shanghai Jiao Tong University, Ministry of Education of China",,CN,O,,1.33e4,NVIDIA TITAN Xp,2,120,,,1.01e3,Y
+569,Make-A-Scene,2022-03-24,V,Image generation,6.42e21,L,n,Meta AI,meta,US,I,4e9,2.67e11,,,,,,,N
+570,Chinchilla,2022-03-29,L,Language,5.76e23,C,n,DeepMind,google,GB,I,7e10,1.4e12,Google TPU v4,,,,,,N
+571,NoPos,2022-03-30,L,Language,2.1e19,C,,"Tel Aviv University, University of Washington, Intel Labs +1 more",meta,IL|US,M,1.3e9,2.1e10,,,,,,,N
+572,Monarch-GPT-2-Medium,2022-04-01,L,Language,4.36e20,C,,"Stanford University, University at Buffalo, University of Michigan",stanford,US,A,1.65e8,,NVIDIA V100,,,,,,N
+573,Monarch-GPT-2-Small,2022-04-01,L,Language,9e19,C,,"Stanford University, University at Buffalo, University of Michigan",stanford,US,A,7.2e7,1.03e8,NVIDIA V100,,,,,,N
+574,PaLM (540B),2022-04-04,L,Language,2.53e24,C,nf,Google Research,google,US,I,5.4e11,7.8e11,Google TPU v4,6.14e3,1.54e3,0.46,3.06e6,4.2e6,N
+575,DALL·E 2,2022-04-06,V,Image generation,3.37e23,S,n,OpenAI,openai,US,I,3.5e9,1.67e11,,,,,,,N
+576,BERT-RBP,2022-04-07,S,Biology,1.4e20,C,n,Waseda University,,JP,A,1.1e8,,,,,,,,Y
+577,Stable Diffusion (LDM-KL-8-G),2022-04-13,V,Image generation,5e22,C,n,"Runway, Ludwig Maximilian University of Munich, Heidelberg University",,US|DE,M,1.45e9,,NVIDIA A100,256,586,,1.11e5,2.06e5,Y
+578,Sparse all-MLP,2022-04-14,L,Language,5.32e20,C,n,Meta AI,meta,US,I,9.41e9,1e11,NVIDIA V100,,112,,,,N
+579,CogView2,2022-04-28,V,Image generation,2.27e22,C,,"Tsinghua University, Beijing Academy of Artificial Intelligence / BAAI",tsinghua,CN,A,6e9,6.29e11,,,,,,,
+580,Flamingo,2022-04-29,L,"Multimodal,Vision,Language,Video",2.19e23,C,n,DeepMind,google,GB,I,8e10,4.58e11,Google TPU v4,1.54e3,360,,1.83e5,1.05e6,N
+581,OPT-13B,2022-05-02,O,,3.53e23,L,,Meta AI,meta,US,I,1.3e10,1.8e11,,,,,,,
+582,OPT-175B,2022-05-02,L,Language,4.3e23,C,n,Meta AI,meta,US,I,1.75e11,1.8e11,NVIDIA A100 SXM4 80 GB,1.02e3,794,,7.34e5,8.23e5,Y
+583,ASE,2022-05-05,O,Robotics,4.49e19,L,,"Nvidia, University of California (UC) Berkeley",berkeley|nvidia,US,M,,,NVIDIA Tesla V100 PCIe 16 GB,,240,,,,
+584,StyleGAN-XL,2022-05-05,V,Image generation,1.3e21,L,,"Max Planck Institute for Intelligent Systems, University of Tübingen",,DE,A,,,NVIDIA V100,,,,,,Y
+585,UL2,2022-05-10,L,Language,1.2e23,C,n,"Google Research, Google Brain",google,US,I,2e10,1e12,Google TPU v4,512,744,0.3,1.27e5,3.5e5,Y
+586,Gato,2022-05-12,L,"Multimodal,Robotics,Games,Language",4.02e21,C,n,DeepMind,google,GB,I,1.18e9,5.24e11,Google TPU v3,256,96,,3.52e3,2.31e5,N
+587,Imagen,2022-05-23,V,Image generation,1.46e22,L,n,Google Brain,google,US,I,7.76e9,,Google TPU v4,256,96,,7.92e3,1.75e5,N
+588,TRIMELMext (247M),2022-05-25,L,Language,3.12e19,C,,Princeton University,,US,A,2.47e8,2.11e10,,,,,,,Y
+589,TRIMELMext (7M),2022-05-25,L,Language,2.06e17,C,,Princeton University,,US,A,7e6,4.92e9,,,,,,,Y
+590,TRIMELMlong (150M),2022-05-25,L,Language,6.48e18,C,,Princeton University,,US,A,1.5e8,7.2e9,,,,,,,Y
+591,GPT-2 Medium (FlashAttention),2022-05-27,L,Language,8.93e20,C,n,"Stanford University, University at Buffalo",stanford,US,A,3.55e8,1.01e10,NVIDIA A100 SXM4 40 GB,8,166,,,6.42e3,Y
+592,Tranception,2022-05-27,S,Biology,7.24e21,C,n,"University of Oxford, Harvard Medical School, Cohere",,GB|US|CA,M,7e8,4.82e10,NVIDIA A100,64,336,,1.52e4,5.14e4,Y
+593,B2T connection (16L),2022-06-01,L,Language,2.8e19,C,,"LINE Corporation, Tohoku University",,JP,M,,1.03e8,NVIDIA P100,192,7,,,9.63e4,Y
+594,DITTO,2022-06-06,L,Language,3.32e18,C,n,"Tsinghua University, Apple, Westlake University +1 more",apple|tsinghua,CN|US|HK,M,7.5e8,1.03e8,NVIDIA V100,8,,,,4.82e3,N
+595,LIMoE-H/14,2022-06-06,L,"Multimodal,Vision,Language",1.8e22,C,,Google,google,US,I,5.6e9,4.58e12,Google TPU v2,,,,,,N
+596,BIG-G 137B,2022-06-09,L,Language,5.6e23,C,,Google,google,US,I,1.37e11,6.81e11,,,,,,,N
+597,EGRU (WT2),2022-06-13,L,Language,2.22e18,C,,"Ruhr University Bochum, Technische Universität Dresden, University of London",,DE|GB,A,7.4e7,2e6,NVIDIA A100,,,,,,N
+598,CoCa,2022-06-14,V,Vision,7.3e22,C,n,Google Research,google,US,I,2.1e9,1.35e12,Google TPU v4,2.05e3,120,,7.8e4,1.4e6,N
+599,Unified-IO (XL),2022-06-17,L,"Multimodal,Vision,Language",3.5e21,S,,"Allen Institute for AI, University of Washington",,US,O,2.92e9,7.49e10,Google TPU v4,,,,,,Y
+600,OPT-30B,2022-06-21,L,Language,5.4e22,C,,Meta AI,meta,US,I,3e10,1.8e11,,,,,,,Y
+601,OPT-6.7B,2022-06-21,L,Language,1.21e22,C,,Meta AI,meta,US,I,6.7e9,1.8e11,,,,,,,Y
+602,OPT-66B,2022-06-21,L,Language,1.1e23,C,,Meta AI,meta,US,I,6.6e10,1.8e11,NVIDIA A100 SXM4 80 GB,,,,,,Y
+603,CodeGeeX,2022-06-22,L,Language,6.63e22,C,,"Z.ai (Zhipu AI), Tsinghua University",tsinghua|zhipu,CN,M,1.3e10,8.5e11,Huawei Ascend 910,,156,,,,Y
+604,Parti,2022-06-22,V,Image generation,5.1e23,C,n,Google Research,google,US,I,2e10,4.72e12,Google TPU v4,,,,4.27e5,,N
+605,YaLM,2022-06-23,L,Language,2.2e23,L,,Yandex,,RU,I,1e11,3e11,NVIDIA A100,800,1.56e3,,,6.42e5,Y
+606,GPT-SW3,2022-06-25,L,Language,1.67e21,C,,"AI Sweden, RISE",,SE,A,3.5e9,1.02e11,NVIDIA A100,,60,,,,N
+607,ProGen2-base,2022-06-27,S,Biology,1.1e21,C,,"Salesforce Research, Columbia University, Johns Hopkins University",,US,M,7.64e8,,Google TPU v3,,,,,,Y
+608,ProGen2-xlarge,2022-06-27,S,Biology,1.35e22,C,n,"Salesforce Research, Columbia University, Johns Hopkins University",,US,M,6.4e9,3.5e11,Google TPU v3,,,,1.19e4,,Y
+609,DALL-E mega,2022-06-28,V,Image generation,2.29e22,C,,Craiyon,,US,I,,,Google TPU v3,128,1.34e3,,,1.16e5,Y
+610,Minerva (540B),2022-06-29,L,Language,2.74e24,C,nf,Google,google,US,I,5.4e11,2.6e10,Google TPU v4,1.02e3,696,,,6.98e5,N
+611,BLOOM-7.1B,2022-07-05,L,Language,1.5e22,C,,"Hugging Face, BigScience",,US|FR,O,7.07e9,3.54e11,,,,,,,Y
+612,CodeT5-large,2022-07-05,L,Language,2.72e21,L,n,Salesforce,,US,I,7.7e8,1.05e10,NVIDIA A100,,504,,4.48e3,,Y
+613,NLLB,2022-07-06,L,Language,1.75e22,C,n,Meta AI,meta,US,I,5.45e10,3e11,NVIDIA A100 SXM4 80 GB,,,,5.07e4,,Y
+614,BLOOM-176B,2022-07-11,L,Language,3.66e23,C,n,"Hugging Face, BigScience",,US|FR,O,1.76e11,3.79e11,NVIDIA A100 SXM4 80 GB,384,2.81e3,,9.96e5,3.08e5,Y
+615,Rita-XLarge,2022-07-14,S,Biology,8.64e20,C,,"LightOn, Harvard University, University of Oxford",,FR|US|GB,M,1.2e9,1.5e11,NVIDIA V100,,,,,,Y
+616,Transformer-XL + RMT,2022-07-14,L,Language,6.78e18,S,,"Moscow Institute of Physics and Technology, AIRI Artificial Intelligence Research Institute",,RU,O,2.47e8,1.03e8,NVIDIA A100 SXM4 80 GB,2,30,,,1.6e3,N
+617,ESM2-150M,2022-07-21,S,Biology,1.1e21,C,,"Meta AI, New York University (NYU), Stanford University +1 more",meta|mit|stanford,US,M,1.5e8,1.54e10,,,,,,,Y
+618,ESM2-15B,2022-07-21,S,Biology,7.35e22,C,n,"Meta AI, New York University (NYU), Stanford University +1 more",meta|mit|stanford,US,M,1.5e10,1.54e10,NVIDIA V100,512,1.44e3,,1.63e5,3.08e5,Y
+619,ESM2-35M,2022-07-21,S,Biology,2.1e20,C,,"Meta AI, New York University (NYU), Stanford University +1 more",meta|mit|stanford,US,M,3.5e7,1.54e10,,,,,,,Y
+620,ESM2-3B,2022-07-21,S,Biology,3e22,C,,"Meta AI, New York University (NYU), Stanford University +1 more",meta|mit|stanford,US,M,3e9,1.54e10,,,720,,,,Y
+621,ESM2-650M,2022-07-21,S,Biology,7.56e21,C,,"Meta AI, New York University (NYU), Stanford University +1 more",meta|mit|stanford,US,M,6.5e8,1.54e10,NVIDIA V100,512,192,,2.1e4,3.08e5,Y
+622,ESM2-8M,2022-07-21,S,Biology,4.8e19,C,,"Meta AI, New York University (NYU), Stanford University +1 more",meta|mit|stanford,US,M,8e6,1.54e10,,,,,,,Y
+623,OmegaPLM,2022-07-22,S,Biology,1.04e22,C,n,"Massachusetts Institute of Technology (MIT), Westlake University",mit,US|CN,A,6.7e8,1.26e12,NVIDIA A100 SXM4 80 GB,,,,5.24e4,,N
+624,ProtGPT2,2022-07-27,S,Biology,4.1e21,C,,University of Bayreuth,,DE,A,7.38e8,2.55e10,NVIDIA A100,128,96,,,1.03e5,Y
+625,AlexaTM 20B,2022-08-02,L,Language,2.04e23,C,n,Amazon,amazon,US,I,1.98e10,1.32e12,NVIDIA A100,128,2.88e3,,2.68e5,1.03e5,N
+626,GLM-130B,2022-08-04,L,Language,3.55e23,C,n,Tsinghua University,tsinghua,CN,A,1.3e11,1.52e11,NVIDIA A100 SXM4 40 GB,768,1.44e3,0.33,8.2e5,6.16e5,Y
+627,FastSpeech 2,2022-08-08,O,Speech,2.3e18,L,,"Zhejiang University (ZJU), Microsoft Research Asia",microsoft,CN,M,2.7e7,,NVIDIA V100,1,,,,330,N
+628,RNA-FM,2022-08-08,S,Biology,2.6e21,C,,"Chinese University of Hong Kong (CUHK), Fudan University, Shanghai AI Lab +6 more",mit,HK|CN|US,M,,,NVIDIA A100,8,720,,,6.41e3,Y
+629,BlenderBot 3,2022-08-10,L,Language,4.3e23,L,n,"McGill University, Meta AI, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",meta,CA|US,M,1.75e11,1.3e9,NVIDIA A100 SXM4 40 GB,128,,,,1.03e5,Y
+630,PeTriBERT,2022-08-13,S,Biology,1e20,C,,"University of Montpellier, BionomeeX",,FR,M,4e7,,NVIDIA Tesla V100 DGXS 32 GB,8,70,,,4.01e3,
+631,Luminous-base,2022-08-15,L,Language,3.17e22,C,,Aleph Alpha,,DE,I,1.3e10,4.02e11,NVIDIA A100 SXM4 40 GB,128,1.34e3,,,1.03e5,N
+632,Luminous-extended,2022-08-15,L,Language,1e23,C,,Aleph Alpha,,DE,I,3e10,4.6e11,NVIDIA A100 SXM4 40 GB,512,1.34e3,,,4.1e5,N
+633,Luminous-supreme,2022-08-15,L,Language,3.55e23,C,,Aleph Alpha,,DE,I,7e10,1.07e12,NVIDIA A100 SXM4 40 GB,512,2.02e3,,,,N
+634,BEIT-3,2022-08-22,L,"Multimodal,Vision,Language",7e19,L,n,Microsoft,microsoft,US,I,1.9e9,,,,,,,,Y
+635,Stable Diffusion 1.4,2022-08-22,V,Image generation,5e22,C,,Ludwig Maximilian University of Munich,,DE,A,,,NVIDIA A100 PCIe,256,,,,1.54e5,Y
+636,PaLI,2022-09-14,L,"Language,Vision,Multimodal",1.69e23,L,n,Google,google,US,I,1.69e10,1.44e11,Google TPU v4,1.02e3,240,,5.09e4,6.97e5,N
+637,CLIP ViT-H/14 - LAION-2B,2022-09-15,V,Vision,7.84e22,C,,LAION,,DE,O,9.86e8,1.16e10,,,,,,,Y
+638,DistilProtBert,2022-09-18,S,Biology,1.9e20,C,,Bar-Ilan University,,IL,A,2.3e8,1.1e10,NVIDIA Tesla V100 DGXS 32 GB,,288,,,,Y
+639,Whisper,2022-09-21,O,Speech,4.21e21,L,n,OpenAI,openai,US,I,1.55e9,1.24e10,,,,,,,Y
+640,CPM-Ant,2022-09-22,L,Language,2e22,C,,"Tsinghua University, Beijing Academy of Artificial Intelligence / BAAI, ModelBest +1 more",tsinghua,CN,M,1e10,3.34e10,,,1.63e3,,6.68e4,,Y
+641,GemNet-OC,2022-09-30,S,Materials science,5.4e20,L,,"Technical University of Munich, Carnegie Mellon University (CMU), Facebook AI Research",cmu|meta,DE|US|FR,M,,,NVIDIA V100,,,,,,Y
+642,NMST+GPT-2,2022-10-03,L,Language,1.2e20,C,,New York University (NYU),,US,A,1.24e8,1.03e8,,,,,,,N
+643,DiffDock,2022-10-04,S,Biology,7.2e19,L,n,Massachusetts Institute of Technology (MIT),mit,US,A,2.02e7,4.35e6,NVIDIA RTX A6000,,432,,,,Y
+644,AlphaTensor,2022-10-05,O,"Other,Games,Mathematics",7.14e20,C,n,DeepMind,google,GB,I,,,Google TPU v3,64,168,,,5.76e4,N
+645,Decaying Fast Weights Transformer (WT-103),2022-10-09,L,Language,7.9e19,C,,Jenni,,SG,I,2.42e8,1.03e8,NVIDIA A40 PCIe,1,35,,,330,N
+646,GenSLM,2022-10-11,S,Biology,1.42e21,C,n,"University of Chicago, Nvidia, Harvard University +3 more",nvidia,US|DE,M,2.5e10,2.25e11,,,,,,,Y
+647,GPT-2 + Progressive LRD,2022-10-12,L,Language,7.94e20,S,,"Huawei, Huawei Noah's Ark Lab",huawei,CN,I,3.1e7,,,,,,,,N
+648,Flan-PaLM 540B,2022-10-20,L,Language,2.54e24,C,nf,Google,google,US,I,5.4e11,1.4e9,Google TPU v4,512,37,0.19,,3.48e5,N
+649,Flan-T5 11B,2022-10-20,L,Language,3.3e22,C,,Google,google,US,I,1.1e10,1e11,Google TPU v4,,,,9.84e4,,Y
+650,U-PaLM (540B),2022-10-20,L,Language,2.53e24,C,nf,Google,google,US,I,5.4e11,1.3e9,Google TPU v4,512,120,,,3.48e5,N
+651,DiffSBDD (CrossDocked),2022-10-24,S,Biology,2.7e20,C,,"Ecole Polytechnique F´ed´erale de Lausanne (EPFL), University of Cambridge, Cornell University +5 more",microsoft,CH|GB|US|CN|IT|AT,M,,2.9e6,NVIDIA A100,1,600,,,440,Y
+652,Verbatim Memory Transformer (108M),2022-10-24,L,Language,9.86e17,C,,"Johns Hopkins University, New York University (NYU)",,US,A,1.08e8,4e7,NVIDIA Quadro RTX 8000,1,12,,,286,N
+653,ADP-FAIRSEQ + NGRAMRES,2022-10-26,L,Language,1.5e17,S,,"Nara Institute of Science and Technology, Chinese University of Hong Kong (CUHK), Tsinghua University",tsinghua,JP|HK|CN,A,2.47e8,,,,,,,,N
+654,MIF-ST,2022-10-26,S,Biology,2.5e22,C,,"Microsoft Research, OpenBioML, University of Chicago",microsoft,US|XX,M,,,,,,,,,
+655,XY-LENTXL,2022-10-26,L,Language,7.2e21,C,,Microsoft,microsoft,US,I,2e9,6e11,NVIDIA H100 SXM5 80GB,512,,,,7.17e5,N
+656,Taiyi-Stable Diffusion,2022-10-31,V,Image generation,5.1e22,C,,IDEA CCNL,,CN,A,1e9,,NVIDIA A100,32,100,,1.14e5,2.56e4,Y
+657,Transformer-XL + PowerSGD + L-Greco,2022-10-31,L,Language,1.32e18,C,,"Institute of Science and Technology Austria (ISTA), Neural Magic",,AT|US,M,,1.03e8,NVIDIA GeForce RTX 3090,8,4.28,,,5.6e3,N
+658,eDiff-I,2022-11-02,V,Image generation,5.46e19,L,n,Nvidia,nvidia,US,I,9.1e9,1.56e12,NVIDIA A100,,,,,,N
+659,Mogrifier RLSTM (PTB),2022-11-03,L,Language,7.13e16,C,,DeepMind,google,GB,I,2.4e7,1.24e6,,,,,,,N
+660,Mogrifier RLSTM (WT2),2022-11-03,L,Language,1.4e17,C,n,DeepMind,google,GB,I,3.5e7,2.67e6,,,,,,,N
+661,InternImage,2022-11-10,V,Vision,2.41e21,C,n,"Shanghai AI Lab, Tsinghua University, Nanjing University +2 more",tsinghua,CN|HK,M,1.08e9,8.37e10,,,,,,,Y
+662,EVA-01,2022-11-14,V,Vision,1.5e22,C,n,"Beijing Academy of Artificial Intelligence / BAAI, Huazhong University of Science and Technology, Zhejiang University (ZJU) +1 more",,CN,A,1.01e9,7.58e9,NVIDIA A100 SXM4 40 GB,128,348,,2.94e4,1.02e5,Y
+663,Galactica,2022-11-16,L,"Language,Biology",3.24e23,L,n,Meta AI,meta,US,I,1.2e11,1.06e11,NVIDIA A100 SXM4 80 GB,128,,,5.91e5,1.02e5,Y
+664,Fusion in Encoder,2022-11-18,L,Language,1.3e20,L,n,Samsung,,KR,I,3.3e8,9.6e5,NVIDIA A100 SXM4 80 GB,,48,,233,,N
+665,AR-LDM,2022-11-20,V,Image generation,5.1e20,C,n,"Alibaba, University of Waterloo, Vector Institute",alibaba,CN|CA,M,1.5e9,,NVIDIA A100,,194,,746,,N
+666,CLUE,2022-11-22,O,Recommendation,3.46e18,L,,"Naver Clova, Naver AI Lab",,KR,I,1.6e8,,NVIDIA V100,64,168,,,3.84e4,
+667,Discriminator Guidance,2022-11-28,V,Image generation,2.16e20,C,n,"Korea Advanced Institute of Science and Technology (KAIST), NAVER",,KR,M,,3.28e8,NVIDIA A100 PCIe,,481,,338,,Y
+668,Transformer + GFM,2022-12-01,L,Language,7.74e18,C,,Nanjing University,,CN,A,1.85e8,1.03e8,NVIDIA GeForce RTX 3090,8,,,,5.6e3,N
+669,ZymCTRL,2022-12-01,S,Biology,5.05e21,C,,"Basecamp Research, Friedrich-Alexander-Universität, University of Girona",,GB|DE|ES,M,7.38e8,,NVIDIA A100,48,,,,3.84e4,Y
+670,Vega v2,2022-12-04,L,Language,7.76e22,C,n,"Wuhan University, JD Explore Academy, Shanghai AI Lab +4 more",,CN|SG|US|AU,A,6e9,6.44e9,NVIDIA A100,320,720,,,2.56e5,N
+671,Whisper v2,2022-12-05,O,Speech,1.1e23,L,,OpenAI,openai,US,I,1.55e9,1.24e10,,,,,,,Y
+672,Stable Diffusion 2.1,2022-12-07,V,Image generation,6.74e22,C,,Stability AI,,GB,I,,,NVIDIA A100 SXM4 40 GB,256,,,,2.05e5,Y
+673,CaLM,2022-12-19,S,Biology,2.9e19,L,n,University of Oxford,,GB,A,8.6e7,2.52e9,NVIDIA Quadro RTX 4000,4,960,,,1.28e3,N
+674,OPT-IML (175B),2022-12-22,L,Language,4.3e23,L,,Meta AI,meta,US,I,1.75e11,2e9,NVIDIA A100,128,72,,,1.02e5,Y
+675,Hybrid H3-2.7B,2022-12-28,L,Language,6.48e21,L,n,"Stanford University, University at Buffalo",stanford,US,A,2.7e9,4e11,NVIDIA A100 SXM4 80 GB,8,,,,6.39e3,Y
+676,DNA Fine-Tuned Language Model (DFLM),2023-01-02,S,Biology,3.5e18,C,,Tongji University,,CN,A,,,NVIDIA TITAN Xp,,,,,,N
+677,SparseOPT-175B,2023-01-02,L,Language,1.58e23,C,,"Institute of Science and Technology Austria (ISTA), Neural Magic",,AT|US,M,8.75e10,,NVIDIA A100 SXM4 80 GB,1,4,,,439,N
+678,VALL-E,2023-01-05,O,"Audio,Speech",1.01e19,S,n,Microsoft,microsoft,US,I,3.53e8,7.68e10,NVIDIA V100,,,,11.4,,N
+679,SantaCoder,2023-01-09,L,Language,2.1e21,C,,"Hugging Face, ServiceNow, Massachusetts Institute of Technology (MIT) +5 more",cmu|huawei|mit,US|CN,M,1.1e9,,NVIDIA V100,,150,,,,Y
+680,DreamerV3,2023-01-10,O,Games,2.2e20,L,n,"DeepMind, University of Toronto",google|toronto,GB|CA,M,2e8,1.6e9,NVIDIA V100,16,6.53e3,,,9.59e3,N
+681,Nucleotide Transformer,2023-01-15,S,Biology,8.08e21,L,n,"Nvidia, Technical University of Munich, InstaDeep",nvidia,US|DE|GB,M,2.5e9,3e11,NVIDIA A100,128,672,,5.11e4,1.02e5,Y
+682,Ankh_base,2023-01-16,S,Biology,2.6e21,C,,"Technical University of Munich, Columbia University",,DE|US,A,7.4e8,1.4e10,Google TPU v4,,,,1.92e3,,Y
+683,Ankh_large,2023-01-16,S,Biology,6.5e21,C,n,"Technical University of Munich, Columbia University",,DE|US,A,1.9e9,1.4e10,Google TPU v4,64,,,4.8e3,4.35e4,Y
+684,Adaptive Agent,2023-01-18,O,Games,2.8e21,S,,DeepMind,google,GB,I,5.33e8,,Google TPU v3,,840,,,,N
+685,GPT-2+Active-SGD (WT2),2023-01-24,L,Language,2.98e17,L,,University of Montreal / Université de Montréal,,CA,A,1.24e8,,NVIDIA P100,1,,,,,N
+686,MoLFormer-XL,2023-01-25,S,Biology,4.51e20,C,,IBM,ibm,US,I,,,NVIDIA V100,16,208,,,9.58e3,Y
+687,DDPM-IP (CelebA),2023-01-27,V,Image generation,3.5e20,L,n,Utrecht University,,NL,A,2.95e8,8.31e8,NVIDIA V100,,120,,390,,Y
+688,Protst,2023-01-28,S,Biology,1.4e19,L,,"Mila - Quebec AI (originally Montreal Institute for Learning Algorithms), University of Montreal / Université de Montréal, Intel Labs +2 more",,CA|US,M,,,,,,,,,
+689,Genie-SCOPe (bio),2023-01-29,S,Biology,1.81e21,C,,Columbia University,,US,A,4.1e6,1.75e6,NVIDIA A100,12,336,,,9.58e3,Y
+690,BLIP-2 (Q-Former),2023-01-30,L,"Vision,Language",1.2e21,C,n,Salesforce Research,,US,I,1.48e9,2.32e9,NVIDIA A100 SXM4 40 GB,16,200,,1.96e3,1.28e4,Y
+691,ProteinSGM,2023-02-04,S,Biology,3.02e19,C,,University of Toronto,toronto,CA,A,,,NVIDIA V100,1,168,,,329,
+692,ViT-22B,2023-02-10,V,Vision,1.93e23,C,n,Google,google,US,I,2.17e10,4e9,Google TPU v4,1.02e3,347,0.55,2.86e5,6.95e5,N
+693,Hyena 1.3B,2023-02-21,L,Language,4.76e19,L,,"Stanford University, University of Montreal / Université de Montréal, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",stanford,US|CA,A,1.3e9,,NVIDIA A100 SXM4 80 GB,8,,,,6.39e3,N
+694,Hyena-2 153M,2023-02-21,L,Language,1.87e19,C,,"Stanford University, University of Montreal / Université de Montréal, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",stanford,US|CA,A,1.53e8,1.5e10,NVIDIA A100 SXM4 80 GB,8,,,,6.39e3,Y
+695,Hyena-2 355M,2023-02-21,L,Language,3.93e19,C,,"Stanford University, University of Montreal / Université de Montréal, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",stanford,US|CA,A,3.55e8,1.5e10,NVIDIA A100 SXM4 80 GB,8,,,,6.39e3,N
+696,LLaMA-65B,2023-02-24,L,Language,5.5e23,C,n,Meta AI,meta,US,I,6.52e10,1.4e12,NVIDIA A100,2.05e3,500,0.47,5.78e5,1.63e6,Y
+697,LLaMA-7B,2023-02-24,L,Language,4e22,C,,Meta AI,meta,US,I,6.7e9,1e12,NVIDIA A100,,,0.43,4.69e4,,Y
+698,LLaMA-13B,2023-02-27,L,Language,7.8e22,C,,Meta AI,meta,US,I,1.3e10,1e12,NVIDIA A100,,,0.51,6.13e4,,Y
+699,LLaMA-33B,2023-02-27,L,Language,2.73e23,C,,Meta AI,meta,US,I,3.25e10,1.4e12,,,,,,,Y
+700,Kosmos-1,2023-03-01,L,"Multimodal,Language,Vision",3.46e21,L,,Microsoft,microsoft,US,I,1.6e9,3.6e11,,,,,,,N
+701,Palmyra Large 20B,2023-03-01,L,Language,9.6e22,S,,Writer,,US,I,2e10,8e11,,,,,,,Y
+702,gpt-sw3-40b,2023-03-01,L,Language,7.68e22,C,,AI Sweden,,SE,,4e10,,,,,,,,Y
+703,DiT-XL/2,2023-03-02,V,Image generation,6e20,C,n,"New York University (NYU), University of California (UC) Berkeley",berkeley,US,A,6.75e8,,Google TPU v3,,,,1.11e5,,Y
+704,AudioGen,2023-03-05,O,Audio,9.5e21,L,n,"Meta AI, Hebrew University of Jerusalem",meta,US|IL,M,1e9,2.3e11,NVIDIA A100,,168,,9.43e3,,Y
+705,Uni-Mol Molecular Model,2023-03-06,S,Biology,5.41e18,C,,"Renmin University of China, DP Technology, AI for Science Institute +1 more",,CN,M,,,NVIDIA Tesla V100 DGXS 32 GB,8,20,,,3.99e3,Y
+706,VALL-E X,2023-03-07,O,Speech,1.2e21,L,,Microsoft,microsoft,US,I,7e8,1.51e11,NVIDIA V100,,,,,,N
+707,Falcon-40B,2023-03-15,L,Language,2.4e23,C,n,Technology Innovation Institute,,AE,O,4e10,1e12,NVIDIA A100,384,1.44e3,0.39,3.2e5,3.06e5,Y
+708,GPT-4 (Mar 2023),2023-03-15,L,"Multimodal,Language,Vision",2.1e25,L,nf,OpenAI,openai,US,I,1.8e12,5.42e12,NVIDIA A100 SXM4 40 GB,2.5e4,2.28e3,0.34,3.73e7,1.99e7,N
+709,PanGu-Σ,2023-03-20,L,Language,4.67e23,C,n,Huawei Noah's Ark Lab,huawei,CN,I,1.08e12,3.29e11,Huawei Ascend 910,512,2.4e3,,,3.17e5,N
+710,LightOn Mini,2023-03-21,L,Language,2.4e23,C,,LightOn,,FR,I,4e10,1e12,,,,,,,N
+711,Sparse Wide GPT-3 Small,2023-03-21,L,Language,1.88e18,S,,Cerebras Systems,,US,I,1.3e9,2.5e9,Cerebras CS-2,,,,,,N
+712,Lightweight Fine-tuning a Pretrained Protein Language Model for Protein Secondary,2023-03-23,S,Biology,1.87e22,C,,Henan University,,CN,A,,1e7,NVIDIA GeForce RTX 3090 Ti,1,27,,,493,
+713,CPM-Bee,2023-03-24,L,Language,6.01e22,C,,"Tsinghua University, Beijing Academy of Artificial Intelligence / BAAI, ModelBest +1 more",tsinghua,CN,M,1e10,1.4e11,,,,,,,Y
+714,EVA-CLIP (EVA-02-CLIP-E/14+),2023-03-27,V,Vision,3.46e22,C,,"Beijing Academy of Artificial Intelligence / BAAI, Huazhong University of Science and Technology",,CN,A,5e9,,NVIDIA RTX A1000,144,,,,1.72e4,Y
+715,SigLIP 400M,2023-03-27,V,Vision,4.95e21,C,n,Google DeepMind,google,US,I,4e8,6.7e12,Google TPU v4,32,120,,,2.17e4,Y
+716,SigLiT,2023-03-27,V,Vision,7.6e19,C,,Google DeepMind,google,US,I,,,Google TPU v4,4,48,,,2.71e3,Y
+717,ERNIE-ViLG 2.0,2023-03-28,V,Image generation,4.66e22,C,,"Baidu, Wuhan University of Science and Technology",baidu,CN,M,2.4e10,1.11e13,NVIDIA A100,320,432,,,2.55e5,N
+718,VideoMAE V2,2023-03-29,V,Video,9.7e21,C,n,"Nanjing University, Shenzhen Institute of Advanced Technology, Shanghai AI Lab",,CN,A,1e9,1.24e9,NVIDIA A100 SXM4 80 GB,64,336,,1.83e4,5.1e4,Y
+719,BloombergGPT,2023-03-30,L,Language,2.36e23,C,n,"Bloomberg, Johns Hopkins University",,US,M,5.06e10,5.69e11,NVIDIA A100,512,1.27e3,0.25,3.7e5,4.08e5,N
+720,Pythia-1.4b,2023-04-03,L,Language,2.52e21,C,,"EleutherAI, Booz Allen Hamilton, McLean +5 more",,US|GB|IN|NL,M,1.4e9,3e11,NVIDIA A100 SXM4 40 GB,64,,,,5.1e4,Y
+721,Pythia-12b,2023-04-03,L,Language,2.16e22,C,,"EleutherAI, Booz Allen Hamilton, McLean +5 more",,US|GB|IN|NL,M,1.2e10,3e11,NVIDIA A100 SXM4 40 GB,256,,0.27,,2.04e5,Y
+722,Pythia-160m,2023-04-03,L,Language,2.88e20,C,,"EleutherAI, Booz Allen Hamilton, McLean +5 more",,US|GB|IN|NL,M,1.6e8,3e11,NVIDIA A100 SXM4 40 GB,32,,,,2.55e4,Y
+723,Pythia-1b,2023-04-03,L,Language,1.8e21,C,,"EleutherAI, Booz Allen Hamilton, McLean +5 more",,US|GB|IN|NL,M,1e9,3e11,NVIDIA A100 SXM4 40 GB,64,,,,5.1e4,Y
+724,Pythia-2.8b,2023-04-03,L,Language,5.04e21,C,,"EleutherAI, Booz Allen Hamilton, McLean +5 more",,US|GB|IN|NL,M,2.8e9,3e11,NVIDIA A100 SXM4 40 GB,64,,0.32,,5.1e4,Y
+725,Pythia-410m,2023-04-03,L,Language,7.38e20,C,,"EleutherAI, Booz Allen Hamilton, McLean +5 more",,US|GB|IN|NL,M,4.1e8,3e11,NVIDIA A100 SXM4 40 GB,32,,,,2.55e4,Y
+726,Pythia-6.9b,2023-04-03,L,Language,1.24e22,C,,"EleutherAI, Booz Allen Hamilton, McLean +5 more",,US|GB|IN|NL,M,6.9e9,3e11,NVIDIA A100 SXM4 40 GB,128,,0.33,,1.02e5,Y
+727,Pythia-70m,2023-04-03,L,Language,1.26e20,C,,"EleutherAI, Booz Allen Hamilton, McLean +5 more",,US|GB|IN|NL,M,7e7,3e11,NVIDIA A100 SXM4 40 GB,32,,,,2.55e4,Y
+728,Segment Anything Model,2023-04-05,V,Vision,7.8e21,C,n,Meta AI,meta,US,I,6.36e8,1.1e9,NVIDIA A100,256,68,,1.59e4,2.04e5,Y
+729,Cerebras-GPT-13B,2023-04-06,L,Language,2.3e22,C,,Cerebras Systems,,US,I,1.3e10,2.57e11,Cerebras CS-2,,,,,,Y
+730,DiffDock-PP,2023-04-08,S,Biology,3.54e16,L,,"Technical University of Munich, Massachusetts Institute of Technology (MIT)",mit,DE|US,A,1.62e6,4.28e4,,,,,,,
+731,gLM,2023-04-08,S,Biology,2.26e20,L,,Harvard University,,US,A,1e9,,NVIDIA A100,,,,,,Y
+732,Incoder-6.7B,2023-04-09,L,Language,3e21,C,n,"Facebook AI Research, University of Washington, University of California (UC) Berkeley +2 more",berkeley|cmu|meta,US|FR,M,6.7e9,5.2e10,NVIDIA V100,,576,,3.13e3,,Y
+733,SenseChat,2023-04-10,L,Language,3.89e24,S,f,SenseTime,,HK,I,1.8e11,,,,,,5.33e6,,N
+734,DINOv2,2023-04-14,V,Vision,7.42e21,C,n,"Facebook AI Research, INRIA",meta,US|FR,M,1.14e9,3.64e10,NVIDIA A100 SXM4 40 GB,,,,1.02e4,,Y
+735,LLaVA,2023-04-17,L,"Multimodal,Vision,Language",7.8e22,C,n,"University of Wisconsin Madison, Microsoft Research, Columbia University",microsoft,US,M,1.3e10,,NVIDIA A100,8,10,,42.5,6.38e3,Y
+736,MOSS-Moon-003,2023-04-19,L,Language,6.67e22,C,,Fudan University,,CN,A,1.6e10,7e11,,,,,,,Y
+737,Falcon-7B,2023-04-24,L,Language,6.3e22,C,,Technology Innovation Institute,,AE,O,7e9,1.5e12,NVIDIA A100 SXM4 40 GB,384,,,,3.06e5,Y
+738,WizardLM-7B,2023-04-24,L,Language,4.02e22,C,,"Microsoft, Peking University",microsoft,US|CN,M,6.7e9,,NVIDIA V100,8,70,,4.69e4,4.78e3,Y
+739,ruGPT-3.5 13B,2023-04-24,L,Language,1.07e23,C,,Sber,,RU,O,1.3e10,3e11,NVIDIA A100,512,1.08e3,,,,Y
+740,MosaicML Diffusion,2023-04-28,V,Image generation,1.07e22,C,,Databricks,,US,I,1.29e9,7.9e8,NVIDIA A100,128,186,,,1.02e5,N
+741,OpenLLaMA-13B,2023-05-01,L,Language,7.8e22,C,,OpenLM Research,,US,O,1.3e10,1e12,Google TPU v4,,,,,,Y
+742,MPT-7B,2023-05-05,L,Language,4.2e22,C,,MosaicML,,US,I,7e9,,NVIDIA A100 SXM4 40 GB,440,228,0.37,,3.51e5,Y
+743,StarCoder,2023-05-09,L,Language,8.46e22,C,n,"Hugging Face, ServiceNow, Northeastern University +34 more",cmu|ibm|mit|stanford,US|CA|DE|GB|SG|IL|AU|SE|IN|NL|ES,M,1.55e10,2.04e11,NVIDIA A100 SXM4 80 GB,512,626,0.23,2.12e5,4.08e5,Y
+744,PaLM 2,2023-05-10,L,Language,7.34e24,L,nf,Google,google,US,I,3.4e11,3.6e12,Google TPU v4,,,,5.01e6,,N
+745,ESM-GearNet,2023-05-11,S,Biology,2.14e19,L,,"Mila - Quebec AI (originally Montreal Institute for Learning Algorithms), University of Montreal / Université de Montréal, IBM Research +2 more",ibm,CA|US,M,6.5e8,1.1e8,NVIDIA A100,4,,,,3.19e3,
+746,InstructBLIP,2023-05-11,L,"Multimodal,Language,Vision",1.94e20,C,n,"Salesforce Research, Hong Kong University of Science and Technology (HKUST), Nanyang Technological University",,US|HK|SG,M,1.3e10,,NVIDIA A100 SXM4 40 GB,16,36,,,1.27e4,Y
+747,LMRec,2023-05-13,L,"Language,Recommendation",1.98e18,L,,"NAVER, Naver AI Lab",,KR,I,2.1e8,1.3e10,,,,,,,
+748,OpenCALM,2023-05-15,L,Language,8.95e19,S,,CyberAgent,,JP,I,7e9,2.13e9,,,,,,,Y
+749,WeLM,2023-05-16,L,Language,2.48e22,C,,WeChat AI,,CN,I,1e10,2.62e11,NVIDIA A100 SXM4 40 GB,128,576,,,1.02e5,
+750,LIMA,2023-05-18,L,Language,5.5e23,C,,"Meta AI, Carnegie Mellon University (CMU), University of Southern California +1 more",cmu|meta,US|IL,M,6.5e10,6.85e5,,,,,,,N
+751,ONE-PEACE,2023-05-18,L,"Multimodal,Vision,Speech,Language",1.8e20,S,n,"Alibaba, Huazhong University of Science and Technology",alibaba,CN,M,4e9,4.91e11,,,,,,,Y
+752,RWKV-4 14B,2023-05-22,L,Language,2.78e22,C,,RWKV Foundation,,XX,O,1.4e10,3.3e11,NVIDIA A100 SXM4 80 GB,,,,,,
+753,Guanaco-65B,2023-05-23,L,Language,5.5e23,C,,University of Washington,,US,A,6.5e10,,,,24,,,,Y
+754,PaLI-X,2023-05-29,L,"Multimodal,Language,Vision,Video",5.6e23,L,n,Google Research,google,US,I,5.5e10,,,,,,,,N
+755,UniDiffuser (多模态大模型),2023-05-30,V,Image generation,1.99e22,C,,"ShengShu, Tsinghua University, Beijing Academy of Artificial Intelligence / BAAI",tsinghua,CN,M,,,NVIDIA A100 SXM4 80 GB,88,672,,,7.01e4,Y
+756,TransAct,2023-05-31,O,Recommendation,1.66e20,L,,Pinterest,,US,I,9.2e7,,,,,,,,N
+757,Baichuan1-7B,2023-06-01,L,Language,5.04e22,C,,Baichuan,,CN,I,7e9,1.2e12,NVIDIA A800 PCIe 40 GB,1.02e3,,,,5.1e5,Y
+758,Polyglot-Ko-12.8B,2023-06-04,L,Language,1.28e22,C,,EleutherAI,,US,O,1.29e10,9.58e10,NVIDIA A100,256,,,,2.04e5,Y
+759,life2vec,2023-06-05,S,Medicine,1.64e14,S,,"Technical University of Denmark, University of Copenhagen",,DK,A,8.4e6,3.25e6,,,,,,,N
+760,GELU for CIFAR-10,2023-06-06,V,Vision,7.42e11,S,,"University of California (UC) Berkeley, Toyota Technological Institute at Chicago",berkeley,US,A,9.89e3,5e4,NVIDIA GeForce GTX TITAN X,,,,,,
+761,RedPajama-INCITE-7B-Base,2023-06-06,L,Language,4.1e22,C,,Together,,US,I,6.9e9,1e12,NVIDIA V100,3.07e3,,,,1.83e6,Y
+762,PoET,2023-06-09,S,Biology,2.3e20,C,,OpenProtein.ai,,SG,I,5.7e7,,NVIDIA A100,7,72,,,5.57e3,
+763,GPT-4 (Jun 2023),2023-06-13,L,"Multimodal,Language,Vision",2.1e25,L,nf,OpenAI,openai,US,I,1.8e12,5.42e12,NVIDIA A100 SXM4 40 GB,2.5e4,2.28e3,0.34,,1.99e7,N
+764,WizardCoder-15.5B,2023-06-14,L,Language,1.12e23,L,,Microsoft,microsoft,US,I,1.55e10,2.1e8,,,,,,,Y
+765,Pix2Struct-Large,2023-06-15,V,Vision,1.74e20,L,,"Google Research, University of Cambridge",google,US|GB,M,1.3e9,,,128,,,,,Y
+766,GigaGAN,2023-06-19,V,Image generation,3.87e22,C,,"POSTECH, Carnegie Mellon University (CMU), Adobe",cmu,KR|US,M,1e9,1.96e9,,,,,,,N
+767,MPT-30B,2023-06-22,L,Language,1.89e23,C,,MosaicML,,US,I,3e10,1.05e12,NVIDIA H100 SXM5 80GB,512,278,,,7.13e5,Y
+768,Inflection-1,2023-06-23,L,Language,1e24,S,,Inflection AI,,US,I,,,NVIDIA H100 SXM5 80GB,,,,,,N
+769,Kosmos-2,2023-06-26,L,"Language,Vision,Multimodal",4.55e20,L,,Microsoft,microsoft,US,I,1.6e9,2.5e10,NVIDIA V100,256,24,,,1.53e5,Y
+770,HyenaDNA,2023-06-27,S,Biology,1.81e21,C,n,"Stanford University, Harvard University, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms) +1 more",stanford,US|CA,A,6.6e6,2.94e9,NVIDIA A100,8,672,,5e3,6.37e3,Y
+771,Multilingual-E5-large,2023-06-30,L,Language,3.37e18,L,,Microsoft,microsoft,US,I,5.6e8,1e9,,,,,,,Y
+772,LongNet,2023-07-05,L,Language,4.86e21,C,,"Microsoft, Xi’an Jiaotong University",microsoft,US|CN,M,2.7e9,3e11,,,,,,,N
+773,Pangu-Weather,2023-07-05,S,Earth science,3.98e22,C,n,Huawei,huawei,CN,I,2.56e8,2.45e13,NVIDIA V100,192,1.54e3,,5.13e4,1.15e5,Y
+774,CodeGen2.5,2023-07-06,L,Language,5.9e22,C,,Salesforce,,US,I,7e9,3e11,,,,,,,Y
+775,InternLM,2023-07-06,L,Language,9.98e23,C,n,"Shanghai AI Lab, SenseTime",,CN|HK,M,1.04e11,1.6e12,NVIDIA A100 SXM4 80 GB,,,,1.51e6,,N
+776,xTrimoPGLM -100B,2023-07-06,S,Biology,6.2e23,C,n,"Tsinghua University, BioMap Research",tsinghua,CN,M,1e11,2.75e11,NVIDIA A100 SXM4 40 GB,768,3.91e3,,1.82e6,6.11e5,N
+777,Baichuan 1-13B,2023-07-11,L,Language,9.36e22,C,,Baichuan,,CN,I,1.33e10,1.4e12,,,,,,,Y
+778,Claude 2,2023-07-11,L,Language,3.87e24,S,nf,Anthropic,anthropic,US,I,,,,,,,4.9e6,,N
+779,Emu1 (BAAI),2023-07-11,L,"Vision,Multimodal,Language",2.7e21,C,,"Beijing Academy of Artificial Intelligence / BAAI, Tsinghua University, Peking University",tsinghua,CN,A,1.4e10,,NVIDIA A100 SXM4 80 GB,128,48,,,1.02e5,Y
+780,RetNet,2023-07-17,L,Language,4.02e21,C,,"Microsoft Research, Tsinghua University",microsoft|tsinghua,US|CN,M,6.7e9,1e11,,,,,,,N
+781,Llama 2-13B,2023-07-18,L,Language,1.6e23,C,,Meta AI,meta,US,I,1.3e10,2e12,NVIDIA A100 SXM4 80 GB,,,,2.35e5,,Y
+782,Llama 2-34B,2023-07-18,L,Language,4.08e23,C,,Meta AI,meta,US,I,3.4e10,2e12,NVIDIA A100 SXM4 80 GB,,,,6e5,,N
+783,Llama 2-70B,2023-07-18,L,Language,8.1e23,C,n,Meta AI,meta,US,I,7e10,2e12,NVIDIA A100 SXM4 80 GB,1e3,1.73e3,0.42,1.1e6,7.96e5,Y
+784,Llama 2-7B,2023-07-18,L,Language,8.4e22,C,n,Meta AI,meta,US,I,7e9,2e12,NVIDIA A100 SXM4 80 GB,,,,1.14e5,,Y
+785,LM-Design,2023-07-23,S,Biology,1.4e20,C,,"ByteDance, University of Wisconsin Madison",bytedance,CN|US,M,6.9e6,8.11e5,,,,,,,N
+786,AudioLM,2023-07-26,O,Audio,3.9e18,S,n,Google Research,google,US,I,1.5e9,1.35e11,Google TPU v4,,,,,,N
+787,bilingual-gpt-neox-4b,2023-07-31,L,Language,1.2e22,L,,rinna,,JP,I,3.8e9,,,,,,,,Y
+788,JIANG,2023-08-01,L,Language,4.03e22,C,,K.D. Feddersen (KDF),,CN,I,,4.67e11,NVIDIA A100 SXM4 80 GB,96,1.2e3,,,7.63e4,Y
+789,Weblab-10B,2023-08-04,L,Language,3.6e22,C,,Matsuo Lab,,JP,,1e10,2.56e11,,,,,,,Y
+790,GGNN,2023-08-05,S,Biology,7.56e21,C,n,"Westlake University, Tsinghua University, Toyota Technological Institute at Chicago",tsinghua,CN|US,A,,,NVIDIA A100 SXM4 80 GB,2,,,,1.59e3,N
+791,StableLM-Base-Alpha-7B,2023-08-05,L,Language,4.5e22,C,,Stability AI,,GB,I,6.89e9,1.1e12,NVIDIA A100 SXM4 40 GB,,392,,,,Y
+792,SS-pLM,2023-08-06,S,Biology,2.28e19,C,,"Nostrum Biodiscovery, Barcelona Supercomputing Center, Institucio Catalana de Recerca i Estudis Avancçats",,ES,O,1.48e7,,NVIDIA A30 PCIe,4,24,,,1.31e3,
+793,Baichuan2-53B,2023-08-09,L,Language,8.27e23,L,,Baichuan,,CN,I,5.3e10,,,,,,,,N
+794,Japanese StableLM Base Alpha 7B,2023-08-10,L,Language,3.15e22,C,,Stability AI,,GB,I,7e9,7.5e11,,,,,,,Y
+795,Code Llama-34B,2023-08-14,L,Language,5.3e23,C,,Meta AI,meta,US,I,3.4e10,6e11,NVIDIA A100 SXM4 80 GB,,,,,,Y
+796,Code Llama-7B,2023-08-14,L,Language,1.1e23,C,,Meta AI,meta,US,I,7e9,6e11,NVIDIA A100 SXM4 80 GB,,,,,,Y
+797,DeciCoder-1B,2023-08-15,L,Language,2.9e21,C,,Deci AI,,IL,I,1.1e9,4.46e11,,,,,,,Y
+798,Konan LLM 13B,2023-08-15,L,"Language,Vision",3.87e22,L,,Konan Technology,,KR,I,1.31e10,4.92e11,,,,,,,N
+799,VARCO LLM 2.0 base,2023-08-16,L,Language,1.25e23,L,,NCSOFT,,KR,I,1.3e10,1.6e12,,,,,,,N
+800,VARCO LLM 2.0 small Finetuning,2023-08-16,L,Language,6.72e22,L,,NCSOFT,,KR,I,7e9,1.6e12,,,,,,,N
+801,VARCO LLM KO/EN-13B-IST ver.1,2023-08-16,L,Language,2.73e22,L,,NCSOFT,,KR,I,1.3e10,3.5e11,,,,,,,N
+802,IDEFICS-80B,2023-08-22,L,"Multimodal,Language,Vision",1.16e23,C,,Hugging Face,,US,I,8e10,1.5e11,NVIDIA A100,512,672,,,4.07e5,Y
+803,PULI GPTrio,2023-08-23,L,Language,5.8e21,C,,Hungarian Research Centre for Linguistics,,HU,A,6.7e9,2.31e11,NVIDIA A100,,2.2e3,,,,Y
+804,ShapeMol,2023-08-23,S,Biology,2.6e19,C,,Ohio State University,,US,,2.7e6,,NVIDIA V100,1,140,,,328,
+805,PeptideBERT,2023-08-28,S,Biology,4.9e16,C,n,Carnegie Mellon University (CMU),cmu,US,A,,4.16e6,NVIDIA GeForce GTX 1080 Ti,1,4.07,,,273,Y
+806,Jais,2023-08-29,L,Language,4.89e22,C,n,"Cerebras Systems, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), Inception G42",,US|AE,M,1.3e10,3.95e11,Cerebras CS-2,16,600,,,,Y
+807,Luca 2.0,2023-08-29,O,,1.2e24,L,,Mianbi Intelligence,,CN,I,1e11,,,,,,,,N
+808,Refact-1.6B,2023-08-29,L,Language,1.15e22,L,,Refact AI,,GB,I,1.6e9,1.2e12,NVIDIA RTX A5000,6,672,,,2.74e3,Y
+809,Swift,2023-08-30,O,Robotics,5.34e16,L,n,Intel Labs,,US,I,5.68e4,1.2e8,NVIDIA GeForce RTX 3090,1,0.833,,,382,N
+810,Baichuan2-13B,2023-09-06,L,Language,2.03e23,C,,Baichuan,,CN,I,1.3e10,2.6e12,,1.02e3,,,,,Y
+811,Falcon-180B,2023-09-06,L,Language,3.76e24,C,nf,Technology Innovation Institute,,AE,O,1.8e11,3.5e12,NVIDIA A100 SXM4 40 GB,4.1e3,4.32e3,0.19,1.07e7,3.25e6,Y
+812,TigerBot-70B,2023-09-06,L,Language,1.02e24,C,,Tigerobo,,CN,I,7e10,3e11,NVIDIA A100,512,,,,4.07e5,Y
+813,FLM-101B,2023-09-07,L,Language,5.72e22,C,,"Chinese Academy of Sciences, Harbin Institute of Technology, Nanyang Technological University +1 more",,CN|SG,A,1.01e11,3.12e11,NVIDIA A800 PCIe 40 GB,,517,,,,Y
+814,Hunyuan,2023-09-07,L,"Language,Image generation,Multimodal",1.2e24,C,,Tencent,tencent,CN,I,1e11,2e12,,,,,,,N
+815,Persimmon-8B,2023-09-07,L,Language,4.11e22,C,,Adept,,US,I,9.3e9,7.37e11,,,,,,,Y
+816,XGen-7B,2023-09-07,L,Language,8.02e22,C,,Salesforce,,US,I,6.7e9,1.43e12,Google TPU v4,,,,,,Y
+817,MADLAD-400 10B,2023-09-09,L,Language,1.6e22,C,,"Google DeepMind, Google Research",google,US,I,1.07e10,2.5e11,,,,,,,Y
+818,Phi-1.5,2023-09-11,L,Language,1.17e21,C,,Microsoft,microsoft,US,I,1.3e9,3e10,NVIDIA A100 SXM4 40 GB,,192,,,,Y
+819,DeciLM 6B,2023-09-13,L,Language,1.03e22,L,,Deci AI,,IL,I,5.7e9,,,,,,,,Y
+820,BTLM-3B,2023-09-20,L,Language,9.8e21,C,,Cerebras Systems,,US,I,2.6e9,6.27e11,Cerebras CS-2,,,,,,Y
+821,Baichuan 2-7B,2023-09-20,L,Language,1.09e23,C,,Baichuan,,CN,I,7e9,2.6e12,NVIDIA A800 PCIe 40 GB,1.02e3,,,,5.08e5,Y
+822,DreamLLM,2023-09-20,L,"Multimodal,Language,Vision,Image generation",7.55e20,C,,"Xi’an Jiaotong University, Megvii Inc, Tsinghua University +1 more",tsinghua,CN,M,7e9,7.04e10,NVIDIA A800 PCIe 40 GB,128,17.5,,,6.36e4,
+823,OpenChat-13b,2023-09-20,L,Language,7.81e22,C,,"Tsinghua University, Shanghai AI Lab, 01.AI",tsinghua,CN,M,1.3e10,,,,,,,,Y
+824,InternLM-XComposer,2023-09-26,L,"Multimodal,Language,Vision",5.28e21,C,,Shanghai AI Lab,,CN,A,7e9,1.26e11,NVIDIA A100,128,80,0.46,,1.02e5,Y
+825,BigRNA,2023-09-27,S,Biology,1.2e22,L,,DeepGenomics,,CA,I,2e9,1e12,,,,,,,N
+826,Amazon Titan,2023-09-28,L,"Language,Image generation",4.8e24,L,nf,Amazon,amazon,US,I,2e11,4e12,NVIDIA A100,1.38e4,1.15e3,0.27,7.93e6,1.09e7,N
+827,PLaMo-13B,2023-09-28,L,Language,1.17e23,C,,Preferred Networks Inc,,JP,I,1.3e10,1.5e12,NVIDIA A100 SXM4 40 GB,480,720,0.41,,3.81e5,Y
+828,Qwen-14B,2023-09-28,L,Language,2.5e23,C,,Alibaba,alibaba,CN,I,1.4e10,3e12,,,,,,,Y
+829,Qwen-7B,2023-09-28,L,Language,1.01e23,C,,Alibaba,alibaba,CN,I,7e9,2.4e12,,,,,,,Y
+830,GAIA-1,2023-09-29,L,"Video,Vision,Multimodal,Language",1.16e22,C,,Wayve,,GB,I,9e9,,NVIDIA A100,,,,,,N
+831,StableLM-3B-4E1T,2023-09-29,L,Language,6.21e22,C,,Stability AI,,GB,I,2.8e9,1e12,NVIDIA A100,,720,,,,Y
+832,Wuerstchen,2023-09-29,V,Image generation,8.29e21,C,,"Technische Hochschule Ingolstadt, University of Montreal / Université de Montréal, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms) +2 more",,DE|CA|US,M,1e9,,,,,,,,Y
+833,PIXART-α,2023-09-30,V,Image generation,1.54e21,C,,"Huawei Noah's Ark Lab, The University of Hong Kong, Hong Kong University of Science and Technology (HKUST)",huawei,CN|HK,M,6e8,6.26e11,NVIDIA V100,,,,,,Y
+834,BITTERS,2023-10-01,V,Vision,7.8e17,L,,"LG, Shutterstock",,KR|US,I,6.5e8,1.09e11,,,,,,,N
+835,TinyLlama-1.1B (1T token checkpoint),2023-10-01,L,Language,7.25e21,C,,Singapore University of Technology & Design,,SG,A,1.1e9,1e12,NVIDIA A100 SXM4 40 GB,16,720,0.56,,1.27e4,Y
+836,TinyLlama-1.1B (3T token checkpoint),2023-10-01,L,Language,2.17e22,C,,Singapore University of Technology & Design,,SG,A,1.1e9,,NVIDIA A100 SXM4 40 GB,16,2.16e3,0.56,,1.27e4,Y
+837,LLaMA-7B (protein-oriented instruction-tuned),2023-10-02,L,"Language,Biology",2.78e22,C,,Zhejiang University (ZJU),,CN,A,7e9,5.07e9,,,,,,,Y
+838,Phi-1,2023-10-02,L,Language,3.32e20,C,,Microsoft Research,microsoft,US,I,1.3e9,,NVIDIA A100,8,103,,,6.35e3,Y
+839,FoldFlow,2023-10-03,S,Biology,1.1e20,C,,"McGill University, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms), Dreamfold +2 more",,CA|GB,M,,4e7,NVIDIA A100,4,60,,,3.18e3,
+840,FinGPT-13B,2023-10-07,L,Language,1.6e23,L,n,"University of California Los Angeles (UCLA), Columbia University, New York University (NYU)",,US,A,1.3e10,7.68e4,NVIDIA GeForce RTX 3090,1,17.2,,,382,Y
+841,RoseTTAFold All-Atom (RFAA),2023-10-09,S,Biology,2.14e20,C,n,"University of Washington, Seoul National University, University of Sheffield",,US|KR|GB,A,,6.32e7,NVIDIA RTX A6000,,,,,,Y
+842,CodeFuse-13B,2023-10-10,L,Language,3.09e23,C,,Ant Group,,CN,I,1.3e10,1e12,NVIDIA A100 SXM4 80 GB,512,960,,,4.07e5,Y
+843,Jiutian,2023-10-12,L,Language,1.67e23,L,,China Mobile,,CN,I,1.39e10,2e12,,,,,,,Y
+844,Llemma 34B,2023-10-16,L,"Mathematics,Language",5.43e23,C,,"Princeton University, University of Toronto, Vector Institute +4 more",cmu|toronto,US|CA|GB,O,3.4e10,5.5e10,NVIDIA A100 SXM4 40 GB,256,,,,2.03e5,Y
+845,Llemma 7B,2023-10-16,L,"Mathematics,Language",1.18e23,C,,"Princeton University, EleutherAI, University of Toronto +4 more",cmu|toronto,US|CA|GB,O,7e9,5.5e10,NVIDIA A100 SXM4 40 GB,256,,,,2.03e5,Y
+846,SILC-S* (86M),2023-10-20,V,Vision,1e22,C,,"ETH Zurich, DeepMind, Google +1 more",google,CH|GB|US|DE,M,8.6e7,,Google TPU v4,256,120,,,1.73e5,N
+847,Stockmark-13B,2023-10-23,L,Language,1.72e22,L,,Stockmark,,JP,I,1.32e10,2.2e11,,,,,,,Y
+848,CODEFUSION (Python),2023-10-26,L,Language,7.92e18,C,n,"Microsoft, Microsoft Research",microsoft,US,I,7.5e7,4.39e6,NVIDIA V100,4,11,,8.54,2.38e3,N
+849,ChatGLM3-6B,2023-10-27,L,"Multimodal,Language,Vision",5.04e22,S,n,Z.ai (Zhipu AI),zhipu,CN,I,6e9,1.4e12,,,,,,,Y
+850,Skywork-13B,2023-10-30,L,Language,2.5e23,C,n,Kunlun Inc.,,CN,I,1.3e10,3.2e12,NVIDIA A800 PCIe 40 GB,512,940,0.46,,2.54e5,Y
+851,Spec-Drafter,2023-10-30,L,Language,1.18e20,C,,"Peking University, Microsoft Research Asia",microsoft,CN,M,5e8,3.93e10,NVIDIA V100,8,,,,4.76e3,Y
+852,BlueLM 7B,2023-10-31,L,Language,1.09e23,C,,vivo AI lab,,CN,I,7e9,,,,,,,,Y
+853,Mi:dm 200B,2023-10-31,L,Language,1.2e24,C,,KT,,KR,I,2e11,1e12,,,,,,,N
+854,Calm2-7B,2023-11-01,L,Language,5.46e22,C,,CyberAgent,,JP,I,7e9,1.3e12,,,,,,,Y
+855,Nanbeige-16B,2023-11-01,L,Language,2.4e23,L,,Nanbeige LLM Lab,,CN,I,1.6e10,2.5e12,,,,,,,Y
+856,YaRN (Llama 2 13B),2023-11-01,L,Language,1.92e20,C,,"Nous Research, EleutherAI, University of Geneva",,US|CH,M,1.3e10,2.46e9,,,,,,,Y
+857,YaRN (Llama 2 70B),2023-11-01,L,Language,1.03e21,L,,"Nous Research, EleutherAI, University of Geneva",,US|CH,M,7e10,2.46e9,,,,,,,Y
+858,BlueLM 130B,2023-11-02,L,Language,7.8e23,C,,vivo AI lab,,CN,I,1.3e11,,,,,,,,N
+859,BlueLM 175B,2023-11-02,L,Language,1.05e24,C,,vivo AI lab,,CN,I,1.75e11,,,,,,,,N
+860,BlueLM 70B,2023-11-02,L,Language,4.2e23,C,,vivo AI lab,,CN,I,7e10,,,,,,,,N
+861,DeepSA,2023-11-02,S,Biology,1e19,S,,ShanghaiTech University,,CN,A,,,NVIDIA GeForce RTX 3090,,,,,,N
+862,DeepSeek Coder 1.3B,2023-11-02,L,Language,1.56e22,L,,"DeepSeek, Peking University",deepseek,CN,M,1.3e9,2e12,,,,,,,Y
+863,DeepSeek Coder 33B,2023-11-02,L,Language,3.96e23,L,,"DeepSeek, Peking University",deepseek,CN,M,3.3e10,2e12,,,,,,,Y
+864,DeepSeek Coder 6.7B,2023-11-02,L,Language,8.04e22,L,,"DeepSeek, Peking University",deepseek,CN,M,6.7e9,2e12,,,,,,,Y
+865,Yi 6B,2023-11-02,L,Language,1.26e23,C,,01.AI,,CN,I,6e9,,,,,,,,Y
+866,Yi-34B,2023-11-02,L,Language,6.1e23,C,n,01.AI,,CN,I,3.4e10,3.1e12,NVIDIA A100,128,,,,1.02e5,Y
+867,Grok-1,2023-11-04,L,Language,2.9e24,L,n,xAI,xai,US,I,3.14e11,6.2e12,,,,,,,Y
+868,LLaVA 1.5,2023-11-05,L,"Multimodal,Language,Vision",7.81e22,C,n,"University of Wisconsin Madison, Microsoft Research",microsoft,US,M,1.3e10,,NVIDIA A100,8,24,,,6.35e3,Y
+869,CogVLM-17B,2023-11-06,L,"Multimodal,Vision,Language",6.33e22,C,n,"Tsinghua University, Z.ai (Zhipu AI), Beihang University",tsinghua|zhipu,CN,M,1.7e10,,,,,,,,Y
+870,Whisper v3,2023-11-06,O,Speech,2.7e23,L,,OpenAI,openai,US,I,1.55e9,8e10,,,,,,,Y
+871,HGRN 1B (WT 103),2023-11-08,L,Language,1.97e19,C,,"Shanghai AI Lab, Massachusetts Institute of Technology (MIT)",mit,CN|US,A,1e9,1e11,NVIDIA A100,8,,,,6.35e3,Y
+872,Jais-30b (phase 1),2023-11-08,L,Language,1.04e23,C,,"Cerebras Systems, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), Inception G42 +1 more",,US|AE,M,3e10,4.27e11,Cerebras CS-2,16,1.08e3,,,,Y
+873,MultiBand Diffusion,2023-11-08,O,"Audio,Speech",2.6e19,C,n,"Meta AI, Hebrew University of Jerusalem, LORIA",meta,US|IL|FR,M,,,NVIDIA V100,,48,,22.8,,Y
+874,Prithvi-100M,2023-11-08,S,Earth science,2.3e21,S,,"IBM, NASA",ibm,US,O,1e8,,NVIDIA A100,64,,,,5.08e4,Y
+875,RoFormer,2023-11-08,L,Language,2.16e18,C,n,Zhuiyi Technology,,CN,I,1.1e8,3.28e9,NVIDIA V100,4,,,,2.38e3,N
+876,SPHINX (Llama 2 13B),2023-11-13,L,"Vision,Language,Multimodal",3.04e22,L,n,"Shanghai AI Lab, Chinese University of Hong Kong (CUHK), ShanghaiTech University",,CN|HK,A,1.99e10,,NVIDIA A100 SXM4 40 GB,32,290,,2.39e5,2.54e4,Y
+877,Volcano 13B,2023-11-13,L,"Language,Multimodal,Vision",4.56e22,L,n,"Korea University, Korea Advanced Institute of Science and Technology (KAIST), LG",,KR,M,1.3e10,,NVIDIA A100 SXM4 80 GB,,30,,,,Y
+878,GraphCast,2023-11-14,S,Earth science,2.1e22,S,n,Google DeepMind,google,US,I,,,,,,,,,Y
+879,Nemotron-3-8B,2023-11-15,L,Language,1.8e23,C,n,Nvidia,nvidia,US,I,8e9,3.8e12,NVIDIA A100,1.02e3,456,0.35,2.14e5,8.12e5,Y
+880,Orca 2-13B,2023-11-21,L,Language,4.6e22,C,,Microsoft Research,microsoft,US,I,1.3e10,,NVIDIA A100 SXM4 80 GB,,80,,,,Y
+881,Inflection-2,2023-11-22,L,Language,1e25,C,nf,Inflection AI,,US,I,,,NVIDIA H100 SXM5 80GB,5e3,,,1.35e7,6.94e6,N
+882,Stable Video Diffusion,2023-11-25,V,"Image generation,Video",6.74e22,C,,Stability AI,,GB,I,,,NVIDIA A100 SXM4 80 GB,384,,,,3.05e5,Y
+883,StripedHyena-Hessian-7B,2023-11-27,L,Language,8e19,C,,"Together, Nous Research",,US,I,7e9,,,,,,,,Y
+884,Yuan 2.0,2023-11-27,L,Language,1.78e23,C,,Inspur,,CN,I,1.03e11,,,,,,,,Y
+885,Cohere Command Light,2023-11-30,L,Language,1e22,S,,Cohere,,CA,I,6e9,,Google TPU v4,,,,,,N
+886,Granite 13B,2023-11-30,L,Language,2.44e23,L,,IBM,ibm,US,I,1.3e10,2.5e12,NVIDIA A100,,2.21e3,,,,N
+887,Qwen-72B,2023-11-30,L,Language,1.3e24,C,n,Alibaba,alibaba,CN,I,7.2e10,3e12,,,,,,,Y
+888,Mamba-2.8B,2023-12-01,L,Language,5.4e21,L,,"Carnegie Mellon University (CMU), Princeton University",cmu,US,A,2.8e9,3e11,,,,,,,Y
+889,SEA-LION V1 3B,2023-12-01,L,Language,2.19e22,C,,AI Singapore,,SG,O,3e9,9.8e11,NVIDIA A100 SXM4 40 GB,240,336,,,1.9e5,Y
+890,SEA-LION V1 7B,2023-12-01,L,Language,4.33e22,C,,AI Singapore,,SG,O,7e9,9.8e11,NVIDIA A100 SXM4 40 GB,256,528,,,2.03e5,Y
+891,Gemini 1.0 Ultra,2023-12-06,L,"Multimodal,Language,Vision",5e25,S,nf,Google DeepMind,google,US,I,,,Google TPU v4,5.7e4,2.4e3,,3.07e7,3.84e7,N
+892,Llama Guard,2023-12-07,L,Language,1.6e23,C,n,Meta AI,meta,US,I,7e9,4.1e6,NVIDIA A100 SXM4 80 GB,,,,,,Y
+893,XVERSE-65B-2,2023-12-08,L,Language,1.25e24,C,,"XVERSE Technology, Shenzhen Yuanxiang Technology",,CN,I,6.5e10,2.6e12,,,4.1e3,,,,Y
+894,Amber,2023-12-11,L,Language,4.79e22,C,,"Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), Petuum, University of Southern California +4 more",cmu,AE|US,M,6.7e9,,NVIDIA A100 SXM4 80 GB,224,600,,,1.78e5,Y
+895,CRYSTALCODER,2023-12-11,L,Language,5.56e22,C,,"Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), Petuum, University of Southern California +4 more",cmu,AE|US,M,6.7e9,1.38e12,,,,,,,Y
+896,MBP,2023-12-11,S,Biology,1.8e18,L,,"University of Science and Technology of China (USTC), Tencent, Zhejiang University (ZJU)",tencent,CN,M,,,,,,,,,
+897,Mixtral 8x7B,2023-12-11,L,Language,7.74e23,S,n,Mistral AI,mistral,FR,I,4.67e10,,,,,,,,Y
+898,ruDalle: Kandinsky 3.0,2023-12-11,V,Image generation,2.01e20,S,,Sber,,RU,O,1.19e10,,NVIDIA A100,,,,,,Y
+899,Phi-2,2023-12-12,L,Language,2.27e22,C,,Microsoft,microsoft,US,I,2.7e9,2.5e11,NVIDIA A100,,336,,,,Y
+900,VILA-13B,2023-12-12,L,"Multimodal,Language,Vision",2.3e21,C,n,"Nvidia, Massachusetts Institute of Technology (MIT)",mit|nvidia,US,M,1.34e10,3.24e10,NVIDIA A100 SXM4 80 GB,128,,,,1.01e5,Y
+901,CogAgent,2023-12-14,L,"Vision,Language",6.71e22,L,n,"Tsinghua University, Z.ai (Zhipu AI)",tsinghua|zhipu,CN,M,1.8e10,,,,,,,,Y
+902,FunSearch,2023-12-14,L,"Language,Search",3.87e23,S,n,Google DeepMind,google,US,I,1.5e10,,,,48,,,,Y
+903,Poro 34B,2023-12-14,L,Language,2.05e23,C,,"High-Performance Language Technologies (HPLT), University of Turku",,XX|FI,O,3.42e10,1e12,AMD Radeon Instinct MI250X,512,,,,5.07e5,Y
+904,Konan LLM 41B,2023-12-15,L,"Language,Vision",1.72e23,L,,Konan Technology,,KR,I,4.1e10,7e12,,,,,,,N
+905,nekomata-14b,2023-12-21,L,Language,2.56e23,C,n,rinna,,JP,I,1.42e10,6.6e10,Amazon Trainium1,256,168,0.17,,,Y
+906,YaYi 2.0,2023-12-22,L,Language,4.77e23,L,,Yayi (Wenge),,CN,I,3e10,,NVIDIA A800 PCIe 40 GB,1e3,,,,4.95e5,Y
+907,GQA-8-XXL,2023-12-23,L,Language,3.49e22,C,n,Google Research,google,US,I,1.1e10,,Google TPU v3,,,,,,N
+908,PLLaMa,2024-01-03,S,Biology,1.6e23,C,,"University of California Santa Barbara (UCSB), University of Lincoln, Chinese Academy of Agricultural Sciences +1 more",,US|GB|CN|SE,A,1.3e10,,NVIDIA A100,8,59.7,,,6.34e3,Y
+909,DeepSeek LLM 67B,2024-01-05,L,Language,8.04e23,C,,DeepSeek,deepseek,CN,I,6.7e10,2e12,,,,,,,Y
+910,DeepSeek LLM 7B,2024-01-05,L,Language,8.4e22,C,,DeepSeek,deepseek,CN,I,7e9,2e12,,,,,,,Y
+911,DeepSeek-LLM-1.3b-base,2024-01-05,L,Language,3.9e21,C,,DeepSeek,deepseek,CN,I,1.3e9,5e11,,,,,,,N
+912,Improved motif-scaffolding with SE(3) flow matching,2024-01-08,S,Biology,1.6e19,C,,"University of Oxford, Massachusetts Institute of Technology (MIT), Microsoft Research AI for Science",mit,GB|US,M,1.68e7,,NVIDIA RTX A6000,2,144,,,1.19e3,
+913,Stable Code 3B,2024-01-09,L,Language,2.11e22,L,,Stability AI,,GB,I,2.8e9,,NVIDIA A100 SXM4 40 GB,256,,,,2.03e5,Y
+914,DeepSeekMoE-16B,2024-01-11,L,Language,3.4e22,L,,DeepSeek,deepseek,CN,I,1.6e10,2e12,NVIDIA A100,,,,,,Y
+915,InternLM2-20B,2024-01-12,L,Language,3.12e23,C,,"Shanghai AI Lab, SenseTime, Chinese University of Hong Kong (CUHK) +1 more",,CN|HK,M,2e10,2.6e12,,,,,,,Y
+916,DeciCoder-6B,2024-01-15,L,Language,7.56e21,L,,Deci AI,,IL,I,6e9,,,,,,,,Y
+917,InternVL,2024-01-15,L,"Vision,Language",1.74e23,L,,"Shanghai AI Lab, Nanjing University, The University of Hong Kong +3 more",tsinghua,CN|HK,M,1.4e10,,NVIDIA A100 SXM4 80 GB,640,800,,,5.07e5,Y
+918,OmniNA,2024-01-15,S,Biology,2.51e21,L,,Tianjin Medical University,,CN,A,1.7e9,,NVIDIA A100 SXM4 80 GB,8,,,,6.34e3,
+919,StableLM-2-1.6B,2024-01-18,L,Language,1.92e22,C,,Stability AI,,GB,I,1.64e9,2e12,NVIDIA A100 SXM4 40 GB,512,,,,4.06e5,Y
+920,Yi-VL-34B,2024-01-23,L,"Vision,Language,Multimodal",1.85e22,C,,01.AI,,CN,I,3.4e10,,NVIDIA H100 SXM5 80GB,128,240,,,1.77e5,Y
+921,ProteinStructureTransformer,2024-01-26,S,Biology,7.62e21,C,,Max Planck Institute of Biochemistry,,DE,A,1.14e9,,NVIDIA H100 SXM5 80GB,4,10,,,5.55e3,
+922,Code Llama-70B,2024-01-29,L,Language,1.26e24,C,,Meta AI,meta,US,I,7e10,3e12,NVIDIA A100 SXM4 80 GB,400,6.48e3,0.38,,3.17e5,Y
+923,LLaVA-NeXT-34B (LLaVA-1.6),2024-01-30,L,"Multimodal,Language,Vision",2.59e20,L,,"University of Wisconsin Madison, ByteDance, Nanyang Technological University +1 more",berkeley|bytedance,US|CN|SG,M,3.48e10,8.93e7,NVIDIA A100,32,24,,,2.53e4,Y
+924,OLMo-1B,2024-02-01,L,Language,1.2e22,C,,"Allen Institute for AI, University of Washington",,US,O,1e9,2e12,AMD Radeon Instinct MI250X,,,,,,Y
+925,OLMo-7B,2024-02-01,L,Language,1.03e23,C,,"Allen Institute for AI, University of Washington",,US,O,7e9,2e12,AMD Radeon Instinct MI250X,,,,,,Y
+926,Qwen1.5-14B,2024-02-04,L,Language,3.36e23,C,,Alibaba,alibaba,CN,I,1.4e10,,,,,,,,Y
+927,Qwen1.5-72B,2024-02-04,L,Language,1.3e24,C,n,Alibaba,alibaba,CN,I,7.2e10,3e12,,,,,,,Y
+928,Qwen1.5-7B,2024-02-04,L,Language,1.68e23,C,,Alibaba,alibaba,CN,I,7e9,,,,,,,,Y
+929,DeepSeekMath 7B,2024-02-05,L,Language,1.01e23,C,,"DeepSeek, Tsinghua University, Peking University",deepseek|tsinghua,CN,M,7e9,5e11,,,,,,,Y
+930,CARP,2024-02-06,S,Biology,1.02e22,C,,Microsoft Research,microsoft,US,I,6.43e8,1.87e9,NVIDIA V100,128,,,,7.6e4,Y
+931,Distilled Grandmaster,2024-02-07,O,Games,1.04e22,C,,DeepMind,google,GB,I,2.7e8,1.19e12,,,,,,,Y
+932,DiscDiff,2024-02-08,S,Biology,3.4e19,C,,Imperial College London,,GB,A,,9.83e8,NVIDIA RTX A6000,2,,,,,
+933,PLAPT,2024-02-12,S,Biology,3.9e22,C,,"Wolfram Research, ASC27, Newport High School +1 more",,US|IT|IN,M,1.47e6,,NVIDIA GeForce RTX 4060 Ti,1,,,,174,
+934,ProtChatGPT,2024-02-15,S,Biology,7.2e23,C,,"University of Technology Sydney, Zhejiang University (ZJU)",,AU|CN,A,8e9,,NVIDIA H100 SXM5 80GB,2,24,,,2.77e3,N
+935,V-JEPA,2024-02-15,V,Vision,1.64e21,C,,Meta AI,meta,US,I,6.3e8,,NVIDIA A100,,50,,,,
+936,Gemma 2B,2024-02-21,L,Language,4.51e22,C,,Google DeepMind,google,US,I,2.51e9,3e12,Google TPU v5e,512,,,,2.28e5,Y
+937,Gemma 7B,2024-02-21,L,Language,3.07e23,C,,Google DeepMind,google,US,I,8.54e9,6e12,Google TPU v5e,4.1e3,,,,1.82e6,Y
+938,Re-Dock,2024-02-21,S,Biology,7.5e19,L,,"Zhejiang University (ZJU), Westlake University, University of Washington",,CN|US,A,,,NVIDIA A100,1,168,,,435,
+939,Stable Diffusion 3,2024-02-22,V,Image generation,5e22,C,n,Stability AI,,GB,I,8e9,,,,,,,,N
+940,Genie,2024-02-23,V,"Video,Games",6.6e22,C,,Google DeepMind,google,US,I,1.07e10,9.42e11,Google TPU v5p,256,,,,2.74e5,N
+941,MegaScale (175B),2024-02-23,L,Language,2.74e23,C,,"ByteDance, Peking University",bytedance,CN,M,1.75e11,3e11,NVIDIA A100,1.23e4,42,0.55,,9.73e6,N
+942,MegaScale (530B),2024-02-23,L,Language,9.69e23,C,,"ByteDance, Peking University",bytedance,CN,M,5.3e11,3e11,NVIDIA A100,1.12e4,118,0.54,,8.87e6,N
+943,MegaScale (Production),2024-02-23,L,Language,3.9e24,S,n,"ByteDance, Peking University",bytedance,CN,M,5.3e11,,NVIDIA A100,1.23e4,504,0.48,2.61e6,9.73e6,N
+944,Gemma 1.1 7B Instruct,2024-02-24,L,Language,3.07e23,C,,Google,google,US,I,8.54e9,6e12,Google TPU v5e,,,,,,Y
+945,DecompDiff,2024-02-26,S,Biology,1.9e19,C,,"University of Illinois Urbana-Champaign (UIUC), ByteDance, University of Chinese Academy of Sciences +2 more",bytedance|tsinghua,US|CN,M,,1.25e7,NVIDIA A100,1,41.7,,,435,
+946,ProLLaMA,2024-02-26,S,Biology,8.41e22,C,,"Peking University, Peng Cheng Laboratory",,CN,A,7e9,,NVIDIA RTX A6000,8,264,,,4.75e3,
+947,BitNet b1.58,2024-02-27,L,Language,2.87e22,C,,"University of Chinese Academy of Sciences, Microsoft Research",microsoft,CN|US,M,7e10,1e11,,,,,,,
+948,Evo,2024-02-27,S,Biology,2e22,C,,"Stanford University, University of California (UC) Berkeley, Together",berkeley|stanford,US,M,7e9,3e11,NVIDIA A100,,2.97e3,,,,Y
+949,Nemotron-4 15B,2024-02-27,L,Language,7.5e23,C,,Nvidia,nvidia,US,I,1.5e10,,NVIDIA H100 SXM5 80GB,3.07e3,312,0.3,,4.26e6,N
+950,Griffin,2024-02-29,L,Language,1.58e22,C,,Google DeepMind,google,US,I,1.4e10,3e11,Google TPU v3,,,,,,N
+951,Hawk,2024-02-29,L,Language,3.95e21,C,,Google DeepMind,google,US,I,7e9,3e11,Google TPU v3,,,,,,N
+952,RiNALMo,2024-02-29,S,Biology,1.05e21,C,,"University of Zagreb, Genome Institute of Singapore, Bioinformatics Institute",,HR|SG,O,6.5e8,,NVIDIA A100,7,336,,,5.54e3,
+953,StarCoder 2 15B,2024-02-29,L,Language,3.87e23,C,,"Hugging Face, ServiceNow, Nvidia +1 more",nvidia,US,I,1.5e10,9.13e11,,,,,,,Y
+954,StarCoder 2 3B,2024-02-29,L,Language,5.94e22,C,,"Hugging Face, ServiceNow, Nvidia +1 more",nvidia,US,I,3e9,6.22e11,NVIDIA A100 SXM4 80 GB,,,,,,Y
+955,StarCoder 2 7B,2024-02-29,L,Language,1.55e23,C,,"Hugging Face, ServiceNow, Nvidia +1 more",nvidia,US,I,7e9,6.59e11,NVIDIA H100 SXM5 80GB,,,,,,Y
+956,YOLOv9-E,2024-02-29,V,Vision,1.74e17,L,,"Academia Sinica, National Taipei University of Technology, Chung Yuan Christian University",,TW,A,5.73e7,,,,,,,,Y
+957,MACE-MP-0,2024-03-01,S,Materials science,8.76e20,C,,"University of Cambridge, Federal Institute of Materials Research and Testing (BAM), NERSC +19 more",berkeley,GB|DE|US|CA|SE|DK|FR,M,,,NVIDIA A100,80,,,,6.33e4,Y
+958,Aramco Metabrain AI,2024-03-04,L,Language,1.05e25,L,n,Saudi Aramco,,SA,O,2.5e11,7e12,,,,,,,N
+959,Inflection-2.5,2024-03-07,L,Language,8e24,L,n,Inflection AI,,US,I,,,NVIDIA H100 SXM5 80GB,,,,1.18e7,,N
+960,DeepSeek-VL-1.3B,2024-03-08,L,"Multimodal,Vision,Language",8.65e21,C,,DeepSeek,deepseek,CN,I,1.3e9,4e8,NVIDIA A100,128,168,,,1.01e5,Y
+961,DeepSeek-VL-7B,2024-03-08,L,"Multimodal,Vision,Language",1.03e23,C,,DeepSeek,deepseek,CN,I,7e9,4e8,NVIDIA A100,512,120,,,4.05e5,Y
+962,RFM-1,2024-03-11,O,"Robotics,Vision,Video",2.4e20,L,,Covariant,,US,I,8e9,,,,,,,,N
+963,MM1-30B,2024-03-14,L,"Multimodal,Language,Vision",4.86e23,L,n,Apple,apple,US,I,3e10,,,,,,,,N
+964,ERNIE-RNA,2024-03-17,S,Biology,2.1e21,C,,"Microsoft Research, Syngentech, Tsinghua University",microsoft|tsinghua,US|CN,M,8.6e7,9.18e8,NVIDIA Tesla V100 DGXS 32 GB,24,480,,,1.19e4,
+965,Stable Video 3D (SV3D),2024-03-18,V,"Vision,3D modeling",5.18e20,C,,Stability AI,,GB,I,,,NVIDIA A100 SXM4 80 GB,32,144,,,2.53e4,Y
+966,ProstT5,2024-03-24,S,Biology,3.1e21,C,,"Technical University of Munich, Seoul National University, Institute for Advanced Study +1 more",,DE|KR|US,A,3e9,,NVIDIA A100,8,864,,,6.33e3,
+967,DBRX,2024-03-27,L,Language,2.6e24,C,n,Databricks,,US,I,1.32e11,1.2e13,NVIDIA H100 SXM5 80GB,,,,,,Y
+968,Grok-1.5,2024-03-28,L,Language,9.26e24,S,,xAI,xai,US,I,,,,,,,,,N
+969,MobileCLIP-B (LT),2024-04-01,V,Vision,1.34e22,L,,Apple,apple,US,I,1.5e8,,NVIDIA A100 SXM4 80 GB,256,,,,2.02e5,Y
+970,TeleChat-12B,2024-04-01,L,Language,8.64e22,C,,China Telecom,,CN,I,1.2e10,,NVIDIA A100 SXM4 40 GB,640,,,,5.06e5,Y
+971,TeleChat-3B,2024-04-01,L,Language,1.44e22,C,,China Telecom,,CN,I,3e9,,NVIDIA A100 SXM4 40 GB,640,,,,5.06e5,N
+972,TeleChat-7B,2024-04-01,L,Language,4.2e22,C,,China Telecom,,CN,I,7e9,,NVIDIA A100 SXM4 40 GB,640,,,,5.06e5,Y
+973,Mixture-of-Depths,2024-04-02,L,Language,1e20,C,,"Google DeepMind, McGill University, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",google,US|CA,M,3e9,,,,,,,,N
+974,Sailor-7B-Chat,2024-04-04,L,Language,1.77e23,C,,"Sea AI Lab, Singapore University of Technology & Design",,SG,A,7.72e9,,NVIDIA A100 SXM4 40 GB,64,,,,5.06e4,Y
+975,Viking,2024-04-04,L,Language,2.57e23,C,,"Silo AI, University of Turku",,FI,M,3.3e10,2e12,AMD Radeon Instinct MI250X,1.02e3,,,,1.01e6,Y
+976,ESM-AA,2024-04-05,S,Biology,7.28e20,C,,"Peking University, Nanjing University, Tsinghua University +1 more",tsinghua,CN,M,3.5e7,1.14e9,NVIDIA A100,16,72,,,1.27e4,
+977,OpenThaiGPT v1.0.0 (13B),2024-04-08,L,Language,5.11e21,C,,"Mahidol University, AI Entrepreneurs Association of Thailand",,TH,A,1.31e10,,,,,,,,Y
+978,OpenThaiGPT v1.0.0 (7B),2024-04-08,L,Language,2.66e21,C,,"Mahidol University, AI Entrepreneurs Association of Thailand",,TH,A,6.81e9,,,,,,,,Y
+979,SambaLingo-Thai-Chat (7B),2024-04-08,L,Language,8.57e22,C,,"SambaNova Systems, Inc",,US,I,6.95e9,,,,,,,,Y
+980,SambaLingo-Thai-Chat-70B,2024-04-08,L,Language,8.12e23,C,,"SambaNova Systems, Inc",,US,I,7e10,,,,,,,,Y
+981,Stable LM 2 12B,2024-04-08,L,Language,2.91e23,C,,Stability AI,,GB,I,1.21e10,2e12,NVIDIA H100 SXM5 80GB,,,,,,Y
+982,YaART,2024-04-08,V,Image generation,8.21e19,S,,Yandex,,RU,I,2.3e9,,NVIDIA A100 SXM4 80 GB,160,,,,1.27e5,N
+983,DiffBindFR,2024-04-09,S,Biology,4e20,C,,"Peking University, Tsinghua-Peiking Center for Life Sciences",,CN,O,,,,,,,,,Y
+984,HGRN2 1B,2024-04-11,L,Language,6e21,C,,"Shanghai AI Lab, Massachusetts Institute of Technology (MIT), Taptap",mit,CN|US|ES,M,1e9,1e11,,,,,,,
+985,HGRN2 3B,2024-04-11,L,Language,1.74e21,C,,"Shanghai AI Lab, Massachusetts Institute of Technology (MIT), Taptap",mit,CN|US|ES,M,2.9e9,1e11,,,,,,,
+986,tsuzumi 7B upgrade 2024,2024-04-11,L,"Language,Multimodal,Vision",4.2e22,L,,NTT Communication Science Laboratories,,JP,I,7e9,1e12,,,,,,,
+987,DDIM,2024-04-13,S,Biology,9e17,C,,"University Paris-Saclay, Radboud University Medical Center",,FR|NL,A,,9.54e6,,,,,,,
+988,DDPM,2024-04-13,S,Biology,9e17,C,,"University Paris-Saclay, Radboud University Medical Center",,FR|NL,A,,9.54e6,NVIDIA A40 PCIe,1,,,,326,
+989,Reka Core,2024-04-15,L,"Multimodal,Language,Vision,Video,Speech",8.4e24,S,n,Reka AI,,US,I,6.7e10,,NVIDIA A100,,,,,,N
+990,Reka Flash,2024-04-15,L,"Multimodal,Language,Vision,Video,Speech",6.3e23,L,,Reka AI,,US,I,2.1e10,,NVIDIA A100,,,,,,N
+991,Mixtral 8x22B,2024-04-17,L,Language,2.34e24,S,,Mistral AI,mistral,FR,I,1.41e11,,,,,,,,Y
+992,FRED-T5-XL,2024-04-18,L,Language,2.53e22,C,,Sber,,RU,O,1.74e9,8e10,NVIDIA A100,160,1.92e3,,,,Y
+993,Llama 3-70B,2024-04-18,L,Language,7.86e24,C,n,Meta AI,meta,US,I,7e10,1.5e13,NVIDIA H100 SXM5 80GB,,,,,,Y
+994,Llama 3-8B,2024-04-18,L,Language,7.2e23,C,,Meta AI,meta,US,I,8e9,1.5e13,NVIDIA H100 SXM5 80GB,,,,,,Y
+995,Reka Edge,2024-04-18,L,"Multimodal,Language,Vision,Video,Speech",1.89e23,L,,Reka AI,,US,I,7e9,,NVIDIA A100,,,,,,N
+996,SaProt,2024-04-19,S,Biology,6.21e22,C,,"Zhejiang University (ZJU), Westlake University",,CN,A,6.5e8,,NVIDIA A100,64,2.16e3,,,5.06e4,
+997,Phi-3.5-MoE,2024-04-23,L,Language,3.02e23,C,,Microsoft,microsoft,US,I,6.08e10,,NVIDIA H100 SXM5 80GB,512,552,,,7.08e5,Y
+998,Phi-3.5-mini,2024-04-23,L,Language,3.71e22,C,,Microsoft,microsoft,US,I,3.8e9,,NVIDIA H100 SXM5 80GB,512,240,,,7.08e5,Y
+999,Phi-3.5-vision,2024-04-23,V,Vision,8.78e22,C,,Microsoft,microsoft,US,I,4.2e9,,NVIDIA H100 SXM5 80GB,256,144,,,3.54e5,Y
+1000,phi-3-medium 14B,2024-04-23,L,Language,4.03e23,L,,Microsoft,microsoft,US,I,1.4e10,4.8e12,,,,,,,Y
+1001,phi-3-mini 3.8B,2024-04-23,L,Language,7.52e22,C,,Microsoft,microsoft,US,I,3.8e9,3.3e12,NVIDIA H100 SXM5 80GB,512,168,,,7.08e5,Y
+1002,phi-3-small 7.4B,2024-04-23,L,Language,2.13e23,C,,Microsoft,microsoft,US,I,7.4e9,4.8e12,,,,,,,Y
+1003,Arctic,2024-04-24,L,Language,3.83e23,C,,Snowflake,,US,I,4.8e11,,,,,,2e6,,Y
+1004,DiffPepBuilder,2024-04-30,S,Biology,7.67e21,C,,Peking University,,CN,A,1.04e8,1.49e6,NVIDIA A800 PCIe 40 GB,8,120,,,3.95e3,
+1005,Multi-Token Prediction 13B,2024-04-30,L,Language,1.54e23,L,,Facebook AI Research,meta,US|FR,I,1.3e10,,NVIDIA A100 SXM4 80 GB,,,,,,N
+1006,Multi-Token Prediction 7B,2024-04-30,L,Language,3.84e23,L,,Facebook AI Research,meta,US|FR,I,6.7e9,,NVIDIA A100 SXM4 80 GB,,,,,,Y
+1007,GenCast,2024-05-01,S,Earth science,8.17e20,C,n,Google DeepMind,google,US,I,,,Google TPU v5e,32,,,,1.42e4,Y
+1008,OpenELM-1.1B,2024-05-02,L,Language,1.05e22,C,,Apple,apple,US,I,1.08e9,,NVIDIA A100 SXM4 80 GB,128,240,,,1.01e5,Y
+1009,OpenELM-270M,2024-05-02,L,Language,2.75e21,C,,Apple,apple,US,I,2.7e8,,NVIDIA A100 SXM4 80 GB,128,72,,,1.01e5,Y
+1010,OpenELM-3B,2024-05-02,L,Language,3.42e22,C,,Apple,apple,US,I,3.04e9,,NVIDIA H100 SXM5 80GB,128,288,,,1.77e5,Y
+1011,OpenELM-450M,2024-05-02,L,Language,6.32e21,C,,Apple,apple,US,I,4.5e8,,NVIDIA H100 SXM5 80GB,128,72,,,1.77e5,Y
+1012,VILA1.5-13B,2024-05-03,L,"Multimodal,Language,Vision,Video",2.3e21,C,n,"Nvidia, Massachusetts Institute of Technology (MIT)",mit|nvidia,US,M,1.35e10,3.24e10,NVIDIA A100,128,,,,1.01e5,Y
+1013,Microsoft MAI-1 (2024 unreleased),2024-05-06,L,Language,1.6e22,C,,Microsoft,microsoft,US,I,5e11,,NVIDIA H100 SXM5 80GB,,,,,,N
+1014,DeepSeek-V2 (MoE-236B),2024-05-07,L,Language,1.02e24,C,,DeepSeek,deepseek,CN,I,2.36e11,8.1e12,NVIDIA H800 SXM5,,,,,,Y
+1015,xLSTM 1.4B,2024-05-07,L,Language,2.56e18,C,,Johannes Kepler University Linz,,AT,A,1.42e9,,NVIDIA A100,1.02e3,,,,8.09e5,
+1016,AlphaFold 3,2024-05-08,S,Biology,4.14e22,C,n,"Google DeepMind, Isomorphic Labs",google,US|GB,I,,2.95e10,NVIDIA A100,256,480,,,2.02e5,Y
+1017,Falcon 2 11B,2024-05-09,L,Language,3.6e23,C,,Technology Innovation Institute,,AE,O,1.1e10,5.5e12,NVIDIA A100 SXM4 40 GB,,1.4e3,,,,Y
+1018,Fugaku-LLM,2024-05-10,L,Language,2.96e22,C,,"Tohoku University, CyberAgent, Tokyo Institute of Technology +4 more",,JP,M,1.3e10,3.8e11,,,,,,,Y
+1019,MatterSim (Grpaphomer),2024-05-10,S,Materials science,1.12e20,S,,Microsoft Research AI for Science,,US,I,1.82e8,,NVIDIA A100,64,,,,5.06e4,
+1020,MatterSim (M3GNet - MatterSim-v1.0.0-5M),2024-05-10,S,Materials science,1.62e16,S,,Microsoft Research AI for Science,,US,I,4.5e6,,NVIDIA A100,8,,,,6.32e3,Y
+1021,MoLeR,2024-05-12,S,Biology,2.11e18,S,,"Microsoft Research, Novartis",microsoft,US|CH,I,,,NVIDIA Tesla K80,,,,,,Y
+1022,Yi-1.5-34B,2024-05-13,L,Language,7.34e23,C,,01.AI,,CN,I,3.4e10,,,,,,,,Y
+1023,Yi-1.5-9B,2024-05-13,L,Language,1.91e23,C,,01.AI,,CN,I,8.83e9,,,,,,,,Y
+1024,Yi-Large,2024-05-13,L,Language,1.8e24,S,n,01.AI,,CN,I,1e11,3e12,,,,,,,N
+1025,LBSTER,2024-05-15,S,Biology,1.08e19,C,,"Prescient Design, Genentech",,US,I,6.7e7,3.38e9,NVIDIA A100 SXM4 80 GB,1,24,,,434,
+1026,Chameleon-34B,2024-05-16,L,"Multimodal,Image generation,Language,Vision",1.65e24,C,,Facebook AI Research,meta,US|FR,I,3.4e10,,NVIDIA A100 SXM4 80 GB,3.07e3,1.39e3,,,2.43e6,Y
+1027,FragLlama: Next-fragment prediction for molecular design,2024-05-16,L,"Multimodal,Image generation,Vision,Language",3.34e23,C,,Facebook AI Research,meta,US|FR,I,7e9,4.4e12,NVIDIA A100 SXM4 80 GB,,836,,,,Y
+1028,ProSST,2024-05-17,S,Biology,6.47e20,C,,"Shanghai Jiao Tong University, Shanghai AI Lab, East China University of Science and Technology",,CN,A,1.1e8,,NVIDIA A800 PCIe 40 GB,8,720,,,3.95e3,
+1029,Diamond,2024-05-20,O,Games,8.05e20,L,,"University of Geneva, University of Edinburgh, Microsoft Research",microsoft,CH|GB|US,M,,,NVIDIA GeForce RTX 4090,,9.02e3,,,,Y
+1030,Octo-Base,2024-05-20,O,Robotics,5.85e20,C,n,"University of California (UC) Berkeley, Stanford University, Carnegie Mellon University (CMU) +1 more",berkeley|cmu|google|stanford,US|GB,M,9.3e7,,Google TPU v4,128,14,,,8.6e4,Y
+1031,ALLaM 34B,2024-05-21,L,Language,1.06e24,C,,Saudi Data and Artificial Intelligence Authority,,SA,O,3.4e10,5.2e12,NVIDIA A100,,,,,,N
+1032,ALLaM 7B,2024-05-21,L,Language,9.04e22,C,,Saudi Data and Artificial Intelligence Authority,,SA,O,7e9,5.2e12,NVIDIA A100,,,,,,Y
+1033,ALLaM adapted13B,2024-05-21,L,Language,1.72e23,C,,Saudi Data and Artificial Intelligence Authority,,SA,O,1.3e10,5.2e12,NVIDIA A100,,,,,,N
+1034,ALLaM adapted 70B,2024-05-21,L,Language,1.06e24,C,n,Saudi Data and Artificial Intelligence Authority,,SA,O,7e10,6e11,NVIDIA A100,,,,,,N
+1035,360Zhinao-7B,2024-05-22,L,Language,1.43e23,C,,360 Security Technology,,CN,I,7e9,,,,,,,,Y
+1036,YOLOv10-X,2024-05-23,V,Vision,1.48e17,L,,Tsinghua University,tsinghua,CN,A,2.95e7,,NVIDIA GeForce RTX 3090 Ti,8,,,,7.11e3,Y
+1037,Genie 2 (bio),2024-05-24,S,Biology,3.23e20,C,,"Columbia University, Rutgers University",,US,A,1.57e7,1.51e8,NVIDIA A100,8,120,,,6.32e3,Y
+1038,OMNI-EPIC,2024-05-24,L,Language,2.3e17,C,,"Imperial College London, University of British Columbia (UBC)",,GB|CA,A,,,,,,,,,
+1039,Zamba2-7B,2024-05-26,L,Language,8.82e22,C,,Zyphra,,US,I,7e9,,NVIDIA H100 SXM5 80GB,128,,,,1.77e5,Y
+1040,Aurora,2024-05-28,S,Earth science,4.53e21,C,,Microsoft Research,microsoft,US,I,1.3e9,,NVIDIA A100,32,420,,,2.53e4,N
+1041,Nanbeige2-16B-Chat,2024-05-28,L,Language,4.05e23,C,,Nanbeige LLM Lab,,CN,I,1.58e10,,,,,,,,Y
+1042,CLAY,2024-05-30,V,"3D modeling,Vision",3.11e22,C,,"Shanghai Tech University, Deemos Technology, Huazhong University of Science and Technology",,CN,M,1.5e9,,NVIDIA A800 PCIe,256,360,,,,N
+1043,FoldFlow2,2024-05-30,S,Biology,7.65e21,C,,"Dreamfold, University of Montreal / Université de Montréal, McGill University +1 more",,CA|GB,M,,4.8e7,NVIDIA A100,2,96,,,1.58e3,Y
+1044,Granite 20B,2024-05-31,L,Language,3e23,C,,IBM Research,ibm,US,I,2e10,2.5e12,,,,,,,Y
+1045,"Mamba 2, 2.7B",2024-05-31,L,Language,4.86e21,C,,"Princeton University, Carnegie Mellon University (CMU)",cmu,US,A,2.7e9,,,,,,,,Y
+1046,DRGN-AI,2024-06-02,S,Biology,6.47e19,C,,"Stanford University, SLAC National Laboratory, Princeton University +1 more",stanford,US,A,,1.16e10,NVIDIA A100,4,48,,,3.16e3,
+1047,MULAN,2024-06-02,S,Biology,5.18e20,C,,"AIRI Artificial Intelligence Research Institute, Skolkovo Institute of Science and Technology, Belozersky Institute of Physio-Chemical Biology +1 more",,RU,M,3.5e7,,NVIDIA H100 SXM5 80GB,1,,,,760,Y
+1048,MiniCPM-1.2B,2024-06-03,L,Language,7.92e21,C,,"Tsinghua University, ModelBest",tsinghua,CN,M,1.25e9,,,,,,,,Y
+1049,MiniCPM-2.4B,2024-06-03,L,Language,1.58e22,C,,"Tsinghua University, ModelBest",tsinghua,CN,M,2.44e9,,,,,,,,Y
+1050,Qwen2-0.5B,2024-06-07,L,Language,3.6e22,C,,Alibaba,alibaba,CN,I,5e8,1.2e13,,,,,,,Y
+1051,Qwen2-1.5B,2024-06-07,L,Language,6.3e22,C,,Alibaba,alibaba,CN,I,1.5e9,7e12,,,,,,,Y
+1052,Qwen2-57B-A14B,2024-06-07,L,Language,3.78e23,C,,Alibaba,alibaba,CN,I,5.7e10,,,,,,,,Y
+1053,Qwen2-72B,2024-06-07,L,Language,3.02e24,C,n,Alibaba,alibaba,CN,I,7.27e10,7e12,,,,,,,Y
+1054,Qwen2-7B,2024-06-07,L,Language,2.94e23,C,,Alibaba,alibaba,CN,I,7e9,7e12,,,,,,,Y
+1055,Samba 3.8B,2024-06-11,L,Language,7.3e22,C,,"Microsoft, University of Illinois Urbana-Champaign (UIUC)",microsoft,US,M,3.8e9,,,,,,,,N
+1056,TiTok-L,2024-06-11,V,Image generation,1.73e21,C,,"ByteDance, Technical University of Munich",bytedance,CN|DE,M,3.07e8,,NVIDIA A100 SXM4 80 GB,,,,,,Y
+1057,Mamba2-Hybrid,2024-06-12,L,Language,1.82e23,L,,Nvidia,nvidia,US,I,8.66e9,,NVIDIA H100 SXM5 80GB,1.02e3,,0.3,,1.42e6,Y
+1058,Megrez-3B-Omni,2024-06-12,L,"Multimodal,Language,Vision,Speech",3.6e22,C,,"Infinigence AI, Tsinghua University, Shanghai Jiao Tong University",tsinghua,CN,M,3e9,2e12,NVIDIA H100 SXM5 80GB,,,,,,Y
+1059,OpenVLA,2024-06-13,L,"Robotics,Vision,Language",1.1e23,C,n,"Stanford University, University of California (UC) Berkeley, Toyota Research Institute +3 more",berkeley|google|mit|stanford,US,M,7.19e9,,NVIDIA A100,64,336,,,5.05e4,Y
+1060,Nemotron-4 340B,2024-06-14,L,Language,1.8e25,C,nf,Nvidia,nvidia,US,I,3.4e11,9e12,NVIDIA H100 SXM5 80GB,6.14e3,2.2e3,0.41,2.13e7,8.49e6,Y
+1061,PLaMo-100B,2024-06-14,L,Language,1.2e24,C,,Preferred Networks Inc,,JP,I,1e11,,,,,,,,N
+1062,JIUTIAN-139MoE,2024-06-15,L,Language,4.36e23,C,,China Mobile,,CN,I,3.88e10,,NVIDIA A800 PCIe,896,1.46e3,,,,Y
+1063,DeepSeek-Coder-V2 236B,2024-06-17,L,Language,1.29e24,C,n,DeepSeek,deepseek,CN,I,2.36e11,3.19e12,,,,,,,Y
+1064,Ovis-7B,2024-06-17,L,"Multimodal,Language,Vision",1.7e23,C,,"Alibaba, Nanjing University",alibaba,CN,M,7e9,,NVIDIA H100 SXM5 80GB,128,15,,,1.77e5,Y
+1065,RNA-FrameFlow,2024-06-19,S,Biology,3.69e18,C,,"National University of Singapore, Prescient Design, University of Missouri +1 more",,SG|US|GB,M,1.68e7,,NVIDIA GeForce RTX 3090,4,18,,,2.76e3,Y
+1066,Claude 3.5 Sonnet,2024-06-20,L,"Multimodal,Language,Vision",2.7e25,S,nf,Anthropic,anthropic,US,I,,,,,,,2.59e7,,N
+1067,Gemma 2 27B,2024-06-24,L,Language,2.11e24,C,,Google DeepMind,google,US,I,2.7e10,1.3e13,Google TPU v5p,6.14e3,,,,6.55e6,Y
+1068,Gemma 2 2B,2024-06-24,L,Language,3.12e22,C,,Google DeepMind,google,US,I,2.6e9,2e12,Google TPU v5e,512,,,,2.27e5,Y
+1069,Gemma 2 9B,2024-06-24,L,Language,4.32e23,C,,Google DeepMind,google,US,I,9e9,8e12,Google TPU v4,4.1e3,,,,2.75e6,Y
+1070,ESM3 (98B),2024-06-25,S,Biology,1.07e24,C,n,"EvolutionaryScale, University of California (UC) Berkeley",berkeley,US,M,9.85e10,7.71e11,,,,,,,N
+1071,ESM3-open-small,2024-06-25,S,Biology,2.7e21,C,,"EvolutionaryScale, University of California (UC) Berkeley",berkeley,US,M,1.4e9,4.8e10,,,,,,,Y
+1072,Flexi-JEST++,2024-06-25,V,Vision,1.26e21,C,,Google DeepMind,google,US,I,,1.31e14,Google TPU v5e,256,,,,1.14e5,N
+1073,JEST++,2024-06-25,V,Vision,1.9e21,C,,Google DeepMind,google,US,I,,1.31e14,Google TPU v5e,256,,,,1.14e5,N
+1074,JEST-L++,2024-06-25,V,Vision,2e21,C,,DeepMind,google,GB,I,,9.83e13,Google TPU v5e,256,,,,1.14e5,N
+1075,MAP-Neo,2024-07-10,L,Language,1.89e23,C,,"University of Waterloo, 01.AI, Wuhan University",,CA|CN,M,7e9,4.5e12,NVIDIA H800 SXM5,512,,,,7.07e5,Y
+1076,OpenDiLoCo 1.1B,2024-07-10,L,Language,6.09e20,C,,Prime Intellect,,US,I,1.1e9,,NVIDIA H100 SXM5 80GB,32,,,,4.42e4,N
+1077,OpenDiLoCo 150M,2024-07-10,L,Language,4.15e19,C,,Prime Intellect,,US,I,1.5e8,,,,,,,,N
+1078,PaliGemma,2024-07-10,V,Vision,1.07e22,C,,Google DeepMind,google,US,I,3e9,,Google TPU v5e,256,162,0.55,,,Y
+1079,DeepTX,2024-07-12,S,Biology,3.92e10,C,,"Sun Yat-sen University, University of California Irvine, Guangdong Provincial People's Hospital +1 more",,CN|US,A,2.18e3,,,,,,,,
+1080,MP4,2024-07-15,S,Biology,9.66e22,L,,310.ai,,US,I,,,,,,,,,N
+1081,OmniGenome,2024-07-15,S,Biology,3.39e20,L,,University of Exeter,,GB,A,1.86e8,,NVIDIA GeForce RTX 4090,8,,,,7.1e3,
+1082,SmolLM-1.7B,2024-07-16,L,Language,1.03e22,C,,,,,,1.71e9,,NVIDIA H100 PCIe,64,,,,4.42e4,Y
+1083,DCLM 7B,2024-07-20,L,Language,1.05e23,C,,Apple,apple,US,I,7e9,2.5e12,NVIDIA H100 SXM5 80GB,,,,,,Y
+1084,PepPrCLIP,2024-07-22,S,Biology,1e18,S,,"Duke University, Cornell University, Sanford Burnham Prebys Institute",,US,A,,,NVIDIA A100 SXM4 80 GB,1,,,,434,Y
+1085,Llama 3.1-405B,2024-07-23,L,Language,3.8e25,C,nf,Meta AI,meta,US,I,4.05e11,1.56e13,NVIDIA H100 SXM5 80GB,1.64e4,2.14e3,0.4,5.29e7,2.26e7,Y
+1086,Llama 3.1-70B,2024-07-23,L,Language,7.93e24,C,,Meta AI,meta,US,I,7e10,1.5e13,,,,,,,Y
+1087,Llama 3.1-8B,2024-07-23,L,Language,1.22e24,L,,Meta AI,meta,US,I,8e9,,,,,,,,Y
+1088,AFM-on-device,2024-07-29,L,Language,4.51e23,C,n,Apple,apple,US,I,2.73e9,7.59e12,Google TPU v5p,2.05e3,,0.52,,2.18e6,N
+1089,AFM-server,2024-07-29,L,Language,4.3e24,L,n,Apple,apple,US,I,,7.4e12,Google TPU v4,8.19e3,,0.52,,5.49e6,N
+1090,Florence-2-B (base),2024-07-29,V,Vision,5.43e21,L,,Microsoft,microsoft,US,I,2.32e8,2.29e10,,,,,,,N
+1091,Florence-2-L (large),2024-07-29,V,Vision,1.24e22,L,,Microsoft,microsoft,US,I,7.71e8,2.29e10,,,,,,,N
+1092,Segment Anything Model 2,2024-07-29,V,"Vision,Video",1.24e22,L,,Meta AI,meta,US,I,2.24e8,,,,,,,,Y
+1093,Llama SEA-LION V2 8B,2024-07-30,L,Language,7.23e23,C,,AI Singapore,,SG,O,8e9,4.8e10,NVIDIA H100 SXM5 80GB,64,48,,,8.84e4,Y
+1094,EPInformer,2024-08-01,S,Biology,3.37e17,C,,"The University of Hong Kong, Harvard Medical School",,HK|US,A,4.47e5,,NVIDIA A100,1,1,,,433,
+1095,Jais-70B,2024-08-05,L,Language,9.65e23,C,,"G42, Inception G42",,AE,I,7e10,3.7e11,Cerebras CS-2,64,,,,,Y
+1096,LLaVA-OV-72B,2024-08-06,L,"Multimodal,Vision,Language,Video",3.04e24,C,n,"ByteDance, Nanyang Technological University, Chinese University of Hong Kong (CUHK) +1 more",bytedance,CN|SG|HK,M,7.2e10,3.83e10,,,,,,,Y
+1097,EXAONE 3.0,2024-08-07,L,Language,4e23,C,,LG AI Research,,KR,I,7.82e9,8e12,NVIDIA H100 SXM5 80GB,,,,,,Y
+1098,Falcon Mamba,2024-08-12,L,Language,3.94e23,C,,Technology Innovation Institute,,AE,O,7e9,5.5e12,NVIDIA H100 SXM5 80GB,256,1.44e3,,,3.53e5,Y
+1099,OuteTTS-0.1-350M,2024-08-12,O,Speech,6.3e19,L,,,,,,3.5e8,,,,,,,,Y
+1100,P-LLama3,2024-08-12,S,Biology,7.2e23,C,,University of Siena,,IT,A,8e9,,NVIDIA RTX A6000,4,,,,2.37e3,Y
+1101,Grok-2,2024-08-13,L,"Language,Vision,Multimodal",2.96e25,C,nf,xAI,xai,US,I,,,NVIDIA H100 SXM5 80GB,,,,3.16e7,,N
+1102,CLR_ESP,2024-08-16,S,Biology,2.11e17,L,,Kansas State University,,US,A,,8.16e5,NVIDIA Tesla T4,1,3,,,75.8,Y
+1103,xGen-MM (BLIP-3),2024-08-16,L,"Multimodal,Vision,Language",2.4e21,C,,"Salesforce Research, University of Washington",,US,M,4e9,,,,,,,,
+1104,Hybrid-Phi-Mamba-1.5B,2024-08-19,L,Language,1.22e21,C,,"Carnegie Mellon University (CMU), Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), Cartesia",cmu,US|AE,M,1.5e9,5e9,,,,,,,N
+1105,AntiFormer,2024-08-20,S,Biology,1.71e18,C,,"University of Florida, Sichuan University, Shihezi University +2 more",,US|CN|MO,A,2.47e7,,NVIDIA A100 SXM4 40 GB,1,,,,433,Y
+1106,Kosmos-2.5,2024-08-21,L,"Multimodal,Language,Vision",2.2e21,C,,Microsoft,microsoft,US,I,1.3e9,2.6e11,,,,,,,Y
+1107,DISTRO,2024-08-26,L,Language,7.15e20,C,,Nous Research,,US,I,1.2e9,1e11,NVIDIA H100 SXM5 80GB,32,19.8,,,4.42e4,
+1108,Pharia-1-LLM-7B,2024-08-26,L,Language,4.43e23,C,,Aleph Alpha,,DE,I,7.04e9,,NVIDIA A100 SXM4 80 GB,256,,,,,Y
+1109,GLA Transformer 1.3B,2024-08-27,L,Language,7.8e20,C,,"MIT-IBM Watson AI Lab, Massachusetts Institute of Technology (MIT)",mit,US,M,1.3e9,1e11,,,,,,,Y
+1110,GLA Transformer 340M,2024-08-27,L,Language,3.06e19,C,,"MIT-IBM Watson AI Lab, Massachusetts Institute of Technology (MIT)",mit,US,M,3.4e8,1.5e10,,,,,,,Y
+1111,Alphaflow,2024-09-02,S,Biology,1.65e21,C,,Massachusetts Institute of Technology (MIT),mit,US,A,,,NVIDIA A100,8,,,,6.31e3,Y
+1112,ESMFlow,2024-09-02,S,Biology,7.62e20,C,,Massachusetts Institute of Technology (MIT),mit,US,A,,5.53e8,NVIDIA A100,8,,,,6.31e3,Y
+1113,OLMoE,2024-09-03,L,Language,5.17e22,C,,"Allen Institute for AI, Contextual AI, University of Washington +1 more",,US,M,7e9,,NVIDIA H100 SXM5 80GB,256,287,,,3.53e5,Y
+1114,DeepSeek-V2.5,2024-09-06,L,Language,1.79e24,C,n,DeepSeek,deepseek,CN,I,2.36e11,,,,,,,,Y
+1115,MPDF,2024-09-07,S,Biology,3.07e17,C,,"Chinese University of Hong Kong (CUHK), Lanzhou University, Zhejiang Lab +1 more",,HK|CN,A,,,NVIDIA GeForce RTX 3090,1,6,,,379,N
+1116,ALOHA Unleashed,2024-09-08,O,Robotics,3.61e21,C,,Google DeepMind,google,US,I,2.17e8,,Google TPU v5e,64,265,,,2.84e4,N
+1117,AbGPT,2024-09-09,S,Biology,4.25e21,C,,Carnegie Mellon University (CMU),cmu,US,A,7.34e8,6.84e9,NVIDIA RTX A6000,,,,,,N
+1118,MolPhenix,2024-09-10,S,Biology,4.27e18,C,,"Valence Labs, University of British Columbia (UBC), Vector Institute +3 more",toronto,CA,M,3.87e7,,NVIDIA A100,1,9.5,,,433,
+1119,E2 TTS,2024-09-12,O,Speech,4.94e20,C,,Microsoft,microsoft,US,I,3.35e8,2.46e11,,,,,,,N
+1120,IDPFold,2024-09-13,S,Biology,2.6e20,L,,"Shandong University, BioMap Research, Fuzhou University +1 more",,CN,M,1.78e7,3.09e7,NVIDIA A100,,,,,,
+1121,Novae,2024-09-13,S,Biology,1.1e19,C,,"CentraleSupelec, Gustave Roussy, Université Paris Cité",,FR,A,3.2e7,,NVIDIA A100 SXM4 40 GB,1,24,,,433,Y
+1122,Text2Protein,2024-09-13,S,Biology,5.5e19,C,,"University of California San Diego, Brown University",,US,A,,,NVIDIA GeForce RTX 3090,,240,,,,
+1123,RNAdiffusion,2024-09-15,S,Biology,2.48e19,L,,"Princeton University, Tsinghua University, Stanford University",stanford|tsinghua,US|CN,A,,,NVIDIA H100 PCIe,1,34.5,,,,
+1124,Qwen2.5-32B,2024-09-17,L,Language,3.51e24,C,n,Alibaba,alibaba,CN,I,3.25e10,1.8e13,,,,,,,Y
+1125,Qwen2-VL-2B,2024-09-18,L,"Language,Vision,Multimodal",1.68e22,C,,Alibaba,alibaba,CN,I,2e9,1.4e12,,,,,,,Y
+1126,Qwen2-VL-72B,2024-09-18,L,"Language,Vision,Multimodal",6.05e23,C,,Alibaba,alibaba,CN,I,7.2e10,1.4e12,,,,,,,Y
+1127,Qwen2-VL-7B,2024-09-18,L,"Language,Vision,Multimodal",6.72e22,C,,Alibaba,alibaba,CN,I,8e9,,,,,,,,Y
+1128,Qwen2.5-Coder (1.5B),2024-09-18,L,Language,5.08e22,C,,Alibaba,alibaba,CN,I,1.54e9,,,,,,,,Y
+1129,Qwen2.5-Coder (7B),2024-09-18,L,Language,2.51e23,C,,Alibaba,alibaba,CN,I,7.61e9,,,,,,,,Y
+1130,GeoSeqBuilder,2024-09-19,S,Biology,6.48e18,C,,Peking University,,CN,A,,3.52e7,NVIDIA A30 PCIe,1,30,,,179,Y
+1131,Qwen2.5 Instruct (72B),2024-09-19,L,Language,7.85e24,C,n,Alibaba,alibaba,CN,I,7.27e10,,,,,,,,Y
+1132,Qwen2.5-1.5B,2024-09-19,L,Language,1.66e23,C,,Alibaba,alibaba,CN,I,1.54e9,,,,,,,,Y
+1133,Qwen2.5-14B,2024-09-19,L,Language,1.59e24,C,,Alibaba,alibaba,CN,I,1.47e10,,,,,,,,Y
+1134,Qwen2.5-3B,2024-09-19,L,Language,3.34e23,C,,Alibaba,alibaba,CN,I,3.09e9,,,,,,,,Y
+1135,Qwen2.5-72B,2024-09-19,L,Language,7.8e24,C,n,Alibaba,alibaba,CN,I,7.27e10,1.8e13,,,,,,,Y
+1136,Qwen2.5-7B,2024-09-19,L,Language,8.22e23,C,,Alibaba,alibaba,CN,I,7.61e9,,,,,,,,Y
+1137,Qwen2.5-Math-1.5B,2024-09-19,L,Language,1.75e23,C,,Alibaba,alibaba,CN,I,1.5e9,,,,,,,,Y
+1138,Qwen2.5-Math-7B-Base,2024-09-19,L,Language,8.64e23,C,,Alibaba,alibaba,CN,I,7e9,,,,,,,,Y
+1139,Prithvi WxC,2024-09-20,S,Earth science,7.15e19,C,,"IBM Research, University of Alabama, Stanford University +3 more",ibm|stanford,US,M,2.3e9,,NVIDIA A100,64,,,,5.04e4,Y
+1140,Telechat2-115B,2024-09-20,L,Language,6.9e24,C,n,China Telecom,,CN,I,1.15e11,1e13,,,,,,,Y
+1141,IgGM,2024-09-22,S,Biology,8.6e20,L,,"Chinese Academy of Sciences, University of Chinese Academy of Sciences, Tencent",tencent,CN,M,,1.55e7,NVIDIA A100,8,240,,,6.3e3,Y
+1142,AMPLIFY,2024-09-23,S,Biology,1.1e22,C,,"Chandar Research Lab, Mila - Quebec AI (originally Montreal Institute for Learning Algorithms), Amgen +2 more",,CA|US,M,3.5e8,,NVIDIA A100,,,,,,Y
+1143,PocketGen,2024-09-23,S,Biology,2.1e19,C,,"University of Science and Technology of China (USTC), Hefei Comprehensive National Science Center, Harvard University +2 more",,CN|US,O,7.9e6,,NVIDIA A100,1,48,,,433,
+1144,ProteinSetTransformer,2024-09-23,S,Biology,1.65e19,C,,University of Wisconsin Madison,,US,A,,,NVIDIA A100,,,,,,
+1145,TAWFN,2024-09-23,S,Biology,3.5e18,C,,Northeastern University (China),,CN,A,,,NVIDIA GeForce RTX 3090,1,,,,379,
+1146,ByteDance Seaweed,2024-09-24,V,Video,5.75e22,L,,ByteDance,bytedance,CN,I,,,,,,,,,N
+1147,Llama 3.2 11B,2024-09-24,L,"Multimodal,Vision,Language",5.79e23,C,n,Meta AI,meta,US,I,1.06e10,,NVIDIA H100 SXM5 80GB,,,,,,Y
+1148,Llama 3.2 1B,2024-09-24,L,Language,6.64e22,C,,Meta AI,meta,US,I,1.23e9,9e12,NVIDIA H100 SXM5 80GB,,,,,,Y
+1149,Llama 3.2 3B,2024-09-24,L,Language,1.73e23,C,,Meta AI,meta,US,I,3.21e9,9e12,NVIDIA H100 SXM5 80GB,,,,,,Y
+1150,MTDP,2024-09-24,S,Biology,6e14,C,,"Chinese University of Hong Kong (CUHK), City University of Hong Kong",,HK,A,2e7,,NVIDIA GeForce RTX 3080,4,,,,2.52e3,N
+1151,ProtBFN,2024-09-24,S,Biology,3.9e22,C,,InstaDeep,,GB,I,6.5e8,,Google TPU v4,256,432,,,1.71e5,
+1152,Thermostable protein design,2024-09-24,S,Biology,1.84e16,C,,Indraprastha Institute of Information Technology Delhi,,IN,A,7.38e8,,,,,,,,
+1153,dnaGrinder,2024-09-24,S,Biology,2.77e19,C,,Hong Kong Polytechnic University,,HK,A,6.36e7,1.04e10,NVIDIA H100 SXM5 80GB,8,,,,1.1e4,
+1154,Molmo 72B,2024-09-25,L,"Language,Vision,Multimodal",1.34e22,C,,"Allen Institute for AI, University of Washington",,US,O,7.2e10,,NVIDIA H100 SXM5 80GB,,,,,,Y
+1155,Mothra,2024-09-25,S,Biology,3.7e19,L,,Tokyo Institute of Technology,,JP,A,,,,,,,,,
+1156,RWKV-5 (Eagle) 7B,2024-09-26,L,Language,4.98e22,C,,"RWKV Foundation, EleutherAI, Ohio State University +12 more",tsinghua,XX|US|PL|CN|GB|CA,M,7.52e9,,NVIDIA H800 SXM5,64,,,,8.82e4,Y
+1157,RWKV-6 (Finch) 3B,2024-09-26,L,Language,2.09e22,C,,"RWKV Foundation, EleutherAI, Ohio State University +12 more",tsinghua,XX|US|PL|CN|GB|CA,M,3.1e9,,NVIDIA A100,48,,,,3.78e4,Y
+1158,FlexSBDD,2024-09-29,S,Biology,1.6e19,C,,"University of Science and Technology of China (USTC), State Key Laboratory of Cognitive Intelligence, Princeton University",,CN|US,A,,3.68e9,NVIDIA A100,1,36,,,433,
+1159,Movie Gen Audio,2024-10-04,O,Audio,1.4e23,C,,Meta AI,meta,US,I,1.3e10,,NVIDIA H100 SXM5 80GB,384,360,,,5.29e5,N
+1160,Movie Gen Video,2024-10-04,V,"Video,Vision",1.65e24,C,n,Meta AI,meta,US,I,3e10,3.4e9,NVIDIA H100 SXM5 80GB,6.14e3,331,,,8.47e6,N
+1161,scHyena,2024-10-04,S,Biology,8.6e18,C,,Korea Advanced Institute of Science and Technology (KAIST),,KR,A,,,NVIDIA GeForce RTX 3090,2,,,,1.38e3,
+1162,Aria,2024-10-08,L,"Multimodal,Language,Video,Vision",1.43e23,C,,Rhymes AI,,US,I,2.49e10,6.8e12,,,,,,,Y
+1163,Pyramid Flow,2024-10-08,V,Video,7.67e21,C,,"Peking University, Kuaishou Technology, Beijing University of Posts and Telecommunications",,CN,M,2e9,,NVIDIA A100,128,162,,,1.01e5,Y
+1164,RDT-1B,2024-10-10,O,Robotics,4.06e22,L,n,Tsinghua University,tsinghua,CN,A,1.2e9,,NVIDIA H100 PCIe,48,720,,,3.31e4,Y
+1165,Llama-3.1-Nemotron-70B-Instruct,2024-10-12,L,Language,7.93e24,C,n,"Nvidia, Meta AI",meta|nvidia,US,I,,,,,96,,,,Y
+1166,CHAI-1,2024-10-15,S,Biology,7.76e21,C,n,Chai discovery,,US,I,,,NVIDIA A100,128,720,,,1.01e5,Y
+1167,Yi-Lightning,2024-10-16,L,Language,1.5e24,C,n,01.AI,,CN,I,,,NVIDIA H100 SXM5 80GB,2e3,720,,,2.76e6,N
+1168,Allegro,2024-10-20,V,Video,6.57e22,S,,Rhymes AI,,US,I,2.98e9,,NVIDIA H100 SXM5 80GB,256,,,,3.53e5,Y
+1169,Granite 3.0 2B,2024-10-21,L,Language,1.8e23,C,,IBM,ibm,US,I,2.5e9,1.2e13,NVIDIA H100 SXM5 80GB,768,,,,1.06e6,Y
+1170,Granite 3.0 8B,2024-10-21,L,Language,5.83e23,C,,IBM,ibm,US,I,8.1e9,1.2e13,NVIDIA H100 SXM5 80GB,256,,,,3.53e5,Y
+1171,NVLM-D 72B,2024-10-22,L,"Vision,Language",3.02e24,C,n,Nvidia,nvidia,US,I,7.2e10,5.7e10,NVIDIA H100 SXM5 80GB,128,,,,1.76e5,Y
+1172,NVLM-H 72B,2024-10-22,L,"Vision,Language",3.02e24,L,n,Nvidia,nvidia,US,I,7.2e10,1.26e11,NVIDIA H100 SXM5 80GB,128,,,,1.76e5,N
+1173,NVLM-X 72B,2024-10-22,L,"Vision,Language",3.04e24,L,n,Nvidia,nvidia,US,I,7.2e10,4.59e10,NVIDIA H100 SXM5 80GB,128,,,,1.76e5,N
+1174,Aya Expanse 32B,2024-10-24,L,Language,6.69e21,L,,Cohere Labs (formerly Cohere for AI),,CA,I,3.23e10,3.45e10,,,,,,,Y
+1175,Aya Expanse 8B,2024-10-24,L,Language,1.66e21,L,,Cohere Labs (formerly Cohere for AI),,CA,I,8e9,3.45e10,,,,,,,Y
+1176,Doubao-pro,2024-10-28,L,Language,2.5e25,L,n,ByteDance,bytedance,CN,I,5e11,8.35e12,,,,,,,N
+1177,Pro-PRIME,2024-10-28,S,Biology,8.18e20,C,,"Shanghai Jiao Tong University, Shanghai AI Lab, East China University of Science and Technology +4 more",,CN,A,6.5e8,,,,,,,,
+1178,VASA-1,2024-10-31,V,"Video,Audio",4.01e19,C,,Microsoft Research Asia,microsoft,CN,I,2.29e8,,NVIDIA RTX A6000,4,240,,,2.36e3,N
+1179,Uni-Med,2024-11-01,O,,1.42e23,L,,"Tsinghua University, Beijing University of Posts and Telecommunications",tsinghua,CN,A,8.8e9,,NVIDIA A800 SXM,1,10,,,433,N
+1180,OpenPhenom-S/16,2024-11-05,S,"Biology,Vision",3.18e19,C,,Recursion Pharmaceuticals,,US,I,1.78e8,,NVIDIA H100 SXM5 80GB,,400,,,,Y
+1181,Hunyuan-Large,2024-11-06,L,Language,3.49e24,C,n,Tencent,tencent,CN,I,3.89e11,7e12,,,,,,,Y
+1182,Fish-Speech 1.4,2024-11-09,O,Speech,1.92e21,C,,Fish Audio,,US,I,,5e11,NVIDIA H100 SXM5 80GB,8,168,,,,Y
+1183,NatureLM-audio,2024-11-11,O,Audio,1.41e21,C,,Earth Species Project,,US,O,6.65e8,,NVIDIA H100 PCIe,8,216,,,5.51e3,Y
+1184,Qwen2.5-Coder (32B),2024-11-12,L,Language,1.07e24,C,,Alibaba,alibaba,CN,I,3.25e10,,,,,,,,Y
+1185,360Zhinao2-7B,2024-11-18,L,Language,4.24e23,C,,360 Security Technology,,CN,I,7e9,,,,,,,,Y
+1186,BiRNA-BERT,2024-11-18,S,Biology,1.84e19,C,,"Bangladesh University of Engineering and Technology, University of California Riverside, Carnegie Mellon University (CMU)",cmu,IN|US,A,1.17e8,3.23e10,NVIDIA GeForce RTX 3090,8,48.4,,,5.51e3,Y
+1187,Hymba,2024-11-22,L,Language,1.35e22,C,,Nvidia,nvidia,US,I,1.5e9,1.5e12,NVIDIA A100,128,,,,1.01e5,Y
+1188,Fish-Speech 1.5,2024-11-24,O,Speech,2.66e21,L,,Fish Audio,,US,I,,7e11,,,,,,,Y
+1189,INTELLECT-1,2024-11-29,L,Language,6e22,C,,"Prime Intellect, Hugging Face, Arcee AI",,US,I,1e10,1e12,,,1.01e3,,,,
+1190,Amazon Nova Pro,2024-12-03,L,"Multimodal,Language,Video,Vision",6e24,S,n,Amazon,amazon,US,I,,,Amazon Trainium1,,,,,,N
+1191,Hunyuan Video,2024-12-03,V,Video,1.48e23,C,,Tencent,tencent,CN,I,1.3e10,,,,,,,,Y
+1192,NVILA 8B,2024-12-05,L,"Vision,Language,Multimodal,Video",2.28e21,L,,"Nvidia, Massachusetts Institute of Technology (MIT), University of California (UC) Berkeley +3 more",berkeley|mit|nvidia|tsinghua,US|CN,M,8e9,4.75e10,NVIDIA H100 SXM5 80GB,128,16.7,,,1.76e5,Y
+1193,Pleias 1.0 1.2B,2024-12-05,L,Language,2.98e22,C,,PleIAs,,FR,I,1.2e9,,NVIDIA H100 SXM5 80GB,192,120,,,2.64e5,Y
+1194,Pleias 1.0 350m,2024-12-05,L,Language,2.68e21,C,,PleIAs,,FR,I,3.5e8,,NVIDIA H100 SXM5 80GB,64,46,,,8.81e4,Y
+1195,Llama 3.3 70B,2024-12-06,L,Language,6.86e24,C,n,Meta AI,meta,US,I,7e10,1.5e13,NVIDIA H100 SXM5 80GB,,,,,,Y
+1196,EXAONE 3.5 2.4B,2024-12-09,L,Language,9.36e22,C,,LG AI Research,,KR,I,2.4e9,6.5e12,,,,,,,Y
+1197,EXAONE 3.5 32B,2024-12-09,L,Language,1.25e24,C,n,LG AI Research,,KR,I,3.2e10,6.5e12,,,,,,,Y
+1198,EXAONE 3.5 7.8B,2024-12-09,L,Language,4.21e23,C,,LG AI Research,,KR,I,7.8e9,9e12,,,,,,,Y
+1199,Phi-4,2024-12-12,L,Language,9.32e23,C,,Microsoft Research,microsoft,US,I,1.4e10,,NVIDIA H100 SXM5 80GB,1.92e3,504,,,2.64e6,Y
+1200,GigaChat Lite (GigaChat-20B-A3B),2024-12-13,L,Language,9.9e22,S,,Sber,,RU,O,2e10,,,,,,,,Y
+1201,F5-TTS,2024-12-15,O,Speech,4.53e20,C,,"Shanghai Jiao Tong University, University of Cambridge, Geely Automobile Research Institute (Ningbo) Company",,CN|GB,M,3.36e8,2.73e10,NVIDIA A100 SXM4 80 GB,8,168,,,6.29e3,Y
+1202,Falcon3-7B,2024-12-17,L,Language,5.88e23,C,,Technology Innovation Institute,,AE,O,7e9,1.4e13,NVIDIA H100 SXM5 80GB,1.02e3,,,,1.41e6,Y
+1203,Granite 3.1 2B,2024-12-18,L,Language,1.8e23,C,,IBM,ibm,US,I,2.5e9,1.2e13,NVIDIA H100 SXM5 80GB,,,,,,Y
+1204,Granite 3.1 8B,2024-12-18,L,Language,5.83e23,C,,IBM,ibm,US,I,8.1e9,1.2e13,NVIDIA H100 SXM5 80GB,,,,,,Y
+1205,SEA-LION V3 Gemma2 9B,2024-12-19,L,Language,4.48e23,C,,AI Singapore,,SG,O,9e9,2e11,NVIDIA H100 SXM5 80GB,64,240,,,8.81e4,Y
+1206,SEA-LION V3 Llama3.1 70B,2024-12-19,L,Language,8.01e24,C,,AI Singapore,,SG,O,7e10,2e11,NVIDIA H200 SXM,192,136,,,,Y
+1207,SEA-LION V3 Llama3.1 8B,2024-12-19,L,Language,1.23e24,C,,AI Singapore,,SG,O,8e9,2e11,NVIDIA H200 SXM,64,136,,,8.81e4,Y
+1208,DeepSeek-V3,2024-12-24,L,Language,3.3e24,C,n,DeepSeek,deepseek,CN,I,6.71e11,1.48e13,NVIDIA H800 SXM5,2.05e3,,0.19,5.39e6,2.82e6,Y
+1209,Kokoro v0.19,2024-12-25,O,Speech,1.68e20,C,,hexgrad,,,,8.2e7,,NVIDIA A100 SXM4 80 GB,,,,,,Y
+1210,OLMo 2 Furious 13B,2024-12-31,L,Language,4.6e23,C,,"Allen Institute for AI, University of Washington, New York University (NYU)",,US,O,1.3e10,,NVIDIA H100 SXM5 80GB,,,,,,Y
+1211,OLMo 2 Furious 7B,2024-12-31,L,Language,1.8e23,C,,"Allen Institute for AI, University of Washington, New York University (NYU)",,US,O,7e9,,NVIDIA H100 SXM5 80GB,,,,,,Y
+1212,Eurus-2-7B-PRIME,2025-01-02,L,"Mathematics,Language",4.02e20,S,n,"Tsinghua University, University of Illinois Urbana-Champaign (UIUC), Shanghai AI Lab +3 more",tsinghua,CN|US,A,7e9,8.3e5,,,,,,,Y
+1213,"Cosmos-1.0-
+Diffusion-14B Video2World",2025-01-07,O,"Robotics,Vision,Video",2.8e24,L,,Nvidia,nvidia,US,I,1.4e10,,NVIDIA H100 SXM5 80GB,1e4,,,,1.38e7,Y
+1214,Cosmos-Predict1-14b-Video2World,2025-01-07,V,"Video,Vision,Robotics",2.8e24,L,,Nvidia,nvidia,US,I,1.4e10,,NVIDIA H100 SXM5 80GB,1e4,,,,1.38e7,Y
+1215,Cosmos-Predict1-7b-Video2World,2025-01-07,V,"Video,Vision,Robotics",1.4e24,L,,Nvidia,nvidia,US,I,7e9,,NVIDIA H100 SXM5 80GB,1e4,,,,1.38e7,Y
+1216,MiniMax-Text-01,2025-01-14,L,Language,3.14e24,L,,MiniMax,,CN,I,4.56e11,7.2e12,NVIDIA H800 SXM5,,,,,,Y
+1217,MiniMax-VL-01,2025-01-14,L,"Vision,Language,Multimodal",2.12e24,L,,MiniMax,,CN,I,,,NVIDIA H800 SXM5,,,,,,Y
+1218,MatterGen,2025-01-16,S,Materials science,2.7e19,C,,Microsoft Research AI for Science,,US,I,4.68e7,,NVIDIA A100,8,10,,,6.29e3,Y
+1219,DeepSeek-R1,2025-01-20,L,Language,3.3e24,C,n,DeepSeek,deepseek,CN,I,6.71e11,1.48e13,,,,,6.77e6,,Y
+1220,DeepSeek-R1-Zero,2025-01-20,L,Language,3.3e24,C,,DeepSeek,deepseek,CN,I,6.71e11,,,,,,,,Y
+1221,Eagle 2,2025-01-20,L,"Vision,Robotics,Language",4.72e22,C,n,"Nvidia, Nanjing University, Tsinghua University +3 more",nvidia|tsinghua,US|CN|HK,M,8.93e9,,NVIDIA H100 SXM5 80GB,256,130,,,3.52e5,Y
+1222,Zero-shot Monocular Scene Flow (ZeroMSF),2025-01-20,V,"3D modeling,Driving",3.23e19,C,,"Nvidia, Brown University",nvidia,US,M,,,NVIDIA A100,8,12,,,6.29e3,N
+1223,gte-modernbert,2025-01-22,L,Language,3.68e21,L,,Alibaba,alibaba,CN,I,1.49e8,1.03e9,,,,,,,Y
+1224,Baichuan-Omni-1.5,2025-01-26,L,"Multimodal,Language,Speech,Vision,Video,Audio",3.3e22,L,,Baichuan,,CN,I,1.1e10,5e11,,,,,,,Y
+1225,Kokoro v1.0,2025-01-27,O,Speech,1.68e20,C,,hexgrad,,,,8.2e7,,NVIDIA A100 SXM4 80 GB,,,,,,Y
+1226,Mistral Small 3,2025-01-30,L,Language,1.15e24,C,,Mistral AI,mistral,FR,I,2.4e10,8e12,,,,,,,Y
+1227,Prithvi-EO-2.0 300M,2025-02-03,S,Earth science,7.08e21,C,,"IBM Research, NASA, University of Alabama +8 more",berkeley|ibm,US|IS|DE,M,3e8,,NVIDIA A100,80,,,,6.28e4,Y
+1228,Prithvi-EO-2.0 600M,2025-02-03,S,Earth science,1.95e22,C,,"IBM Research, NASA, University of Alabama +8 more",berkeley|ibm,US|IS|DE,M,6e8,,NVIDIA A100,240,,,,1.89e5,Y
+1229,HAMSTER VLM,2025-02-08,O,Robotics,2.41e21,C,,"Nvidia, University of Washington, University of Southern California",nvidia,US,M,1.35e10,,NVIDIA A100 SXM4 80 GB,8,30,,,6.28e3,Y
+1230,Grok 3,2025-02-17,L,"Language,Vision,Multimodal",3.5e26,L,nf,xAI,xai,US,I,3e12,,NVIDIA H100 SXM5 80GB,8e4,2.16e3,,2.18e8,1.1e8,N
+1231,Brain2Qwerty,2025-02-18,L,Language,1.62e18,C,,"Meta AI, Universite de Technologie de Compiègne – CNRS, Basque Center on Cognition",meta,US|FR|ES,M,4e8,,NVIDIA V100,1,12,,,324,N
+1232,Step-1,2025-02-18,L,Language,6.24e23,C,,StepFun,,CN,I,1.3e11,8e11,,,,,,,N
+1233,Step-Audio-Chat 130B,2025-02-18,O,Speech,1.93e24,C,,StepFun,,CN,I,1.3e11,1.67e12,,,,,,,Y
+1234,Step-Omni,2025-02-18,L,"Speech,Language,Multimodal,Vision",2.55e24,C,,StepFun,,CN,I,1.3e11,2.47e12,NVIDIA H800 SXM5,,,0.35,,,N
+1235,Evo 2 40B,2025-02-19,S,Biology,2.25e24,C,,"Arc Institute, Stanford University, Nvidia +5 more",berkeley|nvidia|stanford,US,M,4.03e10,9.3e12,,,,,,,Y
+1236,Evo 2 7B,2025-02-19,S,Biology,1.01e23,C,,"Arc Institute, Stanford University, Nvidia +5 more",berkeley|nvidia|stanford,US,M,7e9,2.4e12,,,,,,,Y
+1237,PaliGemma 2 3B Mix 224,2025-02-19,L,"Vision,Multimodal,Language",4.04e22,C,,Google,google,US,I,2.92e9,2.56e11,Google TPU v5e,256,72,,,1.13e5,Y
+1238,Qwen2.5-VL-3B,2025-02-19,L,"Language,Vision,Multimodal",4.08e23,C,,Alibaba,alibaba,CN,I,3e9,,,,,,,,Y
+1239,Qwen2.5-VL-72B,2025-02-19,L,"Language,Vision,Multimodal",9.57e24,C,,Alibaba,alibaba,CN,I,7.2e10,,,,,,,,Y
+1240,Qwen2.5-VL-7B,2025-02-19,L,"Language,Vision,Multimodal",9.94e23,C,,Alibaba,alibaba,CN,I,7e9,,,,,,,,Y
+1241,SigLIP 2,2025-02-20,V,Vision,8.21e22,C,,Google DeepMind,google,US,I,1.14e9,,Google TPU v5e,2.05e3,,,,9.05e5,Y
+1242,Claude 3.7 Sonnet,2025-02-24,L,"Language,Vision,Multimodal",3.35e25,L,n,Anthropic,anthropic,US,I,,,,,,,,,N
+1243,Step-Video-T2V,2025-02-24,V,Video,4.1e24,L,,StepFun,,CN,I,3e10,,NVIDIA H800 SXM5,5e3,720,0.32,,6.87e6,Y
+1244,Wan 2.1 14B I2V,2025-02-25,V,"Video,Vision",2.5e23,L,,Alibaba,alibaba,CN,I,1.4e10,3e12,,,,,,,Y
+1245,YandexGPT 5 Lite,2025-02-25,L,Language,7.35e23,C,,Yandex,,RU,I,8e9,1.53e13,,,,,,,Y
+1246,GPT-4.5,2025-02-27,L,"Language,Vision,Multimodal",3.8e26,L,nf,OpenAI,openai,US,I,,,,,3e3,,3.66e8,,N
+1247,Phi-4 Mini,2025-03-03,L,Language,9.96e22,C,,Microsoft,microsoft,US,I,3.8e9,5e12,NVIDIA A100 SXM4 80 GB,512,504,,,4.02e5,Y
+1248,Phi-4-Multimodal,2025-03-03,L,"Multimodal,Language,Vision,Speech",1.19e23,C,,Microsoft,microsoft,US,I,5.6e9,,NVIDIA A100 SXM4 80 GB,512,672,,,4.02e5,Y
+1249,QwQ-32B,2025-03-06,L,Language,3.51e24,S,n,Alibaba,alibaba,CN,I,3.25e10,,,,,,,,Y
+1250,"Ling-Plus (""Bailing"")",2025-03-10,L,Language,1.56e24,C,,Ant Group,,CN,I,2.9e11,9e12,,,,,,,Y
+1251,"Ling-lite-1.5 (""Bailing"")",2025-03-10,L,Language,1.49e23,C,,Ant Group,,CN,I,1.68e10,9e12,,,,,,,Y
+1252,Hunyuan-TurboS,2025-03-11,L,Language,5.4e24,C,n,Tencent,tencent,CN,I,5.6e11,1.6e13,,,,,,,N
+1253,Gemma 3 12B,2025-03-12,L,"Language,Vision,Multimodal",8.64e23,C,,Google DeepMind,google,US,I,1.2e10,1.2e13,Google TPU v4,6.14e3,,,,4.1e6,Y
+1254,Gemma 3 1B,2025-03-12,L,Language,1.2e22,C,,Google DeepMind,google,US,I,1e9,2e12,Google TPU v5e,512,,,,2.26e5,Y
+1255,Gemma 3 27B,2025-03-12,L,"Language,Vision,Multimodal",2.27e24,C,,Google DeepMind,google,US,I,2.7e10,1.4e13,Google TPU v5p,6.14e3,,,,6.51e6,Y
+1256,Gemma 3 4B,2025-03-12,L,"Language,Vision,Multimodal",9.6e22,C,,Google DeepMind,google,US,I,4e9,4e12,Google TPU v5e,2.05e3,,,,9.04e5,Y
+1257,Meissonic,2025-03-13,V,Image generation,1.23e21,C,,"National University of Singapore, Skywork AI, Hong Kong University of Science and Technology (HKUST) +2 more",berkeley,SG|HK|US|CN,M,1e9,,NVIDIA H100 SXM5 80GB,,,,,,Y
+1258,OLMo 2 32B,2025-03-13,L,Language,1.3e24,C,,Allen Institute for AI,,US,O,3.2e10,4e12,NVIDIA H100 SXM5 80GB,,,0.38,,,Y
+1259,EXAONE 3.5-R 2.4B,2025-03-14,L,Language,9.5e22,C,,LG AI Research,,KR,I,2.4e9,,,,,,,,N
+1260,EXAONE 3.5-R 32B,2025-03-14,L,Language,1.27e24,C,,LG AI Research,,KR,I,3.2e10,,,,,,,,N
+1261,EXAONE 3.5-R 7.8B,2025-03-14,L,Language,4.26e23,C,,LG AI Research,,KR,I,7.8e9,,,,,,,,N
+1262,EXAONE Deep 2.4B,2025-03-16,L,Language,9.41e22,C,,LG AI Research,,KR,I,2.4e9,1.2e10,NVIDIA H100 SXM5 80GB,,,,,,Y
+1263,EXAONE Deep 32B,2025-03-16,L,Language,1.26e24,C,n,LG AI Research,,KR,I,3.2e10,1.2e10,NVIDIA H100 SXM5 80GB,512,2.16e3,0.32,,7.03e5,Y
+1264,EXAONE Deep 7.8B,2025-03-16,L,Language,4.23e23,C,,LG AI Research,,KR,I,7.8e9,1.2e10,NVIDIA H100 SXM5 80GB,,,,,,Y
+1265,Cosmos-Transfer1-7B,2025-03-18,V,"Video,Vision,Robotics",3.61e24,L,,Nvidia,nvidia,US,I,7e9,,NVIDIA H100 SXM5 80GB,1.02e3,2.02e3,,,1.41e6,Y
+1266,GR00T N1 2B,2025-03-18,L,"Robotics,Vision,Language",7.12e22,C,,Nvidia,nvidia,US,I,2.19e9,,NVIDIA H100 SXM5 80GB,1.02e3,48.8,,,1.41e6,Y
+1267,Llama Nemotron Ultra 253B,2025-03-18,L,Language,3.91e25,L,f,Nvidia,nvidia,US,I,2.53e11,6.03e11,,,,,,,Y
+1268,DeepSeek-V3 (Mar 2025),2025-03-24,L,Language,3.3e24,C,n,DeepSeek,deepseek,CN,I,6.71e11,1.48e13,NVIDIA H800 SXM5,2.05e3,,0.19,5.39e6,2.81e6,Y
+1269,GAIA-2,2025-03-26,L,"Video,Vision,Multimodal,Language",7.56e22,C,,Wayve,,GB,I,8.68e9,,NVIDIA H100 SXM5 80GB,,,,,,N
+1270,Lumina-Image-2.0,2025-03-27,V,Image generation,4.78e21,C,,"Shanghai AI Lab, University of Sydney, Chinese University of Hong Kong (CUHK) +2 more",,CN|AU|HK|US,M,2.6e9,,NVIDIA A100,,,,,,Y
+1271,Llama 4 Behemoth (preview),2025-04-05,L,"Multimodal,Language,Vision",5.18e25,L,nf,Meta AI,meta,US,I,2e12,3e13,NVIDIA H100 SXM5 80GB,3.2e4,,,4.46e7,4.39e7,N
+1272,Llama 4 Maverick,2025-04-05,L,"Multimodal,Language,Vision",2.24e24,L,n,Meta AI,meta,US,I,4e11,3e13,,,,,,,Y
+1273,Llama 4 Scout,2025-04-05,L,"Multimodal,Language,Vision",4.08e24,L,n,Meta AI,meta,US,I,1.09e11,3e13,,,,,,,Y
+1274,TxGemma 27B,2025-04-08,L,"Language,Biology",2.12e24,C,,"Google DeepMind, Google Research",google,US,I,2.7e10,,Google TPU v4,256,,,,1.71e5,Y
+1275,TxGemma 2B,2025-04-08,L,"Language,Biology",3.22e22,C,,"Google DeepMind, Google Research",google,US,I,2.6e9,,Google TPU v4,256,,,,1.71e5,Y
+1276,TxGemma 9B,2025-04-08,L,"Language,Biology",4.36e23,C,,"Google DeepMind, Google Research",google,US,I,9e9,,Google TPU v4,256,,,,1.71e5,Y
+1277,AMIE (Articulate Medical Intelligence Explorer),2025-04-09,L,"Medicine,Language",7.34e24,L,,"Google DeepMind, Google Research",google,US,I,3.4e11,,,,,,,,N
+1278,Pangu Ultra,2025-04-10,L,Language,1.07e25,C,n,Huawei,huawei,CN,I,1.35e11,1.32e13,Huawei Ascend 910B,8.19e3,,0.52,,6.43e6,N
+1279,Seaweed-7B,2025-04-11,V,Video,9e23,C,,ByteDance,bytedance,CN,I,7e9,,NVIDIA H100 SXM5 80GB,,,0.38,,,N
+1280,GLM-4-32B-0414,2025-04-14,L,Language,2.88e24,C,,"Z.ai (Zhipu AI), Tsinghua University",tsinghua|zhipu,CN,M,3.2e10,1.5e13,,,,,,,Y
+1281,GLM-4-9B-0414,2025-04-14,L,Language,8.1e23,L,,Tsinghua University,tsinghua,CN,A,9e9,,,,,,,,Y
+1282,GLM-Z1-Rumination-32B-0414,2025-04-14,L,Language,2.88e24,C,,Tsinghua University,tsinghua,CN,A,3.2e10,,,,,,,,Y
+1283,Nemotron-H 56B,2025-04-14,L,Language,6.72e24,C,,Nvidia,nvidia,US,I,5.6e10,,NVIDIA H100 SXM5 80GB,6.14e3,,,,8.43e6,Y
+1284,Nemotron-H 8B,2025-04-14,L,Language,7.2e23,C,,Nvidia,nvidia,US,I,8e9,,,,,,,,Y
+1285,TerraMind,2025-04-15,S,"Earth science,Vision",3.11e21,C,,"IBM, Forschungszentrum Julich, European Space Agency (ESA) +1 more",ibm,US|DE|XX,O,,5e11,NVIDIA A100,32,288,,,2.51e4,Y
+1286,Demist-2,2025-04-17,L,Language,4.58e20,C,,Darktrace,,GB,I,9.5e7,3.51e11,NVIDIA A100,8,216,,,6.27e3,N
+1287,Trillion-7B,2025-04-21,L,Language,9.3e22,C,,Trillion Labs,,KR,I,7e9,2e12,NVIDIA H100 SXM5 80GB,256,,0.42,1.39e5,3.51e5,Y
+1288,MamayLM,2025-04-23,L,Language,4.36e23,L,,"INSAIT, ETH Zurich",,BG|CH,A,9e9,8.08e12,,,,,,,Y
+1289,Pleias-RAG-1B,2025-04-25,L,Language,2.99e22,C,,PleIAs,,FR,I,1.2e9,,NVIDIA H100 SXM5 80GB,16,,,,2.2e4,Y
+1290,Pleias-RAG-350m,2025-04-25,L,Language,2.72e21,C,,PleIAs,,FR,I,3.5e8,,NVIDIA H100 SXM5 80GB,16,,,,2.2e4,Y
+1291,Foundation-sec-8b,2025-04-28,L,Language,1.22e24,C,,Cisco,,US,I,8e9,5.1e9,,,,,,,Y
+1292,Qwen3-0.6B,2025-04-29,L,Language,1.3e23,C,,Alibaba,alibaba,CN,I,6e8,,,,,,,,Y
+1293,Qwen3-1.7B,2025-04-29,L,Language,3.67e23,C,,Alibaba,alibaba,CN,I,1.7e9,,,,,,,,Y
+1294,Qwen3-14B,2025-04-29,L,Language,3.2e24,C,,Alibaba,alibaba,CN,I,1.48e10,,,,,,,,Y
+1295,Qwen3-235B-A22B,2025-04-29,L,Language,4.75e24,L,n,Alibaba,alibaba,CN,I,2.35e11,3.6e13,,,,,,,Y
+1296,Qwen3-30B-A3B,2025-04-29,L,Language,6.48e23,L,,Alibaba,alibaba,CN,I,3e10,,,,,,,,Y
+1297,Qwen3-32B,2025-04-29,L,Language,7.08e24,C,,Alibaba,alibaba,CN,I,3.28e10,,,,,,,,Y
+1298,Qwen3-4B,2025-04-29,L,Language,8.64e23,C,,Alibaba,alibaba,CN,I,4e9,,,,,,,,Y
+1299,Qwen3-8B,2025-04-29,L,Language,1.77e24,C,,Alibaba,alibaba,CN,I,8.2e9,,,,,,,,Y
+1300,GTE-ModernColBERT-v1,2025-04-30,L,Language,3.68e21,L,,LightOn,,FR,I,1.49e8,,,,,,,,Y
+1301,Phi-4-Reasoning,2025-04-30,L,Language,9.34e23,C,,Microsoft,microsoft,US,I,1.4e10,,NVIDIA H100 SXM5 80GB,32,60,,,4.39e4,Y
+1302,Apriel Nemotron 15B,2025-05-06,L,Language,9e21,L,,"Nvidia, ServiceNow",nvidia,US,I,1.5e10,1e11,,,,,,,Y
+1303,Pangu Ultra MoE,2025-05-07,L,Language,3.09e24,S,,Huawei,huawei,CN,I,7.18e11,,Huawei Ascend 910B,6e3,,0.3,,4.7e6,N
+1304,Earth-2 (cBottle-SR),2025-05-10,S,"Earth science,Image generation",1.6e21,C,,Nvidia,nvidia,US,I,3.3e8,,NVIDIA H100 SXM5 80GB,64,,,,8.78e4,Y
+1305,Seed1.5-VL,2025-05-11,L,"Vision,Language,Multimodal,Video",1.39e24,C,n,ByteDance,bytedance,CN,I,,3e12,NVIDIA H800 SXM5,,,,,,N
+1306,Marin 8B,2025-05-19,L,Language,6.12e23,C,,Marin,,US,O,8e9,,Google TPU v5e,,,,,,Y
+1307,Gemma 3n,2025-05-20,L,"Language,Multimodal,Speech,Vision",5.18e23,C,,Google,google,US,I,7.85e9,1.1e13,,,,,,,Y
+1308,Falcon-H1,2025-05-21,L,Language,3.67e24,C,,Technology Innovation Institute,,AE,O,3.4e10,1.8e13,NVIDIA H100 SXM5 80GB,4.1e3,,,,5.62e6,Y
+1309,Reason-ModernColBERT,2025-05-22,L,Language,3.68e21,L,,LightOn,,FR,I,1.5e8,,,,2,,,,Y
+1310,DataRater test model (1B),2025-05-23,L,Language,1.2e20,L,,Google DeepMind,google,US,I,1e9,,Google TPU v6e Trillium,32,,,,2.38e4,
+1311,DeepSeek-R1 (May 2025),2025-05-28,L,Language,3.3e24,C,n,DeepSeek,deepseek,CN,I,6.71e11,1.48e13,,,,,6.77e6,,Y
+1312,Pangu Pro MoE,2025-05-28,L,Language,1.29e24,C,,Huawei,huawei,CN,I,7.2e10,1.3e13,Huawei Ascend 800T A2,4e3,,,,2.43e6,Y
+1313,OpenAudio-S1,2025-06-03,O,Speech,3.36e22,L,,Fish Audio,,US,I,4e9,1.4e12,,,,,,,N
+1314,MiMo-VL-7B-SFT,2025-06-04,L,"Vision,Multimodal,Language,Video",1.15e24,C,,Xiaomi Corp,,CN,I,7e9,2.4e12,,,,,,,Y
+1315,Seed-Coder,2025-06-04,L,Language,2.95e23,C,,ByteDance,bytedance,CN,I,8.2e9,6e12,,,,,,,Y
+1316,MiMo-7B-Base,2025-06-05,L,Language,1.05e24,C,,Xiaomi Corp,,CN,I,7e9,2.5e13,,,,,,,Y
+1317,V-JEPA 2,2025-06-11,V,"Vision,Video,Robotics",9.06e21,L,,Facebook AI Research,meta,US|FR,I,1e9,,,,,,,,Y
+1318,FGN,2025-06-12,S,Earth science,9.62e21,C,n,Google DeepMind,google,US,I,7.2e8,,Google TPU v5p,,72,,,,N
+1319,MiniMax-M1-40k,2025-06-13,L,Language,4.19e24,L,,MiniMax,,CN,I,4.56e11,7.5e12,NVIDIA H800 SXM5,,,,,,Y
+1320,MiniMax-M1-80k,2025-06-13,L,Language,4.32e24,L,,MiniMax,,CN,I,4.56e11,7.5e12,NVIDIA H800 SXM5,,,,,,Y
+1321,AlphaGenome,2025-06-25,S,Biology,1.36e22,L,,Google DeepMind,google,US,I,4.5e8,,Google TPU v3,,,,,,N
+1322,ERNIE-4.5-21B-A3B,2025-06-29,L,Language,1.8e23,S,,Baidu,baidu,CN,I,2.1e10,,,,,,,,Y
+1323,ERNIE-4.5-300B-A47B,2025-06-29,L,Language,2.82e24,S,,Baidu,baidu,CN,I,3e11,,NVIDIA H800 SXM5,,,0.47,,,Y
+1324,dots.llm1,2025-07-06,L,Language,1.22e24,C,,Rednote,,CN,I,1.42e11,1.13e13,NVIDIA H800 SXM5,,,,,,Y
+1325,Grok 4,2025-07-09,L,"Language,Multimodal,Vision",5e26,S,nf,xAI,xai,US,I,3e12,,,2e5,,,3.88e8,,N
+1326,Kimi K2,2025-07-11,L,Language,2.98e24,C,n,Moonshot,moonshot,CN,I,1e12,1.55e13,NVIDIA H800 SXM5,,,,,,Y
+1327,EXAONE 4.0 (1.2B),2025-07-15,L,Language,8.65e22,C,,LG AI Research,,KR,I,1.2e9,1.2e13,NVIDIA H200 SXM,512,336,,,7.01e5,Y
+1328,EXAONE 4.0 (32B),2025-07-15,L,Language,2.69e24,C,n,LG AI Research,,KR,I,3.2e10,1.4e13,NVIDIA H200 SXM,512,3.19e3,,,7.01e5,Y
+1329,Qwen3-Coder-480B-A35B,2025-07-22,L,Language,1.58e24,C,n,Alibaba,alibaba,CN,I,4.8e11,7.5e12,,,,,,,Y
+1330,Aeneas,2025-07-23,L,"Vision,Multimodal,Language",2.29e21,C,,"Google DeepMind, University of Nottingham, University of Warwick +3 more",google,US|GB|GR,M,,,Google TPU v5e,64,168,,,2.82e4,N
+1331,Qwen3-235B-A22B (Jul 2025),2025-07-25,L,Language,4.75e24,L,n,Alibaba,alibaba,CN,I,2.35e11,3.6e13,,,,,,,Y
+1332,Qwen3-235B-A22B-Thinking (Jul 2025),2025-07-25,L,Language,4.75e24,L,n,Alibaba,alibaba,CN,I,2.35e11,3.6e13,,,,,,,Y
+1333,GLM-4.5,2025-07-28,L,Language,4.42e24,C,n,"Z.ai (Zhipu AI), Tsinghua University",tsinghua|zhipu,CN,M,3.55e11,2.31e13,,,,,,,Y
+1334,GLM-4.5-Air,2025-07-28,L,Language,1.66e24,C,,"Z.ai (Zhipu AI), Tsinghua University",tsinghua|zhipu,CN,M,1.06e11,,,,,,,,Y
+1335,Wan 2.2 14B T2V,2025-07-28,V,Video,4.2e23,L,,Alibaba,alibaba,CN,I,1.4e10,5e12,,,,,,,Y
+1336,Qwen3-30B-A3B (Jul 2025),2025-07-29,L,Language,6.48e23,L,,Alibaba,alibaba,CN,I,3e10,,,,,,,,Y
+1337,AlphaEarth Foundations (AEF),2025-07-30,S,Earth science,8.52e21,C,,"Google DeepMind, Google",google,US,I,4.8e8,,Google TPU v4,512,56,,,3.41e5,N
+1338,Tri-21B,2025-08-01,L,Language,2.95e23,C,,Trillion Labs,,KR,I,2.07e10,2.3e12,,,,,,,Y
+1339,gpt-oss-120b,2025-08-05,L,Language,4.94e24,C,n,OpenAI,openai,US,I,1.17e11,,NVIDIA H100 SXM5 80GB,,,,,,Y
+1340,gpt-oss-20b,2025-08-05,L,Language,5.49e23,C,n,OpenAI,openai,US,I,2.09e10,,NVIDIA H100 SXM5 80GB,,,,,,Y
+1341,GPT-5,2025-08-07,L,"Multimodal,Language,Vision",6.6e25,S,n,OpenAI,openai,US,I,,,,,,,,,N
+1342,Gemma 3 270M,2025-08-14,L,Language,9.72e21,C,,Google DeepMind,google,US,I,2.7e8,6e12,,,,,,,Y
+1343,GLM-4.1V-Thinking,2025-08-15,L,"Multimodal,Vision,Language",9.18e23,L,,"Z.ai (Zhipu AI), Tsinghua University",tsinghua|zhipu,CN,M,9e9,,,,,,,,Y
+1344,GLM-4.5V,2025-08-15,L,"Multimodal,Vision,Language,Video",1.8e24,C,,"Z.ai (Zhipu AI), Tsinghua University",tsinghua|zhipu,CN,M,1.08e11,2.01e12,,,,,,,Y
+1345,NVIDIA-Nemotron-Nano-12B-v2,2025-08-18,L,Language,1.52e24,C,,Nvidia,nvidia,US,I,1.2e10,2.11e13,,,,,,,Y
+1346,NVIDIA-Nemotron-Nano-9B-v2,2025-08-18,L,Language,1.53e24,C,,Nvidia,nvidia,US,I,9e9,2.11e13,,,,,,,Y
+1347,FlowER,2025-08-20,S,Materials science,5.88e16,C,,Massachusetts Institute of Technology (MIT),mit,US,A,7e9,1.4e6,,,,,,,Y
+1348,Gemma-SEA-LION-v4-27B-IT,2025-08-20,L,"Multimodal,Language,Vision",2.35e24,C,,AI Singapore,,SG,O,2.7e10,5e11,NVIDIA H200 SXM,,,,,,Y
+1349,Surya,2025-08-20,S,Earth science,2.95e21,C,,"NASA, University of Alabama, IBM Research",ibm,US,M,3.66e8,,NVIDIA A100,128,,,,1e5,Y
+1350,DeepSeek-V3.1,2025-08-21,L,Language,3.59e24,C,,DeepSeek,deepseek,CN,I,6.71e11,8.4e11,,,,,,,Y
+1351,Seed-OSS-36B-Base,2025-08-21,L,Language,2.59e24,C,,ByteDance,bytedance,CN,I,,1.2e13,,,,,,,Y
+1352,Teuken 7B,2025-08-21,L,Language,2.14e23,C,,"OpenGPT-X, Fraunhofer Institute for Algorithms and Scientific Computing, Forschungszentrum Julich +1 more",,DE,O,7e9,4e12,NVIDIA A100 SXM4 40 GB,512,,,,4e5,Y
+1353,LongCat-Flash,2025-09-01,L,Language,3.73e24,L,n,Meituan Inc,,CN,I,5.6e11,2.3e13,,,720,,,,Y
+1354,Apertus 70B,2025-09-02,L,Language,6.74e24,C,,"ETH Zurich, Ecole Polytechnique F´ed´erale de Lausanne (EPFL), Swiss National Supercomputing Centre (CSCS) +1 more",,CH,M,7e10,1.5e13,NVIDIA GH200,4.1e3,,,,5.6e6,Y
+1355,Qwen3-Max,2025-09-05,L,Language,1.51e25,S,n,Alibaba,alibaba,CN,I,1e12,3.6e13,,,,,,,N
+1356,Ling-flash-base-2.0-20T,2025-09-10,L,Language,7.32e23,C,,Ant Group,,CN,I,1e11,2e13,,,,,,,Y
+1357,Ling-mini-base-2.0-20T,2025-09-10,L,Language,1.68e23,C,,Ant Group,,CN,I,1.6e10,2e13,,,,,,,Y
+1358,Qwen3-Next-80B-A3B,2025-09-10,L,Language,2.7e23,C,,Alibaba,alibaba,CN,I,8e10,1.5e13,,,,,,,Y
+1359,AgentFounder-30B,2025-09-16,L,Language,6.54e23,C,n,Alibaba,alibaba,CN,I,3e10,3.15e11,,,,,,,Y
+1360,Mamba-3 1.5B,2025-09-18,L,Language,8.94e20,C,,"Carnegie Mellon University (CMU), Princeton University, Cartesia +1 more",cmu,US,M,1.49e9,1e11,,,,,,,Y
+1361,Mamba-3 180M,2025-09-18,L,Language,1.12e20,C,,"Carnegie Mellon University (CMU), Princeton University, Cartesia +1 more",cmu,US,M,1.87e8,1e11,,,,,,,Y
+1362,Mamba-3 440M,2025-09-18,L,Language,2.66e20,C,,"Carnegie Mellon University (CMU), Princeton University, Cartesia +1 more",cmu,US,M,4.43e8,1e11,,,,,,,Y
+1363,Mamba-3 880M,2025-09-18,L,Language,5.36e20,C,,"Carnegie Mellon University (CMU), Princeton University, Cartesia +1 more",cmu,US,M,8.93e8,1e11,,,,,,,Y
+1364,DeepSeek-V3.1-Terminus,2025-09-22,L,Language,3.59e24,L,,DeepSeek,deepseek,CN,I,6.71e11,8.39e11,,,,,,,Y
+1365,Qwen3-Omni-30B-A3B,2025-09-22,L,"Multimodal,Language,Vision,Speech,Video",3.6e22,C,n,Alibaba,alibaba,CN,I,3.53e10,2e12,,,,,,,Y
+1366,Qwen3-Omni-Flash,2025-09-22,L,"Multimodal,Language,Vision,Speech,Video",3.6e22,C,,Alibaba,alibaba,CN,I,3.53e10,,,,,,,,N
+1367,Qwen3-VL-235B-A22B,2025-09-23,L,"Language,Vision,Multimodal,Video",5.04e24,L,n,Alibaba,alibaba,CN,I,2.35e11,,,,,,,,Y
+1368,SimpleFold,2025-09-23,S,Biology,2e21,C,,Apple,apple,US,I,3e9,2.23e9,,,,,,,Y
+1369,DeepSeek-V3.2-Exp,2025-09-29,L,Language,4.18e24,C,,DeepSeek,deepseek,CN,I,6.71e11,9.44e11,,,,,,,Y
+1370,GLM-4.6,2025-09-30,L,Language,4.42e24,L,n,"Z.ai (Zhipu AI), Tsinghua University",tsinghua|zhipu,CN,M,3.57e11,2.3e13,,,2.88e3,,,,Y
+1371,Granite-4.0-H-Micro,2025-10-02,L,Language,3.15e23,C,,IBM,ibm,US,I,3e9,,NVIDIA GB200,,,,,,Y
+1372,Granite-4.0-H-Small,2025-10-02,L,Language,1.22e24,C,,IBM,ibm,US,I,3.2e10,,NVIDIA GB200,,,,,,Y
+1373,Granite-4.0-H-Tiny,2025-10-02,L,Language,1.35e23,C,,IBM,ibm,US,I,7e9,,NVIDIA GB200,,,,,,Y
+1374,Qwen3-VL-30B-A3B,2025-10-04,L,"Language,Vision,Multimodal,Video",6.87e23,L,,Alibaba,alibaba,CN,I,3.1e10,2.17e12,,,,,,,Y
+1375,Tiny Recursive Model (TRM-Att),2025-10-06,L,"Language,Vision,Multimodal",3.08e20,C,,Samsung SAIT AI Lab,,KR,I,7e6,,NVIDIA H100 SXM5 80GB,4,72,,,5.47e3,N
+1376,Ling-1T,2025-10-10,L,Language,6e24,C,n,Ant Group,,CN,I,1e12,2e13,,,,,,,Y
+1377,Qwen3-VL-4B,2025-10-15,L,"Language,Vision,Multimodal,Video",9.22e23,L,,Alibaba,alibaba,CN,I,4.44e9,2.17e12,,,,,,,Y
+1378,Qwen3-VL-8B,2025-10-15,L,"Language,Vision,Multimodal,Video",1.89e24,L,,Alibaba,alibaba,CN,I,8.77e9,2.17e12,,,,,,,Y
+1379,Odyssey 102B,2025-10-18,S,Biology,1.1e23,C,,Anthrogen,,US,I,1.02e11,,,,,,,,N
+1380,Qwen3-VL-32B,2025-10-21,L,"Language,Vision,Multimodal,Video",7.5e24,L,,Alibaba,alibaba,CN,I,3.2e10,2.17e12,,,,,,,Y
+1381,Ring-flash-linear-2.0,2025-10-23,L,Language,7.69e23,C,,Ant Group,,CN,I,1.04e11,1e12,NVIDIA H800 SXM5,32,,,,4.37e4,Y
+1382,Ring-mini-linear-2.0,2025-10-23,L,Language,1.71e23,C,,Ant Group,,CN,I,1.64e10,6e11,NVIDIA H800 SXM5,288,,,,3.94e5,Y
+1383,Lapa LLM,2025-10-25,L,"Language,Multimodal",8.64e23,L,,"Ukrainian Catholic University, Igor Sikorsky Kyiv Polytechnic Institute, AGH University of Krakow +1 more",,UA|PL,A,1.2e10,,,,,,,,Y
+1384,Emu3.5,2025-10-30,L,"Video,Multimodal,Image generation,Vision,Language,Speech",9.87e24,C,,Beijing Academy of Artificial Intelligence / BAAI,,CN,A,3.41e10,1.36e13,,,,,,,Y
+1385,Kimi Linear,2025-10-30,L,Language,1.03e23,C,,Moonshot,moonshot,CN,I,4.8e10,5.7e12,,,,,,,Y
+1386,Kimi K2 Thinking,2025-11-06,L,Language,4.2e24,L,n,Moonshot,moonshot,CN,I,1e12,,,,,,,,Y
+1387,Olmo 3,2025-11-20,L,Language,1.1e24,C,n,Allen Institute for AI,,US,O,3.2e10,5.5e12,NVIDIA H100 SXM5 80GB,1.02e3,1.34e3,,,1.4e6,Y
+1388,DeepSeek-V3.2,2025-12-01,O,,4.2e24,L,,DeepSeek,deepseek,CN,I,,,,,,,,,Y
+1389,Nemotron 3-Nano-30B-A3B,2025-12-15,L,Language,4.8e23,L,n,Nvidia,nvidia,US,I,3.16e10,,NVIDIA H100 SXM5 80GB,,,,,,Y
+1390,MiMo-V2-Flash,2025-12-16,L,Language,2.43e24,L,,Xiaomi Corp,,CN,I,3.09e11,,,,,,,,Y
+1391,GLM-4.7,2025-12-22,L,Language,4.42e24,L,n,Z.ai (Zhipu AI),zhipu,CN,I,3.58e11,,,,,,,,Y
+1392,K-EXAONE,2025-12-31,L,Language,1.52e24,C,n,LG AI Research,,KR,I,2.36e11,1.1e13,NVIDIA B200 GPUs,512,3.24e3,,,,Y
+1393,Solar Open 100B,2025-12-31,L,Language,1.4e24,C,n,Upstage,,KR,I,1.02e11,1.97e13,,,1.57e3,,,,Y
+1394,Kimi K2.5,2026-02-02,L,Language,5.8e24,L,n,Moonshot,moonshot,CN,I,1.04e12,,NVIDIA H800 SXM5,,,,,,Y
+1395,GLM-5,2026-02-12,L,Language,6.84e24,L,n,Z.ai (Zhipu AI),zhipu,CN,I,7.44e11,,Huawei Ascend 910C,,,,,,Y
+1396,Arcee Trinity Large,2026-02-19,L,Language,1.33e24,L,,"Prime Intellect, Arcee AI",,US,I,3.98e11,,NVIDIA B300 (Blackwell Ultra),,,,,,Y
+1397,Composer 2,2026-03-19,L,Language,2.32e25,C,n,Cursor,,US,I,1.04e12,,NVIDIA B300 (Blackwell Ultra),,,,,,N
+1398,MolmoAct 2,2026-04-05,L,"Vision,Language,Robotics",1.1e22,L,n,"Allen Institute for AI, University of Washington, National University of Singapore +4 more",amazon,US|SG,M,5.49e9,,NVIDIA H100 SXM5 80GB,64,2.3e3,,,8.72e4,Y
+1399,EXAONE 4.5,2026-04-09,L,"Language,Multimodal",3.85e24,C,n,LG AI Research,,KR,I,3.32e10,,,,,,,,Y
+1400,MiMo-V2.5,2026-04-22,L,"Language,Multimodal,Vision,Audio,Video",4.32e24,L,n,Xiaomi Corp,,CN,I,3.1e11,,,,,,,,Y
+1401,MiMo-V2.5-Pro,2026-04-23,L,Language,6.8e24,L,n,Xiaomi Corp,,CN,I,1.02e12,2.7e13,,,,,,,Y
+1402,DeepSeek-V4-Flash,2026-04-24,L,Language,2.5e24,L,n,DeepSeek,deepseek,CN,I,2.84e11,,,,,,,,Y
+1403,DeepSeek-V4-Pro,2026-04-24,L,Language,9.7e24,L,n,DeepSeek,deepseek,CN,I,1.6e12,,,,,,,,Y
+1404,Granite 4.1 30B,2026-04-29,L,Language,2.7e24,L,,IBM,ibm,US,I,3e10,1.5e13,NVIDIA GB200,,,,,,Y
+1405,Granite 4.1 8B,2026-04-29,L,Language,7.2e23,L,,IBM,ibm,US,I,8e9,1.5e13,NVIDIA GB200,,,,,,Y
+1406,Composer 2.5,2026-05-18,L,Language,3.87e25,L,n,Cursor,,US,I,1.04e12,,NVIDIA B300 (Blackwell Ultra),,,,,,N
+1407,MAI-Thinking-1,2026-06-02,L,Language,6.99e24,C,,Microsoft,microsoft,US,I,9.62e11,3.36e13,NVIDIA GB200,8.19e3,,,,1.91e7,N
+1408,Nemotron 3 Ultra,2026-06-04,L,Language,6.6e24,L,n,Nvidia,nvidia,US,I,5.5e11,,,,,,,,Y
+1409,Solar Open2 250B,2026-06-28,L,Language,1.05e24,L,n,Upstage,,KR,I,2.5e11,1.1e13,NVIDIA B200,1.66e3,1.9e3,,,3.22e6,Y
+1410,LongCat-2.0,2026-06-29,L,Language,1.01e25,L,n,Meituan Inc,,CN,I,1.6e12,3.5e13,,5e4,,,,,Y
+1411,Inkling,2026-07-15,L,"Language,Multimodal,Audio,Video,Vision",1.1e25,L,n,Thinking Machines,,US,I,9.75e11,4.5e13,NVIDIA GB300 (Blackwell Ultra),,,,,,Y
+1412,Kimi K3,2026-07-16,L,"Language,Multimodal,Vision",2e25,S,n,Moonshot,moonshot,CN,I,2.8e12,,,,,,,,Y
+1413,A.X K2,2026-07-29,L,Language,1.8e24,C,n,SK Telecom,,KR,I,6.88e11,,,,1.68e3,,1.24e7,,Y
+1414,DeepSeek V4 Flash 0731,2026-07-31,L,Language,2.5e24,L,,DeepSeek,deepseek,CN,I,2.84e11,,,,,,,,Y
+1415,K-EXAONE 2.0,2026-07-31,L,Language,3.55e24,C,n,LG AI Research,,KR,I,7.5e11,,,,,,,,Y
+1416,Motif-3,2026-08-07,L,Language,1.1e24,C,n,Motif Technologies,,KR,I,3.14e11,,NVIDIA B200,768,2.4e3,,,1.49e6,Y
+1417,DeepSeek V4 Pro 0813,2026-08-13,L,Language,9.7e24,C,,DeepSeek,deepseek,CN,I,1.6e12,,,,,,,,Y
+1418,GLM-5.3-Flash,2026-08-20,L,"Language,Vision,Multimodal",3.24e24,L,n,Z.ai (Zhipu AI),zhipu,CN,I,3.2e11,3e13,,,,,,,Y
+1419,GPT-6 Astra,2026-09-03,L,"Multimodal,Language,Vision",9.4e26,L,nf,OpenAI,openai,US,I,,,NVIDIA GB200,1e5,,,,2.33e8,N
+1420,WeatherNext 3,2026-09-03,S,Earth science,2.07e23,S,n,"Google DeepMind, Google Research",google,US,I,,,,,,,,,N
+1421,DeepSeek V4.1 Flash,2026-09-09,L,"Language,Vision,Multimodal",4.32e24,L,n,DeepSeek,deepseek,CN,I,5.52e11,4.5e13,,,,,,,Y
+1422,MiMo-V2.6 Flash,2026-09-22,L,Language,4.32e24,C,,Xiaomi Corp,,CN,I,3.1e11,,,,,,,,Y
+1423,Beam 1.0,2026-10-05,L,Language,3.28e24,L,,Reflection,,US,I,5.01e11,,NVIDIA GB300 (Blackwell Ultra),1.05e4,,,,2.85e7,Y
+1424,Mistral Large 4,2026-10-06,L,"Language,Multimodal,Vision",1.24e25,C,n,Mistral AI,mistral,FR,I,1.05e12,,NVIDIA GB200,3.8e3,1.08e3,0.36,,8.83e6,Y
+1425,MAI-Base-2,2026-10-15,L,"Language,Vision,Multimodal",2.4e25,C,n,Microsoft,microsoft,US,I,2.8e12,,NVIDIA GB200,1.6e4,912,0.21,,3.72e7,N
+1426,DeepSeek V4.1 Flash 1017,2026-10-17,L,"Language,Multimodal,Vision",4.32e24,C,n,DeepSeek,deepseek,CN,I,5.52e11,4.5e13,,,,,,,Y
+1427,Kimi K3.1 Pro,2026-10-23,L,"Language,Multimodal,Vision,Video",2e25,S,,Moonshot,moonshot,CN,I,2.8e12,,,,,,,,Y
+1428,Ripple-65B Preview,2026-11-04,L,Language,4.84e24,L,n,Ricursive Intelligence,,,I,6.5e10,,,,,,,,Y
+1429,Inkling 2 Small,2026-11-05,L,"Language,Vision,Multimodal",2.13e23,L,n,Thinking Machines,,US,I,5.94e11,1.26e13,NVIDIA GB300 (Blackwell Ultra),2.05e3,,,,5.55e6,Y

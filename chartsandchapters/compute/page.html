@@ -1,0 +1,1740 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* =====================================================================
+   THEME — every colour and font used by this story lives in this block.
+   Restyle the story by editing these custom properties only.
+   ===================================================================== */
+#dash-root{--dash-gutter:0}
+.dw.cm{
+  --cm-paper:#EEF1F5;        /* page background (cool snow) */
+  --cm-panel:#FFFFFF;        /* cards and chart surfaces */
+  --cm-ink:#121A2B;          /* main text, selection rings, highlight outlines */
+  --cm-muted:#4A5568;        /* secondary text */
+  --cm-line:#D3DAE4;         /* borders */
+  --cm-grid:#E7EBF1;         /* chart gridlines */
+  --cm-axis:#8E99AA;         /* axis rules and reference lines */
+  --cm-acc:#0B6E99;          /* accent: buttons, links, the ridge lines */
+  --cm-on-acc:#FFFFFF;
+  --cm-acc-soft:rgba(11,110,153,.12);
+  --cm-snow:#E2EAF4;         /* the mountain silhouette */
+  --cm-snow-edge:#AFC2D9;
+  --cm-ghost:#121A2B;        /* the reader's guess stone */
+  --cm-future:#B42318;       /* "what really happened" stones in the forecast */
+  /* model domains (validated categorical trio + recessive grey for "other") */
+  --cm-d-L:#2563EB; --cm-d-V:#E8702A; --cm-d-S:#0E9F6E; --cm-d-O:#B4BCC8; --cm-d-O-edge:#6B7686;
+  /* chapter 3 stream: US, Europe, China, rest of world */
+  --cm-k1:#7048E8; --cm-k2:#1098AD; --cm-k3:#C2255C; --cm-k4:#B4BCC8;
+  /* chapter 6 benchmarks */
+  --cm-b1:#7048E8; --cm-b2:#C2255C; --cm-b3:#1098AD; --cm-b4:#B7791F; --cm-b5:#2563EB;
+  /* chapter 4 ingredients: chips, chip speed, run length, utilisation */
+  --cm-f1:#7048E8; --cm-f2:#1098AD; --cm-f3:#C2255C; --cm-f4:#B7791F;
+  /* sequential ramp (older -> newer) */
+  --cm-seq-lo:#A9CBF5; --cm-seq-hi:#0E3D7E;
+  /* energy ladder */
+  --cm-e-run:#E8702A; --cm-e-you:#2563EB; --cm-e-iea:#8E99AA; --cm-e-world:#121A2B;
+  --cm-font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --cm-font-display:'Avenir Next Condensed','Futura','Century Gothic','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --cm-radius:14px;
+  /* map the shared drawer / runtime tokens onto this theme */
+  --color-fg:var(--cm-ink); --color-fg-muted:var(--cm-muted); --color-bg:var(--cm-paper); --color-panel:var(--cm-panel); --color-border-line:var(--cm-line);
+  --cds-chart-grid:var(--cm-grid); --cds-text-secondary:var(--cm-muted); --cds-surface-popover:var(--cm-panel); --cds-border:var(--cm-line);
+  --font-anthropic-sans:var(--cm-font); --font-anthropic-serif:var(--cm-font-display);
+  --cc-scrim:rgba(18,26,43,.34); --cc-acc:var(--cm-acc); --cc-hl:var(--cm-acc-soft); --cc-dot:var(--cm-acc); --cc-edge:var(--cm-ink);
+  background:var(--cm-paper);color:var(--cm-ink);color-scheme:light;font-family:var(--cm-font);
+  padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box
+}
+/* ===================== end of THEME ===================== */
+
+.dw{display:grid;gap:22px;position:relative}
+.dw *{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--cm-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--cm-ink);font-weight:700}
+.dw-title{font-family:var(--cm-font-display);font-weight:700;font-size:clamp(38px,6.4vw,74px);line-height:.98;letter-spacing:-.02em;margin:8px 0 12px;text-transform:uppercase}
+.dw-dek{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:64ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums}
+.cm-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.cm-peak{width:min(220px,30vw);height:auto;display:block}
+@media(max-width:640px){.cm-hero{grid-template-columns:1fr}.cm-peak{display:none}}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.dw-about>div{background:var(--cm-panel);border:1px solid var(--cm-line);border-radius:var(--cm-radius);padding:14px 18px}
+.dw-about h3{font-size:13px;font-weight:700;margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase;color:var(--cm-muted)}
+.dw-about p{margin:0;font-size:15px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:14px}
+.dw-steps>span{color:var(--cm-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--cm-line);background:var(--cm-panel);border-radius:999px;color:var(--cm-ink);text-decoration:none;font-weight:600}
+.dw-steps a:hover{border-color:var(--cm-ink)}
+.dw-steps a i{font-style:normal;font-weight:800;color:var(--cm-acc);font-variant-numeric:tabular-nums}
+.dw-steps a:focus-visible{outline:2px solid var(--cm-acc);outline-offset:2px}
+
+/* sticky control bar */
+.cm-bar{position:sticky;top:0;z-index:30;background:var(--cm-ink);color:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 8px 22px rgba(18,26,43,.22);display:grid;gap:6px}
+.cm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cm-bar label{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.cm-bar .lab{font-size:12px;opacity:.78;letter-spacing:.04em;text-transform:uppercase}
+.cm-year{flex:1 1 260px;min-width:0}
+.cm-year input{flex:1;min-width:80px;accent-color:#9DD3EA;min-height:40px}
+.cm-year output{font:700 22px/1 var(--cm-font-display);min-width:2.4em;font-variant-numeric:tabular-nums}
+.cm-bar select{font:inherit;font-size:14px;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:#1E2A40;color:#fff;padding:0 8px;max-width:210px}
+.cm-seg{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.cm-seg button{font:inherit;font-size:13px;min-height:40px;padding:0 11px;border:0;background:transparent;color:#fff;cursor:pointer}
+.cm-seg button[aria-pressed=true]{background:#fff;color:var(--cm-ink);font-weight:700}
+.cm-bar button:focus-visible,.cm-bar select:focus-visible,.cm-bar input:focus-visible{outline:2px solid #9DD3EA;outline-offset:2px}
+.cm-play{font:inherit;font-weight:700;font-size:14px;min-height:40px;min-width:84px;padding:0 14px;border-radius:999px;border:0;background:#9DD3EA;color:var(--cm-ink);cursor:pointer}
+.cm-more{display:none;font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.cm-sel{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:rgba(255,255,255,.12);border-radius:999px;padding:0 4px 0 12px;min-height:40px;max-width:100%}
+.cm-sel b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16em}
+.cm-sel button{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.cm-sel[hidden]{display:none}
+.cm-sum{display:none;font-size:12px;opacity:.8}
+@media(max-width:640px){
+  .cm-bar{padding:6px 10px;border-radius:12px}
+  .cm-year .lab{display:none}
+  .cm-more{display:inline-block}
+  .cm-opts{display:none}
+  .cm-bar.open .cm-opts{display:flex}
+  .cm-sum{display:block}
+  .cm-bar.open .cm-sum{display:none}
+  .cm-play{min-width:44px;padding:0 12px}
+}
+
+/* KPI cards */
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.dw-card{background:var(--cm-panel);border:1px solid var(--cm-line);border-radius:var(--cm-radius);padding:18px clamp(14px,2.4vw,24px);min-width:0}
+.dw-kpi-l{font-size:12px;color:var(--cm-muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.dw-kpi-v{font:700 clamp(26px,3.2vw,36px)/1.08 var(--cm-font-display);margin:6px 0 4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dw-kpi-s{font-size:13px;color:var(--cm-muted)}
+
+/* chapters */
+.dw-step{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cm-acc);margin:0 0 6px}
+.dw-h2{font:700 clamp(22px,2.6vw,30px)/1.15 var(--cm-font-display);margin:0 0 8px;letter-spacing:-.01em}
+.dw-h3{font-size:17px;font-weight:700;margin:22px 0 4px}
+.dw-sub{color:var(--cm-muted);margin:0 0 14px;max-width:74ch;font-size:15.5px}
+.dw-take{margin:16px 0 0;font-size:15px;line-height:1.55;max-width:80ch}
+.dw-take b{font-weight:700}
+.dw-try{margin:12px 0 0;font-size:14.5px;background:var(--cm-acc-soft);border-radius:10px;padding:9px 12px;max-width:80ch}
+.dw-try b{color:var(--cm-acc)}
+.dw-fig{position:relative;width:100%;min-height:260px}
+.dw-fig.sm{min-height:200px}
+.dw-svg{display:block;overflow:visible;touch-action:pan-y}
+.dw-svg text{font-size:12px;fill:var(--cm-muted);font-family:var(--cm-font)}
+.dw-svg .grid{stroke:var(--cm-grid);stroke-width:1}
+.dw-svg .axis{stroke:var(--cm-axis);stroke-width:1}
+.dw-svg .ref{stroke:var(--cm-axis);stroke-dasharray:3 3}
+.dw-svg .lbl{fill:var(--cm-ink);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--cm-panel);stroke-width:4px;stroke-linejoin:round}
+.dw-svg .lbl.sel{font-weight:800}
+.dw-svg .note{fill:var(--cm-ink);font-size:12px;paint-order:stroke;stroke:var(--cm-panel);stroke-width:4px}
+.dw-svg .lead{stroke:var(--cm-muted);stroke-width:1}
+.dw-tip{position:absolute;pointer-events:none;background:var(--cm-panel);border:1px solid var(--cm-line);box-shadow:0 8px 24px rgba(18,26,43,.18);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;z-index:5;max-width:min(300px,86vw)}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-tip .t{font-weight:700;font-size:13.5px;margin-bottom:2px}
+.dw-tip .m{color:var(--cm-muted)}
+.dw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px 28px}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.dw-chips .lab{font-size:12px;color:var(--cm-muted);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--cm-line);background:var(--cm-panel);color:var(--cm-ink);cursor:pointer}
+.dw-chip:hover{border-color:var(--cm-ink)}
+.dw-chip[aria-pressed=true]{background:var(--cm-ink);color:#fff;border-color:var(--cm-ink);font-weight:600}
+.dw-btn{background:var(--cm-acc);color:var(--cm-on-acc);border-color:var(--cm-acc);font-weight:700;border-radius:10px}
+.dw-btn.ghost{background:var(--cm-panel);color:var(--cm-ink);border-color:var(--cm-ink)}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw-in:focus-visible,.dw select:focus-visible,.dw input[type=range]:focus-visible{outline:2px solid var(--cm-acc);outline-offset:2px}
+.dw select.dw-in{width:auto;max-width:100%}
+.dw-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--cm-line);border-radius:10px;background:var(--cm-panel);color:var(--cm-ink);width:14em;max-width:100%}
+.dw-form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:12px}
+.dw-form label{display:grid;gap:4px;font-size:12px;color:var(--cm-muted);min-width:0;max-width:100%}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--cm-muted);margin:0 0 8px}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-legend svg{flex:none}
+.dw-result{font-size:16px;min-height:3em;margin:6px 0}
+.dw-result b{font-variant-numeric:tabular-nums}
+.dw-muted{color:var(--cm-muted)}
+.dw-note{font-size:13px;color:var(--cm-muted);margin:6px 0 0}
+.dw-score{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.dw-score span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--cm-line);font-variant-numeric:tabular-nums;background:var(--cm-panel)}
+.dw-score span.done{border-color:var(--cm-ink)}
+.cm-guessrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0}
+.cm-guessrow input[type=range]{flex:1 1 200px;accent-color:var(--cm-acc);min-height:40px}
+.cm-guessrow output{font:700 26px/1 var(--cm-font-display);min-width:6.5em;font-variant-numeric:tabular-nums}
+.cm-range{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 10px;font-size:14px}
+.cm-range input[type=range]{flex:1 1 180px;accent-color:var(--cm-acc);min-height:40px}
+.cm-range output{font-weight:700;min-width:3em;font-variant-numeric:tabular-nums}
+.cm-sep{border:0;border-top:1px dashed var(--cm-line);margin:22px 0 4px}
+
+/* HTML bar charts (decomposition, energy, prices) */
+.cm-bars{display:grid;gap:10px}
+.cm-brow{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:4px 12px;align-items:center}
+.cm-brow .l{font-size:14px;font-weight:600;line-height:1.25}
+.cm-brow .l small{display:block;font-weight:400;color:var(--cm-muted);font-size:12px}
+.cm-track{position:relative;height:30px;background:linear-gradient(to right,var(--cm-grid) 1px,transparent 1px) 0 0/var(--cm-tick,10%) 100%;border-left:1px solid var(--cm-axis)}
+.cm-track.mid{border-left:0}
+.cm-track .bar{position:absolute;top:5px;height:20px;border-radius:4px;transition:left .45s ease,width .45s ease}
+.cm-track .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--cm-ink)}
+.cm-track .v{position:absolute;top:5px;line-height:20px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;transition:left .45s ease}
+.cm-brow.total .l{font-weight:800}
+@media(max-width:560px){.cm-brow{grid-template-columns:1fr}.cm-brow .l small{display:inline;margin-left:6px}}
+@media (prefers-reduced-motion:reduce){.cm-track .bar,.cm-track .v{transition:none}}
+.cm-stack{display:flex;height:30px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 4px}
+.cm-stack i{display:block;height:100%;transition:flex-grow .45s ease}
+.cm-stackleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--cm-muted)}
+.cm-stackleg b{color:var(--cm-ink);font-variant-numeric:tabular-nums}
+.cm-sw{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:5px}
+.cm-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:10px 0}
+.cm-out>div{border:1px solid var(--cm-line);border-radius:12px;padding:10px 12px;background:var(--cm-paper)}
+.cm-out .k{font-size:12px;color:var(--cm-muted);text-transform:uppercase;letter-spacing:.04em}
+.cm-out .v{font:700 22px/1.15 var(--cm-font-display);font-variant-numeric:tabular-nums;margin:2px 0}
+.cm-out .s{font-size:12.5px;color:var(--cm-muted)}
+.cm-formula{font-size:13px;color:var(--cm-muted);background:var(--cm-paper);border-radius:10px;padding:8px 12px;margin:8px 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+/* lookup */
+.cm-results{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.cm-results button{font:inherit;font-size:13.5px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--cm-line);background:var(--cm-panel);cursor:pointer;text-align:left;color:var(--cm-ink)}
+.cm-results button[aria-pressed=true]{border-color:var(--cm-ink);background:var(--cm-acc-soft)}
+.cm-results button small{color:var(--cm-muted)}
+.cm-card h3{font:700 24px/1.15 var(--cm-font-display);margin:0 0 2px}
+.cm-card .meta{color:var(--cm-muted);margin:0 0 10px;font-size:14px}
+.cm-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 22px;margin:0}
+.cm-dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--cm-grid);padding:7px 0;font-size:14px}
+.cm-dl dt{color:var(--cm-muted)}
+.cm-dl dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.dw-foot{font-size:13px;color:var(--cm-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:80ch}
+.cm-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--cm-line);border-radius:999px;padding:1px 7px;color:var(--cm-muted);vertical-align:2px}
+.cm-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<style>
+/* Explain drawer (same pattern as the other stories): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cm-bar .cc-t{text-decoration-color:#9DD3EA}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:700 30px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:26px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<div class="dw cm">
+  <header id="top" class="cm-hero">
+    <div>
+      <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 10 · AI training compute, 1950–2026</p>
+      <h1 class="dw-title">The Compute Mountain</h1>
+      <p class="dw-dek">In 2012, <b>AlexNet</b> learned to recognise photos using about <b data-k="dek_alex">—</b> calculations. In <b data-k="dek_sy">—</b>, <b data-k="dek_sname">—</b> used <b data-k="dek_ratio">—</b> times as many. The <button type="button" class="cc-t" data-term="compute" aria-haspopup="dialog" aria-expanded="false">compute</button> behind the biggest AI models has grown about <b data-k="dek_rate">—</b> a year since 2010, so each new model stands higher on a mountain you can only draw on a <button type="button" class="cc-t" data-term="logscale" aria-haspopup="dialog" aria-expanded="false">log scale</button>.</p>
+    </div>
+    <svg class="cm-peak" viewBox="0 0 220 150" aria-hidden="true"><path d="M0 150 L52 92 L74 108 L118 40 L136 58 L160 18 L220 150 Z" fill="var(--cm-snow)" stroke="var(--cm-snow-edge)" stroke-width="2"/><path d="M118 40 L106 60 L118 56 L126 66 L136 58 Z M160 18 L148 44 L160 38 L170 50 L176 44 Z" fill="var(--cm-panel)"/><g fill="var(--cm-d-L)"><circle cx="40" cy="128" r="4"/><circle cx="70" cy="116" r="4"/><circle cx="96" cy="92" r="4"/><circle cx="122" cy="70" r="4"/><circle cx="146" cy="50" r="4"/></g><circle cx="160" cy="18" r="6" fill="var(--cm-ink)"/></svg>
+  </header>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What’s counted</h3><p>Every AI model in Epoch AI’s database that has an estimate of its training compute: <b data-k="ab_n">—</b> of the <b data-k="ab_all">—</b> models it tracks, from a 1950 maze-solving robot mouse to models released in <b data-k="ab_last">—</b>. Training compute is the number of arithmetic steps, or <button type="button" class="cc-t" data-term="flop" aria-haspopup="dialog" aria-expanded="false">FLOP</button>, used to train a model once.</p></div>
+    <div><h3>What’s uncertain</h3><p>Most figures are estimates built from papers, leaks and hardware details. Epoch grades each one <button type="button" class="cc-t" data-term="confidence" aria-haspopup="dialog" aria-expanded="false">confident, likely or speculative</button>. Costs are known for only a few hundred models, and energy is worked out from the chips used.</p></div>
+    <div><h3>Where it comes from</h3><p><button type="button" class="cc-t" data-term="epoch" aria-haspopup="dialog" aria-expanded="false">Epoch AI</button> publishes the models, chips and its own benchmark runs under an open licence. Electricity figures are from Ember. A few industry figures (IEA, Stanford AI Index) are quoted, not redistributed. All sources are listed at the foot of the page.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Climb it in seven stages:</span><a href="#mountain"><i>1</i>The mountain</a><a href="#guess"><i>2</i>Guess the climb</a><a href="#climbers"><i>3</i>Who climbs</a><a href="#fuel"><i>4</i>What fuels it</a><a href="#bill"><i>5</i>The bill</a><a href="#ask"><i>6</i>Cheaper to ask</a><a href="#lookup"><i>7</i>Look up a model</a></nav>
+
+  <div class="cm-bar" id="cm-bar" role="region" aria-label="Story controls: these choices apply to every chapter">
+    <div class="cm-row">
+      <label class="cm-year"><span class="lab">Year</span><input type="range" id="cm-year" min="1950" max="2026" step="1" value="2026" aria-label="Show models published up to this year"><output id="cm-year-out" for="cm-year">2026</output></label>
+      <button type="button" class="cm-play" id="cm-play" aria-label="Play through the years">▶ Play</button>
+      <button type="button" class="cm-more" id="cm-more" aria-expanded="false" aria-controls="cm-opts">Options</button>
+    </div>
+    <p class="cm-sum" id="cm-sum" aria-hidden="true">—</p>
+    <div class="cm-row cm-opts" id="cm-opts">
+      <div class="cm-seg" role="group" aria-label="Which models"><button type="button" data-scope="all" aria-pressed="true">All</button><button type="button" data-scope="notable" aria-pressed="false">Notable</button><button type="button" data-scope="large" aria-pressed="false">10²³+</button><button type="button" data-scope="frontier" aria-pressed="false">Frontier</button></div>
+      <label><span class="lab">Highlight</span><select id="cm-hl" aria-label="Highlight one organisation or country"></select></label>
+      <label><span class="lab">Units</span><select id="cm-units" aria-label="Units for compute"><option value="flop">FLOP</option><option value="gpt3">× GPT-3</option><option value="gpu">Years on one gaming GPU</option></select></label>
+      <div class="cm-seg" role="group" aria-label="Vertical scale"><button type="button" data-scale="log" aria-pressed="true">Log</button><button type="button" data-scale="linear" aria-pressed="false">Linear</button></div>
+      <span class="cm-sel" id="cm-sel" hidden>Selected: <b id="cm-sel-name">—</b><button type="button" id="cm-sel-x" aria-label="Clear the selected model">×</button></span>
+    </div>
+  </div>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card"><div class="dw-kpi-l">Models on the mountain</div><div class="dw-kpi-v" data-k="k_n">—</div><div class="dw-kpi-s" data-k="k_n_s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l" data-k="k_top_l">The summit</div><div class="dw-kpi-v" data-k="k_top">—</div><div class="dw-kpi-s" data-k="k_top_s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Growth since 2010</div><div class="dw-kpi-v" data-k="k_rate">—</div><div class="dw-kpi-s" data-k="k_rate_s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">The summit on one <button type="button" class="cc-t" data-term="gpu" aria-haspopup="dialog" aria-expanded="false">gaming GPU</button></div><div class="dw-kpi-v" data-k="k_gpu">—</div><div class="dw-kpi-s">Running non-stop at full speed</div></div>
+  </div>
+
+  <section class="dw-card" id="mountain">
+    <p class="dw-step">Chapter 1 · The mountain</p>
+    <h2 class="dw-h2" data-k="h1">—</h2>
+    <p class="dw-sub">Each stone is one AI model: left to right by the date it was published, bottom to top by the compute used to train it. On this <button type="button" class="cc-t" data-term="logscale" aria-haspopup="dialog" aria-expanded="false">log scale</button> each gridline is 10 times the one below it. Shapes and colours show what the model works on; faint stones are <button type="button" class="cc-t" data-term="confidence" aria-haspopup="dialog" aria-expanded="false">speculative estimates</button>. Hover or tap a stone for details; tap it to select that model for the rest of the story.</p>
+    <div class="dw-chips">
+      <span class="lab">Era</span>
+      <span role="group" aria-label="Era" class="dw-chips" style="margin:0"><button type="button" class="dw-chip cm-era" data-era="all" aria-pressed="true">All years</button><button type="button" class="dw-chip cm-era" data-era="pre" aria-pressed="false">Before 2010</button><button type="button" class="dw-chip cm-era" data-era="dl" aria-pressed="false">Since 2010</button></span>
+      <span role="group" aria-label="Vertical scale" class="dw-chips" style="margin:0"><button type="button" class="dw-chip cm-scale" data-scale="log" aria-pressed="true">Log</button><button type="button" class="dw-chip cm-scale" data-scale="linear" aria-pressed="false">Linear</button></span>
+      <button type="button" class="dw-btn cm-play2" aria-label="Play through the years">▶ Play</button>
+    </div>
+    <div class="dw-legend" id="cm-legend-dom"></div>
+    <div class="dw-fig" id="cm-mountain" role="img" aria-label="Scatter of AI models by publication date and training compute"></div>
+    <p class="dw-try"><b>Try this:</b> switch to <b>Linear</b>: everything before about 2020 collapses into a flat line along the bottom. Then press <b>Play</b> and watch the summit run away from the rest.</p>
+    <p class="dw-take" data-k="t1">—</p>
+  </section>
+
+  <section class="dw-card" id="guess">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2">Guess first: how much higher is today’s summit?</h2>
+    <p class="dw-sub">The biggest model in the data is <b data-k="g_summit">—</b>. Pick a starting model and guess how many times more compute the summit used. The slider is logarithmic: every notch to the right multiplies your guess.</p>
+    <div class="dw-chips" role="group" aria-label="Starting model">
+      <button type="button" class="dw-chip cm-base" data-base="alexnet" aria-pressed="false">AlexNet · 2012</button>
+      <button type="button" class="dw-chip cm-base" data-base="gpt2" aria-pressed="true">GPT-2 · 2019</button>
+      <button type="button" class="dw-chip cm-base" data-base="gpt3" aria-pressed="false">GPT-3 · 2020</button>
+    </div>
+    <div class="cm-guessrow" id="cm-guessrow">
+      <label for="cm-guess">My guess: the summit used</label>
+      <input type="range" id="cm-guess" min="0" max="12" step="0.1" value="3" aria-label="Guessed multiple, on a logarithmic scale from 1 to a trillion">
+      <output id="cm-guess-out" for="cm-guess">—</output>
+      <button type="button" class="dw-btn" id="cm-reveal">Reveal</button>
+    </div>
+    <p class="dw-result" id="cm-guess-res" aria-live="polite">—</p>
+    <div class="dw-fig sm" id="cm-climb" role="img" aria-label="Your guess compared with the real climb from the starting model to the summit"></div>
+    <div class="dw-score" id="cm-score" aria-live="polite"></div>
+
+    <hr class="cm-sep">
+    <h3 class="dw-h3">Where next? Twenty futures from one trend</h3>
+    <p class="dw-sub">Each line is a straight trend through <button type="button" class="cc-t" data-term="scopes" aria-haspopup="dialog" aria-expanded="false">frontier models</button>, fitted to a random resample of them (a <button type="button" class="cc-t" data-term="bootstrap" aria-haspopup="dialog" aria-expanded="false">bootstrap</button>), and extended two years ahead. Change the first year of the fit, or set the Year in the control bar to the past to test the forecast against what really came next.</p>
+    <div class="cm-range"><label for="cm-fitfrom">Fit the trend from</label><input type="range" id="cm-fitfrom" min="2010" max="2022" step="1" value="2015" aria-label="First year used to fit the trend"><output id="cm-fitfrom-out" for="cm-fitfrom">2015</output></div>
+    <div class="dw-fig sm" id="cm-fan" role="img" aria-label="Twenty bootstrap trend lines through frontier models, projected two years ahead"></div>
+    <p class="dw-result" id="cm-fan-res" aria-live="polite">—</p>
+    <p class="dw-try"><b>Try this:</b> set the Year to <b>2021</b> and fit from <b>2015</b>. The fan points at 2022–2023. Did the real models (red) land inside it?</p>
+    <p class="dw-take" data-k="t2">—</p>
+  </section>
+
+  <section class="dw-card" id="climbers">
+    <p class="dw-step">Chapter 3 · Who climbs</p>
+    <h2 class="dw-h2" data-k="h3">—</h2>
+    <p class="dw-sub">Left: how many models each year, by the country of the lead organisation, or by sector. Right: every model as a dot, in rows by builder, placed by its compute (log scale). Use Highlight in the control bar to outline one company or country.</p>
+    <div class="dw-chips">
+      <span role="group" aria-label="Split the stream by" class="dw-chips" style="margin:0"><span class="lab">Split by</span><button type="button" class="dw-chip cm-split" data-split="country" aria-pressed="true">Country</button><button type="button" class="dw-chip cm-split" data-split="sector" aria-pressed="false">Sector</button></span>
+      <span role="group" aria-label="Count or share" class="dw-chips" style="margin:0"><button type="button" class="dw-chip cm-mode" data-mode="count" aria-pressed="true">Count</button><button type="button" class="dw-chip cm-mode" data-mode="share" aria-pressed="false">Share</button></span>
+      <span role="group" aria-label="Builders" class="dw-chips" style="margin:0"><span class="lab">Builders</span><button type="button" class="dw-chip cm-sector" data-sector="all" aria-pressed="true">All</button><button type="button" class="dw-chip cm-sector" data-sector="I" aria-pressed="false">Companies</button><button type="button" class="dw-chip cm-sector" data-sector="A" aria-pressed="false">Universities</button></span>
+    </div>
+    <div class="dw-two">
+      <div><div class="dw-legend" id="cm-legend-stream"></div><div class="dw-fig" id="cm-stream" role="img" aria-label="Stacked area chart of models per year by country or sector"></div></div>
+      <div><div class="dw-legend" id="cm-legend-swarm"></div><div class="dw-fig" id="cm-swarm" role="img" aria-label="Dots for each model in rows by organisation, placed by training compute"></div></div>
+    </div>
+    <p class="dw-try"><b>Try this:</b> choose <b>Frontier</b> in the control bar, then <b>Share</b>. Then pick <b>Universities</b> and watch the top of the mountain empty out.</p>
+    <p class="dw-take" data-k="t3">—</p>
+  </section>
+
+  <section class="dw-card" id="fuel">
+    <p class="dw-step">Chapter 4 · What fuels the climb</p>
+    <h2 class="dw-h2" data-k="h4">—</h2>
+    <p class="dw-sub">Training compute is the product of four ingredients: how fast each chip is, how many chips run together, for how long, and how much of their peak speed is really used (<button type="button" class="cc-t" data-term="mfu" aria-haspopup="dialog" aria-expanded="false">utilisation</button>). Compare any two models with full details. Bars are on a log scale: a bar twice as long is a multiple squared.</p>
+    <div class="dw-form">
+      <label>From<select class="dw-in" id="cm-dA" aria-label="First model to compare"></select></label>
+      <label>To<select class="dw-in" id="cm-dB" aria-label="Second model to compare"></select></label>
+    </div>
+    <div class="cm-bars" id="cm-decomp" aria-live="polite"></div>
+    <p class="dw-note" id="cm-decomp-note">—</p>
+    <h3 class="dw-h3">Across all models with full details</h3>
+    <p class="dw-sub" id="cm-agg-sub">—</p>
+    <div class="cm-stack" id="cm-agg" role="img" aria-label="Share of compute growth from each ingredient"></div>
+    <div class="cm-stackleg" id="cm-agg-leg"></div>
+    <div class="dw-two" style="margin-top:22px">
+      <div>
+        <h3 class="dw-h3" style="margin-top:0">Data grew with model size</h3>
+        <p class="dw-sub">Language models by size (<button type="button" class="cc-t" data-term="params" aria-haspopup="dialog" aria-expanded="false">parameters</button>) and training data (<button type="button" class="cc-t" data-term="tokens" aria-haspopup="dialog" aria-expanded="false">tokens</button>), both on log scales. Darker dots are newer. The dashed line is the <button type="button" class="cc-t" data-term="chinchilla" aria-haspopup="dialog" aria-expanded="false">Chinchilla rule</button> of about 20 tokens per parameter.</p>
+        <div class="dw-legend" id="cm-legend-pd"></div>
+        <div class="dw-fig" id="cm-pd" role="img" aria-label="Scatter of language models: parameters against training tokens"></div>
+      </div>
+      <div>
+        <h3 class="dw-h3" style="margin-top:0">Chips got cheaper per calculation, slowly</h3>
+        <p class="dw-sub">Peak calculations per second for each dollar of a chip’s launch price, for every chip in Epoch’s hardware table with a known price (log scale).</p>
+        <div class="dw-chips" role="group" aria-label="Precision"><span class="lab">Precision</span><button type="button" class="dw-chip cm-prec" data-prec="fp32" aria-pressed="false">32-bit</button><button type="button" class="dw-chip cm-prec" data-prec="t16" aria-pressed="true">16-bit tensor</button></div>
+        <div class="dw-fig" id="cm-hw" role="img" aria-label="Scatter of chips: release date against peak FLOP per second per dollar"></div>
+      </div>
+    </div>
+    <p class="dw-try"><b>Try this:</b> compare <b>AlexNet</b> with <b>GPT-4</b>, then tap a stone on the mountain: if Epoch knows its chips, it becomes the second model here.</p>
+    <p class="dw-take" data-k="t4">—</p>
+  </section>
+
+  <section class="dw-card" id="bill">
+    <p class="dw-step">Chapter 5 · The bill</p>
+    <h2 class="dw-h2" data-k="h5">—</h2>
+    <p class="dw-sub">Estimated <button type="button" class="cc-t" data-term="cost" aria-haspopup="dialog" aria-expanded="false">cost of the final training run</button> in 2023 dollars, on a log scale. Filled stones are frontier models; the line is the trend through them.</p>
+    <div class="dw-chips"><button type="button" class="dw-chip" id="cm-unknown" aria-pressed="false">Show models with no cost estimate</button></div>
+    <div class="dw-fig" id="cm-cost" role="img" aria-label="Scatter of training cost in 2023 dollars over time"></div>
+    <p class="dw-note" data-k="cost_cov">—</p>
+
+    <hr class="cm-sep">
+    <h3 class="dw-h3">One training run, in your electricity</h3>
+    <p class="dw-sub">Energy for one training run is the chips’ <button type="button" class="cc-t" data-term="power" aria-haspopup="dialog" aria-expanded="false">peak power draw</button> times the training time. Compare it with the electricity used in your country and by all data centres worldwide. The bars are on a log scale: each gridline is 10 times more.</p>
+    <form class="dw-form" id="cm-energy-form" onsubmit="return false">
+      <label>Model<select class="dw-in" id="cm-eModel" aria-label="Model for the energy comparison"></select></label>
+      <label>Your country<select class="dw-in" id="cm-eCty" aria-label="Your country"></select></label>
+    </form>
+    <div class="cm-out" id="cm-eOut" aria-live="polite"></div>
+    <div class="cm-bars" id="cm-eBars"></div>
+    <p class="cm-formula" id="cm-eFormula">—</p>
+    <p class="dw-try"><b>Try this:</b> pick the newest frontier model you know, then switch your country to <b>Iceland</b> or <b>India</b>: the same run looks very different in people and in CO₂.</p>
+    <p class="dw-take" data-k="t5">—</p>
+  </section>
+
+  <section class="dw-card" id="ask">
+    <p class="dw-step">Chapter 6 · Cheaper to ask, harder to test</p>
+    <h2 class="dw-h2" data-k="h6">—</h2>
+    <div class="dw-two">
+      <div>
+        <h3 class="dw-h3" style="margin-top:0">Asking: the price of a GPT-3.5-level answer</h3>
+        <p class="dw-sub">The cheapest price per million <button type="button" class="cc-t" data-term="tokens" aria-haspopup="dialog" aria-expanded="false">tokens</button> for a model that scores at least as well as GPT-3.5 on a general-knowledge test. These are <button type="button" class="cc-t" data-term="prices" aria-haspopup="dialog" aria-expanded="false">quoted figures</button>, not a dataset shipped with this page.</p>
+        <div class="cm-bars" id="cm-price"></div>
+        <div class="cm-range" id="cm-prompts-row"><label for="cm-prompts">Questions I ask an AI each month</label><input type="range" id="cm-prompts" min="0" max="4" step="0.05" value="2.5" aria-label="Questions per month, logarithmic from 1 to 10,000"><output id="cm-prompts-out" for="cm-prompts">—</output></div>
+        <div class="dw-chips" role="group" aria-label="Length of each question and answer"><span class="lab">Each question + answer</span><button type="button" class="dw-chip cm-tok" data-tok="300" aria-pressed="false">Short</button><button type="button" class="dw-chip cm-tok" data-tok="1000" aria-pressed="true">Medium</button><button type="button" class="dw-chip cm-tok" data-tok="5000" aria-pressed="false">Long</button></div>
+        <div class="cm-out" id="cm-promptOut" aria-live="polite"></div>
+        <p class="cm-formula" id="cm-promptFormula">—</p>
+      </div>
+      <div>
+        <h3 class="dw-h3" style="margin-top:0">Testing: the best score so far on five hard tests</h3>
+        <p class="dw-sub">Each line steps up when a newly released model beats the record, using <button type="button" class="cc-t" data-term="bench" aria-haspopup="dialog" aria-expanded="false">Epoch AI’s own test runs</button>. The small diamond marks when each test was published.</p>
+        <div class="dw-chips" role="group" aria-label="Benchmarks" id="cm-bchips"></div>
+        <div class="dw-fig" id="cm-bench" role="img" aria-label="Best benchmark score to date over time for five tests"></div>
+        <p class="dw-note" id="cm-bench-sel">—</p>
+      </div>
+    </div>
+    <p class="dw-try"><b>Try this:</b> drag the questions slider to what you really use, then select a single test to see every model’s score behind the record line.</p>
+    <p class="dw-take" data-k="t6">—</p>
+  </section>
+
+  <section class="dw-card" id="lookup">
+    <p class="dw-step">Chapter 7 · Your turn</p>
+    <h2 class="dw-h2">Look up any model</h2>
+    <p class="dw-sub">Search the <b data-k="ab_n2">—</b> models by name or organisation. Each card shows the model’s altitude in all three units, its ingredients, cost, energy and test scores, as far as Epoch knows them.</p>
+    <form class="dw-form" id="cm-lookup-form" role="search" onsubmit="return false">
+      <label>Model or organisation<input class="dw-in" id="cm-q" type="search" value="" placeholder="e.g. Llama, DeepSeek, AlphaGo" autocomplete="off" spellcheck="false" style="width:18em"></label>
+      <button type="button" class="dw-btn ghost" id="cm-csv">Download models in this view (CSV)</button>
+    </form>
+    <div class="cm-results" id="cm-results" role="group" aria-label="Matching models"></div>
+    <div class="cm-card" id="cm-card" aria-live="polite"></div>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>All model, chip and benchmark figures come from Epoch AI’s public CSV files (CC BY 4.0), downloaded on 9 December 2026 and trimmed to the fields used here; the page computes every number in the text from those files in your browser. Domains are grouped into four: language and multimodal; vision, images and video; science (biology, earth science, materials, maths, medicine); and everything else (games, speech, robotics and more). Countries and sectors use the lead organisation listed first by Epoch. Growth rates are least-squares lines through the logarithm of compute against the publication date. Chip speed in Chapter 4 is the chip’s peak 16-bit tensor speed where Epoch lists one (otherwise 16-bit or 32-bit), and utilisation is what is left over after dividing compute by speed × chips × time; models where that leftover is above 100% (usually fine-tunes that count their base model’s compute) are left out. Training energy is Epoch’s peak power draw times the reported training time. Electricity per person and grid carbon intensity are Ember’s 2025 figures via Our World in Data. Benchmark lines use the best score Epoch measured for each model. Price figures in Chapter 6 are quoted from the Stanford AI Index 2025 and Epoch AI, not shipped as data. The data-prep scripts are in the site’s repository under chartsandchapters-data/compute.</p>
+  </details>
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-logscale">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="logscale" hidden><h2 id="cc-h-logscale">Log scale</h2><p class="cc-txt">On a log scale, each gridline is 10 times the one below it, not 10 more. That lets one chart hold a model that used 40 calculations and one that used nearly a trillion trillion. A straight upward line on a log scale means the value multiplies by the same factor every year.</p><p class="cc-fact">From 10²¹ to 10²⁵ FLOP is just four gridlines, but a 10,000-fold climb.</p><p class="cc-src">Switch the control bar to Linear to see the same data on an ordinary scale.</p></section>
+      <section class="cc-term" data-k="compute" hidden><h2 id="cc-h-compute">Training compute</h2><p class="cc-txt">The total number of arithmetic operations a computer performed to train a model, counted for the final training run. It leaves out experiments, failed runs and the compute used later to answer people’s questions. Epoch takes it from papers where reported, or estimates it from the model’s size and training data, or from the chips and how long they ran.</p><p class="cc-fact">GPT-3 (2020): about 3.1 × 10²³ FLOP, graded “confident”.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models-documentation/estimation" target="_blank" rel="noopener">Epoch AI, AI models documentation: estimation</a></p></section>
+      <section class="cc-term" data-k="flop" hidden><h2 id="cc-h-flop">FLOP</h2><p class="cc-txt">A floating-point operation: one arithmetic step on decimal numbers, such as multiplying or adding two of them. Training compute is counted in FLOP; chip speed is counted in FLOP per second.</p><p class="cc-fact">10²³ FLOP is a 1 followed by 23 zeros: a hundred thousand billion billion steps.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models-documentation" target="_blank" rel="noopener">Epoch AI, AI models documentation</a></p></section>
+      <section class="cc-term" data-k="confidence" hidden><h2 id="cc-h-confidence">Confident, likely, speculative</h2><p class="cc-txt">Epoch grades every estimate. “Confident” figures should be within about 3× either way; “likely” within 10×; “speculative” within about 30×, often because they rest on partial hardware details or leaks. On the mountain, speculative stones are drawn faint.</p><p class="cc-fact">These are 90% confidence intervals: roughly half, one and one-and-a-half gridlines on the log scale.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models-documentation/estimation" target="_blank" rel="noopener">Epoch AI, estimating confidence</a></p></section>
+      <section class="cc-term" data-k="epoch" hidden><h2 id="cc-h-epoch">Epoch AI</h2><p class="cc-txt">An independent research group that tracks the inputs and progress of AI: models, chips, data centres and benchmarks. Its databases are free to use and share with credit, under the Creative Commons Attribution licence.</p><p class="cc-fact">Its model database lists over 3,700 models, from 1950 to this month.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Epoch AI, Data on AI models</a></p></section>
+      <section class="cc-term" data-k="scopes" hidden><h2 id="cc-h-scopes">Notable, 10²³+ and frontier models</h2><p class="cc-txt">The control bar can narrow the mountain. Notable models advanced the state of the art, were highly cited, widely used, historically significant or cost over a million dollars to train. Large-scale models (10²³+) used at least 10²³ FLOP, a fixed line used in some AI rules. Frontier models were in the top 5 by training compute when they came out.</p><p class="cc-fact">Because 10²³+ is a fixed floor, a trend fitted only to those models looks flatter than the real climb.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Epoch AI, Data on AI models (FAQ)</a></p></section>
+      <section class="cc-term" data-k="gpu" hidden><h2 id="cc-h-gpu">Years on one gaming GPU</h2><p class="cc-txt">A way to feel the size of a training run: how long one NVIDIA GeForce RTX 4090, a top gaming graphics card from 2022, would need to do the same number of calculations, running day and night at its peak 16-bit tensor speed of 330 trillion FLOP per second. Real training gets roughly a third of a chip’s peak, so real time would be about three times longer.</p><p class="cc-fact">One GPU-year here = 330 × 10¹² FLOP/s × 31.6 million seconds ≈ 1.04 × 10²² FLOP.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/machine-learning-hardware" target="_blank" rel="noopener">Epoch AI, machine learning hardware (RTX 4090 row)</a>; utilisation from the models on this page with full chip details</p></section>
+      <section class="cc-term" data-k="gpt3" hidden><h2 id="cc-h-gpt3">× GPT-3</h2><p class="cc-txt">Compute expressed as a multiple of GPT-3, the 175-billion-parameter OpenAI model from May 2020 that made large language models famous. Its training compute is one of the best documented: about 3.14 × 10²³ FLOP.</p><p class="cc-fact">“×100” means a hundred GPT-3 training runs’ worth of calculations.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Epoch AI, Data on AI models</a></p></section>
+      <section class="cc-term" data-k="trend" hidden><h2 id="cc-h-trend">Growth rate and doubling time</h2><p class="cc-txt">A straight line fitted through the logarithm of compute against time (least squares). Its slope is a growth factor per year; the same slope can be read as a doubling time. 4× a year is the same as doubling every 6 months.</p><p class="cc-fact">Epoch’s own estimate for frontier models is 4–5× a year since 2010.</p><p class="cc-src">Source: <a href="https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year" target="_blank" rel="noopener">Epoch AI (2024), training compute of frontier AI models grows by 4–5× per year</a></p></section>
+      <section class="cc-term" data-k="era" hidden><h2 id="cc-h-era">Two eras of the climb</h2><p class="cc-txt">Before about 2010, training compute grew roughly as fast as chips improved. Once deep learning took off, researchers began spending far more on each run, and the slope became much steeper.</p><p class="cc-fact">Sevilla et al. (2022): doubling about every 20 months before 2010, about every 6 months after.</p><p class="cc-src">Source: <a href="https://arxiv.org/abs/2202.05924" target="_blank" rel="noopener">Sevilla et al. (2022), Compute trends across three eras of machine learning</a></p></section>
+      <section class="cc-term" data-k="bootstrap" hidden><h2 id="cc-h-bootstrap">Bootstrap</h2><p class="cc-txt">A way to show how much a fitted line depends on which data points happen to be in the sample. Draw the same number of models at random, allowing repeats, fit a line, and do it again. Twenty redraws give twenty lines; their spread is a picture of the uncertainty in the trend itself.</p><p class="cc-fact">The spread here does not include surprises such as a chip shortage or a new kind of model: it only shows how well the past pins down the line.</p><p class="cc-src">Method used on this page (fixed random seed, so the fan is the same every time).</p></section>
+      <section class="cc-term" data-k="mfu" hidden><h2 id="cc-h-mfu">Utilisation</h2><p class="cc-txt">Chips almost never run at their advertised peak: they wait for data, for each other and for memory. Utilisation is the share of peak speed that went into useful training. Here it is worked out as compute ÷ (chip peak speed × number of chips × training time).</p><p class="cc-fact">Median across the models here with full details: about 30% of peak.</p><p class="cc-src">Source: computed from <a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Epoch AI models</a> and <a href="https://epoch.ai/data/machine-learning-hardware" target="_blank" rel="noopener">hardware</a> data</p></section>
+      <section class="cc-term" data-k="params" hidden><h2 id="cc-h-params">Parameters</h2><p class="cc-txt">The adjustable numbers inside a model that training tunes. More parameters means a bigger model that needs more compute for every piece of data it learns from.</p><p class="cc-fact">GPT-3 has 175 billion parameters; AlexNet had about 60 million.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Epoch AI, Data on AI models</a></p></section>
+      <section class="cc-term" data-k="tokens" hidden><h2 id="cc-h-tokens">Tokens</h2><p class="cc-txt">Language models read and write text in chunks called tokens: often a whole short word, sometimes part of a longer one. Training data is counted in tokens, and AI services charge per million tokens read and written.</p><p class="cc-fact">A question and a few paragraphs of answer come to roughly a thousand tokens.</p><p class="cc-src">Rule of thumb used for the price slider on this page; you can change it.</p></section>
+      <section class="cc-term" data-k="chinchilla" hidden><h2 id="cc-h-chinchilla">The Chinchilla rule</h2><p class="cc-txt">In 2022, DeepMind researchers found that for a fixed compute budget, the best results came from training on about 20 tokens of text for every parameter, rather than building ever bigger models on the same data. Many later models go well beyond 20, because a smaller model that has read more is cheaper to run.</p><p class="cc-fact">Chinchilla: 70 billion parameters trained on 1.4 trillion tokens.</p><p class="cc-src">Source: <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al. (2022), Training compute-optimal large language models</a></p></section>
+      <section class="cc-term" data-k="cost" hidden><h2 id="cc-h-cost">Training cost</h2><p class="cc-txt">Epoch’s estimate of what the final training run cost: the share of the chips’ purchase price used up during the run, plus the electricity, converted to 2023 US dollars. It leaves out staff, research and failed runs, which can cost much more.</p><p class="cc-fact">Cottier et al. (2024) found frontier training costs growing about 2.4× a year since 2016.</p><p class="cc-src">Source: <a href="https://arxiv.org/abs/2405.21015" target="_blank" rel="noopener">Cottier et al. (2024), The rising costs of training frontier AI models</a>; <a href="https://epoch.ai/data/ai-models-documentation" target="_blank" rel="noopener">Epoch AI documentation</a></p></section>
+      <section class="cc-term" data-k="power" hidden><h2 id="cc-h-power">Peak power draw</h2><p class="cc-txt">Epoch estimates the power a training run drew as: number of chips × each chip’s rated power × 1.82 for the rest of the servers × the data centre’s overhead for cooling and power supply (from 1.23 before 2009, falling to 1.08 by 2025). Chips rarely draw their full rating all the time, so energy here is an upper estimate.</p><p class="cc-fact">Energy (MWh) = power (MW) × training time (hours).</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models-documentation/estimation" target="_blank" rel="noopener">Epoch AI, estimating power draw</a></p></section>
+      <section class="cc-term" data-k="perperson" hidden><h2 id="cc-h-perperson">Electricity per person</h2><p class="cc-txt">A country’s total electricity demand for a year divided by its population. It counts all uses (homes, industry, offices, transport), so it is larger than what one household uses at home.</p><p class="cc-fact">World average in 2025: about 3,860 kWh per person.</p><p class="cc-src">Source: <a href="https://ourworldindata.org/grapher/per-capita-electricity-demand" target="_blank" rel="noopener">Ember via Our World in Data</a> (CC BY 4.0)</p></section>
+      <section class="cc-term" data-k="carbon" hidden><h2 id="cc-h-carbon">CO₂ from electricity</h2><p class="cc-txt">The emissions figures multiply a run’s energy by a grid’s lifecycle carbon intensity: grams of CO₂-equivalent per kWh, including building and fuelling the power plants. Where each model was trained, and whether its builder bought clean power, is mostly not public, so read these as “if it ran on this grid”, not as the model’s real footprint.</p><p class="cc-fact">Grids range from a few tens of grams per kWh (hydro and nuclear) to over 600 (coal-heavy).</p><p class="cc-src">Source: <a href="https://ourworldindata.org/grapher/carbon-intensity-electricity" target="_blank" rel="noopener">Ember via Our World in Data</a> (CC BY 4.0)</p></section>
+      <section class="cc-term" data-k="iea" hidden><h2 id="cc-h-iea">Data centres’ electricity (IEA)</h2><p class="cc-txt">The International Energy Agency estimates that data centres of all kinds (not only AI) used about 415 TWh of electricity in 2024, around 1.5% of the world’s electricity. In its base case this more than doubles to about 945 TWh by 2030; its scenarios for 2035 range from about 700 to 1,700 TWh.</p><p class="cc-fact">These are quoted headline figures; the IEA’s data is not redistributed here.</p><p class="cc-src">Source: <a href="https://www.iea.org/reports/energy-and-ai" target="_blank" rel="noopener">IEA (2025), Energy and AI</a></p></section>
+      <section class="cc-term" data-k="prices" hidden><h2 id="cc-h-prices">The price figures</h2><p class="cc-txt">The Stanford AI Index reports that the cheapest model scoring at least GPT-3.5’s 64.8 on the MMLU general-knowledge test cost $20 per million tokens in November 2022, and $0.07 by October 2024 (Gemini 1.5 Flash-8B). Epoch AI finds the price of a fixed level of performance falling between 9× and 900× a year depending on the task, and 40× a year for GPT-4’s level on PhD-level science questions.</p><p class="cc-fact">Prices are list prices for a blend of input and output tokens. The underlying price dataset includes third-party data with non-commercial terms, so only these figures are quoted.</p><p class="cc-src">Sources: <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener">Stanford HAI, AI Index 2025</a> (CC BY-ND 4.0); <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener">Cottier et al. (2025), Epoch AI</a></p></section>
+      <section class="cc-term" data-k="bench" hidden><h2 id="cc-h-bench">The five tests</h2><p class="cc-txt"><b>GPQA Diamond</b>: hard multiple-choice science questions written by PhD experts (guessing scores 25%). <b>MATH Level 5</b>: the hardest competition maths problems in the MATH set. <b>OTIS Mock AIME</b>: olympiad-style maths for top high-school students. <b>SWE-bench Verified</b>: fixing real bugs in open-source code, with tasks checked by people. <b>FrontierMath</b>: research-level maths problems written for Epoch AI.</p><p class="cc-fact">Only Epoch’s own runs are shown, so every model faced the same test setup.</p><p class="cc-src">Source: <a href="https://epoch.ai/benchmarks/use-this-data" target="_blank" rel="noopener">Epoch AI, Capabilities &amp; benchmarking</a> (CC BY 4.0)</p></section>
+      <section class="cc-term" data-k="alexnet" hidden><h2 id="cc-h-alexnet">AlexNet</h2><p class="cc-txt">The image-recognition network that won the 2012 ImageNet competition by a wide margin and kicked off the deep-learning boom. It was trained on two gaming graphics cards.</p><p class="cc-fact">Two NVIDIA GTX 580 cards for five to six days.</p><p class="cc-src">Source: <a href="https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank" rel="noopener">Krizhevsky, Sutskever and Hinton (2012)</a></p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="logscale">Log scale</button><button type="button" class="cc-chip" data-term="compute">Training compute</button><button type="button" class="cc-chip" data-term="flop">FLOP</button><button type="button" class="cc-chip" data-term="confidence">Confidence grades</button><button type="button" class="cc-chip" data-term="scopes">Notable, 10²³+, frontier</button><button type="button" class="cc-chip" data-term="gpu">Gaming-GPU years</button><button type="button" class="cc-chip" data-term="gpt3">× GPT-3</button><button type="button" class="cc-chip" data-term="trend">Growth rate</button><button type="button" class="cc-chip" data-term="era">Two eras</button><button type="button" class="cc-chip" data-term="bootstrap">Bootstrap</button><button type="button" class="cc-chip" data-term="mfu">Utilisation</button><button type="button" class="cc-chip" data-term="params">Parameters</button><button type="button" class="cc-chip" data-term="tokens">Tokens</button><button type="button" class="cc-chip" data-term="chinchilla">Chinchilla rule</button><button type="button" class="cc-chip" data-term="cost">Training cost</button><button type="button" class="cc-chip" data-term="power">Peak power draw</button><button type="button" class="cc-chip" data-term="perperson">Electricity per person</button><button type="button" class="cc-chip" data-term="carbon">CO₂ from electricity</button><button type="button" class="cc-chip" data-term="iea">Data centres (IEA)</button><button type="button" class="cc-chip" data-term="prices">Price figures</button><button type="button" class="cc-chip" data-term="bench">The five tests</button><button type="button" class="cc-chip" data-term="alexnet">AlexNet</button><button type="button" class="cc-chip" data-term="epoch">Epoch AI</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+  // ---------- Core: data, state, formatting and the shared render loop ----------
+  const CM = window.CM = {};
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  CM.DUR = RM ? 0 : 450;
+  const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
+  const fracYear = (d) => { const [y, m, dd] = d.split('-').map(Number); const t0 = Date.UTC(y, 0, 1), t1 = Date.UTC(y + 1, 0, 1); return y + (Date.UTC(y, m - 1, dd) - t0) / (t1 - t0); };
+  CM.fracYear = fracYear;
+
+  // ----- data -----
+  const HW = dash.data('hw').data.map((r) => ({ n: r.n, mf: r.mf, t: r.t, d: r.d, ft: fracYear(r.d), usd: num(r.usd), fp32: num(r.fp32), fp16: num(r.fp16), t16: num(r.t16), fp8: num(r.fp8), tdp: num(r.tdp) }));
+  const HWM = new Map(HW.map((h) => [h.n, h]));
+  const peak = (h) => (h ? Math.max(h.t16 || 0, h.fp16 || 0, h.fp32 || 0) || null : null);
+  const M = dash.data('models').data.map((r) => {
+    const m = { id: +r.id, m: r.m, d: r.d, y: +r.d.slice(0, 4), t: fracYear(r.d), g: r.g || 'O', dm: r.dm || '', c: +r.c, cf: r.cf || '',
+      n: (r.f || '').includes('n'), fr: (r.f || '').includes('f'), org: r.org || '', og: (r.og || '').split('|').filter(Boolean), cty: (r.cty || '').split('|').filter(Boolean),
+      cat: r.cat || '', p: num(r.p), ds: num(r.ds), hw: r.hw || '', hq: num(r.hq), th: num(r.th), mfu: num(r.mfu), cost: num(r.cost), pw: num(r.pw), ow: r.ow || '' };
+    m.lc = Math.log10(m.c);
+    const h = HWM.get(m.hw); m.peak = peak(h);
+    if (m.peak && m.hq && m.th) { m.util = m.c / (m.peak * m.hq * m.th * 3600); m.full = m.util > 0.01 && m.util <= 1; } else m.full = false;
+    m.mwh = m.pw && m.th ? (m.pw * m.th) / 1e6 : null;
+    return m;
+  });
+  CM.M = M; CM.HW = HW; CM.HWM = HWM; CM.peak = peak;
+  CM.byId = new Map(M.map((m) => [m.id, m]));
+  CM.byName = new Map(M.map((m) => [m.m, m]));
+  CM.META = dash.data('meta').data;
+  CM.BENCH = dash.data('bench').data.map((r) => ({ b: r.b, m: r.m, g: r.g || '', d: r.d, t: fracYear(r.d), s: +r.s, org: r.org || '' }));
+  CM.ELEC = dash.data('elec').data.map((r) => ({ code: r.code, name: r.name, y: +r.y, twh: +r.twh, kwh: +r.kwh, gco2: num(r.gco2) }));
+  CM.MAXY = d3.max(M, (m) => m.y);
+  CM.LAST = M.reduce((a, b) => (b.t > a.t ? b : a));
+  const GPT3 = CM.byName.get('GPT-3 175B (davinci)');
+  const R4090 = HWM.get('NVIDIA GeForce RTX 4090');
+  CM.GPT3C = GPT3 ? GPT3.c : 3.14e23;
+  CM.GPUF = R4090 ? R4090.t16 : 3.3e14; // FLOP per second, peak 16-bit tensor
+  CM.YEAR_S = 365.25 * 86400;
+  CM.GPUYR = CM.GPUF * CM.YEAR_S;
+
+  CM.ORG = { openai: 'OpenAI', google: 'Google & DeepMind', meta: 'Meta', microsoft: 'Microsoft', anthropic: 'Anthropic', xai: 'xAI', nvidia: 'Nvidia', alibaba: 'Alibaba',
+    deepseek: 'DeepSeek', baidu: 'Baidu', huawei: 'Huawei', bytedance: 'ByteDance', tencent: 'Tencent', mistral: 'Mistral AI', moonshot: 'Moonshot', zhipu: 'Zhipu AI',
+    amazon: 'Amazon', apple: 'Apple', ibm: 'IBM', tsinghua: 'Tsinghua University', stanford: 'Stanford University', cmu: 'Carnegie Mellon', mit: 'MIT', berkeley: 'UC Berkeley', toronto: 'University of Toronto' };
+  CM.CTY = { US: 'United States', CN: 'China', GB: 'United Kingdom', FR: 'France', CA: 'Canada', KR: 'South Korea', DE: 'Germany', CH: 'Switzerland', SG: 'Singapore', HK: 'Hong Kong',
+    JP: 'Japan', IL: 'Israel', NL: 'Netherlands', IN: 'India', AE: 'United Arab Emirates', RU: 'Russia', ES: 'Spain', AU: 'Australia', XX: 'Multinational', IT: 'Italy', SA: 'Saudi Arabia',
+    SE: 'Sweden', PL: 'Poland', TW: 'Taiwan', AT: 'Austria', FI: 'Finland', LB: 'Lebanon', CZ: 'Czechia', DK: 'Denmark', BE: 'Belgium', GR: 'Greece', IS: 'Iceland', TH: 'Thailand',
+    VN: 'Vietnam', IE: 'Ireland', UA: 'Ukraine', BG: 'Bulgaria', MO: 'Macao', HR: 'Croatia', HU: 'Hungary', PT: 'Portugal', LT: 'Lithuania', AR: 'Argentina', NO: 'Norway', BR: 'Brazil' };
+  CM.EUROPE = new Set(['GB', 'FR', 'DE', 'CH', 'NL', 'ES', 'IT', 'SE', 'PL', 'AT', 'FI', 'CZ', 'DK', 'BE', 'GR', 'IS', 'IE', 'UA', 'BG', 'HR', 'HU', 'PT', 'LT', 'NO', 'EE', 'SI', 'RO', 'LU']);
+  CM.DOM = { L: 'Language & multimodal', V: 'Vision, images & video', S: 'Science', O: 'Other (games, speech, robotics…)' };
+  CM.DOMC = { L: 'var(--cm-d-L)', V: 'var(--cm-d-V)', S: 'var(--cm-d-S)', O: 'var(--cm-d-O)' };
+  CM.SYM = { L: d3.symbolCircle, V: d3.symbolSquare, S: d3.symbolTriangle, O: d3.symbolDiamond };
+  CM.SHORT = { 'GPT-3 175B (davinci)': 'GPT-3', 'GPT-4 (Mar 2023)': 'GPT-4', 'GPT-2 (1.5B)': 'GPT-2', 'PaLM (540B)': 'PaLM', 'Perceptron Mark I': 'Perceptron', 'Llama 3.1-405B': 'Llama 3.1 405B' };
+  CM.short = (m) => CM.SHORT[m.m] || (m.m.length > 26 ? m.m.slice(0, 24) + '…' : m.m);
+  const orgCount = {}; M.forEach((m) => m.og.forEach((o) => { orgCount[o] = (orgCount[o] || 0) + 1; }));
+  M.forEach((m) => { m.ob = m.og.length ? m.og.slice().sort((a, b) => orgCount[b] - orgCount[a])[0] : ''; m.lead = m.cty[0] || ''; });
+  CM.orgCount = orgCount;
+
+  // ----- formatting -----
+  const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  CM.sup = (n) => String(n).split('').map((c) => SUP[c] || c).join('');
+  const comma = d3.format(',');
+  CM.comma = comma;
+  CM.sci = (v, dig = 2) => {
+    if (!(v > 0) || !isFinite(v)) return '—';
+    if (v < 1e4) return comma(Math.round(v));
+    let e = Math.floor(Math.log10(v)), mnt = v / 10 ** e;
+    let ms = mnt.toFixed(dig - 1);
+    if (+ms >= 10) { e += 1; ms = (mnt / 10).toFixed(dig - 1); }
+    return (ms === (1).toFixed(dig - 1) ? '' : ms + ' × ') + '10' + CM.sup(e);
+  };
+  CM.nice = (x) => {
+    if (!isFinite(x)) return '—';
+    const a = Math.abs(x);
+    if (a >= 1e12) return +(x / 1e12).toPrecision(2) + ' trillion';
+    if (a >= 1e9) return +(x / 1e9).toPrecision(2) + ' billion';
+    if (a >= 1e6) return +(x / 1e6).toPrecision(2) + ' million';
+    if (a >= 1000) return comma(+x.toPrecision(2));
+    if (a >= 10) return comma(Math.round(x));
+    if (a >= 1) return String(+x.toFixed(1));
+    return String(+x.toPrecision(2));
+  };
+  CM.mult = (r) => (r >= 1 ? '×' + CM.nice(r) : '1/' + CM.nice(1 / r));
+  CM.dur = (s) => {
+    if (!(s > 0)) return '—';
+    if (s < 1) return 'under a second';
+    if (s < 120) return Math.round(s) + ' seconds';
+    if (s < 7200) return Math.round(s / 60) + ' minutes';
+    if (s < 172800) return Math.round(s / 3600) + ' hours';
+    const d = s / 86400;
+    if (d < 730) return comma(Math.round(d)) + ' days';
+    const y = s / CM.YEAR_S;
+    return CM.nice(y) + ' years';
+  };
+  CM.durShort = (s) => {
+    if (s < 60) return +s.toPrecision(2) + ' s';
+    if (s < 3600) return +(s / 60).toPrecision(2) + ' min';
+    if (s < 86400) return +(s / 3600).toPrecision(2) + ' h';
+    if (s < CM.YEAR_S) return +(s / 86400).toPrecision(2) + ' d';
+    const y = s / CM.YEAR_S;
+    if (y >= 1e6) return +(y / 1e6).toPrecision(2) + 'M yr';
+    if (y >= 1e3) return comma(+y.toPrecision(2)) + ' yr';
+    return +y.toPrecision(2) + ' yr';
+  };
+  CM.usd = (v) => (v >= 1e9 ? '$' + +(v / 1e9).toPrecision(3) + ' billion' : v >= 1e6 ? '$' + +(v / 1e6).toPrecision(3) + ' million' : v >= 1000 ? '$' + comma(Math.round(v / 1000)) + 'k' : '$' + comma(+v.toPrecision(3)));
+  CM.energy = (mwh) => (mwh >= 1e6 ? +(mwh / 1e6).toPrecision(3) + ' TWh' : mwh >= 1000 ? +(mwh / 1000).toPrecision(3) + ' GWh' : mwh >= 1 ? +mwh.toPrecision(3) + ' MWh' : comma(Math.round(mwh * 1000)) + ' kWh');
+  CM.month = (d) => { const [y, m] = d.split('-'); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1] + ' ' + y; };
+  CM.growthTxt = (b) => '×' + (10 ** b).toFixed(1);
+  CM.doubling = (b) => (12 * Math.log10(2)) / b;
+  CM.conf = { C: 'Confident: within about 3× either way', L: 'Likely: within about 10× either way', S: 'Speculative: within about 30× either way', '': 'No confidence grade' };
+
+  // compute in the chosen units
+  CM.fmtC = (c, units) => {
+    const u = units || CM.S.units;
+    if (u === 'gpt3') return CM.mult(c / CM.GPT3C) + ' GPT-3';
+    if (u === 'gpu') return CM.dur(c / CM.GPUF) + ' on one gaming GPU';
+    return CM.sci(c) + ' FLOP';
+  };
+  CM.fmtCAll = (c) => CM.sci(c) + ' FLOP · ' + CM.mult(c / CM.GPT3C) + ' GPT-3 · ' + CM.dur(c / CM.GPUF) + ' on one gaming GPU';
+  CM.unitTicks = (lo, hi, units) => {
+    const base = units === 'gpt3' ? CM.GPT3C : units === 'gpu' ? CM.GPUYR : 1;
+    const k0 = Math.ceil(Math.log10(lo / base) - 1e-9), k1 = Math.floor(Math.log10(hi / base) + 1e-9);
+    const out = [];
+    for (let k = k0; k <= k1; k++) out.push({ v: base * 10 ** k, k });
+    return out;
+  };
+  CM.unitTickLabel = (t, units) => {
+    if (units === 'gpt3') return t.k === 0 ? '1× GPT-3' : t.k > 0 ? '×' + CM.nice(10 ** t.k) : '1/' + CM.nice(10 ** -t.k);
+    if (units === 'gpu') return CM.durShort(t.v / CM.GPUF);
+    return '10' + CM.sup(t.k);
+  };
+  CM.linLabel = (v, units) => {
+    if (v === 0) return '0';
+    if (units === 'gpt3') return CM.mult(v / CM.GPT3C);
+    if (units === 'gpu') return CM.durShort(v / CM.GPUF);
+    return CM.sci(v);
+  };
+
+  // ----- statistics -----
+  CM.ols = (pts) => { // pts: [{x, y}]
+    const n = pts.length; if (n < 3) return null;
+    const mx = d3.mean(pts, (p) => p.x), my = d3.mean(pts, (p) => p.y);
+    let sxy = 0, sxx = 0; pts.forEach((p) => { sxy += (p.x - mx) * (p.y - my); sxx += (p.x - mx) ** 2; });
+    if (!sxx) return null; const b = sxy / sxx; return { a: my - b * mx, b, n };
+  };
+  CM.rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+  // ----- state + pub/sub -----
+  const S = CM.S = { year: CM.MAXY, scope: 'all', hl: '', units: 'flop', scale: 'log', era: 'all', sel: null, ghost: null };
+  CM.scopeTest = { all: () => true, notable: (m) => m.n, large: (m) => m.c >= 1e23, frontier: (m) => m.fr };
+  CM.inScope = (m) => CM.scopeTest[S.scope](m);
+  CM.vis = (m) => m.y <= S.year && CM.inScope(m);
+  CM.hlOn = () => !!S.hl;
+  CM.hlMatch = (m) => { if (!S.hl) return false; const k = S.hl.slice(2); return S.hl[0] === 'o' ? m.og.includes(k) : m.cty.includes(k); };
+  CM.hlName = () => (!S.hl ? '' : S.hl[0] === 'o' ? CM.ORG[S.hl.slice(2)] : CM.CTY[S.hl.slice(2)] || S.hl.slice(2));
+  CM.scopeName = { all: 'all', notable: 'notable', large: '10²³+ FLOP', frontier: 'frontier' };
+  CM.scopeNoun = () => ({ all: 'AI models', notable: 'notable AI models', large: 'models trained with 10²³ FLOP or more', frontier: 'frontier AI models' })[S.scope];
+
+  const charts = [];
+  const texts = [];
+  let deferT = null;
+  const run = (c) => { c.dirty = false; try { c.render(c.el); } catch (e) { console.error('[compute] ' + (c.el.id || 'chart') + ': ' + e.message, e); } };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    const c = charts.find((x) => x.el === e.target); if (!c) return; c.vis = e.isIntersecting; if (c.vis && c.dirty) run(c);
+  }), { rootMargin: '300px 0px' }) : null;
+  CM.chart = (el, render) => { if (!el) return null; const c = { el, render, dirty: true, vis: !io }; charts.push(c); if (io) io.observe(el); run(c); return c; };
+  CM.text = (fn) => { texts.push(fn); try { fn(); } catch (e) { console.error('[compute] text: ' + e.message, e); } };
+  CM.refresh = (only) => {
+    texts.forEach((f) => { try { f(); } catch (e) { console.error('[compute] text: ' + e.message, e); } });
+    charts.forEach((c) => { if (only && !only.includes(c.el.id)) return; c.dirty = true; if (c.vis) run(c); });
+    clearTimeout(deferT);
+    if (!CM.playing) deferT = setTimeout(() => charts.forEach((c) => { if (c.dirty) run(c); }), 500);
+  };
+  CM.set = (patch) => { Object.assign(S, patch); CM.refresh(); };
+  CM.put = (key, html) => document.querySelectorAll('[data-k="' + key + '"]').forEach((el) => { el.innerHTML = html; });
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => { clearTimeout(CM._rz); CM._rz = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth; charts.forEach((c) => { c.el._w = 0; }); CM.refresh(); }, 180); });
+
+  // ----- shared chart helpers -----
+  CM.tip = (el) => { let t = el.querySelector(':scope > .dw-tip'); if (!t) { t = document.createElement('div'); t.className = 'dw-tip'; t.hidden = true; el.appendChild(t); } return t; };
+  CM.showTip = (el, tip, html, x, y) => {
+    tip.innerHTML = html; tip.hidden = false;
+    const W = el.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let lx = x + 14; if (lx + tw > W) lx = Math.max(0, x - tw - 14);
+    let ly = y - th - 10; if (ly < 0) ly = y + 14;
+    tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+  };
+  const esc = CM.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  CM.modelTip = (m) => {
+    const where = [m.org, m.cty.map((c) => CM.CTY[c] || c).join(', ')].filter(Boolean).join(' · ');
+    const tags = [m.dm.split(',').slice(0, 3).join(', '), m.fr ? 'frontier' : '', m.n ? 'notable' : ''].filter(Boolean).join(' · ');
+    return '<div class="t">' + esc(m.m) + '</div><div class="m">' + esc(where) + ' · ' + CM.month(m.d) + '</div><div><b>' + CM.sci(m.c) + ' FLOP</b></div><div>' + CM.mult(m.c / CM.GPT3C) + ' GPT-3 · ' + CM.dur(m.c / CM.GPUF) + ' on a gaming GPU</div><div class="m">' + esc(CM.conf[m.cf]) + '</div><div class="m">' + esc(tags) + '</div>';
+  };
+  const cv = document.createElement('canvas').getContext('2d');
+  CM.textW = (s, size = 12, weight = 600) => { cv.font = weight + ' ' + size + 'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif'; return cv.measureText(s).width; };
+  // Greedy, collision-free label placement. items: {x, y, r, text, pri, sel}
+  CM.placeLabels = (items, bounds, blockers = []) => {
+    const placed = blockers.slice(), out = [], h = 15;
+    items.sort((a, b) => a.pri - b.pri).forEach((it) => {
+      const w = CM.textW(it.text, 12, it.sel ? 800 : 600) + 6, r = (it.r || 4) + 3;
+      const cands = [[r, -h / 2], [-w - r, -h / 2], [-w / 2, -r - h], [-w / 2, r], [r, -h - r * 0.6], [-w - r, -h - r * 0.6], [r, r * 0.6], [-w - r, r * 0.6],
+        [r + 14, -h - 14], [-w - r - 14, -h - 14], [-w / 2, -r - h - 16], [-w / 2, r + 16], [r + 14, 14], [-w - r - 14, 14], [-w / 2, -r - h - 32], [r + 28, -h / 2], [-w - r - 28, -h / 2]];
+      for (const [dx, dy] of cands) {
+        const b = { x: it.x + dx, y: it.y + dy, w, h };
+        if (b.x < bounds.x0 || b.y < bounds.y0 || b.x + b.w > bounds.x1 || b.y + b.h > bounds.y1) continue;
+        if (placed.some((p) => b.x < p.x + p.w + 2 && b.x + b.w + 2 > p.x && b.y < p.y + p.h + 1 && b.y + b.h + 1 > p.y)) continue;
+        placed.push(b); out.push({ ...it, bx: b.x, by: b.y, w, h, far: Math.hypot(dx + w / 2, dy + h / 2) > r + w / 2 + 6 });
+        return;
+      }
+    });
+    return out;
+  };
+  CM.drawLabels = (g, labels) => {
+    g.selectAll('*').remove();
+    labels.forEach((l) => {
+      if (l.far) {
+        const cx = Math.max(l.bx, Math.min(l.x, l.bx + l.w)), cy = Math.max(l.by, Math.min(l.y, l.by + l.h));
+        g.append('line').attr('class', 'lead').attr('x1', l.x).attr('y1', l.y).attr('x2', cx).attr('y2', cy);
+      }
+      g.append('text').attr('class', 'lbl' + (l.sel ? ' sel' : '')).attr('x', l.bx + 3).attr('y', l.by + l.h / 2).attr('dy', '0.34em').text(l.text);
+    });
+  };
+  CM.legendSym = (g, size = 12) => {
+    const s = d3.symbol(CM.SYM[g], size * 5.2)();
+    return '<svg width="' + size + '" height="' + size + '" viewBox="' + -size / 2 + ' ' + -size / 2 + ' ' + size + ' ' + size + '" aria-hidden="true"><path d="' + s + '" style="fill:' + CM.DOMC[g] + ';stroke:' + (g === 'O' ? 'var(--cm-d-O-edge)' : 'none') + '"/></svg>';
+  };
+  CM.select = (id, opts) => { CM.set({ sel: id }); if (opts && opts.scroll) { const t = document.getElementById(opts.scroll); if (t) t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); } };
+  CM.RM = RM;
+}
+</script>
+<script>
+{
+  // ---------- Sticky control bar, headline numbers and Chapter 1 (the mountain) ----------
+  const CM = window.CM, S = CM.S, M = CM.M;
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  // ----- control bar -----
+  const yr = $('#cm-year'), yo = $('#cm-year-out');
+  yr.min = d3.min(M, (m) => m.y); yr.max = CM.MAXY; yr.value = S.year;
+  yr.addEventListener('input', () => { CM.stop(); CM.set({ year: +yr.value }); });
+  const hl = $('#cm-hl');
+  const orgs = Object.keys(CM.ORG).filter((k) => (CM.orgCount[k] || 0) >= 5).sort((a, b) => CM.ORG[a].localeCompare(CM.ORG[b]));
+  const ctyCount = {}; M.forEach((m) => m.cty.forEach((c) => { ctyCount[c] = (ctyCount[c] || 0) + 1; }));
+  const ctys = Object.keys(ctyCount).filter((c) => ctyCount[c] >= 5 && CM.CTY[c] && c !== 'XX').sort((a, b) => CM.CTY[a].localeCompare(CM.CTY[b]));
+  hl.innerHTML = '<option value="">Nobody</option><optgroup label="Organisations">' + orgs.map((k) => '<option value="o:' + k + '">' + CM.esc(CM.ORG[k]) + ' (' + CM.orgCount[k] + ')</option>').join('') +
+    '</optgroup><optgroup label="Countries">' + ctys.map((c) => '<option value="c:' + c + '">' + CM.esc(CM.CTY[c]) + ' (' + ctyCount[c] + ')</option>').join('') + '</optgroup>';
+  hl.addEventListener('change', () => CM.set({ hl: hl.value }));
+  $('#cm-units').addEventListener('change', (e) => CM.set({ units: e.target.value }));
+  $$('[data-scope]').forEach((b) => b.addEventListener('click', () => CM.set({ scope: b.dataset.scope })));
+  $$('[data-scale]').forEach((b) => b.addEventListener('click', () => CM.set({ scale: b.dataset.scale })));
+  $$('.cm-era').forEach((b) => b.addEventListener('click', () => CM.set({ era: b.dataset.era })));
+  const bar = $('#cm-bar'), more = $('#cm-more');
+  more.addEventListener('click', () => { const o = !bar.classList.contains('open'); bar.classList.toggle('open', o); more.setAttribute('aria-expanded', String(o)); more.textContent = o ? 'Close' : 'Options'; });
+  $('#cm-sel-x').addEventListener('click', () => CM.set({ sel: null }));
+
+  // Play through time (both Play buttons drive the same state)
+  CM.playing = null;
+  const playBtns = $$('#cm-play, .cm-play2');
+  const setPlayLabel = () => playBtns.forEach((b) => { b.textContent = CM.playing ? '❚❚ Pause' : '▶ Play'; b.setAttribute('aria-label', CM.playing ? 'Pause' : 'Play through the years'); });
+  CM.stop = () => { if (CM.playing) { clearTimeout(CM.playing); CM.playing = null; setPlayLabel(); CM.refresh(); } };
+  const step = () => {
+    if (S.year >= CM.MAXY) { CM.stop(); return; }
+    CM.set({ year: S.year + 1 });
+    CM.playing = setTimeout(step, S.year < 2000 ? (CM.RM ? 60 : 110) : (CM.RM ? 300 : 600));
+  };
+  const play = () => {
+    if (CM.playing) { CM.stop(); return; }
+    const start = S.era === 'dl' ? 2010 : d3.min(M, (m) => m.y);
+    CM.playing = 1; setPlayLabel();
+    if (S.year >= CM.MAXY) CM.set({ year: start });
+    CM.playing = setTimeout(step, 350);
+  };
+  playBtns.forEach((b) => b.addEventListener('click', play));
+
+  CM.text(() => {
+    yr.value = S.year; yo.textContent = S.year;
+    $$('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === S.scope)));
+    $$('[data-scale]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scale === S.scale)));
+    $$('.cm-era').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.era === S.era)));
+    hl.value = S.hl; $('#cm-units').value = S.units;
+    const sel = S.sel != null ? CM.byId.get(S.sel) : null;
+    $('#cm-sel').hidden = !sel; $('#cm-sel-name').textContent = sel ? sel.m : '';
+    $('#cm-sum').textContent = [S.year, { all: 'All models', notable: 'Notable', large: '10²³+', frontier: 'Frontier' }[S.scope], S.hl ? 'Highlight: ' + CM.hlName() : '', { flop: 'FLOP', gpt3: '× GPT-3', gpu: 'GPU-years' }[S.units], S.scale === 'log' ? 'Log' : 'Linear', sel ? 'Selected: ' + sel.m : ''].filter(Boolean).join(' · ');
+  });
+
+  // ----- trend helpers shared with other chapters -----
+  CM.fitRange = (rows, y0, y1) => CM.ols(rows.filter((m) => m.t >= y0 && m.t < y1 + 1).map((m) => ({ x: m.t, y: m.lc })));
+  CM.summitBy = (year, test) => M.filter((m) => m.y <= year && (!test || test(m))).reduce((a, b) => (!a || b.c > a.c ? b : a), null);
+
+  // ----- header, KPIs and chapter 1 text -----
+  const ALEX = CM.byName.get('AlexNet');
+  CM.text(() => {
+    const top = CM.summitBy(CM.MAXY);
+    const notable = M.filter((m) => m.n);
+    const f = CM.fitRange(notable, 2010, CM.MAXY);
+    CM.put('dek_alex', CM.sci(ALEX.c));
+    CM.put('dek_sy', String(top.y)); CM.put('dek_sname', CM.esc(top.m));
+    CM.put('dek_ratio', CM.nice(top.c / ALEX.c));
+    CM.put('dek_rate', f ? (10 ** f.b).toFixed(1) + '×' : '—');
+    CM.put('ab_n', CM.comma(M.length)); CM.put('ab_n2', CM.comma(M.length)); CM.put('ab_all', CM.comma(CM.META.coverage.all_models));
+    CM.put('ab_last', CM.month(CM.LAST.d));
+    CM.put('g_summit', CM.esc(top.m) + ' (' + CM.esc(top.org) + ', ' + CM.month(top.d) + ')');
+  });
+  CM.text(() => {
+    const vis = M.filter(CM.vis);
+    const top = vis.reduce((a, b) => (!a || b.c > a.c ? b : a), null);
+    CM.put('k_n', CM.comma(vis.length));
+    CM.put('k_n_s', (S.scope === 'all' ? 'With a compute estimate' : CM.esc(CM.scopeNoun()).replace(/^./, (c) => c.toUpperCase())) + ', published by ' + S.year + (S.hl ? '. ' + vis.filter(CM.hlMatch).length + ' from ' + CM.esc(CM.hlName()) : ''));
+    CM.put('k_top_l', 'The summit by ' + S.year);
+    CM.put('k_top', top ? CM.esc(CM.short(top)) : '—');
+    CM.put('k_top_s', top ? CM.fmtC(top.c) + ' · ' + CM.esc(top.org) + ', ' + top.y : '');
+    const f = S.year >= 2013 ? CM.fitRange(vis, 2010, S.year) : null;
+    CM.put('k_rate', f ? '×' + (10 ** f.b).toFixed(1) + ' a year' : '—');
+    CM.put('k_rate_s', f ? 'Doubling every ' + CM.doubling(f.b).toFixed(1) + ' months (' + CM.scopeName[S.scope] + ' models, 2010–' + S.year + ')' + (S.scope === 'large' ? '. Flattened by the 10²³ floor' : '') : 'Needs at least three years after 2010');
+    CM.put('k_gpu', top ? CM.dur(top.c / CM.GPUF) : '—');
+    // chapter 1 headline + takeaway
+    const pre = CM.fitRange(vis, 1950, 2009), post = CM.fitRange(vis, 2010, S.year);
+    let h;
+    if (S.year < 2013 || !post) h = pre ? 'Before 2010, training compute grew about ' + (10 ** pre.b).toFixed(1) + '× a year, doubling every ' + Math.round(CM.doubling(pre.b)) + ' months' : 'The mountain starts small: a few models, a few calculations';
+    else if (S.scope === 'large') h = 'Above 10²³ FLOP, the biggest models keep climbing, but a fixed floor hides the slope';
+    else h = 'Since 2010, the compute used to train ' + CM.scopeNoun() + ' grew about ' + (10 ** post.b).toFixed(1) + '× a year, doubling every ' + CM.doubling(post.b).toFixed(1) + ' months';
+    CM.put('h1', h);
+    const t = [];
+    if (pre && pre.n >= 5) t.push('Before 2010, compute doubled roughly every <b>' + Math.round(CM.doubling(pre.b)) + ' months</b>, close to the pace at which chips themselves got faster.');
+    if (post && S.year >= 2013) t.push('Since <button type="button" class="cc-t" data-term="era" aria-haspopup="dialog" aria-expanded="false">deep learning took off</button> around 2010, it has doubled every <b>' + CM.doubling(post.b).toFixed(1) + ' months</b> (<button type="button" class="cc-t" data-term="trend" aria-haspopup="dialog" aria-expanded="false">trend</button> through ' + post.n + ' ' + CM.scopeName[S.scope] + ' models), as labs spent more on each training run.');
+    if (top) t.push('The summit by ' + S.year + ', <b>' + CM.esc(top.m) + '</b>, used ' + CM.fmtCAll(top.c) + '.');
+    CM.put('t1', '<b>What it shows:</b> ' + t.join(' '));
+  });
+
+  // ----- domain legend -----
+  $('#cm-legend-dom').innerHTML = ['L', 'V', 'S', 'O'].map((g) => '<span>' + CM.legendSym(g) + CM.DOM[g] + '</span>').join('') +
+    '<span><svg width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><circle r="4.5" style="fill:var(--cm-d-L);opacity:.28"/></svg>Faint: speculative estimate</span>' +
+    '<span><svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" style="stroke:var(--cm-acc);stroke-width:2;stroke-dasharray:5 3"/></svg>Trend per era</span>';
+
+  // ----- the mountain -----
+  const LANDMARKS = ['GPT-4 (Mar 2023)', 'GPT-3 175B (davinci)', 'AlexNet', 'Theseus', 'Perceptron Mark I', 'LeNet-5', 'AlphaGo Zero', 'GPT-2 (1.5B)', 'Transformer', 'Llama 3.1-405B', 'DeepSeek-V3', 'Gemini 1.0 Ultra', 'Grok 3', 'PaLM (540B)', 'GPT-4.5', 'BERT-Large', 'ResNet-152 (ImageNet)'];
+  const eraDom = () => (S.era === 'pre' ? [1950, 2010] : S.era === 'dl' ? [2010, CM.MAXY + 1] : [1950, CM.MAXY + 1]);
+  const yDomLog = (dom) => {
+    const inEra = M.filter((m) => m.t >= dom[0] && m.t < dom[1]);
+    return [10 ** Math.floor(d3.min(inEra, (m) => m.lc) - 0.2), 10 ** Math.ceil(d3.max(inEra.concat(S.ghost ? [{ lc: Math.log10(S.ghost.c) }] : []), (m) => m.lc) + 0.15)];
+  };
+  CM.mountainY = null;
+  CM.chart(document.getElementById('cm-mountain'), (el) => {
+    const W = Math.max(280, el.clientWidth), phone = W < 560;
+    const H = phone ? 400 : Math.round(Math.min(560, Math.max(400, W * 0.5)));
+    const dom = eraDom();
+    const vis = M.filter((m) => CM.vis(m) && m.t >= dom[0] && m.t < dom[1]);
+    let y;
+    if (S.scale === 'log') y = d3.scaleLog().domain(yDomLog(dom));
+    else y = d3.scaleLinear().domain([0, (d3.max(vis, (m) => m.c) || 1) * 1.06]);
+    // y ticks and left margin
+    let ticks;
+    if (S.scale === 'log') ticks = CM.unitTicks(y.domain()[0], y.domain()[1], S.units).map((t) => ({ v: t.v, s: CM.unitTickLabel(t, S.units) }));
+    else ticks = y.ticks(5).map((v) => ({ v, s: CM.linLabel(v, S.units) }));
+    const ml = Math.ceil(d3.max(ticks, (t) => CM.textW(t.s, 12, 400)) || 30) + 10;
+    const m = { l: ml, r: phone ? 8 : 16, t: 14, b: 26 };
+    const x = d3.scaleLinear().domain(dom).range([m.l, W - m.r]);
+    y.range([H - m.b, m.t]);
+    CM.mountainY = y;
+    let svg = d3.select(el).select('svg.dw-svg');
+    if (svg.empty() || el._w !== W || el._h !== H) {
+      d3.select(el).selectAll('svg').remove();
+      svg = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+      ['snow', 'grid', 'axes', 'ridge', 'stones', 'ghost', 'labels', 'hit'].forEach((k) => svg.append('g').attr('class', 'g-' + k));
+      el._w = W; el._h = H;
+    }
+    const D = el._first ? CM.DUR : 0; el._first = true;
+    svg.attr('aria-label', 'Training compute of ' + vis.length + ' models published up to ' + S.year + ', ' + (S.scale === 'log' ? 'log' : 'linear') + ' scale');
+    // gridlines: label every Nth so labels never collide
+    const ph = H - m.t - m.b, every = Math.max(1, Math.ceil(ticks.length * 15 / ph));
+    const gG = svg.select('.g-grid');
+    gG.selectAll('line').data(ticks, (t) => t.v).join('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).transition().duration(D).attr('y1', (t) => y(t.v)).attr('y2', (t) => y(t.v));
+    const ax = svg.select('.g-axes'); ax.selectAll('*').remove();
+    ticks.forEach((t, i) => { if (i % every === 0 || S.scale === 'linear') ax.append('text').attr('x', m.l - 6).attr('y', y(t.v)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t.s); });
+    const span = dom[1] - dom[0], xstep = W < 420 ? (span > 40 ? 20 : 4) : span > 40 ? 10 : 2;
+    d3.range(Math.ceil(dom[0] / xstep) * xstep, dom[1] + 0.001, xstep).forEach((yv) => {
+      ax.append('text').attr('x', x(yv)).attr('y', H - 7).attr('text-anchor', x(yv) - m.l < 16 ? 'start' : W - m.r - x(yv) < 16 ? 'end' : 'middle').text(yv);
+      ax.append('line').attr('class', 'axis').attr('x1', x(yv)).attr('x2', x(yv)).attr('y1', H - m.b).attr('y2', H - m.b + 4);
+    });
+    ax.append('line').attr('class', 'axis').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    // the mountain: area under the running record
+    const sorted = vis.slice().sort((a, b) => a.t - b.t);
+    let best = -Infinity; const rec = [];
+    sorted.forEach((s) => { if (s.c > best) { best = s.c; rec.push({ t: s.t, c: s.c }); } });
+    if (rec.length) rec.push({ t: Math.min(dom[1], S.year + 1), c: rec[rec.length - 1].c });
+    const area = d3.area().curve(d3.curveStepAfter).x((p) => x(p.t)).y0(H - m.b).y1((p) => y(Math.max(p.c, y.domain()[0])));
+    svg.select('.g-snow').selectAll('path').data([rec]).join('path').style('fill', 'var(--cm-snow)').style('stroke', 'var(--cm-snow-edge)').style('stroke-width', 1.2).attr('d', area);
+    // trend ridges per era
+    const ridges = [];
+    if (S.scale === 'log') {
+      [[1950, 2009], [2010, S.year]].forEach(([a, b]) => {
+        if (b < a + 2 || b < dom[0] || a >= dom[1]) return;
+        const pts = vis.filter((s) => s.t >= a && s.t < Math.min(b + 1, 2010 > a && b === 2009 ? 2010 : b + 1));
+        const f = CM.ols(pts.map((s) => ({ x: s.t, y: s.lc })));
+        if (!f || pts.length < 4) return;
+        const x0 = Math.max(a, dom[0], d3.min(pts, (s) => s.t)), x1 = Math.min(dom[1], d3.max(pts, (s) => s.t));
+        ridges.push({ k: String(a), f, x0, x1 });
+      });
+    }
+    const rg = svg.select('.g-ridge');
+    rg.selectAll('line').data(ridges, (r) => r.k).join('line').style('stroke', 'var(--cm-acc)').attr('stroke-width', 2).attr('stroke-dasharray', '6 4').style('opacity', 0.9)
+      .transition().duration(D).attr('x1', (r) => x(r.x0)).attr('x2', (r) => x(r.x1)).attr('y1', (r) => y(10 ** (r.f.a + r.f.b * r.x0))).attr('y2', (r) => y(10 ** (r.f.a + r.f.b * r.x1)));
+    // stones
+    const size = phone ? 26 : 34;
+    const hlOn = CM.hlOn();
+    const st = svg.select('.g-stones').selectAll('path.st').data(vis, (s) => s.id);
+    st.exit().transition().duration(D / 2).style('opacity', 0).remove();
+    const ent = st.enter().append('path').attr('class', 'st').attr('d', (s) => d3.symbol(CM.SYM[s.g], size)())
+      .attr('transform', (s) => 'translate(' + x(s.t) + ',' + (D ? m.t - 10 : y(s.c)) + ')').style('opacity', 0);
+    const all = ent.merge(st);
+    all.style('fill', (s) => CM.DOMC[s.g]).style('stroke', (s) => (hlOn && CM.hlMatch(s) ? 'var(--cm-ink)' : s.g === 'O' ? 'var(--cm-d-O-edge)' : 'var(--cm-panel)'))
+      .style('stroke-width', (s) => (hlOn && CM.hlMatch(s) ? 1.8 : s.g === 'O' ? 0.8 : 0.6));
+    all.filter((s) => hlOn && CM.hlMatch(s)).raise();
+    all.transition().duration(D).ease(d3.easeCubicOut).attr('transform', (s) => 'translate(' + x(s.t) + ',' + y(s.c) + ')')
+      .style('opacity', (s) => { const base = s.cf === 'S' ? 0.32 : s.cf === 'L' ? 0.7 : 0.9; return hlOn ? (CM.hlMatch(s) ? 1 : base * 0.22) : base; });
+    // selection ring + ghost guess
+    const sel = S.sel != null ? vis.find((s) => s.id === S.sel) : null;
+    const gh = svg.select('.g-ghost'); gh.selectAll('*').remove();
+    if (sel) gh.append('circle').attr('cx', x(sel.t)).attr('cy', y(sel.c)).attr('r', phone ? 8 : 9).style('fill', 'none').style('stroke', 'var(--cm-ink)').attr('stroke-width', 2.5);
+    const ghost = S.ghost && S.scale === 'log' && S.ghost.t >= dom[0] && S.ghost.t < dom[1] && y.domain()[0] <= S.ghost.c && S.ghost.c <= y.domain()[1] ? S.ghost : null;
+    if (ghost) gh.append('circle').attr('cx', x(ghost.t)).attr('cy', y(ghost.c)).attr('r', 7).style('fill', 'none').style('stroke', 'var(--cm-ghost)').attr('stroke-width', 2).attr('stroke-dasharray', '3 2');
+    // labels (collision-free, by priority)
+    const items = [];
+    const top = vis.reduce((a, b) => (!a || b.c > a.c ? b : a), null);
+    const push = (s, pri, txt) => { if (s && !items.some((i) => i.id === s.id)) items.push({ id: s.id, x: x(s.t), y: y(s.c), r: 5, text: txt || CM.short(s), pri, sel: pri < 1 }); };
+    if (sel) push(sel, 0);
+    if (top) push(top, 1, CM.short(top) + ' (summit)');
+    if (hlOn) push(vis.filter(CM.hlMatch).reduce((a, b) => (!a || b.c > a.c ? b : a), null), 2);
+    const maxLab = phone ? 7 : 14;
+    LANDMARKS.forEach((n, i) => { const s = CM.byName.get(n); if (s && vis.includes(s)) push(s, 3 + i); });
+    const blockers = [];
+    if (ghost) { blockers.push({ x: x(ghost.t) - 8, y: y(ghost.c) - 8, w: 16, h: 16 }); }
+    let labs = CM.placeLabels(items, { x0: m.l + 2, y0: 0, x1: W - 2, y1: H - m.b - 2 }, blockers).slice(0, maxLab + 2);
+    if (ghost) labs = labs.concat(CM.placeLabels([{ x: x(ghost.t), y: y(ghost.c), r: 7, text: 'Your guess', pri: 0 }], { x0: m.l + 2, y0: 0, x1: W - 2, y1: H - m.b - 2 }, labs.map((l) => ({ x: l.bx, y: l.by, w: l.w, h: l.h }))));
+    // ridge growth labels
+    ridges.forEach((r) => {
+      const lx = x(r.x1), ly = y(10 ** (r.f.a + r.f.b * r.x1));
+      labs = labs.concat(CM.placeLabels([{ x: lx, y: ly, r: 3, text: CM.growthTxt(r.f.b) + '/yr', pri: 0 }], { x0: m.l + 2, y0: 0, x1: W - 2, y1: H - m.b - 2 }, labs.map((l) => ({ x: l.bx, y: l.by, w: l.w, h: l.h }))));
+    });
+    const lg = svg.select('.g-labels');
+    if (CM.playing && D) lg.style('opacity', 0.85); else lg.style('opacity', 1);
+    CM.drawLabels(lg, labs);
+    lg.selectAll('text').filter(function () { return /\/yr$/.test(this.textContent); }).style('fill', 'var(--cm-acc)');
+    // hover + tap: nearest stone within 24px
+    const tip = CM.tip(el);
+    const dl = d3.Delaunay.from(vis, (s) => x(s.t), (s) => y(s.c));
+    const find = (ev) => { const [px, py] = d3.pointer(ev, svg.node()); const i = dl.find(px, py); const s = vis[i]; return s && Math.hypot(x(s.t) - px, y(s.c) - py) < 24 ? s : null; };
+    const hover = svg.select('.g-hit');
+    hover.selectAll('rect').data([0]).join('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const s = find(ev);
+        hover.selectAll('circle').remove();
+        if (!s) { tip.hidden = true; return; }
+        hover.append('circle').attr('cx', x(s.t)).attr('cy', y(s.c)).attr('r', 7).style('fill', 'none').style('stroke', 'var(--cm-ink)').attr('stroke-width', 1.5).style('pointer-events', 'none');
+        CM.showTip(el, tip, CM.modelTip(s) + '<div class="m">' + (ev.pointerType === 'touch' ? 'Selected for the rest of the story' : 'Click to select for the rest of the story') + '</div>', x(s.t), y(s.c));
+      })
+      .on('pointerleave', () => { tip.hidden = true; hover.selectAll('circle').remove(); })
+      .on('click', (ev) => { const s = find(ev); if (s) CM.set({ sel: s.id }); });
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 2: guess the climb, then the forecast fan ----------
+  const CM = window.CM, S = CM.S, M = CM.M;
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const BASES = { alexnet: { name: 'AlexNet', model: 'AlexNet' }, gpt2: { name: 'GPT-2', model: 'GPT-2 (1.5B)' }, gpt3: { name: 'GPT-3', model: 'GPT-3 175B (davinci)' } };
+  const G = CM.G = { base: 'gpt2', lg: 3, revealed: false, scores: {} };
+  const summit = CM.summitBy(CM.MAXY);
+  const baseM = () => CM.byName.get(BASES[G.base].model);
+  const actual = () => Math.log10(summit.c / baseM().c);
+  const range = $('#cm-guess'), out = $('#cm-guess-out'), res = $('#cm-guess-res');
+  const guessTxt = (lg) => '×' + CM.nice(10 ** lg);
+
+  const upd = () => {
+    out.textContent = guessTxt(G.lg) + ' more';
+    $$('.cm-base').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.base === G.base)));
+    const b = baseM();
+    if (!G.revealed) {
+      res.innerHTML = 'Starting stone: <b>' + CM.esc(BASES[G.base].name) + '</b> (' + CM.month(b.d) + '), ' + CM.sci(b.c) + ' FLOP. Make your guess, then press Reveal.';
+    } else {
+      const a = actual(), off = G.lg - a, fac = 10 ** Math.abs(off);
+      const verdict = Math.abs(off) <= 0.5 ? 'You were within about 3× of the real answer, about as close as the estimates themselves.' :
+        'Your guess was <b>' + CM.nice(fac) + ' times too ' + (off > 0 ? 'high' : 'low') + '</b>.';
+      const caveat = b.cf === 'S' ? ' ' + CM.esc(BASES[G.base].name) + '’s own compute is a speculative estimate (within about 30×), so treat the exact multiple loosely.' : '';
+      res.innerHTML = 'The real answer: <b>' + summit.m + '</b> used <b>' + guessTxt(a) + '</b> the compute of ' + CM.esc(BASES[G.base].name) + ' (' + CM.sci(summit.c) + ' vs ' + CM.sci(b.c) + ' FLOP). You guessed ' + guessTxt(G.lg) + '. ' + verdict + caveat;
+    }
+    const sc = $('#cm-score');
+    const done = Object.keys(G.scores);
+    sc.innerHTML = Object.keys(BASES).map((k) => '<span class="' + (k in G.scores ? 'done' : '') + '">' + BASES[k].name + ': ' + (k in G.scores ? 'off by ' + CM.mult(10 ** G.scores[k]).replace('×', '') + '×' : 'not tried') + '</span>').join('') +
+      '<span class="done">' + (done.length ? 'Your typical miss: ' + CM.nice(10 ** d3.mean(done, (k) => G.scores[k])) + '× over ' + done.length + ' of 3' : 'Try all three starting stones') + '</span>';
+  };
+  range.addEventListener('input', () => { G.lg = +range.value; G.revealed = false; upd(); CM.refresh(['cm-climb']); });
+  $$('.cm-base').forEach((b) => b.addEventListener('click', () => { G.base = b.dataset.base; G.revealed = false; upd(); CM.refresh(['cm-climb']); }));
+  $('#cm-reveal').addEventListener('click', () => {
+    G.revealed = true; G.scores[G.base] = Math.abs(G.lg - actual());
+    CM.S.ghost = { t: summit.t, c: baseM().c * 10 ** G.lg };
+    upd(); CM.refresh();
+  });
+  upd();
+
+  // the climb chart
+  CM.chart($('#cm-climb'), (el) => {
+    const W = Math.max(280, el.clientWidth), phone = W < 560, H = phone ? 240 : 260;
+    const b = baseM(), gC = b.c * 10 ** G.lg;
+    const x0 = b.t - 0.6, x1 = summit.t + 0.6;
+    const lo = Math.min(b.c, gC) / 8, hi = Math.max(summit.c, gC) * 8;
+    const y = d3.scaleLog().domain([lo, hi]);
+    const ticks = CM.unitTicks(lo, hi, 'flop');
+    const m = { l: 44, r: phone ? 10 : 20, t: 12, b: 24 };
+    const x = d3.scaleLinear().domain([x0, x1]).range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    d3.select(el).selectAll('svg').remove();
+    const svg = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+    const every = Math.max(1, Math.ceil(ticks.length * 15 / (H - m.t - m.b)));
+    ticks.forEach((t, i) => {
+      svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t.v)).attr('y2', y(t.v));
+      if (i % every === 0) svg.append('text').attr('x', m.l - 6).attr('y', y(t.v)).attr('dy', '0.32em').attr('text-anchor', 'end').text('10' + CM.sup(t.k));
+    });
+    const step = x1 - x0 > 10 ? 4 : 2;
+    d3.range(Math.ceil(x0 / step) * step, x1, step).forEach((v) => svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(v));
+    // frontier context
+    const ctx = M.filter((s) => s.fr && s.t >= x0 && s.t <= x1);
+    svg.append('g').selectAll('circle').data(ctx).join('circle').attr('cx', (s) => x(s.t)).attr('cy', (s) => y(s.c)).attr('r', 3).style('fill', 'var(--cm-d-O)').style('opacity', 0.7);
+    const g = svg.append('g');
+    const labels = [];
+    g.append('circle').attr('cx', x(b.t)).attr('cy', y(b.c)).attr('r', 6).style('fill', 'var(--cm-d-L)');
+    labels.push({ x: x(b.t), y: y(b.c), r: 6, text: BASES[G.base].name + ' (start)', pri: 1 });
+    // guess ghost
+    g.append('line').attr('class', 'ref').attr('x1', x(summit.t)).attr('x2', x(summit.t)).attr('y1', m.t).attr('y2', H - m.b);
+    g.append('circle').attr('cx', x(summit.t)).attr('cy', y(gC)).attr('r', 7).style('fill', 'none').style('stroke', 'var(--cm-ghost)').attr('stroke-width', 2).attr('stroke-dasharray', '3 2');
+    labels.push({ x: x(summit.t), y: y(gC), r: 7, text: 'Your guess ' + guessTxt(G.lg), pri: 0 });
+    if (G.revealed) {
+      let best = 0; const rec = [{ t: b.t, c: b.c }];
+      M.filter((s) => s.t > b.t && s.t <= summit.t).sort((p, q) => p.t - q.t).forEach((s) => { if (s.c > Math.max(best, b.c)) { best = s.c; rec.push({ t: s.t, c: s.c }); } });
+      const path = g.append('path').datum(rec).attr('d', d3.line().curve(d3.curveStepAfter).x((p) => x(p.t)).y((p) => y(p.c))).style('fill', 'none').style('stroke', 'var(--cm-ink)').attr('stroke-width', 2);
+      const L = path.node().getTotalLength();
+      if (CM.DUR) path.attr('stroke-dasharray', L + ' ' + L).attr('stroke-dashoffset', L).transition().duration(1400).ease(d3.easeCubicInOut).attr('stroke-dashoffset', 0);
+      const top = g.append('circle').attr('cx', x(summit.t)).attr('cy', CM.DUR ? m.t : y(summit.c)).attr('r', 7).style('fill', 'var(--cm-ink)');
+      if (CM.DUR) top.transition().delay(1100).duration(500).ease(d3.easeBounceOut).attr('cy', y(summit.c));
+      labels.push({ x: x(summit.t), y: y(summit.c), r: 7, text: CM.short(summit) + ' ' + guessTxt(actual()), pri: 0, sel: true });
+      // gap bracket between guess and truth
+      const gx = x(summit.t) - 16;
+      g.append('line').style('stroke', 'var(--cm-muted)').attr('x1', gx).attr('x2', gx).attr('y1', y(gC)).attr('y2', y(summit.c)).attr('stroke-width', 1.5);
+    }
+    CM.drawLabels(svg.append('g'), CM.placeLabels(labels, { x0: m.l, y0: 0, x1: W, y1: H - m.b }));
+  });
+
+  // ----- forecast fan -----
+  const ff = $('#cm-fitfrom'), ffo = $('#cm-fitfrom-out');
+  CM.fitFrom = 2015;
+  ff.addEventListener('input', () => { CM.fitFrom = +ff.value; ffo.textContent = ff.value; CM.refresh(['cm-fan']); });
+  const fan = () => {
+    const now = S.year, from = Math.min(CM.fitFrom, now - 3);
+    const pts = M.filter((s) => s.fr && s.y >= from && s.y <= now);
+    if (pts.length < 6) return null;
+    const rand = CM.rng(from * 1000 + now);
+    const fits = [];
+    for (let i = 0; i < 20; i++) {
+      const sm = d3.range(pts.length).map(() => pts[Math.floor(rand() * pts.length)]);
+      const f = CM.ols(sm.map((s) => ({ x: s.t, y: s.lc }))); if (f) fits.push(f);
+    }
+    const T = now + 2; // end of next year
+    const proj = fits.map((f) => 10 ** (f.a + f.b * T)).sort((a, b) => a - b);
+    const rates = fits.map((f) => 10 ** f.b).sort((a, b) => a - b);
+    const future = M.filter((s) => s.fr && s.y > now && s.y <= now + 2);
+    return { from, now, pts, fits, T, proj, rates, future, top: CM.summitBy(now, (s) => s.fr) };
+  };
+  CM.chart($('#cm-fan'), (el) => {
+    const F = fan();
+    const W = Math.max(280, el.clientWidth), phone = W < 560, H = phone ? 250 : 280;
+    d3.select(el).selectAll('svg').remove();
+    ffo.textContent = Math.min(CM.fitFrom, S.year - 3);
+    if (!F) { $('#cm-fan-res').textContent = 'Move the Year in the control bar to 2013 or later to fit a trend.'; return; }
+    const x0 = F.from, x1 = F.now + 3;
+    const all = F.pts.map((s) => s.c).concat(F.proj, F.future.map((s) => s.c));
+    const lo = d3.min(all) / 3, hi = d3.max(all) * 3;
+    const y = d3.scaleLog().domain([lo, hi]);
+    const ticks = CM.unitTicks(lo, hi, S.units).map((t) => ({ v: t.v, s: CM.unitTickLabel(t, S.units) }));
+    const ml = Math.ceil(d3.max(ticks, (t) => CM.textW(t.s, 12, 400)) || 30) + 10;
+    const m = { l: ml, r: phone ? 10 : 20, t: 12, b: 24 };
+    const x = d3.scaleLinear().domain([x0, x1]).range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    const svg = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+    const every = Math.max(1, Math.ceil(ticks.length * 15 / (H - m.t - m.b)));
+    ticks.forEach((t, i) => { svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t.v)).attr('y2', y(t.v)); if (i % every === 0) svg.append('text').attr('x', m.l - 6).attr('y', y(t.v)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t.s); });
+    const step = x1 - x0 > 9 ? (phone ? 4 : 2) : 1;
+    d3.range(Math.ceil(x0 / step) * step, x1 + 0.01, step).forEach((v) => svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', x(v) - m.l < 14 ? 'start' : W - m.r - x(v) < 14 ? 'end' : 'middle').text(v));
+    svg.append('rect').attr('x', x(F.now + 1)).attr('y', m.t).attr('width', Math.max(0, x(x1) - x(F.now + 1))).attr('height', H - m.t - m.b).style('fill', 'var(--cm-acc-soft)');
+    svg.append('text').attr('class', 'note').attr('x', x(F.now + 1) + 4).attr('y', m.t + 12).text('Forecast');
+    svg.append('line').attr('class', 'ref').attr('x1', x(F.T)).attr('x2', x(F.T)).attr('y1', m.t).attr('y2', H - m.b);
+    const g = svg.append('g');
+    F.fits.forEach((f, i) => {
+      const p = g.append('line').attr('x1', x(x0)).attr('y1', y(10 ** (f.a + f.b * x0))).style('stroke', 'var(--cm-acc)').style('opacity', 0.45).attr('stroke-width', 1.2)
+        .attr('x2', x(x0)).attr('y2', y(10 ** (f.a + f.b * x0)));
+      p.transition().delay(CM.DUR ? i * 30 : 0).duration(CM.DUR ? 600 : 0).attr('x2', x(x1)).attr('y2', y(10 ** (f.a + f.b * x1)));
+    });
+    g.append('g').selectAll('circle').data(F.pts).join('circle').attr('cx', (s) => x(s.t)).attr('cy', (s) => y(s.c)).attr('r', 3.5).style('fill', (s) => CM.DOMC[s.g]).style('stroke', 'var(--cm-panel)').attr('stroke-width', 0.8);
+    g.append('g').selectAll('path').data(F.future).join('path').attr('d', d3.symbol(d3.symbolCircle, 60)()).attr('transform', (s) => 'translate(' + x(s.t) + ',' + y(s.c) + ')').style('fill', 'var(--cm-future)').style('stroke', 'var(--cm-panel)');
+    // projected range marker
+    g.append('line').attr('x1', x(F.T)).attr('x2', x(F.T)).attr('y1', y(F.proj[0])).attr('y2', y(F.proj[F.proj.length - 1])).style('stroke', 'var(--cm-ink)').attr('stroke-width', 4).attr('stroke-linecap', 'round');
+    const labels = [{ x: x(F.T), y: y(F.proj[Math.floor(F.proj.length / 2)]), r: 5, text: 'End of ' + (F.now + 1), pri: 0 }];
+    if (F.top) labels.push({ x: x(F.top.t), y: y(F.top.c), r: 4, text: CM.short(F.top), pri: 1 });
+    F.future.slice().sort((a, b) => b.c - a.c).slice(0, 2).forEach((s, i) => labels.push({ x: x(s.t), y: y(s.c), r: 5, text: CM.short(s), pri: 2 + i }));
+    CM.drawLabels(svg.append('g'), CM.placeLabels(labels, { x0: m.l, y0: 0, x1: W, y1: H - m.b }));
+    // tooltips for stones
+    const tip = CM.tip(el); const pts = F.pts.concat(F.future);
+    const dl = d3.Delaunay.from(pts, (s) => x(s.t), (s) => y(s.c));
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev); const s = pts[dl.find(px, py)]; if (!s || Math.hypot(x(s.t) - px, y(s.c) - py) > 22) { tip.hidden = true; return; } CM.showTip(el, tip, CM.modelTip(s) + (s.y > F.now ? '<div class="m">Released after ' + F.now + ': not used in the fit</div>' : ''), x(s.t), y(s.c)); })
+      .on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev) => { const [px, py] = d3.pointer(ev); const s = pts[dl.find(px, py)]; if (s && Math.hypot(x(s.t) - px, y(s.c) - py) < 22) CM.set({ sel: s.id }); });
+    const med = F.proj[Math.floor(F.proj.length / 2)];
+    let txt = 'If the trend you chose holds, a frontier model released at the end of ' + (F.now + 1) + ' would use between <b>' + CM.fmtC(F.proj[0]) + '</b> and <b>' + CM.fmtC(F.proj[F.proj.length - 1]) + '</b> (middle line: ' + CM.fmtC(med) + '). The 20 fits grow between ×' + F.rates[0].toFixed(1) + ' and ×' + F.rates[F.rates.length - 1].toFixed(1) + ' a year.';
+    if (F.future.length) {
+      const inside = F.future.filter((s) => s.t <= F.T + 1).filter((s) => { const ys = F.fits.map((f) => 10 ** (f.a + f.b * s.t)); return s.c >= d3.min(ys) && s.c <= d3.max(ys); }).length;
+      txt += ' <b>' + F.future.length + '</b> frontier models really came out in ' + (F.now + 1) + '–' + (F.now + 2) + ' (red); ' + inside + ' of them landed inside the fan.';
+    }
+    $('#cm-fan-res').innerHTML = txt;
+  });
+  CM.text(() => {
+    const now = S.year;
+    const fitA = CM.fitRange(M.filter((s) => s.fr), 2010, now), fitB = CM.fitRange(M.filter((s) => s.fr), 2018, now);
+    CM.put('t2', '<b>What it shows:</b> a guess on a log scale is easy to miss by a factor of a hundred, because each step is a multiplication. Forecasts depend on which years you fit: for frontier models, starting in 2010 gives ' + (fitA ? '×' + (10 ** fitA.b).toFixed(1) : '—') + ' a year; starting in 2018 gives ' + (fitB && now >= 2021 ? '×' + (10 ** fitB.b).toFixed(1) : '—') + '. A straight line on a log scale is a habit, not a law: chips, money, power and data all have limits.');
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 3: who climbs (stream by country/sector + builder beeswarm) ----------
+  const CM = window.CM, S = CM.S, M = CM.M;
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const C3 = CM.C3 = { split: 'country', mode: 'count', sector: 'all' };
+  const groupOf = (m) => {
+    if (C3.split === 'country') { const c = m.lead; return c === 'US' ? 'US' : c === 'CN' ? 'CN' : CM.EUROPE.has(c) ? 'EU' : 'RW'; }
+    return m.cat === 'I' ? 'I' : m.cat === 'A' ? 'A' : m.cat === 'M' ? 'M' : 'X';
+  };
+  const KEYS = { country: ['US', 'EU', 'CN', 'RW'], sector: ['I', 'M', 'A', 'X'] };
+  const NAMES = { US: 'United States', EU: 'UK & Europe', CN: 'China', RW: 'Rest of world / unknown', I: 'Companies', M: 'Company–university', A: 'Universities', X: 'Government, non-profit & other' };
+  const COL = { US: 'var(--cm-k1)', EU: 'var(--cm-k2)', CN: 'var(--cm-k3)', RW: 'var(--cm-k4)', I: 'var(--cm-k1)', M: 'var(--cm-k2)', A: 'var(--cm-k3)', X: 'var(--cm-k4)' };
+  const sectorOk = (m) => C3.sector === 'all' || m.cat === C3.sector;
+  const bind = (cls, key, attr) => $$(cls).forEach((b) => b.addEventListener('click', () => { C3[key] = b.dataset[attr]; $$(cls).forEach((c) => c.setAttribute('aria-pressed', String(c === b))); CM.refresh(['cm-stream', 'cm-swarm']); }));
+  bind('.cm-split', 'split', 'split'); bind('.cm-mode', 'mode', 'mode'); bind('.cm-sector', 'sector', 'sector');
+
+  CM.chart($('#cm-stream'), (el) => {
+    const W = Math.max(280, el.clientWidth), phone = W < 560, H = phone ? 260 : 320;
+    const keys = KEYS[C3.split];
+    $('#cm-legend-stream').innerHTML = keys.map((k) => '<span><i class="cm-sw" style="background:' + COL[k] + '"></i>' + NAMES[k] + '</span>').join('') + (S.hl ? '<span><svg width="24" height="8" aria-hidden="true"><line x1="1" y1="4" x2="23" y2="4" style="stroke:var(--cm-ink);stroke-width:2;stroke-dasharray:4 3"/></svg>' + CM.esc(CM.hlName()) + '</span>' : '');
+    const y0 = S.era === 'dl' ? 2010 : 2000, y1 = S.year;
+    d3.select(el).selectAll('svg').remove();
+    if (y1 < y0 + 1) return;
+    const years = d3.range(y0, y1 + 1);
+    const rows = M.filter((m) => CM.vis(m) && m.y >= y0 && sectorOk(m));
+    const tab = years.map((yy) => { const o = { year: yy, total: 0 }; keys.forEach((k) => { o[k] = 0; }); return o; });
+    rows.forEach((m) => { const r = tab[m.y - y0]; r[groupOf(m)] += 1; r.total += 1; });
+    const hlc = S.hl ? years.map((yy, i) => { const n = rows.filter((m) => m.y === yy && CM.hlMatch(m)).length; return C3.mode === 'share' ? (tab[i].total ? n / tab[i].total : 0) : n; }) : null;
+    const data = C3.mode === 'share' ? tab.map((r) => { const o = { year: r.year, total: r.total }; keys.forEach((k) => { o[k] = r.total ? r[k] / r.total : 0; }); return o; }) : tab;
+    const stack = d3.stack().keys(keys)(data);
+    const ymax = C3.mode === 'share' ? 1 : Math.max(1, d3.max(tab, (r) => r.total));
+    const y = d3.scaleLinear().domain([0, ymax]).nice();
+    const fmt = C3.mode === 'share' ? d3.format('.0%') : d3.format(',');
+    const yt = y.ticks(5);
+    const ml = Math.ceil(d3.max(yt, (t) => CM.textW(fmt(t), 12, 400))) + 10;
+    const m = { l: ml, r: 10, t: 10, b: 24 };
+    const x = d3.scaleLinear().domain([y0, y1]).range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    const svg = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+    yt.forEach((t) => { svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)); svg.append('text').attr('x', m.l - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmt(t)); });
+    const step = (y1 - y0) > 16 ? (phone ? 8 : 4) : (phone ? 4 : 2);
+    d3.range(Math.ceil(y0 / step) * step, y1 + 1, step).forEach((v) => svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', x(v) - m.l < 14 ? 'start' : W - m.r - x(v) < 14 ? 'end' : 'middle').text(v));
+    const area = d3.area().curve(d3.curveMonotoneX).x((d) => x(d.data.year)).y0((d) => y(d[0])).y1((d) => y(d[1]));
+    svg.append('g').selectAll('path').data(stack).join('path').attr('d', area).style('fill', (s) => COL[s.key]).style('stroke', 'var(--cm-panel)').attr('stroke-width', 1.5)
+      .style('opacity', (s) => (S.hl && S.hl[0] === 'c' ? (groupOf({ lead: S.hl.slice(2), cat: '' }) === s.key && C3.split === 'country' ? 1 : 0.45) : 0.92));
+    if (hlc) svg.append('path').datum(hlc).attr('d', d3.line().curve(d3.curveMonotoneX).x((v, i) => x(years[i])).y((v) => y(v))).style('fill', 'none').style('stroke', 'var(--cm-ink)').attr('stroke-width', 2).attr('stroke-dasharray', '5 3');
+    // hover crosshair
+    const tip = CM.tip(el); const rule = svg.append('line').attr('class', 'ref').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const yy = Math.round(x.invert(d3.pointer(ev)[0])); const r = tab[yy - y0]; if (!r) return;
+        rule.attr('x1', x(yy)).attr('x2', x(yy)).style('opacity', 1);
+        CM.showTip(el, tip, '<div class="t">' + yy + ' · ' + r.total + ' models</div>' + keys.slice().reverse().map((k) => '<div><i class="cm-sw" style="background:' + COL[k] + '"></i>' + NAMES[k] + ': <b>' + r[k] + '</b>' + (r.total ? ' (' + Math.round(r[k] / r.total * 100) + '%)' : '') + '</div>').join('') + (hlc ? '<div>' + CM.esc(CM.hlName()) + ': <b>' + (C3.mode === 'share' ? Math.round(hlc[yy - y0] * 100) + '%' : hlc[yy - y0]) + '</b></div>' : ''), x(yy), m.t + 40);
+      })
+      .on('pointerleave', () => { tip.hidden = true; rule.style('opacity', 0); });
+  });
+
+  CM.chart($('#cm-swarm'), (el) => {
+    const W = Math.max(280, el.clientWidth), phone = W < 560;
+    const rows = M.filter((m) => CM.vis(m) && sectorOk(m));
+    const cnt = {}; rows.forEach((m) => { const k = m.ob || '_'; cnt[k] = (cnt[k] || 0) + 1; });
+    const nRows = phone ? 6 : 8;
+    const top = Object.keys(cnt).filter((k) => k !== '_').sort((a, b) => cnt[b] - cnt[a]).slice(0, nRows);
+    if (S.hl && S.hl[0] === 'o' && cnt[S.hl.slice(2)] && !top.includes(S.hl.slice(2))) top[top.length - 1] = S.hl.slice(2);
+    const keys = top.concat(['_']);
+    const rowH = phone ? 30 : 32, labW = phone ? 96 : 150;
+    const H = keys.length * rowH + 30;
+    d3.select(el).selectAll('svg').remove();
+    $('#cm-legend-swarm').innerHTML = ['L', 'V', 'S', 'O'].map((g) => '<span>' + CM.legendSym(g, 10) + CM.DOM[g].split(' (')[0] + '</span>').join('');
+    if (!rows.length) return;
+    const ext = d3.extent(rows, (m) => m.c);
+    const x = d3.scaleLog().domain([10 ** Math.floor(Math.log10(ext[0])), 10 ** Math.ceil(Math.log10(ext[1]))]).range([labW, W - 10]);
+    const svg = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+    const ticks = CM.unitTicks(x.domain()[0], x.domain()[1], S.units);
+    const every = Math.max(1, Math.ceil(ticks.length * (S.units === 'flop' ? 36 : 56) / (W - labW)));
+    ticks.forEach((t, i) => { svg.append('line').attr('class', 'grid').attr('x1', x(t.v)).attr('x2', x(t.v)).attr('y1', 0).attr('y2', H - 24); if (i % every === 0) svg.append('text').attr('x', x(t.v)).attr('y', H - 8).attr('text-anchor', 'middle').text(CM.unitTickLabel(t, S.units)); });
+    const r = phone ? 2.6 : 3;
+    const pts = [];
+    keys.forEach((k, ri) => {
+      const cy = ri * rowH + rowH / 2;
+      svg.append('line').attr('class', 'grid').attr('x1', labW).attr('x2', W - 10).attr('y1', ri * rowH + rowH).attr('y2', ri * rowH + rowH);
+      const name = k === '_' ? 'Everyone else' : CM.ORG[k];
+      const n = cnt[k] || 0;
+      let lab = name; while (CM.textW(lab + ' · ' + n, 12, 600) > labW - 8 && lab.length > 4) lab = lab.slice(0, -2);
+      svg.append('text').attr('class', 'lbl').attr('x', 0).attr('y', cy).attr('dy', '0.34em').style('font-weight', S.hl === 'o:' + k ? 800 : 600).text((lab === name ? lab : lab + '…') + ' · ' + n);
+      const rr = rows.filter((m) => (k === '_' ? !top.includes(m.ob) : m.ob === k)).sort((a, b) => a.c - b.c);
+      const placed = [];
+      rr.forEach((m) => {
+        const px = x(m.c); let dy = 0;
+        for (let j = 0; j < 12; j++) {
+          const off = j === 0 ? 0 : Math.ceil(j / 2) * (r * 2 + 0.6) * (j % 2 ? -1 : 1);
+          if (Math.abs(off) > rowH / 2 - r - 1) { dy = (((m.id * 9301 + 49297) % 233280) / 233280 - 0.5) * (rowH - 2 * r - 4); break; }
+          if (!placed.some((p) => Math.abs(p.x - px) < r * 2 && Math.abs(p.dy - off) < r * 2)) { dy = off; break; }
+        }
+        placed.push({ x: px, dy }); pts.push({ m, x: px, y: cy + dy });
+      });
+    });
+    const hlOn = CM.hlOn();
+    svg.append('g').selectAll('path').data(pts).join('path').attr('d', (p) => d3.symbol(CM.SYM[p.m.g], phone ? 22 : 28)()).attr('transform', (p) => 'translate(' + p.x + ',' + p.y + ')')
+      .style('fill', (p) => CM.DOMC[p.m.g]).style('stroke', (p) => (hlOn && CM.hlMatch(p.m) ? 'var(--cm-ink)' : p.m.g === 'O' ? 'var(--cm-d-O-edge)' : 'none')).style('stroke-width', (p) => (hlOn && CM.hlMatch(p.m) ? 1.6 : 0.7))
+      .style('opacity', (p) => { const b = p.m.cf === 'S' ? 0.35 : 0.85; return hlOn ? (CM.hlMatch(p.m) ? 1 : b * 0.25) : b; });
+    const sel = pts.find((p) => p.m.id === S.sel);
+    if (sel) {
+      svg.append('circle').attr('cx', sel.x).attr('cy', sel.y).attr('r', 7).style('fill', 'none').style('stroke', 'var(--cm-ink)').attr('stroke-width', 2.2);
+      CM.drawLabels(svg.append('g'), CM.placeLabels([{ x: sel.x, y: sel.y, r: 7, text: CM.short(sel.m), pri: 0, sel: true }], { x0: labW, y0: 0, x1: W, y1: H - 24 }));
+    }
+    const tip = CM.tip(el);
+    const dl = d3.Delaunay.from(pts, (p) => p.x, (p) => p.y);
+    const find = (ev) => { const [px, py] = d3.pointer(ev); const p = pts[dl.find(px, py)]; return p && Math.hypot(p.x - px, p.y - py) < 18 ? p : null; };
+    svg.append('rect').attr('x', labW - 6).attr('y', 0).attr('width', W - labW).attr('height', H - 24).attr('fill', 'transparent')
+      .on('pointermove', (ev) => { const p = find(ev); if (!p) { tip.hidden = true; return; } CM.showTip(el, tip, CM.modelTip(p.m), p.x, p.y); })
+      .on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev) => { const p = find(ev); if (p) CM.set({ sel: p.m.id }); });
+  });
+
+  CM.text(() => {
+    const yA = Math.max(2010, S.year - 2);
+    const recent = M.filter((m) => CM.vis(m) && m.y >= yA);
+    const n = recent.length;
+    if (!n) { CM.put('h3', 'Who builds the mountain?'); CM.put('t3', ''); return; }
+    const usc = recent.filter((m) => m.lead === 'US' || m.lead === 'CN').length, ind = recent.filter((m) => m.cat === 'I').length;
+    CM.put('h3', 'Since ' + yA + ', ' + Math.round(usc / n * 100) + '% of ' + CM.scopeNoun() + ' came from the US or China, and ' + Math.round(ind / n * 100) + '% from companies alone');
+    const early = M.filter((m) => CM.inScope(m) && m.y >= 2000 && m.y < 2015), lateA = recent;
+    const acad = (arr) => (arr.length ? Math.round(arr.filter((m) => m.cat === 'A').length / arr.length * 100) : null);
+    const fr = M.filter((m) => m.fr && m.y >= yA && m.y <= S.year);
+    const oc = {}; fr.forEach((m) => { const k = m.ob || '_'; oc[k] = (oc[k] || 0) + 1; });
+    const topo = Object.keys(oc).filter((k) => k !== '_').sort((a, b) => oc[b] - oc[a]).slice(0, 3);
+    const share3 = fr.length ? Math.round(d3.sum(topo, (k) => oc[k]) / fr.length * 100) : 0;
+    const t = [];
+    if (acad(early) != null && S.year >= 2016) t.push('From 2000 to 2014, universities alone built <b>' + acad(early) + '%</b> of these models; since ' + yA + ', <b>' + acad(lateA) + '%</b>.');
+    if (fr.length >= 3) t.push('At the very top, <b>' + topo.map((k) => CM.esc(CM.ORG[k])).join(', ') + '</b> built ' + share3 + '% of the ' + fr.length + ' frontier models released since ' + yA + '.');
+    t.push('Country here means the lead organisation’s home country; models trained abroad or by multinational teams are counted where the lead lab is based.');
+    CM.put('t3', '<b>What it shows:</b> ' + t.join(' '));
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 4: ingredients (decomposition, parameters vs data, chip price-performance) ----------
+  const CM = window.CM, S = CM.S, M = CM.M;
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const FULL = M.filter((m) => m.full).sort((a, b) => b.t - a.t);
+  const pick = (n) => { const m = CM.byName.get(n); return m && m.full ? m.id : null; };
+  const C4 = CM.C4 = { a: pick('GPT-3 175B (davinci)') ?? FULL[FULL.length - 1].id, b: pick('Grok 3') ?? FULL.reduce((p, q) => (q.c > p.c ? q : p)).id, lastSel: null, prec: 't16' };
+  const selA = $('#cm-dA'), selB = $('#cm-dB');
+  const opts = FULL.map((m) => '<option value="' + m.id + '">' + CM.esc(m.m) + ' (' + m.y + ')</option>').join('');
+  selA.innerHTML = opts; selB.innerHTML = opts;
+  selA.addEventListener('change', () => { C4.a = +selA.value; drawDecomp(); });
+  selB.addEventListener('change', () => { C4.b = +selB.value; drawDecomp(); });
+  const PAL = { chips: 'var(--cm-f1)', speed: 'var(--cm-f2)', time: 'var(--cm-f3)', util: 'var(--cm-f4)' };
+  const fmtF = (v) => CM.sci(v) + ' FLOP/s';
+  const fmtH = (h) => (h >= 48 ? CM.comma(Math.round(h / 24)) + ' days' : CM.comma(Math.round(h)) + ' hours');
+
+  const drawDecomp = () => {
+    const sel = S.sel != null ? CM.byId.get(S.sel) : null;
+    if (S.sel !== C4.lastSel) { C4.lastSel = S.sel; if (sel && sel.full && sel.id !== C4.a) C4.b = sel.id; }
+    selA.value = C4.a; selB.value = C4.b;
+    const A = CM.byId.get(C4.a), B = CM.byId.get(C4.b);
+    const rows = [
+      { k: 'speed', l: 'Chip speed', s: 'peak per chip', a: A.peak, b: B.peak, fa: CM.esc(A.hw) + ': ' + fmtF(A.peak), fb: CM.esc(B.hw) + ': ' + fmtF(B.peak) },
+      { k: 'chips', l: 'Number of chips', s: 'running together', a: A.hq, b: B.hq, fa: CM.comma(A.hq), fb: CM.comma(B.hq) },
+      { k: 'time', l: 'Training time', s: 'length of the run', a: A.th, b: B.th, fa: fmtH(A.th), fb: fmtH(B.th) },
+      { k: 'util', l: 'Utilisation', s: 'share of peak used', a: A.util, b: B.util, fa: Math.round(A.util * 100) + '%', fb: Math.round(B.util * 100) + '%' },
+      { k: 'total', l: 'Training compute', s: 'all four multiplied', a: A.c, b: B.c, fa: CM.sci(A.c) + ' FLOP', fb: CM.sci(B.c) + ' FLOP' },
+    ];
+    rows.forEach((r) => { r.lr = Math.log10(r.b / r.a); });
+    const neg = rows.some((r) => r.lr < -0.01);
+    const maxA = Math.max(1, d3.max(rows, (r) => Math.abs(r.lr)));
+    const span = neg ? maxA * 2 : maxA;
+    const pos = (v) => (neg ? (50 + (v / span) * 100) : (v / span) * 100);
+    const el = $('#cm-decomp');
+    el.innerHTML = rows.map((r) => {
+      const x0 = pos(Math.min(0, r.lr)), w = Math.abs(r.lr) / span * 100;
+      const vtxt = (r.lr >= 0 ? '×' : '÷') + CM.nice(10 ** Math.abs(r.lr));
+      const vx = r.lr >= 0 ? Math.min(x0 + w + 1, 82) : Math.max(x0 - 1, 0);
+      return '<div class="cm-brow' + (r.k === 'total' ? ' total' : '') + '"><div class="l">' + r.l + '<small>' + r.s + '</small></div><div><div class="cm-track' + (neg ? ' mid' : '') + '" style="--cm-tick:' + (100 / span) + '%">' +
+        (neg ? '<i class="zero" style="left:50%"></i>' : '') + '<i class="bar" style="left:' + x0 + '%;width:' + Math.max(w, 0.6) + '%;background:' + (PAL[r.k] || 'var(--cm-ink)') + '"></i>' +
+        '<span class="v" style="left:' + (r.lr >= 0 ? vx : Math.max(0, x0 - 12)) + '%">' + vtxt + '</span></div><div class="dw-note" style="margin:2px 0 0">' + r.fa + ' → ' + r.fb + '</div></div></div>';
+    }).join('');
+    const f = rows.slice(0, 4).map((r) => CM.nice(10 ** r.lr)).join(' × ');
+    $('#cm-decomp-note').innerHTML = 'From <b>' + CM.esc(A.m) + '</b> (' + A.y + ') to <b>' + CM.esc(B.m) + '</b> (' + B.y + '): ' + f + ' ≈ <b>' + CM.nice(B.c / A.c) + '×</b> the compute. Utilisation is what is left after the other three, so it also absorbs estimation error.' + (sel && !sel.full ? ' (The selected model, ' + CM.esc(sel.m) + ', lacks chip details in Epoch’s data, so it cannot be compared here.)' : '');
+  };
+
+  const agg = () => {
+    const rows = M.filter((m) => m.full && CM.inScope(m) && m.y >= 2010 && m.y <= S.year);
+    if (rows.length < 8) return null;
+    const sl = (fn) => CM.ols(rows.map((m) => ({ x: m.t, y: fn(m) }))).b;
+    return { n: rows.length, c: sl((m) => m.lc), speed: sl((m) => Math.log10(m.peak)), chips: sl((m) => Math.log10(m.hq)), time: sl((m) => Math.log10(m.th)), util: sl((m) => Math.log10(m.util)) };
+  };
+  const NAMES = { chips: 'More chips', speed: 'Faster chips', time: 'Longer runs', util: 'Better utilisation' };
+  CM.chart($('#cm-agg'), (el) => {
+    drawDecomp();
+    const a = agg();
+    if (!a) { el.innerHTML = ''; $('#cm-agg-leg').innerHTML = ''; $('#cm-agg-sub').textContent = 'Too few models with full chip details for this choice. Try All models, or a later year.'; return; }
+    const ks = ['chips', 'speed', 'time', 'util'];
+    const posSum = d3.sum(ks, (k) => Math.max(0, a[k]));
+    el.innerHTML = ks.filter((k) => a[k] > 0).map((k) => '<i style="flex-grow:' + a[k] / posSum + ';background:' + PAL[k] + '" title="' + NAMES[k] + '"></i>').join('');
+    $('#cm-agg-leg').innerHTML = ks.map((k) => '<span><i class="cm-sw" style="background:' + PAL[k] + '"></i>' + NAMES[k] + ': <b>×' + (10 ** a[k]).toFixed(2) + '</b> a year' + (a[k] > 0 ? ' (' + Math.round(a[k] / posSum * 100) + '% of the climb)' : '') + '</span>').join('');
+    $('#cm-agg-sub').innerHTML = 'For the ' + a.n + ' ' + CM.scopeName[S.scope] + ' models from 2010 to ' + S.year + ' with full chip details, compute grew <b>×' + (10 ** a.c).toFixed(1) + '</b> a year. On a log scale, that growth splits exactly into the four ingredients:';
+  });
+
+  CM.text(() => {
+    const a = agg();
+    if (!a) { CM.put('h4', 'More chips, longer runs, more data'); CM.put('t4', ''); return; }
+    const more = Math.max(0, a.chips) + Math.max(0, a.time), fast = Math.max(0, a.speed), tot = d3.sum(['chips', 'speed', 'time', 'util'], (k) => Math.max(0, a[k]));
+    CM.put('h4', more > fast ? 'More chips running for longer did more of the lifting than faster chips' : 'Faster chips did most of the lifting, helped by more of them');
+    CM.put('t4', '<b>What it shows:</b> chip counts grew about <b>×' + (10 ** a.chips).toFixed(1) + '</b> a year and runs got longer by <b>×' + (10 ** a.time).toFixed(2) + '</b>, together ' + Math.round(more / tot * 100) + '% of the climb; faster chips added <b>×' + (10 ** a.speed).toFixed(2) + '</b> a year (' + Math.round(fast / tot * 100) + '%). In other words, most of the growth was bought: bigger clusters and longer rentals, not just better silicon. Training data grew alongside model size, and many recent models read far more than the Chinchilla rule’s 20 tokens per parameter.');
+  });
+
+  // parameters vs tokens
+  const css = getComputedStyle(document.querySelector('.dw.cm'));
+  const seq = d3.interpolateRgb(css.getPropertyValue('--cm-seq-lo').trim() || '#A9CBF5', css.getPropertyValue('--cm-seq-hi').trim() || '#0E3D7E');
+  const PD = M.filter((m) => m.g === 'L' && m.p && m.ds);
+  CM.chart($('#cm-pd'), (el) => {
+    const W = Math.max(280, el.clientWidth), phone = W < 560, H = phone ? 280 : 320;
+    const rows = PD.filter(CM.vis);
+    const ty0 = 2012, ty1 = CM.MAXY;
+    const col = (m) => seq(Math.max(0, Math.min(1, (m.t - ty0) / (ty1 + 1 - ty0))));
+    $('#cm-legend-pd').innerHTML = '<span><svg width="70" height="10" aria-hidden="true"><defs><linearGradient id="cm-g-seq"><stop offset="0" stop-color="' + seq(0) + '"/><stop offset="1" stop-color="' + seq(1) + '"/></linearGradient></defs><rect width="70" height="10" rx="3" fill="url(#cm-g-seq)"/></svg>' + ty0 + ' or older → ' + ty1 + '</span><span><svg width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" style="stroke:var(--cm-ink);stroke-width:1.5;stroke-dasharray:5 3"/></svg>20 tokens per parameter</span>';
+    d3.select(el).selectAll('svg').remove();
+    if (!rows.length) return;
+    const xd = [10 ** Math.floor(Math.log10(d3.min(PD, (m) => m.p))), 10 ** Math.ceil(Math.log10(d3.max(PD, (m) => m.p)))];
+    const yd = [10 ** Math.floor(Math.log10(d3.min(PD, (m) => m.ds))), 10 ** Math.ceil(Math.log10(d3.max(PD, (m) => m.ds)))];
+    const m = { l: 40, r: 10, t: 10, b: 36 };
+    const x = d3.scaleLog().domain(xd).range([m.l, W - m.r]), y = d3.scaleLog().domain(yd).range([H - m.b, m.t]);
+    const svg = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+    const xt = CM.unitTicks(xd[0], xd[1], 'flop'), yt = CM.unitTicks(yd[0], yd[1], 'flop');
+    const ex = Math.max(1, Math.ceil(xt.length * 34 / (W - m.l - m.r))), ey = Math.max(1, Math.ceil(yt.length * 16 / (H - m.t - m.b)));
+    xt.forEach((t, i) => { svg.append('line').attr('class', 'grid').attr('x1', x(t.v)).attr('x2', x(t.v)).attr('y1', m.t).attr('y2', H - m.b); if (i % ex === 0) svg.append('text').attr('x', x(t.v)).attr('y', H - m.b + 14).attr('text-anchor', 'middle').text('10' + CM.sup(t.k)); });
+    yt.forEach((t, i) => { svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t.v)).attr('y2', y(t.v)); if (i % ey === 0) svg.append('text').attr('x', m.l - 5).attr('y', y(t.v)).attr('dy', '0.32em').attr('text-anchor', 'end').text('10' + CM.sup(t.k)); });
+    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('Parameters →');
+    svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).style('font-weight', 600).text('↑ Training tokens');
+    // Chinchilla line, clipped to the plot
+    const p0 = Math.max(xd[0], yd[0] / 20), p1 = Math.min(xd[1], yd[1] / 20);
+    svg.append('line').attr('x1', x(p0)).attr('y1', y(p0 * 20)).attr('x2', x(p1)).attr('y2', y(p1 * 20)).style('stroke', 'var(--cm-ink)').attr('stroke-width', 1.5).attr('stroke-dasharray', '6 4');
+    const hlOn = CM.hlOn();
+    svg.append('g').selectAll('circle').data(rows.sort((a, b) => a.t - b.t)).join('circle').attr('cx', (d) => x(d.p)).attr('cy', (d) => y(d.ds)).attr('r', phone ? 3 : 3.5)
+      .style('fill', col).style('stroke', (d) => (hlOn && CM.hlMatch(d) ? 'var(--cm-ink)' : 'var(--cm-panel)')).style('stroke-width', (d) => (hlOn && CM.hlMatch(d) ? 1.6 : 0.6))
+      .style('opacity', (d) => (hlOn ? (CM.hlMatch(d) ? 1 : 0.2) : d.cf === 'S' ? 0.45 : 0.9));
+    const labels = [];
+    const sel = rows.find((d) => d.id === S.sel);
+    if (sel) { svg.append('circle').attr('cx', x(sel.p)).attr('cy', y(sel.ds)).attr('r', 7.5).style('fill', 'none').style('stroke', 'var(--cm-ink)').attr('stroke-width', 2.2); labels.push({ x: x(sel.p), y: y(sel.ds), r: 7, text: CM.short(sel) + ': ' + Math.round(sel.ds / sel.p) + ' tokens/param', pri: 0, sel: true }); }
+    ['Chinchilla', 'GPT-3 175B (davinci)', 'Llama 3.1-405B', 'DeepSeek-V3'].forEach((n, i) => { const d = CM.byName.get(n); if (d && rows.includes(d)) labels.push({ x: x(d.p), y: y(d.ds), r: 4, text: CM.short(d), pri: 1 + i }); });
+    CM.drawLabels(svg.append('g'), CM.placeLabels(labels, { x0: m.l, y0: m.t + 14, x1: W, y1: H - m.b }));
+    const tip = CM.tip(el); const dl = d3.Delaunay.from(rows, (d) => x(d.p), (d) => y(d.ds));
+    const find = (ev) => { const [px, py] = d3.pointer(ev); const d = rows[dl.find(px, py)]; return d && Math.hypot(x(d.p) - px, y(d.ds) - py) < 18 ? d : null; };
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => { const d = find(ev); if (!d) { tip.hidden = true; return; } CM.showTip(el, tip, '<div class="t">' + CM.esc(d.m) + '</div><div class="m">' + CM.esc(d.org) + ' · ' + CM.month(d.d) + '</div><div>Parameters: <b>' + CM.nice(d.p) + '</b></div><div>Training tokens: <b>' + CM.nice(d.ds) + '</b></div><div>Tokens per parameter: <b>' + CM.nice(d.ds / d.p) + '</b></div>', x(d.p), y(d.ds)); })
+      .on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev) => { const d = find(ev); if (d) CM.set({ sel: d.id }); });
+  });
+
+  // chip price-performance
+  $$('.cm-prec').forEach((b) => b.addEventListener('click', () => { C4.prec = b.dataset.prec; $$('.cm-prec').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); CM.refresh(['cm-hw']); }));
+  CM.chart($('#cm-hw'), (el) => {
+    const W = Math.max(280, el.clientWidth), phone = W < 560, H = phone ? 280 : 320;
+    const all = CM.HW.filter((h) => h.usd && h[C4.prec]).map((h) => ({ h, v: h[C4.prec] / h.usd }));
+    const rows = all.filter((r) => r.h.ft < S.year + 1);
+    d3.select(el).selectAll('svg').remove();
+    if (!all.length) return;
+    const xd = [Math.floor(d3.min(all, (r) => r.h.ft)), CM.MAXY + 1];
+    const yd = [10 ** Math.floor(Math.log10(d3.min(all, (r) => r.v))), 10 ** Math.ceil(Math.log10(d3.max(all, (r) => r.v)))];
+    const yt = CM.unitTicks(yd[0], yd[1], 'flop');
+    const m = { l: 40, r: 10, t: 10, b: 24 };
+    const x = d3.scaleLinear().domain(xd).range([m.l, W - m.r]), y = d3.scaleLog().domain(yd).range([H - m.b, m.t]);
+    const svg = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+    yt.forEach((t) => { svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t.v)).attr('y2', y(t.v)); svg.append('text').attr('x', m.l - 5).attr('y', y(t.v)).attr('dy', '0.32em').attr('text-anchor', 'end').text('10' + CM.sup(t.k)); });
+    const step = phone ? 6 : 4;
+    d3.range(Math.ceil(xd[0] / step) * step, xd[1], step).forEach((v) => svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(v));
+    svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).style('font-weight', 600).text('↑ FLOP/s per dollar');
+    const f = rows.length >= 4 ? CM.ols(rows.map((r) => ({ x: r.h.ft, y: Math.log10(r.v) }))) : null;
+    if (f) { const a0 = d3.min(rows, (r) => r.h.ft), a1 = d3.max(rows, (r) => r.h.ft); svg.append('line').attr('x1', x(a0)).attr('x2', x(a1)).attr('y1', y(10 ** (f.a + f.b * a0))).attr('y2', y(10 ** (f.a + f.b * a1))).style('stroke', 'var(--cm-acc)').attr('stroke-width', 2).attr('stroke-dasharray', '6 4'); }
+    const sel = S.sel != null ? CM.byId.get(S.sel) : null;
+    const isSel = (r) => sel && r.h.n === sel.hw;
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.h.ft)).attr('cy', (r) => y(r.v)).attr('r', (r) => (isSel(r) ? 6 : 4))
+      .style('fill', (r) => (/GeForce|Radeon RX|TITAN|Titan/.test(r.h.n) ? 'var(--cm-d-V)' : 'var(--cm-d-L)')).style('stroke', (r) => (isSel(r) ? 'var(--cm-ink)' : 'var(--cm-panel)')).style('stroke-width', (r) => (isSel(r) ? 2 : 0.8)).style('opacity', 0.9);
+    const labels = [];
+    rows.forEach((r) => { if (isSel(r)) labels.push({ x: x(r.h.ft), y: y(r.v), r: 6, text: r.h.n.replace('NVIDIA ', '') + ' (selected model)', pri: 0, sel: true }); });
+    [['NVIDIA GeForce RTX 4090', 1], ['NVIDIA GeForce GTX 580', 2], ['NVIDIA H100 SXM5 80GB', 3], ['NVIDIA V100', 4]].forEach(([n, p]) => { const r = rows.find((q) => q.h.n === n); if (r && !isSel(r)) labels.push({ x: x(r.h.ft), y: y(r.v), r: 4, text: n.replace('NVIDIA ', '').replace(' SXM5 80GB', ''), pri: p }); });
+    CM.drawLabels(svg.append('g'), CM.placeLabels(labels, { x0: m.l, y0: m.t + 14, x1: W, y1: H - m.b }));
+    const tip = CM.tip(el); const dl = d3.Delaunay.from(rows, (r) => x(r.h.ft), (r) => y(r.v));
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev); const r = rows[dl.find(px, py)]; if (!r || Math.hypot(x(r.h.ft) - px, y(r.v) - py) > 18) { tip.hidden = true; return; } CM.showTip(el, tip, '<div class="t">' + CM.esc(r.h.n) + '</div><div class="m">' + CM.month(r.h.d) + ' · launch price $' + CM.comma(r.h.usd) + '</div><div>Peak ' + (C4.prec === 'fp32' ? '32-bit' : '16-bit tensor') + ': <b>' + CM.sci(r.h[C4.prec]) + ' FLOP/s</b></div><div>Per dollar: <b>' + CM.sci(r.v) + ' FLOP/s</b></div>', x(r.h.ft), y(r.v)); })
+      .on('pointerleave', () => { tip.hidden = true; });
+    let n = el.querySelector('.dw-note'); if (!n) { n = document.createElement('p'); n.className = 'dw-note'; el.appendChild(n); }
+    n.innerHTML = f ? 'Trend through ' + rows.length + ' chips: price-performance doubles about every <b>' + (Math.log10(2) / f.b).toFixed(1) + ' years</b>, against compute doubling every few months. Orange dots are consumer graphics cards.' : '';
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 5: the bill (cost ladder + energy compared with your country) ----------
+  const CM = window.CM, S = CM.S, M = CM.M;
+  const $ = (s) => document.querySelector(s);
+  const C5 = CM.C5 = { unknown: false, model: null, cty: null, lastSel: null };
+  const IEA = { dc2024: 415e6, dc2030: 945e6 }; // MWh, quoted from IEA (2025), Energy and AI
+  const COSTED = M.filter((m) => m.cost);
+  const ub = $('#cm-unknown');
+  ub.addEventListener('click', () => { C5.unknown = !C5.unknown; ub.setAttribute('aria-pressed', String(C5.unknown)); CM.refresh(['cm-cost']); });
+  const costFit = () => {
+    const rows = COSTED.filter((m) => m.fr && m.y >= 2016 && m.y <= S.year);
+    const f = rows.length >= 5 ? CM.ols(rows.map((m) => ({ x: m.t, y: Math.log10(m.cost) }))) : null;
+    return f ? { ...f, rows } : null;
+  };
+
+  CM.chart($('#cm-cost'), (el) => {
+    const W = Math.max(280, el.clientWidth), phone = W < 560, H = phone ? 300 : 340;
+    const rows = COSTED.filter(CM.vis);
+    d3.select(el).selectAll('svg').remove();
+    const x0 = 2012, x1 = CM.MAXY + 1;
+    const yd = [10 ** Math.floor(Math.log10(d3.min(COSTED, (m) => m.cost))), 10 ** Math.ceil(Math.log10(d3.max(COSTED, (m) => m.cost)))];
+    const strip = C5.unknown ? 26 : 0;
+    const m = { l: 56, r: 10, t: 10, b: 24 + strip };
+    const x = d3.scaleLinear().domain([x0, x1]).range([m.l, W - m.r]), y = d3.scaleLog().domain(yd).range([H - m.b, m.t]);
+    const svg = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+    CM.unitTicks(yd[0], yd[1], 'flop').forEach((t) => { svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t.v)).attr('y2', y(t.v)); svg.append('text').attr('x', m.l - 5).attr('y', y(t.v)).attr('dy', '0.32em').attr('text-anchor', 'end').text(CM.usd(t.v).replace(' million', 'M').replace(' billion', 'B')); });
+    const step = phone ? 4 : 2;
+    d3.range(Math.ceil(x0 / step) * step, x1, step).forEach((v) => svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(v));
+    const f = costFit();
+    if (f) { const a0 = 2016, a1 = Math.min(S.year + 1, d3.max(f.rows, (r) => r.t)); svg.append('line').attr('x1', x(a0)).attr('x2', x(a1)).attr('y1', y(10 ** (f.a + f.b * a0))).attr('y2', y(10 ** (f.a + f.b * a1))).style('stroke', 'var(--cm-acc)').attr('stroke-width', 2).attr('stroke-dasharray', '6 4'); }
+    const hlOn = CM.hlOn();
+    const sym = (d) => d3.symbol(CM.SYM[d.g], phone ? 30 : 40)();
+    svg.append('g').selectAll('path').data(rows).join('path').attr('d', sym).attr('transform', (d) => 'translate(' + x(d.t) + ',' + y(d.cost) + ')')
+      .style('fill', (d) => (d.fr ? CM.DOMC[d.g] : 'var(--cm-panel)')).style('stroke', (d) => (hlOn && CM.hlMatch(d) ? 'var(--cm-ink)' : CM.DOMC[d.g] === 'var(--cm-d-O)' ? 'var(--cm-d-O-edge)' : CM.DOMC[d.g])).style('stroke-width', (d) => (hlOn && CM.hlMatch(d) ? 2 : 1.4))
+      .style('opacity', (d) => (hlOn ? (CM.hlMatch(d) ? 1 : 0.2) : d.cf === 'S' ? 0.5 : 0.95));
+    if (C5.unknown) {
+      const miss = M.filter((d) => CM.vis(d) && !d.cost && d.y >= x0);
+      const by = d3.rollup(miss, (v) => v.length, (d) => d.y);
+      const yy = H - 24 - strip / 2;
+      svg.append('text').attr('x', m.l - 5).attr('y', yy).attr('dy', '0.32em').attr('text-anchor', 'end').style('font-size', '11px').text('no cost');
+      const rmax = Math.sqrt(d3.max(Array.from(by.values())) || 1);
+      by.forEach((n, yv) => { svg.append('circle').attr('cx', x(yv + 0.5)).attr('cy', yy).attr('r', 2 + 8 * Math.sqrt(n) / rmax).style('fill', 'var(--cm-d-O)').style('stroke', 'var(--cm-d-O-edge)'); if (!phone || yv % 2 === 0) svg.append('text').attr('x', x(yv + 0.5)).attr('y', yy - 12).attr('text-anchor', 'middle').style('font-size', '10px').text(n); });
+    }
+    const labels = [];
+    const sel = rows.find((d) => d.id === S.sel);
+    if (sel) { svg.append('circle').attr('cx', x(sel.t)).attr('cy', y(sel.cost)).attr('r', 8).style('fill', 'none').style('stroke', 'var(--cm-ink)').attr('stroke-width', 2.2); labels.push({ x: x(sel.t), y: y(sel.cost), r: 8, text: CM.short(sel) + ' ' + CM.usd(sel.cost), pri: 0, sel: true }); }
+    const top = rows.reduce((a, b) => (!a || b.cost > a.cost ? b : a), null);
+    if (top) labels.push({ x: x(top.t), y: y(top.cost), r: 5, text: CM.short(top) + ' ' + CM.usd(top.cost), pri: 1 });
+    ['GPT-4 (Mar 2023)', 'GPT-3 175B (davinci)', 'Llama 3.1-405B', 'AlphaGo Zero', 'Transformer'].forEach((n, i) => { const d = CM.byName.get(n); if (d && rows.includes(d)) labels.push({ x: x(d.t), y: y(d.cost), r: 4, text: CM.short(d), pri: 2 + i }); });
+    CM.drawLabels(svg.append('g'), CM.placeLabels(labels, { x0: m.l, y0: 0, x1: W, y1: H - m.b }).slice(0, phone ? 4 : 7));
+    const tip = CM.tip(el); const dl = d3.Delaunay.from(rows, (d) => x(d.t), (d) => y(d.cost));
+    const find = (ev) => { const [px, py] = d3.pointer(ev); const d = rows[dl.find(px, py)]; return d && Math.hypot(x(d.t) - px, y(d.cost) - py) < 20 ? d : null; };
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => { const d = find(ev); if (!d) { tip.hidden = true; return; } CM.showTip(el, tip, '<div class="t">' + CM.esc(d.m) + '</div><div class="m">' + CM.esc(d.org) + ' · ' + CM.month(d.d) + '</div><div>Training cost: <b>' + CM.usd(d.cost) + '</b> (2023 dollars)</div><div>' + CM.fmtC(d.c) + '</div><div class="m">' + CM.esc(CM.conf[d.cf]) + '</div>', x(d.t), y(d.cost)); })
+      .on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev) => { const d = find(ev); if (d) CM.set({ sel: d.id }); });
+    const inV = M.filter(CM.vis), wc = inV.filter((d) => d.cost).length;
+    CM.put('cost_cov', 'Cost estimates exist for <b>' + wc + '</b> of the ' + CM.comma(inV.length) + ' ' + CM.scopeName[S.scope] + ' models on the mountain by ' + S.year + ' (' + Math.round(wc / Math.max(1, inV.length) * 100) + '%), and ' + CM.META.coverage.with_cost_all + ' of the ' + CM.comma(CM.META.coverage.all_models) + ' models Epoch tracks. Most builders do not publish what training cost.');
+  });
+
+  // ----- energy -----
+  const EN = M.filter((m) => m.mwh).sort((a, b) => b.t - a.t);
+  const selM = $('#cm-eModel'), selC = $('#cm-eCty');
+  selM.innerHTML = EN.map((m) => '<option value="' + m.id + '">' + CM.esc(m.m) + ' (' + m.y + ')</option>').join('');
+  const countries = CM.ELEC.filter((e) => e.code !== 'WLD').sort((a, b) => a.name.localeCompare(b.name));
+  selC.innerHTML = '<option value="WLD">World average</option>' + countries.map((e) => '<option value="' + e.code + '">' + CM.esc(e.name) + '</option>').join('');
+  const REG = { US: 'USA', GB: 'GBR', NL: 'NLD', DE: 'DEU', FR: 'FRA', BE: 'BEL', ES: 'ESP', IT: 'ITA', IN: 'IND', CN: 'CHN', JP: 'JPN', KR: 'KOR', CA: 'CAN', AU: 'AUS', BR: 'BRA', MX: 'MEX', SE: 'SWE', NO: 'NOR', DK: 'DNK', FI: 'FIN', PL: 'POL', IE: 'IRL', AT: 'AUT', CH: 'CHE', PT: 'PRT', ZA: 'ZAF', NZ: 'NZL', SG: 'SGP', TR: 'TUR', IR: 'IRN', IS: 'ISL', NG: 'NGA', ID: 'IDN', AR: 'ARG' };
+  const reg = ((navigator.language || '').split('-')[1] || '').toUpperCase();
+  C5.cty = CM.ELEC.some((e) => e.code === REG[reg]) ? REG[reg] : 'WLD';
+  selC.value = C5.cty;
+  const biggest = () => { const pool = EN.filter((m) => m.y <= S.year && CM.inScope(m)); return (pool.length ? pool : EN).reduce((a, b) => (b.mwh > a.mwh ? b : a)); };
+  selM.addEventListener('change', () => { C5.model = +selM.value; CM.refresh(['cm-eBars']); });
+  selC.addEventListener('change', () => { C5.cty = selC.value; CM.refresh(['cm-eBars']); });
+  const energyCalc = () => {
+    if (S.sel !== C5.lastSel) { C5.lastSel = S.sel; const s = S.sel != null ? CM.byId.get(S.sel) : null; if (s && s.mwh) C5.model = s.id; }
+    const m = C5.model != null ? CM.byId.get(C5.model) : biggest();
+    const e = CM.ELEC.find((r) => r.code === C5.cty) || CM.ELEC.find((r) => r.code === 'WLD');
+    const w = CM.ELEC.find((r) => r.code === 'WLD');
+    const kwh = m.mwh * 1000;
+    return { m, e, w, kwh, people: kwh / e.kwh, co2: e.gco2 ? kwh * e.gco2 / 1e6 : null, co2w: kwh * w.gco2 / 1e6 };
+  };
+  CM.chart($('#cm-eBars'), (el) => {
+    const R = energyCalc();
+    selM.value = R.m.id; selC.value = R.e.code;
+    const cname = R.e.code === 'WLD' ? 'the world on average' : R.e.name;
+    $('#cm-eOut').innerHTML =
+      '<div><div class="k">Training ' + CM.esc(CM.short(R.m)) + '</div><div class="v">' + CM.energy(R.m.mwh) + '</div><div class="s">' + +(R.m.pw / 1e6).toPrecision(3) + ' MW for ' + CM.comma(Math.round(R.m.th / 24)) + ' days, at peak power</div></div>' +
+      '<div><div class="k">In people’s electricity</div><div class="v">' + CM.nice(R.people) + ' people</div><div class="s">for a year, in ' + CM.esc(cname) + ' (' + CM.comma(Math.round(R.e.kwh)) + ' kWh each, <button type="button" class="cc-t" data-term="perperson" aria-haspopup="dialog" aria-expanded="false">all uses</button>)</div></div>' +
+      '<div><div class="k"><button type="button" class="cc-t" data-term="carbon" aria-haspopup="dialog" aria-expanded="false">CO₂ if run on this grid</button></div><div class="v">' + (R.co2 != null ? CM.nice(R.co2) + ' t' : '—') + '</div><div class="s">' + (R.co2 != null ? CM.esc(R.e.code === 'WLD' ? 'World-average' : R.e.name + '’s') + ' grid, ' + Math.round(R.e.gco2) + ' g per kWh; world average ' + CM.nice(R.co2w) + ' t' : 'No grid carbon figure for this country') + '</div></div>';
+    const rows = [
+      { l: 'Training ' + CM.short(R.m), s: CM.month(R.m.d) + ', Epoch estimate', v: R.m.mwh, c: 'var(--cm-e-run)' },
+      { l: (R.e.code === 'WLD' ? 'One person, world average' : 'One person in ' + R.e.name), s: 'a year of electricity, ' + R.e.y, v: R.e.kwh / 1000, c: 'var(--cm-e-you)' },
+      { l: (R.e.code === 'WLD' ? 'The whole world' : R.e.name), s: 'all electricity for a year, ' + R.e.y + ' (Ember)', v: R.e.twh * 1e6, c: 'var(--cm-e-you)' },
+      { l: 'All data centres, 2024', s: 'quoted IEA estimate', v: IEA.dc2024, c: 'var(--cm-e-iea)', q: true },
+      { l: 'All data centres, 2030', s: 'IEA base case, quoted', v: IEA.dc2030, c: 'var(--cm-e-iea)', q: true },
+      { l: 'World electricity demand', s: R.w.y + ' (Ember)', v: R.w.twh * 1e6, c: 'var(--cm-e-world)' },
+    ];
+    if (R.e.code === 'WLD') rows.splice(2, 1);
+    const lo = Math.floor(Math.log10(d3.min(rows, (r) => r.v))) , hi = Math.ceil(Math.log10(d3.max(rows, (r) => r.v)));
+    const span = hi - lo;
+    el.innerHTML = rows.map((r) => {
+      const w = (Math.log10(r.v) - lo) / span * 100;
+      const inside = w > 62;
+      return '<div class="cm-brow"><div class="l">' + CM.esc(r.l) + '<small>' + CM.esc(r.s) + (r.q ? ' <button type="button" class="cc-t" data-term="iea" aria-haspopup="dialog" aria-expanded="false">(source)</button>' : '') + '</small></div><div class="cm-track" style="--cm-tick:' + (100 / span) + '%"><i class="bar" style="left:0;width:' + Math.max(0.8, w) + '%;background:' + r.c + (r.q ? ';background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 4px,transparent 4px 8px)' : '') + '"></i><span class="v" style="left:' + (inside ? 1 : w + 1) + '%;' + (inside ? 'color:#fff;text-shadow:0 0 3px rgba(0,0,0,.5)' : '') + '">' + CM.energy(r.v) + '</span></div></div>';
+    }).join('') + '<p class="dw-note">Each faint gridline is 10× the one before, from ' + CM.energy(10 ** lo) + ' on the left. Striped bars are quoted figures.</p>';
+    $('#cm-eFormula').innerHTML = 'How it’s worked out: ' + +(R.m.pw / 1e6).toPrecision(3) + ' MW × ' + CM.comma(Math.round(R.m.th)) + ' hours = ' + CM.energy(R.m.mwh) + ' → ÷ ' + CM.comma(Math.round(R.e.kwh)) + ' kWh per person a year = ' + CM.nice(R.people) + ' person-years' + (R.co2 != null ? ' → × ' + Math.round(R.e.gco2) + ' g CO₂e per kWh = ' + CM.nice(R.co2) + ' tonnes CO₂e' : '') + '.';
+  });
+
+  CM.text(() => {
+    const f = costFit();
+    const rows = COSTED.filter((m) => m.y <= S.year);
+    const top = rows.reduce((a, b) => (!a || b.cost > a.cost ? b : a), null);
+    const en = EN.filter((m) => m.y <= S.year).reduce((a, b) => (!a || b.mwh > a.mwh ? b : a), null);
+    if (!top) { CM.put('h5', 'The bill: dollars and terawatt-hours'); CM.put('t5', ''); return; }
+    CM.put('h5', 'The priciest training run so far cost about ' + CM.usd(top.cost) + (f ? ', and frontier training bills grow about ' + (10 ** f.b).toFixed(1) + '× a year' : ''));
+    const t = [];
+    if (f) t.push('Through ' + f.rows.length + ' frontier models with a cost estimate since 2016, the bill grew <b>×' + (10 ** f.b).toFixed(1) + '</b> a year; Cottier et al. (2024) found about ×2.4 with an earlier version of the data.');
+    if (en) t.push('The most energy-hungry run in the data, <b>' + CM.esc(en.m) + '</b>, drew about ' + CM.energy(en.mwh) + ' at peak power.');
+    const near = CM.ELEC.filter((e) => e.code !== 'WLD').reduce((a, b) => (Math.abs(b.twh - 415) < Math.abs(a.twh - 415) ? b : a));
+    t.push('That is a lot for one model, but small next to all the world’s data centres (AI and everything else): the IEA puts them at about 415 TWh in 2024, close to all the electricity used in ' + CM.esc(near.name) + ' (' + CM.comma(Math.round(near.twh)) + ' TWh in ' + near.y + '), heading for about 945 TWh by 2030 in its base case, with scenarios from about 700 to 1,700 TWh by 2035.');
+    CM.put('t5', '<b>What it shows:</b> ' + t.join(' '));
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 6: cheaper to ask (quoted prices + your prompts), harder to test (Epoch benchmark runs) ----------
+  const CM = window.CM, S = CM.S, M = CM.M;
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  // Quoted figures (Stanford AI Index 2025; the same two points appear in Epoch AI's price chart). Not a shipped dataset.
+  const PRICE = [{ l: 'November 2022', s: 'GPT-3.5', v: 20 }, { l: 'October 2024', s: 'Gemini 1.5 Flash-8B', v: 0.07 }];
+  const C6 = CM.C6 = { lg: 2.5, tok: 1000, on: new Set(['gpqa', 'math5', 'aime', 'swe', 'fm']) };
+  const ratio = PRICE[0].v / PRICE[1].v;
+  const money = (v) => (v >= 100 ? '$' + CM.comma(Math.round(v)) : v >= 1 ? '$' + v.toFixed(2) : v >= 0.01 ? '$' + v.toFixed(2) : v > 0 ? 'under 1 cent' : '$0');
+
+  const drawPrice = () => {
+    const lo = -2, hi = 2, span = hi - lo;
+    $('#cm-price').innerHTML = PRICE.map((p, i) => {
+      const w = (Math.log10(p.v) - lo) / span * 100;
+      return '<div class="cm-brow"><div class="l">' + p.l + '<small>' + p.s + '</small></div><div class="cm-track" style="--cm-tick:25%"><i class="bar" style="left:0;width:' + w + '%;background:' + (i ? 'var(--cm-d-S)' : 'var(--cm-d-V)') + ';background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.4) 0 4px,transparent 4px 8px)"></i><span class="v" style="left:' + (w + 1) + '%">$' + p.v.toFixed(2) + ' per million tokens</span></div></div>';
+    }).join('') + '<p class="dw-note">Log scale from 1 cent to $100; striped bars are quoted figures. About <b>' + Math.floor(ratio / 10) * 10 + '× cheaper</b> in under two years.</p>';
+    const n = Math.round(10 ** C6.lg);
+    $('#cm-prompts-out').textContent = CM.comma(n);
+    const tokens = n * C6.tok;
+    const c0 = tokens / 1e6 * PRICE[0].v, c1 = tokens / 1e6 * PRICE[1].v;
+    $('#cm-promptOut').innerHTML = '<div><div class="k">At Nov 2022 prices</div><div class="v">' + money(c0) + '</div><div class="s">a month</div></div><div><div class="k">At Oct 2024 prices</div><div class="v">' + money(c1) + '</div><div class="s">a month</div></div>';
+    $('#cm-promptFormula').innerHTML = 'How it’s worked out: ' + CM.comma(n) + ' questions × ' + CM.comma(C6.tok) + ' <button type="button" class="cc-t" data-term="tokens" aria-haspopup="dialog" aria-expanded="false">tokens</button> each = ' + CM.nice(tokens) + ' tokens a month; × $' + PRICE[0].v.toFixed(2) + ' or $' + PRICE[1].v.toFixed(2) + ' per million. Real apps add costs (longer context, reasoning tokens, subscriptions), so this only compares the per-token price.';
+  };
+  $('#cm-prompts').addEventListener('input', (e) => { C6.lg = +e.target.value; drawPrice(); });
+  $$('.cm-tok').forEach((b) => b.addEventListener('click', () => { C6.tok = +b.dataset.tok; $$('.cm-tok').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); drawPrice(); }));
+  drawPrice();
+
+  // ----- benchmarks -----
+  const BM = CM.META.bench;
+  const COL = { gpqa: 'var(--cm-b1)', math5: 'var(--cm-b2)', aime: 'var(--cm-b3)', swe: 'var(--cm-b4)', fm: 'var(--cm-b5)' };
+  const SHORT = { gpqa: 'GPQA Diamond', math5: 'MATH Level 5', aime: 'OTIS Mock AIME', swe: 'SWE-bench Verified', fm: 'FrontierMath' };
+  const BY = d3.group(CM.BENCH, (r) => r.b);
+  $('#cm-bchips').innerHTML = BM.map((b) => '<button type="button" class="dw-chip cm-bchip" data-b="' + b.key + '" aria-pressed="true"><i class="cm-sw" style="background:' + COL[b.key] + '"></i>' + SHORT[b.key] + '</button>').join('') + '<button type="button" class="dw-chip" id="cm-ball" aria-pressed="false">All five</button>';
+  $$('.cm-bchip').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.b;
+    if (C6.on.size === BM.length) { C6.on = new Set([k]); } else if (C6.on.has(k) && C6.on.size > 1) C6.on.delete(k); else C6.on.add(k);
+    CM.refresh(['cm-bench']);
+  }));
+  $('#cm-ball').addEventListener('click', () => { C6.on = new Set(BM.map((b) => b.key)); CM.refresh(['cm-bench']); });
+  const record = (k, upto) => {
+    const rows = (BY.get(k) || []).filter((r) => r.t < upto + 1).sort((a, b) => a.t - b.t || b.s - a.s);
+    const out = []; let best = -1;
+    rows.forEach((r) => { if (r.s > best) { best = r.s; out.push(r); } });
+    return out;
+  };
+  const crossed = (k, thr, upto) => record(k, upto).find((r) => r.s >= thr) || null;
+  const T0 = Math.floor(d3.min(CM.BENCH, (r) => r.t));
+
+  CM.chart($('#cm-bench'), (el) => {
+    $$('.cm-bchip').forEach((b) => b.setAttribute('aria-pressed', String(C6.on.has(b.dataset.b) && C6.on.size < BM.length || C6.on.size === BM.length)));
+    $('#cm-ball').setAttribute('aria-pressed', String(C6.on.size === BM.length));
+    const W = Math.max(280, el.clientWidth), phone = W < 560, H = phone ? 290 : 330;
+    const keys = BM.map((b) => b.key).filter((k) => C6.on.has(k));
+    const recs = keys.map((k) => ({ k, r: record(k, S.year) })).filter((d) => d.r.length);
+    const labTxt = (d) => SHORT[d.k].replace('SWE-bench Verified', 'SWE-bench').replace('OTIS Mock AIME', 'AIME') + ' ' + Math.round(d.r[d.r.length - 1].s * 100) + '%';
+    const mr = recs.length ? Math.min(phone ? 112 : 150, d3.max(recs, (d) => CM.textW(labTxt(d), 12, 600)) + 12) : 10;
+    const m = { l: 38, r: mr, t: 12, b: 24 };
+    const x1 = Math.min(CM.MAXY + 1, S.year + 1);
+    const x = d3.scaleLinear().domain([T0, Math.max(T0 + 1, x1)]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+    d3.select(el).selectAll('svg').remove();
+    const svg = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+    [0, 0.25, 0.5, 0.75, 1].forEach((t) => { svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)); svg.append('text').attr('x', m.l - 5).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(Math.round(t * 100) + '%'); });
+    d3.range(Math.ceil(T0), x.domain()[1] + 0.01, 1).forEach((v) => svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', x(v) - m.l < 14 ? 'start' : 'middle').text(phone && v % 2 ? '' : v));
+    if (!recs.length) { svg.append('text').attr('class', 'note').attr('x', m.l + 8).attr('y', H / 2).text('No Epoch test runs for models released by ' + S.year + '.'); }
+    if (C6.on.has('gpqa')) { svg.append('line').attr('class', 'ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0.25)).attr('y2', y(0.25)); svg.append('text').attr('x', m.l + 4).attr('y', y(0.25) - 4).style('font-size', '11px').text('GPQA by guessing'); }
+    const tipPts = [];
+    if (keys.length === 1) {
+      const pts = (BY.get(keys[0]) || []).filter((r) => r.t < S.year + 1);
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (r) => x(r.t)).attr('cy', (r) => y(r.s)).attr('r', 3).style('fill', COL[keys[0]]).style('opacity', 0.35);
+      pts.forEach((r) => tipPts.push(r));
+    }
+    const line = d3.line().curve(d3.curveStepAfter).x((p) => x(p.t)).y((p) => y(p.s));
+    const ends = [];
+    recs.forEach((d) => {
+      const pts = d.r.concat([{ t: x1, s: d.r[d.r.length - 1].s }]);
+      svg.append('path').datum(pts).attr('d', line).style('fill', 'none').style('stroke', COL[d.k]).attr('stroke-width', 2.2);
+      svg.append('g').selectAll('circle').data(d.r).join('circle').attr('cx', (r) => x(r.t)).attr('cy', (r) => y(r.s)).attr('r', 3.2).style('fill', COL[d.k]).style('stroke', 'var(--cm-panel)');
+      d.r.forEach((r) => tipPts.push(r));
+      const meta = BM.find((b) => b.key === d.k), rt = CM.fracYear(meta.released);
+      if (rt < x1) { const cur = d.r.filter((r) => r.t <= rt).pop(); const yy = cur ? cur.s : d.r[0].s; svg.append('path').attr('d', d3.symbol(d3.symbolDiamond, 64)()).attr('transform', 'translate(' + x(rt) + ',' + y(yy) + ')').style('fill', 'var(--cm-panel)').style('stroke', COL[d.k]).attr('stroke-width', 2); }
+      ends.push({ k: d.k, y: y(d.r[d.r.length - 1].s), t: labTxt(d) });
+    });
+    ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    const over = ends.length ? ends[ends.length - 1].y - (H - m.b) : 0; if (over > 0) ends.forEach((e) => { e.y -= over; });
+    ends.forEach((e) => svg.append('text').attr('class', 'lbl').attr('x', W - m.r + 6).attr('y', e.y).attr('dy', '0.34em').text(e.t));
+    // selected model
+    const sel = S.sel != null ? CM.byId.get(S.sel) : null;
+    const mine = sel ? CM.BENCH.filter((r) => r.g === sel.m) : [];
+    mine.filter((r) => C6.on.has(r.b) && r.t < S.year + 1).forEach((r) => svg.append('circle').attr('cx', x(r.t)).attr('cy', y(r.s)).attr('r', 7).style('fill', 'none').style('stroke', 'var(--cm-ink)').attr('stroke-width', 2.2));
+    $('#cm-bench-sel').innerHTML = sel ? (mine.length ? 'Selected, <b>' + CM.esc(sel.m) + '</b>: ' + mine.map((r) => SHORT[r.b] + ' <b>' + Math.round(r.s * 100) + '%</b>').join(' · ') : 'Epoch has not run these tests on the selected model, ' + CM.esc(sel.m) + '.') : 'Tap a stone on the mountain to see that model’s scores here.';
+    const tip = CM.tip(el); const dl = tipPts.length ? d3.Delaunay.from(tipPts, (r) => x(r.t), (r) => y(r.s)) : null;
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => { if (!dl) return; const [px, py] = d3.pointer(ev); const r = tipPts[dl.find(px, py)]; if (!r || Math.hypot(x(r.t) - px, y(r.s) - py) > 20) { tip.hidden = true; return; } CM.showTip(el, tip, '<div class="t">' + CM.esc(r.m) + '</div><div class="m">' + CM.esc(r.org) + ' · released ' + CM.month(r.d) + '</div><div>' + SHORT[r.b] + ': <b>' + (r.s * 100).toFixed(1) + '%</b></div>', x(r.t), y(r.s)); })
+      .on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev) => { if (!dl) return; const [px, py] = d3.pointer(ev); const r = tipPts[dl.find(px, py)]; if (r && r.g && Math.hypot(x(r.t) - px, y(r.s) - py) < 20) { const mm = CM.byName.get(r.g); if (mm) CM.set({ sel: mm.id }); } });
+  });
+
+  CM.text(() => {
+    const st = BM.map((b) => { const c = crossed(b.key, 0.8, S.year); const rec = record(b.key, S.year); return { b, c, best: rec.length ? rec[rec.length - 1].s : null, yrs: c ? Math.max(0, c.t - CM.fracYear(b.released)) : null }; });
+    const done = st.filter((s) => s.c);
+    const any = st.filter((s) => s.best != null);
+    CM.put('h6', 'Asking got about ' + Math.floor(ratio / 10) * 10 + ' times cheaper in two years' + (any.length ? ', and the best models now score over 80% on ' + done.length + ' of ' + any.length + ' hard tests' : ''));
+    const t = ['Training keeps getting dearer (Chapter 5), but answering a question at a fixed level of quality keeps getting cheaper: Epoch AI measures falls of 9× to 900× a year depending on the task.'];
+    if (done.length) {
+      const med = d3.median(done.filter((s) => s.c.t >= CM.fracYear(s.b.released)), (s) => s.yrs);
+      t.push('Of the tests already above 80%, ' + done.map((s) => SHORT[s.b.key] + ' (' + (s.c.t < CM.fracYear(s.b.released) ? 'reached by a model released before the test was published' : 'about ' + s.yrs.toFixed(1) + ' years after publication') + ')').join(', ') + (med != null ? '; the typical gap was ' + med.toFixed(1) + ' years' : '') + '.');
+    }
+    const open = st.filter((s) => s.best != null && !s.c);
+    if (open.length) t.push('Still open: ' + open.map((s) => SHORT[s.b.key] + ' at ' + Math.round(s.best * 100) + '%').join(', ') + ' by ' + S.year + '. That is why new, harder tests keep appearing.');
+    CM.put('t6', '<b>What it shows:</b> ' + t.join(' '));
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 7: look up any model, CSV download ----------
+  const CM = window.CM, S = CM.S, M = CM.M;
+  const $ = (s) => document.querySelector(s);
+  const q = $('#cm-q'), res = $('#cm-results'), card = $('#cm-card');
+  const L = { id: null, lastSel: null };
+  const SHORT = { gpqa: 'GPQA Diamond', math5: 'MATH Level 5', aime: 'OTIS Mock AIME', swe: 'SWE-bench Verified', fm: 'FrontierMath' };
+  const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9.]+/g, ' ').trim();
+  M.forEach((m) => { m._q = norm(m.m + ' ' + m.org + ' ' + m.og.map((k) => CM.ORG[k]).join(' ')); m._n = norm(m.m); });
+  const search = (s) => {
+    const t = norm(s); if (!t) return [];
+    const words = t.split(' ');
+    return M.filter((m) => words.every((w) => m._q.includes(w)))
+      .map((m) => ({ m, score: (m._n.startsWith(t) ? 0 : m._n.includes(t) ? 1 : 2) - m.lc / 100 }))
+      .sort((a, b) => a.score - b.score).slice(0, 10).map((r) => r.m);
+  };
+  const rankAt = (m) => 1 + M.filter((o) => o.t <= m.t && o.c > m.c).length;
+  const row = (k, v) => (v == null || v === '' ? '' : '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>');
+  const drawCard = () => {
+    const m = L.id != null ? CM.byId.get(L.id) : null;
+    if (!m) { card.innerHTML = '<p class="dw-muted">Type a name above, or tap a stone on the mountain.</p>'; return; }
+    const band = { C: 3, L: 10, S: 31 }[m.cf];
+    const bench = CM.BENCH.filter((r) => r.g === m.m);
+    card.innerHTML = '<h3>' + CM.esc(m.m) + '</h3><p class="meta">' + CM.esc(m.org) + (m.cty.length ? ' · ' + CM.esc(m.cty.map((c) => CM.CTY[c] || c).join(', ')) : '') + ' · published ' + CM.month(m.d) + ' · ' + CM.esc(m.dm || 'domain not given') + (m.fr ? ' · <span class="cm-badge">frontier</span>' : '') + (m.n ? ' <span class="cm-badge">notable</span>' : '') + '</p>' +
+      '<dl class="cm-dl">' +
+      row('Training compute', CM.sci(m.c) + ' FLOP') +
+      row('As GPT-3s', CM.mult(m.c / CM.GPT3C)) +
+      row('On one gaming GPU', CM.dur(m.c / CM.GPUF)) +
+      row('Confidence', band ? CM.esc(CM.conf[m.cf].split(':')[0]) + ': ' + CM.sci(m.c / band) + ' to ' + CM.sci(m.c * band) : 'not graded') +
+      row('Rank when released', '#' + CM.comma(rankAt(m)) + ' by compute') +
+      row('Parameters', m.p ? CM.nice(m.p) : null) +
+      row('Training data', m.ds ? CM.nice(m.ds) + (m.g === 'L' ? ' tokens' : ' data points') : null) +
+      row('Chips', m.hw ? CM.esc(m.hw) + (m.hq ? ' × ' + CM.comma(m.hq) : '') : null) +
+      row('Training time', m.th ? (m.th >= 48 ? CM.comma(Math.round(m.th / 24)) + ' days' : CM.comma(Math.round(m.th)) + ' hours') : null) +
+      row('Utilisation (implied)', m.full ? Math.round(m.util * 100) + '%' : null) +
+      row('Training cost', m.cost ? CM.usd(m.cost) + ' (2023 $)' : 'not estimated') +
+      row('Peak power', m.pw ? +(m.pw / 1e6).toPrecision(3) + ' MW' : null) +
+      row('Training energy', m.mwh ? CM.energy(m.mwh) + ' (upper estimate)' : null) +
+      row('Open weights', m.ow === 'Y' ? 'Yes' : m.ow === 'N' ? 'No' : null) +
+      bench.map((r) => row(SHORT[r.b], (r.s * 100).toFixed(1) + '%')).join('') +
+      '</dl><div class="dw-chips" style="margin-top:12px"><button type="button" class="dw-btn" id="cm-goto">Show on the mountain</button><a class="dw-chip" style="display:inline-flex;align-items:center;text-decoration:none" href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Epoch’s full record ↗</a></div>';
+    $('#cm-goto').addEventListener('click', () => { if (!CM.inScope(m) || m.y > S.year) CM.set({ scope: 'all', year: CM.MAXY }); CM.select(m.id, { scroll: 'mountain' }); });
+  };
+  const drawResults = () => {
+    const r = search(q.value);
+    res.innerHTML = r.map((m) => '<button type="button" data-id="' + m.id + '" aria-pressed="' + (m.id === L.id) + '">' + CM.esc(m.m) + ' <small>' + CM.esc(m.org.split(',')[0]) + ', ' + m.y + '</small></button>').join('') || (q.value.trim() ? '<p class="dw-muted">No model matches “' + CM.esc(q.value) + '”. Try part of a name, such as “llama”, or a company.</p>' : '');
+  };
+  q.addEventListener('input', () => { drawResults(); });
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const r = search(q.value); if (r[0]) CM.set({ sel: r[0].id }); } });
+  res.addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) CM.set({ sel: +b.dataset.id }); });
+  CM.text(() => {
+    if (S.sel !== L.lastSel) { L.lastSel = S.sel; if (S.sel != null) L.id = S.sel; }
+    if (L.id == null) { const d = CM.byName.get('GPT-4 (Mar 2023)'); L.id = d ? d.id : null; }
+    drawResults(); drawCard();
+  });
+
+  // CSV of the current view
+  $('#cm-csv').addEventListener('click', () => {
+    const rows = M.filter(CM.vis).filter((m) => !S.hl || CM.hlMatch(m));
+    const cols = ['model', 'organisation', 'country', 'publication_date', 'domain', 'training_compute_flop', 'confidence', 'frontier', 'notable', 'parameters', 'training_data', 'hardware', 'hardware_quantity', 'training_hours', 'training_cost_2023_usd', 'peak_power_w'];
+    const q2 = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
+    const lines = ['# Source: Epoch AI, "Data on AI models" (https://epoch.ai/data/ai-models), CC BY 4.0. Trimmed by Charts & Chapters, The Compute Mountain.', cols.join(',')]
+      .concat(rows.map((m) => [m.m, m.org, m.cty.join(' '), m.d, m.dm, m.c, { C: 'Confident', L: 'Likely', S: 'Speculative' }[m.cf] || '', m.fr ? 'yes' : '', m.n ? 'yes' : '', m.p, m.ds, m.hw, m.hq, m.th, m.cost, m.pw].map(q2).join(',')));
+    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'compute-mountain-' + S.scope + (S.hl ? '-' + S.hl.slice(2) : '') + '-to-' + S.year + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+}
+</script>
+<script>
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      // Frames that grow to fit the page cannot pin a fixed panel to the screen: anchor it near the word instead.
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>

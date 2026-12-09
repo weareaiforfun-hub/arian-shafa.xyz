@@ -1,0 +1,447 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* ===================== THEME TOKENS · Story 7 (pension) =====================
+   Every colour and font on this page comes from this block. Restyle here only. */
+.dw.pv{
+  --pv-bg:#F5EFE6;            /* page: warm wax paper */
+  --pv-panel:#FFFDF8;         /* cards */
+  --pv-ink:#1E2230;           /* text, outlines */
+  --pv-muted:#565B69;         /* secondary text */
+  --pv-line:#DCD2C2;          /* hairlines, card borders */
+  --pv-grid:#ECE3D5;          /* chart grid */
+  --pv-axis:#B5A993;          /* chart axis */
+  --pv-flame:#E8590C;         /* pension-age line, flames */
+  --pv-flame-core:#FFC078;    /* inner flame */
+  --pv-flame-ink:#9A3412;     /* text next to the pension line */
+  --pv-flame-soft:#FCE6D6;    /* highlight wash */
+  --pv-wax-good:#0B8A78;      /* years in good health (solid wax) */
+  --pv-wax-poor-bg:#EFE6D8;   /* years in poorer health (hatched wax) */
+  --pv-wax-poor-line:#A8977E;
+  --pv-g1:#A9B4D6; --pv-g2:#7F8EC2; --pv-g3:#5A69A8; --pv-g4:#3B4A8C; --pv-g5:#24306B; /* ordered groups, lowest to highest */
+  --pv-nat:#8A8F99;           /* national average line */
+  --pv-btn-bg:#C2410C; --pv-btn-ink:#FFFFFF;
+  --pv-chip-on-bg:#1E2230; --pv-chip-on-ink:#FFFDF8;
+  --pv-bar-bg:rgba(255,253,248,.97);
+  --pv-shadow:0 6px 18px rgba(30,34,48,.12);
+  --pv-scrim:rgba(30,34,48,.32);
+  --pv-radius:14px;
+  --pv-font-sans:'Avenir Next','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --pv-font-serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  /* map to the runtime's base tokens */
+  --color-fg:var(--pv-ink);--color-fg-muted:var(--pv-muted);--color-bg:var(--pv-bg);--color-panel:var(--pv-panel);--color-border-line:var(--pv-line);
+  --cds-chart-grid:var(--pv-grid);--cds-chart-reference:var(--pv-muted);--cds-text-secondary:var(--pv-muted);--cds-surface-popover:var(--pv-panel);--cds-border:var(--pv-ink);
+  --cds-shadow-popover:0 6px 20px rgba(0,0,0,.18);--cds-radius:var(--pv-radius);--font-anthropic-sans:var(--pv-font-sans);--font-anthropic-serif:var(--pv-font-serif);
+  --cc-scrim:var(--pv-scrim);--cc-acc:var(--pv-flame);--cc-hl:var(--pv-flame-soft);--cc-dot:var(--pv-flame);--cc-edge:var(--pv-ink);
+}
+/* =================== end of theme tokens =================== */
+#dash-root{--dash-gutter:0}
+.dw.pv{display:grid;gap:22px;font-family:var(--pv-font-sans);color:var(--pv-ink);background:var(--pv-bg);color-scheme:light;padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box;position:relative}
+.pv *{box-sizing:border-box}
+.dw-brand{font-size:12px;color:var(--pv-muted);margin:0;letter-spacing:.04em}
+.dw-brand b{color:var(--pv-ink);font-weight:700}
+.dw-title{font-family:var(--pv-font-serif);font-weight:600;font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-.02em;margin:8px 0 12px}
+.dw-dek{font-size:clamp(17px,1.6vw,19px);line-height:1.55;max-width:66ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pv-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:end}
+.pv-hero-fig{width:230px;height:250px}
+@media (max-width:700px){.pv-hero{grid-template-columns:1fr}.pv-hero-fig{width:100%;max-width:330px;height:200px}}
+.dw-card{background:var(--pv-panel);border:1px solid var(--pv-line);border-radius:var(--pv-radius);padding:clamp(14px,2.4vw,24px);min-width:0}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.dw-about>div{background:var(--pv-panel);border:1px solid var(--pv-line);border-radius:var(--pv-radius);padding:14px 18px}
+.dw-about h3{font-size:14px;font-weight:700;margin:0 0 4px}
+.dw-about p{margin:0;font-size:14px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.dw-steps>span{color:var(--pv-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid var(--pv-line);border-radius:999px;color:var(--pv-ink);text-decoration:none;background:var(--pv-panel)}
+.dw-steps a:hover{border-color:var(--pv-ink)}
+.dw-steps a i{font-style:normal;font-weight:700;color:var(--pv-flame-ink);font-variant-numeric:tabular-nums}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.dw-kpi-l{font-size:12.5px;color:var(--pv-muted)}
+.dw-kpi-v{font-family:var(--pv-font-serif);font-size:clamp(30px,3.6vw,42px);line-height:1.05;margin:6px 0 4px;font-variant-numeric:tabular-nums;font-weight:600}
+.dw-kpi-s{font-size:12.5px;color:var(--pv-muted)}
+.dw-kpis .dw-card{border-top:4px solid var(--pv-flame)}
+.pv-ch{scroll-margin-top:130px}
+.dw-step{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pv-flame-ink);margin:0 0 6px}
+.dw-h2{font-family:var(--pv-font-serif);font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;max-width:34ch}
+.dw-sub{color:var(--pv-muted);margin:0 0 14px;max-width:74ch}
+.dw-take,.dw-try{margin:14px 0 0;font-size:15px;line-height:1.55;max-width:78ch}
+.dw-try{color:var(--pv-muted)}
+.dw-take b,.dw-try b{color:var(--pv-ink)}
+.dw-fig{position:relative;width:100%;min-height:120px}
+.dw-svg{display:block;overflow:visible;touch-action:pan-y}
+.dw-svg text{font-size:12px;fill:var(--pv-muted);font-family:var(--pv-font-sans)}
+.dw-svg .grid{stroke:var(--pv-grid);stroke-width:1}
+.dw-svg .lbl-strong{fill:var(--pv-ink);font-weight:700}
+.dw-svg .halo{paint-order:stroke;stroke:var(--pv-panel);stroke-width:4px;stroke-linejoin:round}
+.dw-tip{position:absolute;pointer-events:none;background:var(--pv-panel);border:1px solid var(--pv-ink);box-shadow:0 6px 20px rgba(0,0,0,.18);border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;max-width:270px;z-index:5}
+.dw-tip .h{font-weight:700;margin-bottom:2px}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+.dw-chips .lab{font-size:12.5px;color:var(--pv-muted);margin-right:2px}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--pv-line);background:var(--pv-panel);color:var(--pv-ink);cursor:pointer}
+.dw-chip:hover{border-color:var(--pv-ink)}
+.dw-chip[aria-pressed=true]{background:var(--pv-chip-on-bg);color:var(--pv-chip-on-ink);border-color:var(--pv-chip-on-bg)}
+.dw-chip.sm{min-height:36px;padding:0 11px;font-size:13px}
+.dw-btn{background:var(--pv-btn-bg);color:var(--pv-btn-ink);border-color:var(--pv-btn-bg);font-weight:700;border-radius:999px;padding:0 18px}
+.dw-btn.ghost{background:var(--pv-panel);color:var(--pv-ink);border-color:var(--pv-ink)}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.pv input:focus-visible,.pv select:focus-visible,.pv-you button:focus-visible{outline:2px solid var(--pv-ink);outline-offset:2px}
+.dw-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 12px;border:1px solid var(--pv-line);border-radius:12px;background:var(--pv-bg);margin-bottom:12px}
+.dw-filters .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dw-filters .lab{font-size:12.5px;color:var(--pv-muted)}
+.pv select,.pv input[type=number]{font:inherit;font-size:16px;min-height:40px;padding:0 8px;border:1.5px solid var(--pv-line);border-radius:10px;background:var(--pv-panel);color:var(--pv-ink)}
+.pv input[type=range]{accent-color:var(--pv-flame);min-height:40px}
+.dw-guessrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:8px}
+.dw-guessrow input[type=range]{flex:1 1 200px}
+.dw-guessrow output{font-family:var(--pv-font-serif);font-size:28px;font-weight:600;min-width:4.6em;font-variant-numeric:tabular-nums}
+.dw-result{font-size:16px;min-height:1.6em;margin:0 0 8px}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--pv-muted);margin:0 0 8px;align-items:center}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-legend svg{flex:none}
+.dw-foot{font-size:13px;color:var(--pv-muted);margin-top:12px}
+.dw-foot summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.dw-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.dw-table th{text-align:left;font-weight:600;color:var(--pv-muted);font-size:12px;padding:5px 6px;border-bottom:1px solid var(--pv-line)}
+.dw-table td{padding:5px 6px;border-bottom:1px solid var(--pv-line);font-variant-numeric:tabular-nums}
+.dw-scroll{overflow-x:auto}
+.pv-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:18px;align-items:start}
+@media (max-width:820px){.pv-two{grid-template-columns:1fr}}
+.pv-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px}
+.pv-small{font-size:13px;color:var(--pv-muted)}
+.pv-hidden{display:none!important}
+.pv-dim{opacity:.28;transition:opacity .2s}
+.pv-flame{fill:var(--pv-flame)}
+.pv-flame-core{fill:var(--pv-flame-core)}
+.pv-good{fill:var(--pv-wax-good)}
+.pv-ring{stroke:var(--pv-ink);stroke-width:2}
+.pv-wick{stroke:var(--pv-ink);stroke-width:1.5}
+.pv-pline{stroke:var(--pv-flame);stroke-width:3}
+.pv-pline.fut{stroke-dasharray:6 5}
+.pv-knob{fill:var(--pv-flame);stroke:var(--pv-panel);stroke-width:2.5;cursor:ns-resize}
+.pv-flick{transform-box:fill-box;transform-origin:50% 100%;animation:pv-flick 1.8s ease-in-out infinite alternate}
+@keyframes pv-flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.94,1.06) rotate(2deg)}100%{transform:scale(1.03,.95) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce){.pv-flick{animation:none}}
+
+/* the "you" bar */
+.pv-you{position:sticky;top:0;z-index:20;display:grid;gap:8px;padding:10px 14px;background:var(--pv-bar-bg);border:1.5px solid var(--pv-ink);border-radius:var(--pv-radius);box-shadow:var(--pv-shadow);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pv-you-sum{display:flex;align-items:center;gap:10px}
+.pv-you-ico{flex:none;width:22px;height:30px}
+.pv-you-line{margin:0;font-size:14px;line-height:1.4;flex:1;min-width:0}
+.pv-you-line b{font-variant-numeric:tabular-nums}
+.pv-you-edit{display:none;flex:none;font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--pv-ink);background:var(--pv-panel);color:var(--pv-ink);cursor:pointer}
+.pv-you-ctrls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end}
+.pv-f{display:grid;gap:3px;font-size:12px;color:var(--pv-muted)}
+.pv-f>span:first-child{font-weight:600}
+.pv-seg{display:flex;gap:4px}
+.pv-seg .dw-chip{min-height:40px;padding:0 12px}
+.pv-step{display:flex;gap:4px;align-items:center}
+.pv-step button{width:40px;min-height:40px;border-radius:10px;border:1.5px solid var(--pv-line);background:var(--pv-panel);color:var(--pv-ink);font:inherit;font-size:18px;cursor:pointer}
+.pv-step input{width:4.2em;text-align:center}
+.pv-f-p{min-width:220px}
+.pv-f-p .pv-prow{display:flex;align-items:center;gap:8px}
+.pv-f-p input{flex:1;min-width:120px}
+.pv-f-p output{font-weight:700;color:var(--pv-ink);font-size:14px;min-width:5.5em}
+.pv-link{font:inherit;font-size:12.5px;color:var(--pv-flame-ink);background:none;border:0;padding:6px 2px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:32px}
+@media (max-width:760px){
+  .pv-you{padding:8px 10px;border-radius:12px}
+  .pv-you-edit{display:inline-flex;align-items:center}
+  .pv-you[data-open=false] .pv-you-ctrls{display:none}
+  .pv-you-line{font-size:13px}
+  .pv-you-ctrls{max-height:62vh;overflow:auto}
+}
+
+/* personal box */
+.pv-me{background:var(--pv-bg);border:1.5px solid var(--pv-ink);border-radius:var(--pv-radius);padding:14px 16px}
+.pv-me h3{margin:0 0 2px;font-family:var(--pv-font-serif);font-size:20px}
+.pv-me .who{margin:0 0 10px;color:var(--pv-muted);font-size:13.5px}
+.pv-me dl{margin:0;display:grid;gap:9px}
+.pv-me dt{font-size:12px;color:var(--pv-muted);font-weight:600}
+.pv-me dd{margin:0;font-size:15px;line-height:1.4}
+.pv-me dd b{font-size:18px;font-variant-numeric:tabular-nums}
+.pv-me small{display:block;color:var(--pv-muted);font-size:12px;margin-top:2px}
+.pv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:0 0 12px}
+.pv-stat{border:1px solid var(--pv-line);border-radius:12px;padding:10px 12px;background:var(--pv-bg)}
+.pv-stat .l{font-size:12px;color:var(--pv-muted)}
+.pv-stat .v{font-family:var(--pv-font-serif);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.pv-stat .s{font-size:12px;color:var(--pv-muted)}
+.pv-stat.hot{border-color:var(--pv-flame);background:var(--pv-flame-soft)}
+.pv-cite{font-size:14px;border-left:3px solid var(--pv-line);padding:4px 0 4px 12px;margin:12px 0 0;color:var(--pv-muted);max-width:78ch}
+.pv-todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
+.pv-todo>div{border:1.5px solid var(--pv-ink);border-radius:12px;padding:12px 14px;background:var(--pv-bg)}
+.pv-todo h3{margin:0 0 4px;font-size:15px}
+.pv-todo p{margin:0;font-size:14px}
+.pv-todo a{color:var(--pv-flame-ink)}
+.pv-hyp{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-flame-ink);border:1.5px solid var(--pv-flame);border-radius:999px;padding:1px 8px;margin-left:6px}
+</style>
+<style>
+/* Explain drawer (Pattern C): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:600 30px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:16.5px;line-height:1.55;margin:0 0 12px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:26px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<div class="dw pv" id="pv">
+  <header id="top" class="pv-hero">
+    <div>
+      <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 7 · Life expectancy and the pension age, Netherlands and Europe</p>
+      <h1 class="dw-title">Same Pension Age, Different Retirements</h1>
+      <p class="dw-dek">Everyone in the Netherlands gets the <button type="button" class="cc-t" data-term="aow" aria-haspopup="dialog" aria-expanded="false">state pension (AOW)</button> at the same age: <b id="d-aow">—</b> in 2026. But at 65, a woman with a degree can expect <b id="d-hi-le">—</b> more years, <b id="d-hi-gh">—</b> of them in good health. A woman who left school after vmbo can expect <b id="d-lo-le">—</b>, with <b id="d-lo-gh">—</b> in good health. One pension age buys very different retirements. Light your own candle below.</p>
+    </div>
+    <div class="pv-hero-fig" id="hero-fig" aria-hidden="true"></div>
+  </header>
+
+  <section class="dw-about" aria-label="About the data">
+    <div><h3>What’s counted</h3><p>How many more years people of a given age can expect to live in the <b>Netherlands</b>, and how many of those in good health, by education, income and wealth (CBS, 2007–2024). Chapter 5 adds 31 European countries (Eurostat).</p></div>
+    <div><h3>What it is not</h3><p>A <button type="button" class="cc-t" data-term="expectancy" aria-haspopup="dialog" aria-expanded="false">life expectancy</button> is an average built from one period’s death rates. It is not a forecast for you, and the groups’ differences do not prove that a degree or money <button type="button" class="cc-t" data-term="selection" aria-haspopup="dialog" aria-expanded="false">causes</button> a longer life.</p></div>
+    <div><h3>Where it comes from</h3><p>Statistics Netherlands (CBS) open data, Eurostat, and the European Commission’s 2015 Ageing Report for pension ages abroad. All open licences; listed at the foot of the page.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#c1"><i>1</i>Your candle</a><a href="#c2"><i>2</i>Guess the gap</a><a href="#c3"><i>3</i>Over time</a><a href="#c4"><i>4</i>Healthy years</a><a href="#c5"><i>5</i>Europe</a><a href="#c6"><i>6</i>Simulator</a></nav>
+
+  <section class="pv-you" id="youbar" aria-label="About you: these choices carry through every chapter" data-open="false">
+    <div class="pv-you-sum">
+      <svg class="pv-you-ico" viewBox="0 0 22 30" aria-hidden="true"><rect x="6" y="12" width="10" height="17" rx="2" class="pv-good"/><line x1="11" y1="12" x2="11" y2="9" class="pv-wick"/><path class="pv-flame pv-flick" d="M11,9 C6,5 8,2 11,0 C14,2 16,5 11,9 Z"/></svg>
+      <p class="pv-you-line" id="you-line" aria-live="polite">—</p>
+      <button type="button" class="pv-you-edit" id="you-edit" aria-expanded="false" aria-controls="you-ctrls">Change</button>
+    </div>
+    <div class="pv-you-ctrls" id="you-ctrls">
+      <div class="pv-f"><span>Your age</span><span class="pv-step"><button type="button" data-age="-1" aria-label="One year younger">−</button><input type="number" id="pv-age" min="18" max="100" step="1" value="45" inputmode="numeric" aria-label="Your age in years"><button type="button" data-age="1" aria-label="One year older">+</button></span></div>
+      <div class="pv-f" role="group" aria-label="Sex"><span>Sex</span><span class="pv-seg"><button type="button" class="dw-chip pv-sex" data-v="F" aria-pressed="true">Women</button><button type="button" class="dw-chip pv-sex" data-v="M" aria-pressed="false">Men</button></span></div>
+      <div class="pv-f" role="group" aria-label="Highest education completed"><span>Education <button type="button" class="cc-t" data-term="edu" aria-haspopup="dialog" aria-expanded="false">levels</button></span><span class="pv-seg"><button type="button" class="dw-chip pv-edu" data-v="1" aria-pressed="true" title="basisonderwijs, vmbo, mbo 1">Low</button><button type="button" class="dw-chip pv-edu" data-v="2" aria-pressed="false" title="havo, vwo, mbo 2–4">Middle</button><button type="button" class="dw-chip pv-edu" data-v="3" aria-pressed="false" title="hbo, wo">High</button></span></div>
+      <label class="pv-f"><span>Household <button type="button" class="cc-t" data-term="fifths" aria-haspopup="dialog" aria-expanded="false">income/wealth fifth</button></span><select id="pv-fifth"><option value="1">Lowest 20%</option><option value="2">2nd 20%</option><option value="3" selected>Middle 20% (or not sure)</option><option value="4">4th 20%</option><option value="5">Highest 20%</option></select></label>
+      <div class="pv-f pv-f-p"><span>Pension age (the flame line)</span><span class="pv-prow"><input type="range" id="pv-pension" min="65" max="70" step="0.25" value="67" aria-label="Pension age in years"><output id="pv-pout" for="pv-pension">67</output></span><button type="button" class="pv-link" id="pv-myaow">Back to my AOW age</button></div>
+    </div>
+  </section>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card"><div class="dw-kpi-l" id="k1-l">Extra healthy years at 65 with a degree</div><div class="dw-kpi-v" id="k1">—</div><div class="dw-kpi-s" id="k1-s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">State pension (AOW) age, 2026</div><div class="dw-kpi-v" id="k2">—</div><div class="dw-kpi-s" id="k2-s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l" id="k3-l">Extra healthy years from birth, wealthiest vs least wealthy fifth</div><div class="dw-kpi-v" id="k3">—</div><div class="dw-kpi-s" id="k3-s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l" id="k4-l">Life expectancy at 65, lowest-income fifth, change since 2007–2010</div><div class="dw-kpi-v" id="k4">—</div><div class="dw-kpi-s" id="k4-s">—</div></div>
+  </div>
+
+  <section class="dw-card pv-ch" id="c1">
+    <p class="dw-step">Chapter 1 · Your candle</p>
+    <h2 class="dw-h2" id="h1">—</h2>
+    <p class="dw-sub">Each <button type="button" class="cc-t" data-term="candle" aria-haspopup="dialog" aria-expanded="false">candle</button> is the years a 65-year-old can expect to live, on an age scale that runs down the page. Solid wax is years in good health, hatched wax years in poorer health, and the orange line is the pension age: drag it, or set it in the bar at the top. The last candle is yours: the years you can expect once you reach your pension age. Tap a candle for exact values.</p>
+    <div class="dw-chips" role="group" aria-label="What counts as good health"><span class="lab"><button type="button" class="cc-t" data-term="healthy" aria-haspopup="dialog" aria-expanded="false">Good health</button> means:</span>
+      <button type="button" class="dw-chip sm pv-def" data-v="gh" aria-pressed="true">Feeling in good health</button>
+      <button type="button" class="dw-chip sm pv-def" data-v="np" aria-pressed="false">No physical limitations</button>
+      <button type="button" class="dw-chip sm pv-def" data-v="ga" aria-pressed="false">No limits on daily activities</button>
+      <button type="button" class="dw-chip sm pv-def" data-v="mh" aria-pressed="false">No psychological complaints</button>
+    </div>
+    <div class="dw-legend" aria-hidden="true"><span><svg width="14" height="14"><rect width="14" height="14" rx="3" class="pv-good"/></svg>Good health</span><span><svg width="14" height="14"><defs><pattern id="lg-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--pv-wax-poor-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--pv-wax-poor-line)" stroke-width="2"/></pattern></defs><rect width="14" height="14" rx="3" fill="url(#lg-h)"/></svg>Poorer health</span><span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" class="pv-pline"/></svg>Pension age</span></div>
+    <div class="pv-two">
+      <div class="dw-fig" id="c1-fig"></div>
+      <aside class="pv-me" id="c1-me" aria-live="polite"></aside>
+    </div>
+    <div class="pv-row"><button type="button" class="dw-btn" id="melt" aria-pressed="false">Melt to the pension age</button><span class="pv-small" id="c1-note"></span></div>
+    <p class="dw-try"><b>Try this:</b> press Melt, then switch between women and men in the bar at the top. Which candle has the fewest healthy years left at the pension age?</p>
+    <p class="dw-take" id="t1">—</p>
+    <details class="dw-foot"><summary>The numbers behind the candles</summary><div class="dw-scroll"><table class="dw-table" id="c1-table"></table></div></details>
+  </section>
+
+  <section class="dw-card pv-ch" id="c2">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2" id="h2">—</h2>
+    <p class="dw-sub">CBS splits households into five equal groups by <button type="button" class="cc-t" data-term="fifths" aria-haspopup="dialog" aria-expanded="false">income and wealth</button>. The bead on the left is the least wealthy fifth: the age a 65-year-old in that group can expect to reach. Drag the slider, or the ghost bead, to where you think the wealthiest fifth ends up, then press Reveal.</p>
+    <div class="dw-guessrow">
+      <label for="c2-guess">My guess: the wealthiest fifth lives</label>
+      <input type="range" id="c2-guess" min="0" max="12" step="0.1" value="2" aria-label="Guessed gap in years">
+      <output id="c2-out" for="c2-guess">—</output>
+      <button type="button" class="dw-btn" id="c2-reveal">Reveal</button>
+    </div>
+    <p class="dw-result" id="c2-res" aria-live="polite">Make your guess, then press Reveal.</p>
+    <div class="dw-chips" role="group" aria-label="Ladder options" id="c2-opts">
+      <span class="lab">Counted from</span><button type="button" class="dw-chip sm c2-age" data-v="65" aria-pressed="true">Age 65</button><button type="button" class="dw-chip sm c2-age" data-v="0" aria-pressed="false">Birth</button>
+      <span class="lab">Ranked by</span><button type="button" class="dw-chip sm c2-lens" data-v="wlt" aria-pressed="true">Income + wealth</button><button type="button" class="dw-chip sm c2-lens" data-v="inc" aria-pressed="false">Income only</button>
+    </div>
+    <div class="dw-fig" id="c2-fig"></div>
+    <p class="pv-cite" id="c2-us">In the United States, a study of tax and death records found a gap of <b>14.6 years for men and 10.1 years for women</b> in life expectancy at 40 between the richest and the poorest 1% (2001–2014). Those figures are quoted from <a href="https://pubmed.ncbi.nlm.nih.gov/27063997/">Chetty and colleagues, JAMA 2016</a>; their data are <button type="button" class="cc-t" data-term="us" aria-haspopup="dialog" aria-expanded="false">not shown here</button>.</p>
+    <p class="dw-try"><b>Try this:</b> after revealing, switch to “Birth”. The gap more than doubles, because deaths before 65 now count too. Then find your own fifth (set it in the bar).</p>
+    <p class="dw-take" id="t2">—</p>
+  </section>
+
+  <section class="dw-card pv-ch" id="c3">
+    <p class="dw-step">Chapter 3 · Over time</p>
+    <h2 class="dw-h2" id="h3">—</h2>
+    <p class="dw-sub">Each line is the age a 65-year-old in a group can expect to reach, by <button type="button" class="cc-t" data-term="period" aria-haspopup="dialog" aria-expanded="false">four-year period</button>. The orange steps are the state pension age, rising from 65 in 2012 to 67 in 2024 and 67 years and 3 months from 2028 (dashed: set by law, not yet reached). The grey dashed line is the national average, which the pension age follows. Press Play, or hover for values.</p>
+    <div class="dw-chips" role="group" aria-label="Chart options">
+      <span class="lab">Groups</span><button type="button" class="dw-chip sm c3-lens" data-v="edu" aria-pressed="false">Education</button><button type="button" class="dw-chip sm c3-lens" data-v="inc" aria-pressed="true">Income</button><button type="button" class="dw-chip sm c3-lens" data-v="wlt" aria-pressed="false">Income + wealth</button>
+      <span class="lab">Show</span><button type="button" class="dw-chip sm c3-m" data-v="le" aria-pressed="true">All years</button><button type="button" class="dw-chip sm c3-m" data-v="h" aria-pressed="false">Healthy years</button>
+    </div>
+    <div class="pv-row" style="margin:0 0 8px"><button type="button" class="dw-btn" id="c3-play">▶ Play</button><label class="pv-small" for="c3-per">Period</label><input type="range" id="c3-per" min="0" max="5" step="1" value="5" aria-label="Period" style="flex:1 1 160px;max-width:320px"><output id="c3-pout" class="pv-small" for="c3-per">—</output></div>
+    <div class="dw-fig" id="c3-fig"></div>
+    <p class="dw-result" id="c3-res" aria-live="polite"></p>
+    <p class="dw-try"><b>Try this:</b> switch to “Healthy years”. The pension line climbs toward the age until which the lowest group can expect good health.</p>
+    <p class="dw-take" id="t3">—</p>
+  </section>
+
+  <section class="dw-card pv-ch" id="c4">
+    <p class="dw-step">Chapter 4 · Healthy years</p>
+    <h2 class="dw-h2" id="h4">—</h2>
+    <p class="dw-sub">Five candles, one per fifth from least to most wealthy. Compare where the candles end (all years) with where the solid wax ends (healthy years). The brackets on the right measure both gaps.</p>
+    <div class="dw-chips" role="group" aria-label="Chart options">
+      <span class="lab">Ranked by</span><button type="button" class="dw-chip sm c4-lens" data-v="wlt" aria-pressed="true">Income + wealth</button><button type="button" class="dw-chip sm c4-lens" data-v="inc" aria-pressed="false">Income only</button>
+      <span class="lab">Counted from</span><button type="button" class="dw-chip sm c4-age" data-v="0" aria-pressed="true">Birth</button><button type="button" class="dw-chip sm c4-age" data-v="65" aria-pressed="false">Age 65</button>
+      <span class="lab">Good health</span><select id="c4-def" aria-label="What counts as good health"><option value="gh">Feeling in good health</option><option value="np">No physical limitations</option><option value="ga">No limits on daily activities</option><option value="mh">No psychological complaints</option></select>
+    </div>
+    <div class="pv-stats" id="c4-stats"></div>
+    <div class="dw-fig" id="c4-fig"></div>
+    <p class="dw-try"><b>Try this:</b> compare the two brackets, then change what counts as good health. The healthy-years gap stays wider than the lifespan gap under every measure.</p>
+    <p class="dw-take" id="t4">—</p>
+  </section>
+
+  <section class="dw-card pv-ch" id="c5">
+    <p class="dw-step">Chapter 5 · Across Europe</p>
+    <h2 class="dw-h2" id="h5">—</h2>
+    <p class="dw-sub" id="c5-sub">—</p>
+    <div class="dw-filters">
+      <div class="grp" role="group" aria-label="View"><span class="lab">View</span><button type="button" class="dw-chip sm c5-mode" data-v="edu" aria-pressed="true">By education</button><button type="button" class="dw-chip sm c5-mode" data-v="hly" aria-pressed="false">Healthy years at 65</button></div>
+      <div class="grp" role="group" aria-label="Counted from age" id="c5-agegrp"><span class="lab">From age</span><button type="button" class="dw-chip sm c5-age" data-v="30" aria-pressed="true">30</button><button type="button" class="dw-chip sm c5-age" data-v="65" aria-pressed="false">65</button></div>
+      <label class="grp"><span class="lab">Sort</span><select id="c5-sort"></select></label>
+      <div class="grp" style="flex:1 1 240px"><button type="button" class="dw-btn ghost" id="c5-play" style="min-height:36px;padding:0 12px">▶ Play</button><label class="lab" for="c5-year">Year</label><input type="range" id="c5-year" min="2007" max="2017" step="1" value="2013" style="flex:1;min-width:110px" aria-label="Year"><output id="c5-yout" for="c5-year" style="font-weight:700;min-width:3em">2013</output></div>
+    </div>
+    <div class="dw-legend" id="c5-legend"></div>
+    <div class="dw-fig" id="c5-fig"></div>
+    <p class="dw-try"><b>Try this:</b> sort by gap, then switch from age 30 to 65. Then open “Healthy years at 65” to compare the Netherlands with the rest of Europe.</p>
+    <p class="dw-take" id="t5">—</p>
+    <details class="dw-foot"><summary>The numbers in this view</summary><div class="dw-scroll"><table class="dw-table" id="c5-table"></table></div></details>
+  </section>
+
+  <section class="dw-card pv-ch" id="c6">
+    <p class="dw-step">Chapter 6 · Simulator</p>
+    <h2 class="dw-h2" id="h6">—</h2>
+    <p class="dw-sub">Each candle now starts at the pension age: it shows the years of pension a group can expect if they reach that age (<button type="button" class="cc-t" data-term="interp" aria-haspopup="dialog" aria-expanded="false">≈ interpolated</button>), and how many are healthy. Drag the flame line or pick a preset.</p>
+    <div class="dw-chips" role="group" aria-label="Groups"><span class="lab">Groups</span><button type="button" class="dw-chip sm c6-lens" data-v="edu" aria-pressed="true">Education</button><button type="button" class="dw-chip sm c6-lens" data-v="inc" aria-pressed="false">Income</button><button type="button" class="dw-chip sm c6-lens" data-v="wlt" aria-pressed="false">Income + wealth</button></div>
+    <div class="dw-chips" role="group" aria-label="Pension age presets" id="c6-presets"><span class="lab">Pension age</span>
+      <button type="button" class="dw-chip sm c6-p" data-v="65" aria-pressed="false">65 (until 2012)</button>
+      <button type="button" class="dw-chip sm c6-p" data-v="67" aria-pressed="false">67 (2024–2027)</button>
+      <button type="button" class="dw-chip sm c6-p" data-v="67.25" aria-pressed="false">67 y 3 m (2028–2031)</button>
+      <button type="button" class="dw-chip sm c6-p" data-v="70" aria-pressed="false">70</button>
+      <button type="button" class="dw-chip sm c6-p" data-v="eq" aria-pressed="false">Same healthy years for all <span class="pv-hyp">hypothetical</span></button>
+    </div>
+    <div class="pv-stats" id="c6-stats" aria-live="polite"></div>
+    <div class="dw-fig" id="c6-fig"></div>
+    <p class="dw-try"><b>Try this:</b> pick “Same healthy years for all”. It shows the pension age each group would need for equal healthy pension years. It is a thought experiment, not a proposal: it would need a way to sort people into groups, and groups are not individuals.</p>
+    <p class="dw-take" id="t6">—</p>
+    <div class="pv-todo" aria-label="What you can do">
+      <div><h3>Check your own date</h3><p>Your exact AOW date depends on your birthday. The SVB, which pays the AOW, shows it: <a href="https://www.svb.nl/nl/aow/aow-leeftijd/uw-aow-leeftijd">svb.nl, “Uw AOW-leeftijd”</a>.</p></div>
+      <div><h3>Know the routes before it</h3><p>Ask your pension fund or employer about retiring partly or earlier. Some sectors with heavy work have early-exit schemes (in Dutch: RVU). Your union or HR department can tell you what applies.</p></div>
+      <div><h3>If health stops you working</h3><p>If illness means you cannot work until your pension age, ask the UWV about disability benefits (WIA), and your pension fund about a disability pension.</p></div>
+    </div>
+    <p class="pv-small" style="margin-top:12px">General information, not pension advice.</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>All Dutch figures come from CBS StatLine tables 84842NED (education) and 85445NED (income and wealth), read through the CBS open-data API: life expectancy and healthy life expectancy for four-year periods, by sex and for ages 0, 1, 5, 10 … 80, with 95% intervals. Healthy years are estimated by CBS from its Health Survey. Values at ages between the published ones (for example 67) are interpolated in a straight line; on the national table, where CBS also publishes age 67, this method misses by less than 0.1 year. The pension-age schedule is the one CBS lists in table 85694NED. European figures are Eurostat’s (demo_mlexpecedu and hlth_hlye). Statutory retirement ages for 2013 were typed in from Table II.1.4 of the European Commission’s 2015 Ageing Report. The candle draws healthy years first; that is a simplification, explained under <button type="button" class="cc-t" data-term="candle" aria-haspopup="dialog" aria-expanded="false">the candle</button>. The data-prep scripts are in the site’s repository (chartsandchapters-data/pension).</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-expectancy">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="expectancy" hidden><h2 id="cc-h-expectancy">What a life expectancy is, and isn’t</h2>
+        <p class="cc-txt">“At 65, 20.4 more years” means: if the death rates of 2021–2024 stayed fixed for ever, 65-year-olds in that group would live 20.4 more years <i>on average</i>. It is a snapshot of one period, a <b>period</b> measure. It is not a forecast for people turning 65 now, who will probably live a bit longer if health keeps improving.</p>
+        <p class="cc-txt">It is also an average over everyone. Some 65-year-olds die within a year, others pass 100; the expectancy says nothing about which of them you will be. And it is <i>conditional</i>: the expectancy at 67 only describes people who reached 67, which is why it is a little more than “the expectancy at 65 minus 2”.</p>
+        <p class="cc-fact">Netherlands 2024: life expectancy at 65 was 20.36 years, at 67 it was 18.71, a difference of 1.65 years, not 2</p>
+        <p class="cc-src">Source: <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/37360ned/table" target="_blank" rel="noopener">CBS 37360ned</a>; definition from CBS 84842NED</p></section>
+      <section class="cc-term" data-k="healthy" hidden><h2 id="cc-h-healthy">Healthy life expectancy</h2>
+        <p class="cc-txt">The years someone can expect to live in good health, if today’s death rates and today’s shares of people in poor health at each age stayed the same. The shares come from the CBS Health Survey, so the figures carry sampling error. CBS measures “good health” in four ways:</p>
+        <p class="cc-txt"><b>Feeling in good health:</b> answering “good” or “very good” to “How is your health in general?”. <b>No physical limitations:</b> able to hear a conversation, read small print, carry 5 kg for 10 m, bend down and walk 400 m (OECD questions). <b>No limits on daily activities:</b> not limited for six months or more by a health problem (the GALI question that Eurostat also uses; CBS has it from 2015–2018). <b>No psychological complaints:</b> a score of 60 or more on the five-question MHI-5 (published up to 2019–2022 only).</p>
+        <p class="cc-fact">The GALI figures for 2017/2020, 2019/2022 and 2021/2024 were corrected by CBS on 16 September 2026; this page uses the corrected table</p>
+        <p class="cc-src">Source: <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84842NED/table" target="_blank" rel="noopener">CBS 84842NED, definitions and change notice</a></p></section>
+      <section class="cc-term" data-k="candle" hidden><h2 id="cc-h-candle">Why the candle is a simplification</h2>
+        <p class="cc-txt">The candle stacks all healthy years at the top and all years in poorer health at the bottom, as if health always came first and then ran out. Real lives are messier: poor health can come early, go away and come back, and some people stay healthy to the end. The solid and hatched parts are <b>totals</b>, averaged over the group, not a timeline for anyone.</p>
+        <p class="cc-txt">The candle also grows a little as it melts. The candle at 67 belongs to the people who reached 67, so it ends slightly lower than the candle at 65 did. When you press Melt, you can watch the base move down.</p>
+        <p class="cc-fact">Read the candle as “how many years, and how many of them healthy”, not “healthy until age X”</p>
+        <p class="cc-src">Design note for this page; data CBS 84842NED</p></section>
+      <section class="cc-term" data-k="interp" hidden><h2 id="cc-h-interp">Numbers marked ≈</h2>
+        <p class="cc-txt">CBS publishes the group figures for every fifth birthday: 60, 65, 70, 75, 80. For a pension age of 67 this page draws a straight line between the values at 65 and 70 and reads off 67. Such numbers carry a ≈ sign.</p>
+        <p class="cc-txt">The method can be tested on the national life table, where CBS publishes every single age. Over 2000–2025, for men, women and both together, the straight line between 65 and 70 missed the published value at 67 by 0.03 years on average and never by more than 0.08 years.</p>
+        <p class="cc-fact">Interpolated values also inherit the uncertainty of the group figures, which is often larger than 0.1 year</p>
+        <p class="cc-src">Source: own calculation on <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/37360ned/table" target="_blank" rel="noopener">CBS 37360ned</a></p></section>
+      <section class="cc-term" data-k="aow" hidden><h2 id="cc-h-aow">The AOW and the AOW age</h2>
+        <p class="cc-txt">The AOW is the Dutch state pension, built up over the 50 years before the AOW age by living or working in the Netherlands, and paid from the same age to all. Until 2012 that age was 65. Since 2013 it has risen step by step and is linked to the average remaining life expectancy at 65. Each new age is fixed five years ahead; the schedule now runs to 2031.</p>
+        <p class="cc-fact">65 y 1 m in 2013 · 66 in 2018 · 66 y 4 m in 2019–2021 · 67 in 2024–2027 · 67 y 3 m in 2028–2031</p>
+        <p class="cc-txt">The link uses the national average, the same for everyone. Groups whose life expectancy rises more slowly than the average still see their pension age rise at the average pace.</p>
+        <p class="cc-src">Source: <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85694NED/table" target="_blank" rel="noopener">CBS 85694NED, definition of AOW-leeftijd</a></p></section>
+      <section class="cc-term" data-k="edu" hidden><h2 id="cc-h-edu">Education levels</h2>
+        <p class="cc-txt">The highest education people completed. <b>Low:</b> primary school (basisonderwijs), vmbo, the first three years of havo/vwo, mbo 1 (entry level). <b>Middle:</b> upper havo or vwo, mbo 2–4. <b>High:</b> hbo or university (wo), including a doctorate.</p>
+        <p class="cc-fact">For people under 25, CBS uses their parents’ education together with the highest education they have started</p>
+        <p class="cc-src">Source: <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84842NED/table" target="_blank" rel="noopener">CBS 84842NED, definitions</a></p></section>
+      <section class="cc-term" data-k="fifths" hidden><h2 id="cc-h-fifths">Income and wealth fifths</h2>
+        <p class="cc-txt"><b>Income only:</b> households are ranked by disposable income, adjusted for household size, and split into five groups with the same number of households. <b>Income + wealth:</b> CBS ranks households by income and by wealth (assets minus debts), adds the two positions and splits them again into five. The lowest group has little income <i>and</i> little wealth; the highest has a lot of both. Everyone in a household is in the same group.</p>
+        <p class="cc-fact">The group boundaries change every year; the fifths are relative positions, not fixed amounts</p>
+        <p class="cc-src">Source: <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85445NED/table" target="_blank" rel="noopener">CBS 85445NED, definitions</a> (method: Van den Brakel and Gidding, 2019)</p></section>
+      <section class="cc-term" data-k="period" hidden><h2 id="cc-h-period">Four-year periods</h2>
+        <p class="cc-txt">The Health Survey is too small to estimate healthy years by group for a single year, so CBS pools four years: 2007–2010, 2011–2014, then overlapping periods 2015–2018, 2017–2020, 2019–2022 and 2021–2024. On the timeline each period is drawn at its middle.</p>
+        <p class="cc-fact">The last three periods include the COVID-19 years 2020–2022, when deaths were higher than usual</p>
+        <p class="cc-src">Source: <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85445NED/table" target="_blank" rel="noopener">CBS 85445NED, table description</a></p></section>
+      <section class="cc-term" data-k="selection" hidden><h2 id="cc-h-selection">Goes with, not causes</h2>
+        <p class="cc-txt">The charts show that lower education, income and wealth <i>go with</i> shorter and less healthy lives. They do not show that a degree or money causes extra years. Influence runs both ways: poor health in mid-life can push people into lower income and sell off wealth. Other things go with both: the kind of work people did, smoking, housing, childhood circumstances.</p>
+        <p class="cc-fact">For pensions the cause matters less than the pattern: one pension age meets groups with different numbers of years ahead</p>
+        <p class="cc-src">See CBS 84842NED and 85445NED; this page does not estimate causes</p></section>
+      <section class="cc-term" data-k="us" hidden><h2 id="cc-h-us">The US income ladder</h2>
+        <p class="cc-txt">Chetty and colleagues linked US tax records to death records, about 1.4 billion person-years of data, and estimated life expectancy at 40 for every income percentile. Between the top 1% and the bottom 1% the gap was 14.6 years for men and 10.1 years for women, and the top 5% gained about 2.3 years from 2001 to 2014 while the bottom 5% gained almost nothing.</p>
+        <p class="cc-fact">The study’s data tables carry no clear licence for redistribution, so this page quotes the published figures instead of drawing them</p>
+        <p class="cc-src">Source: <a href="https://pubmed.ncbi.nlm.nih.gov/27063997/" target="_blank" rel="noopener">Chetty R et al., JAMA 2016;315(16):1750–1766</a></p></section>
+      <section class="cc-term" data-k="isced" hidden><h2 id="cc-h-isced">Education in the European data</h2>
+        <p class="cc-txt">Eurostat groups education with the international ISCED classification. <b>Low</b> is ISCED 0–2 (up to lower secondary), <b>high</b> is ISCED 5–8 (tertiary). Only 19 countries sent these figures, for 2007–2017; the Netherlands, Germany, France and others did not.</p>
+        <p class="cc-txt">The Dutch row comes from CBS instead, for the four-year period around the chosen year. CBS’s low group (up to mbo 1) and high group (hbo, wo) are close to, but not exactly, ISCED 0–2 and 5–8.</p>
+        <p class="cc-fact">From 2014 several countries’ series jump, and in some, higher-educated women suddenly appear to live shorter than low-educated women. 2014 is when European surveys moved to the ISCED 2011 classification; compare years across 2014 with care</p>
+        <p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpecedu/default/table" target="_blank" rel="noopener">Eurostat demo_mlexpecedu</a> (b = break in series, as flagged by Eurostat)</p></section>
+      <section class="cc-term" data-k="hly" hidden><h2 id="cc-h-hly">Healthy Life Years (Eurostat)</h2>
+        <p class="cc-txt">Eurostat’s healthy years at 65 count the years without a long-standing limitation in daily activities, from the GALI question in the EU-SILC survey. It is the same idea as CBS’s “no limits on daily activities”, but from a different survey, so the Dutch numbers here differ from the CBS ones in other chapters.</p>
+        <p class="cc-fact">Answers to the GALI question depend partly on language and expectations, so compare countries with some caution</p>
+        <p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_hlye/default/table" target="_blank" rel="noopener">Eurostat hlth_hlye</a></p></section>
+      <section class="cc-term" data-k="sra" hidden><h2 id="cc-h-sra">Statutory retirement age, 2013</h2>
+        <p class="cc-txt">The age at which a full public old-age pension could be claimed in 2013, as each country reported it for the European Commission’s 2015 Ageing Report. Most countries also allowed earlier retirement, often with a cut in the pension or a long contribution record. In Sweden the age is flexible from 61, and some countries had different ages for women.</p>
+        <p class="cc-fact">Netherlands 2013: 65.1. Italy: 66.3 for men, 62.3 for women in the private sector. Norway and Sweden: 67</p>
+        <p class="cc-src">Source: <a href="https://ec.europa.eu/economy_finance/publications/european_economy/2015/pdf/ee3_en.pdf" target="_blank" rel="noopener">European Commission and EPC, The 2015 Ageing Report, Table II.1.4</a> (entered by hand)</p></section>
+      <section class="cc-term" data-k="margin" hidden><h2 id="cc-h-margin">The 95% range</h2>
+        <p class="cc-txt">Healthy years rest on a survey of a sample of people, so each figure has a margin. CBS gives a 95% interval: the range within which the true value lies with high confidence. Small differences inside overlapping ranges may be noise.</p>
+        <p class="cc-fact">Tap any candle to see its range</p>
+        <p class="cc-src">Source: CBS 84842NED and 85445NED, “Marges”</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="expectancy">Life expectancy</button><button type="button" class="cc-chip" data-term="healthy">Healthy life expectancy</button><button type="button" class="cc-chip" data-term="candle">The candle</button><button type="button" class="cc-chip" data-term="interp">Numbers marked ≈</button><button type="button" class="cc-chip" data-term="aow">AOW age</button><button type="button" class="cc-chip" data-term="edu">Education levels</button><button type="button" class="cc-chip" data-term="fifths">Income and wealth fifths</button><button type="button" class="cc-chip" data-term="period">Four-year periods</button><button type="button" class="cc-chip" data-term="selection">Goes with, not causes</button><button type="button" class="cc-chip" data-term="margin">The 95% range</button><button type="button" class="cc-chip" data-term="us">The US income ladder</button><button type="button" class="cc-chip" data-term="isced">Education in the European data</button><button type="button" class="cc-chip" data-term="hly">Healthy Life Years</button><button type="button" class="cc-chip" data-term="sra">Statutory retirement age</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<!--SCRIPTS-->

@@ -1,0 +1,39 @@
+paper,grp,key,label,v,n_species
+g,dom,cattle,Cattle,416,
+g,humans,humans,Humans,393.7,
+g,dom,buffalo,Buffalo,67.6,
+g,dom,sheep,Sheep,38.9,
+g,dom,swine,Pigs,38.2,
+g,dom,goats,Goats,32,
+g,dom,dogs,Dogs,21.6,
+g,dom,horses,Horses,16.1,
+g,dom,camels,Camels,7.7,
+g,dom,asses,Asses,6.5,
+g,dom,cats,Cats,2.2,
+g,dom,camelids,Other camelids,1,
+g,dom,mules,Mules,1,
+g,dom,rabbits,Rabbits and hares,0.5,
+g,dom,rats,Rats,0.4,
+g,dom,mice,Mice,0.2,
+g,dom,rodents_dom,Other rodents,0,
+g,wland,rodentia,Rodents,3.592,2044
+g,wland,proboscidea,Elephants,1.746,3
+g,wland,primates,Primates,0.8496,333
+g,wland,perissodactyla,Odd-hoofed,0.3042,15
+g,wland,lagomorpha,Rabbits & hares,0.2071,85
+g,wland,diprotodontia,Kangaroos & kin,1.589,138
+g,wland,chiroptera,Bats,1.59,992
+g,wland,carnivora,Carnivores,0.727,226
+g,wland,artiodactyla,Even-hoofed,10.92,226
+g,wland,other,Other orders,0.9067,733
+g,wmar,balaenopteridae,Rorquals,22.6,
+g,wmar,physeteridae,Sperm whales,6.7,
+g,wmar,phocidae,True seals,3.7,
+g,wmar,delphinidae,Dolphins,2.4,
+g,wmar,balaenidae,Right & bowhead whales,1,
+g,wmar,ziphiidae,Beaked whales,0.9,
+g,wmar,marine_other,Other sea mammals,1.1,
+b,humans,humans,Humans,0.0553726,
+b,dom,livestock,Livestock,0.107147,
+b,wland,wild_land,Wild land mammals,0.00289065,
+b,wmar,wild_marine,Wild marine mammals,0.00445361,
