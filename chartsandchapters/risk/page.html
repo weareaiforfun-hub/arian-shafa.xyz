@@ -75,6 +75,7 @@
 .rk .rk-chip:hover{border-color:var(--rk-ink)}
 .rk .rk-chip[aria-pressed=true]{background:var(--rk-ink);color:#FFFFFF;border-color:var(--rk-ink)}
 .rk .rk-chip.sm{min-height:36px;font-size:13px;padding:0 11px}
+.rk .rk-chip{white-space:nowrap}
 .rk .rk-chip .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .rk .rk-chip[disabled],.rk .rk-btn[disabled]{opacity:.45;cursor:not-allowed}
 .rk .rk-btn{background:var(--rk-acc);color:var(--rk-on-acc);border-color:var(--rk-acc);font-weight:700;border-radius:10px}
@@ -103,7 +104,9 @@
 .rk .rk-svg .lbl.b{font-weight:700}
 .rk .rk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
 .rk figure{margin:0}
-.rk figcaption{font-size:14px;margin:8px 0 0}
+.rk section[id],.rk header[id]{scroll-margin-top:96px}
+.rk figcaption{font-size:14px;margin:8px 0 0;line-height:1.7}
+.rk figcaption .sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 
 /* the sticky "you" bar */
 .rk .rk-you{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 14px;margin:0 calc(-1 * clamp(16px,3vw,40px));
@@ -119,13 +122,18 @@
 .rk .rk-seg{display:inline-flex;border:1.5px solid var(--rk-line);border-radius:999px;overflow:hidden;background:var(--rk-panel)}
 .rk .rk-seg .rk-chip{border:0;border-radius:0;min-height:36px}
 @media (max-width:640px){
-  .rk .rk-you{gap:6px 10px;padding:6px 12px}
+  .rk .rk-you{gap:6px 8px;padding:6px 12px}
   .rk .rk-you .rk-you-t{display:none}
-  .rk .rk-you .age{flex:1 1 100%;max-width:none}
+  .rk .rk-you .age{flex:1 1 170px;max-width:none}
+  .rk .rk-you .age .rk-lab{font-size:12px}
+  .rk .rk-you output{font-size:16px;min-width:1.7em}
   .rk .rk-you .lbl-long{display:none}
-  .rk .rk-you select{max-width:132px;font-size:15px;padding:0 6px}
-  .rk .rk-you .rk-chip{padding:0 9px;font-size:13px;min-height:40px}
+  .rk .rk-you label.grp:not(.age){flex:1 1 96px;min-width:0}
+  .rk .rk-you select{max-width:none;width:100%;font-size:14px;padding:0 2px}
+  .rk .rk-you .rk-chip{padding:0 6px;font-size:13px;min-height:40px;min-width:32px}
   .rk .rk-seg .rk-chip{min-height:38px}
+  .rk #dec-chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;margin-left:-2px;margin-right:-2px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .rk #dec-chips .rk-chip{flex:none}
 }
 
 /* chapter-specific */
@@ -177,7 +185,8 @@
 .rk .dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
 .rk .dw-foot p{max-width:90ch}
 .rk .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:640px){.rk .dw-card{border-radius:12px}.rk .rk-big b{font-size:34px}}
+@media (max-width:640px){.rk .dw-card{border-radius:12px}.rk .rk-big b{font-size:34px}
+  .rk .dw-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rk .dw-kpis .dw-card{padding:12px}.rk .dw-kpi-v{font-size:22px}.rk .dw-kpi-l,.rk .dw-kpi-s{font-size:12px}}
 </style>
 
 <style>
@@ -454,15 +463,16 @@
 
   const D = (id) => dash.data(id).data;
   const cur = RK.cur = D('curated');
-  RK.countries = cur.meta.countries;
-  const NAME = Object.fromEntries(RK.countries.map((c) => [c.g, c.name]));
+  RK.countries = cur.meta.countries.filter((c) => c.g !== 'EU27_2020'); // the 30 countries; the EU-27 average is added where it belongs
+  const NAME = Object.fromEntries(cur.meta.countries.map((c) => [c.g, c.name]));
   RK.cname = (g) => g === 'EU27_2020' ? 'the EU-27' : NAME[g];
+  RK.gname = (g) => NAME[g];
   RK.inC = (g) => g === 'NL' ? 'in the Netherlands' : g === 'EU27_2020' ? 'across the EU-27' : 'in ' + NAME[g];
   RK.small = (g) => !!(RK.countries.find((c) => c.g === g) || {}).small;
   RK.srcYear = (g) => g === 'NL' ? 'CBS, 2024' : RK.small(g) ? 'Eurostat, 2021–2023 pooled' : 'Eurostat, 2023';
 
   RK.LT = new Map();
-  D('lt').forEach((r) => RK.LT.set(r.g + '|' + r.s, {q: r.q.split(' ').map((x) => +x / 1e6), yrs: r.yrs}));
+  D('lt').forEach((r) => RK.LT.set(r.g + '|' + r.s, {q: String(r.q).split(' ').map((x) => +x / 1e6), yrs: String(r.yrs).replace('-', '–')}));
   const pack = (r) => {
     const sup = r.tot === null || r.tot === undefined;
     const o = {pop: +r.pop, sup, tot: sup ? null : +r.tot};
@@ -757,7 +767,7 @@
     const n0 = p.p0 * N, n1 = p.p1 * N, d = n1 - n0, rel = p.p0 > 0 ? (p.p1 / p.p0 - 1) * 100 : 0;
     const big = $('dec-big').children;
     const word = d >= 0 ? ' more' : ' fewer';
-    const baseTxt = p.relOnly ? ' with your what-if baseline of ' + RK.fmtPeople(st.base) + ' in 1,000 (IARC gives no baseline)' : '';
+    const baseTxt = p.relOnly ? ' with your what-if baseline of ' + RK.fmtPeople(st.base / 1000 * S.n) + ' in ' + f0(S.n) + ' (IARC gives no baseline)' : '';
     if (S.mode === 'rel') {
       big[0].textContent = RK.signPct(rel) + (p.relOnly ? ' (relative only)' : '');
       big[1].textContent = (Math.abs(rel) >= 100 ? (p.p1 / p.p0).toFixed(1) + ' times the risk. ' : '') + 'Counted in people: ' + RK.fmtPeople(Math.abs(d)) + word + ' in ' + f0(N) + ' (' + RK.fmtPeople(n0) + ' → ' + RK.fmtPeople(n1) + ')' + baseTxt + '.';
@@ -859,10 +869,9 @@
     $('crowd-n').textContent = f0(N);
     const list = $('crowd-list'); list.replaceChildren();
     const v = (p) => S.mode === 'rel' ? RK.fmtPct(p) : RK.fmtPeople(p * N);
-    const alive = RK.el('div', 'rk-list-row');
     const ab = RK.el('button'); ab.type = 'button'; ab.className = 'alive'; ab.disabled = true; ab.style.cursor = 'default';
     ab.append(RK.sw(RK.col.alive), RK.el('span', '', 'Still alive'), RK.el('span', 'v', v(1 - r.total)));
-    alive.appendChild(ab); list.appendChild(ab);
+    list.appendChild(ab);
     RK.G.slice().sort((a, b) => r.by[b] - r.by[a]).forEach((k) => {
       const b = RK.el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(S.cause === k));
       b.append(RK.sw(RK.col[k]), RK.el('span', '', RK.GL[k]), RK.el('span', 'v', v(r.by[k])));
@@ -907,7 +916,8 @@
   const st = {view: 'share', cmp: '', tm: false, year: 2024, playing: false, timer: null};
   const sel = $('ages-cmp');
   sel.add(new Option('Nobody', ''));
-  RK.countries.forEach((c) => sel.add(new Option(c.name, c.g)));
+  [...RK.countries].sort((x, y) => x.name.localeCompare(y.name)).forEach((c) => sel.add(new Option(c.name, c.g)));
+  sel.add(new Option('EU-27 average', 'EU27_2020'));
 
   const series = (g, s, year) => {
     const arr = year ? RK.NT.get(year + '|' + s) : RK.CD.get(g + '|' + s);
@@ -940,15 +950,15 @@
       const a = RK.el('span', 'rk-lab'); a.style.display = 'inline-flex'; a.style.alignItems = 'center'; a.style.gap = '6px'; a.style.padding = '0 9px';
       a.append(RK.el('i', 'ln'), document.createTextNode('All causes'));
       leg.appendChild(a);
-      if (st.cmp && !st.tm) { const c = a.cloneNode(false); c.append(RK.el('i', 'ln d'), document.createTextNode(RK.countries.find((x) => x.g === st.cmp).name + ' (dashed)')); leg.appendChild(c); }
+      if (st.cmp && !st.tm) { const c = a.cloneNode(false); c.append(RK.el('i', 'ln d'), document.createTextNode(RK.gname(st.cmp) + ' (dashed)')); leg.appendChild(c); }
     }
   };
 
   let svg = null, W = 0, H = 0, m = null, tip = null, cache = null;
   const build = () => {
     fig.replaceChildren();
-    W = fig.clientWidth; H = Math.round(Math.max(270, Math.min(430, W * 0.56)));
-    m = {t: 26, r: 14, b: 38, l: W < 480 ? 44 : 56};
+    W = fig.clientWidth; H = Math.round(W < 560 ? Math.max(320, W * 1.0) : Math.max(270, Math.min(430, W * 0.56)));
+    m = {t: W < 560 ? 40 : 26, r: 14, b: 38, l: W < 480 ? 44 : 56};
     svg = d3.select(fig).append('svg').attr('class', 'rk-svg').attr('width', W).attr('height', H).attr('role', 'img');
     const defs = svg.append('defs');
     const pat = defs.append('pattern').attr('id', 'rk-hatch').attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
@@ -987,7 +997,7 @@
     const xt = W < 480 ? [0, 20, 40, 60, 80, 100] : d3.range(0, 101, 10);
     ga.selectAll('.xt').data(xt).join('text').attr('x', X).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text((d) => d === 100 ? '100' : d);
     ga.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('Age');
-    ga.append('text').attr('x', m.l).attr('y', 12).text(st.view === 'share' ? 'Share of all deaths at that age' : 'Deaths per 100,000 people a year' + (st.view === 'log' ? ' (log scale)' : ''));
+    ga.append('text').attr('x', m.l).attr('y', W < 560 ? 30 : 12).text(st.view === 'share' ? 'Share of all deaths at that age' : 'Deaths per 100,000 people a year' + (st.view === 'log' ? ' (log scale)' : ''));
     // confidential bands
     const sup = data.filter((d) => d.sup);
     const bx0 = (b) => X(RK.bandLo(b)), bx1 = (b) => X(b === 20 ? 100 : RK.bandLo(b + 1));
@@ -996,12 +1006,12 @@
     const op = (k) => (S.cause ? (k === S.cause ? 1 : 0.2) : 0.92);
     // areas
     const area = d3.area().defined((d) => !d.data.sup).x((d) => X(d.data.x)).y0((d) => Y(d[0])).y1((d) => Y(d[1])).curve(d3.curveMonotoneX);
-    const ar = svg.select('.g-areas').selectAll('path').data(stacked || [], (d) => d.key).join('path').attr('fill', (d) => RK.col[d.key]).attr('stroke', RK.col.panel).attr('stroke-width', 0.8);
+    const ar = svg.select('.g-areas').selectAll('path').data(stacked || [], (d) => d.key).join((e) => e.append('path').attr('d', area).attr('opacity', 0)).attr('fill', (d) => RK.col[d.key]).attr('stroke', RK.col.panel).attr('stroke-width', 0.8);
     ar.transition().duration(dur).attr('d', area).attr('opacity', (d) => op(d.key));
     // lines (log view)
     const lineData = st.view === 'log' ? RK.G.map((k) => ({k, pts: data.map((d) => ({x: d.x, v: d.sup ? 0 : d[k] / d.pop * 1e5}))})).concat([{k: 'all', pts: data.map((d) => ({x: d.x, v: d.sup ? 0 : d.tot / d.pop * 1e5}))}]) : [];
     const line = d3.line().defined((p) => p.v > 0).x((p) => X(p.x)).y((p) => Y(p.v)).curve(d3.curveMonotoneX);
-    const ln = svg.select('.g-lines').selectAll('path').data(lineData, (d) => d.k).join('path').attr('fill', 'none')
+    const ln = svg.select('.g-lines').selectAll('path').data(lineData, (d) => d.k).join((e) => e.append('path').attr('d', (d) => line(d.pts)).attr('opacity', 0)).attr('fill', 'none')
       .attr('stroke', (d) => d.k === 'all' ? RK.col.ink : RK.col[d.k]).attr('stroke-width', (d) => d.k === 'all' ? 3 : (S.cause === d.k ? 3 : 2)).attr('stroke-linejoin', 'round');
     ln.transition().duration(dur).attr('d', (d) => line(d.pts)).attr('opacity', (d) => d.k === 'all' ? 1 : op(d.k));
     const lastPt = (d) => { const p = d.pts.filter((q) => q.v > 0); return p[p.length - 1]; };
@@ -1053,7 +1063,9 @@
 
   const texts = (data, g, year) => {
     const lead = (b) => { const d = data[b]; if (!d || d.sup) return null; return RK.G7.reduce((a, k) => (d[k] > d[a] ? k : a), 'circ'); };
-    const ph = [[5, '20–24'], [11, '50–54'], [18, '85–89']].map(([b, l]) => { const k = lead(b); return k ? RK.GN[k] + ' at ' + l : null; }).filter(Boolean);
+    const ph = [];
+    [[5, '20–24'], [11, '50–54'], [18, '85–89']].forEach(([b, l]) => { const k = lead(b); if (!k) return; const last = ph[ph.length - 1]; if (last && last.k === k) last.ages.push(l); else ph.push({k, ages: [l]}); });
+    ph.forEach((x, i) => { ph[i] = RK.GN[x.k] + ' at ' + x.ages.join(' and '); });
     const whoTxt = (S.sex === 'F' ? 'women' : 'men') + (st.tm ? ' in the Netherlands in ' + year : ' ' + RK.inC(g));
     $('ages-h').textContent = 'What kills people changes with age: for ' + whoTxt + ', the top cause is ' + (ph.length > 1 ? ph.slice(0, -1).join(', ') + ' and ' + ph[ph.length - 1] : ph[0] || '—');
     const dbl = RK.doubling(g, S.sex, year);
@@ -1138,12 +1150,17 @@
     const p = $('mm-src'); p.replaceChildren();
     if (!r) { p.appendChild(RK.el('p', '', 'Tap a rung or a chip to see where its number comes from.')); return; }
     const h = RK.el('p'); h.appendChild(RK.el('b', '', r.label + ': ' + RK.fmtMM(r.mm) + ' micromorts')); p.appendChild(h);
-    if (r.mm > 0) p.appendChild(RK.el('p', '', '≈ 1 in ' + f0(Number((1e6 / r.mm).toPrecision(2))) + (st.revealed ? ' · ' + ratioTxt(r.mm) : '')));
+    if (r.mm > 0) p.appendChild(RK.el('p', '', '≈ 1 in ' + f0(Number((1e6 / r.mm).toPrecision(2))) + (st.revealed ? ' · ' + ratioTxt(r.mm, true) : '')));
     p.appendChild(RK.el('p', '', r.how));
     const s = RK.el('p', 'rk-src'); s.appendChild(document.createTextNode('Source: ')); const a = RK.el('a', '', r.src); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; s.appendChild(a); p.appendChild(s);
   };
   const you = () => RK.dayMM(S.geo, S.sex, S.age);
-  const ratioTxt = (mm) => { const r = mm / you(); return '= ' + (r >= 10 ? f0(Math.round(r)) : r >= 1 ? r.toFixed(1) : r.toFixed(2)) + ' days of being you'; };
+  const ratioTxt = (mm, long) => {
+    const r = mm / you(), tail = !long && W && W < 480 ? ' of you' : ' of being you';
+    if (r >= 0.995) return '= ' + (r >= 9.95 ? f0(Math.round(r)) : r.toFixed(1)) + ' day' + (r >= 0.995 && r < 1.05 ? '' : 's') + tail;
+    const h = r * 24; if (h >= 0.995) return '= ' + (h >= 9.95 ? Math.round(h) : h.toFixed(1)) + ' hours' + tail;
+    const mi = r * 1440; return '= ' + (mi >= 9.95 ? Math.round(mi) : mi >= 1 ? mi.toFixed(1) : 'less than 1') + ' minute' + (mi >= 1 && mi < 1.05 ? '' : 's') + tail;
+  };
 
   let svg = null, W = 0, H = 0, Y = null, ax = 0, dragging = false;
   const build = () => {
@@ -1176,7 +1193,7 @@
     if (!svg || fig.clientWidth !== W) build();
     const L = rungs(); drawChips(L);
     const shown = L.filter((r) => st.on.has(r.id) && r.mm > 0);
-    const items = shown.map((r) => ({r, y: Y(r.mm), text: r.short + ' · ' + (S.mode === 'rel' && st.revealed ? ratioTxt(r.mm) : RK.fmtMM(r.mm))}));
+    const items = shown.map((r) => ({r, y: Y(Math.max(0.01, Math.min(1e5, r.mm))), text: r.short + ' · ' + (S.mode === 'rel' && st.revealed ? ratioTxt(r.mm) : RK.fmtMM(r.mm)) + (r.mm < 0.01 ? ' (below the scale)' : '')}));
     const yv = you();
     if (st.revealed) items.push({r: {id: 'you', short: 'One day of being you', label: 'One day at age ' + S.age + ' (' + (S.sex === 'F' ? 'women' : 'men') + ', ' + RK.cname(S.geo) + ')', mm: yv, how: 'From the life table: 1 − (1 − qx)^(1/365) at your age.', src: ltSrc(), url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_mlifetable/default/table'}, y: Y(yv), you: true, text: 'One day of being you · ' + RK.fmtMM(yv)});
     if (st.revealed) items.push({guess: true, y: Y(Math.pow(10, st.guess)), text: 'My guess · ' + RK.fmtMM(Math.pow(10, st.guess))});
@@ -1283,7 +1300,7 @@
     while (cats.length < N) cats.push('tn');
     const called = c.tp + c.fp, notc = N - called;
     const lrows = Math.ceil(called / L.lc), rrows = Math.ceil(notc / L.rc);
-    const Hh = st.revealed ? L.binY + Math.max(lrows, rrows) * L.cell + 8 : L.sieveY + 8;
+    const Hh = st.revealed ? L.binY + Math.max(lrows, rrows) * L.cell + 8 : L.topY + L.rows * L.cell + 8;
     dots.size(W, Math.max(Hh, 120));
     let li = 0, ri = 0;
     const tg = cats.map((k, i) => {
@@ -1323,7 +1340,8 @@
     const P = $('sv-panel'); P.replaceChildren();
     const row = (color, html) => { const p = RK.el('p'); if (color) { const k = RK.el('i', 'k'); k.style.background = color; p.appendChild(k); } html.forEach((x) => p.appendChild(typeof x === 'string' ? document.createTextNode(x) : x)); P.appendChild(p); };
     const B = (t) => RK.el('b', 'rk-n', t);
-    if (S.mode === 'rel') {
+    if (!st.revealed) row(null, ['Reveal to see how the test sorts the crowd. The counts appear here and change as you move the sliders.']);
+    else if (S.mode === 'rel') {
       row(null, ['Of everyone called back, ', B(RK.fmtPct(ppv())), ' have the disease (', RK.el('span', '', 'positive predictive value'), ').']);
       row(RK.col.false, [B(RK.fmtPct(1 - ppv())), ' of call-backs are false alarms.']);
       row(RK.col.true, [B(RK.fmtPct(q.tp + q.fp)), ' of all people screened are called back.']);
@@ -1336,7 +1354,7 @@
     }
     const F = $('sv-fact'); F.replaceChildren();
     F.appendChild(RK.el('b', '', 'One verified Dutch number. '));
-    F.appendChild(document.createTextNode(nl.text + ' Your sieve finds ' + v(q.tp) + ' in ' + f0(N) + (N !== 1000 ? ' (' + RK.fmtPeople(q.tp * 1000) + ' in 1,000)' : '') + '. How many Dutch women were called back is not confirmed here, so it is left to the sliders. '));
+    F.appendChild(document.createTextNode(nl.text + (st.revealed ? ' Your sieve finds ' + v(q.tp) + ' in ' + f0(N) + (N !== 1000 ? ' (' + RK.fmtPeople(q.tp * 1000) + ' in 1,000)' : '') + '.' : '') + ' How many Dutch women were called back is not confirmed here, so it is left to the sliders. '));
     const a = RK.el('a', '', 'RIVM monitor 2023'); a.href = nl.url; a.target = '_blank'; a.rel = 'noopener'; F.appendChild(a);
     const s = $('sv-src'); s.replaceChildren(document.createTextNode('Classic question: '));
     const a2 = RK.el('a', '', 'Gigerenzer et al. (2007)'); a2.href = cl.url; a2.target = '_blank'; a2.rel = 'noopener'; s.appendChild(a2);
@@ -1399,7 +1417,7 @@
   const progBox = $('rd-progs');
   const drawProgs = () => {
     progBox.replaceChildren(...progs.map((p) => {
-      const b = RK.el('button', 'rk-chip sm', p.label + ' · ' + p.who + ', every ' + p.every + ' years'); b.type = 'button'; b.setAttribute('aria-pressed', String(st.prog === p.id));
+      const b = RK.el('button', 'rk-chip sm', p.label + ' · ' + p.from + '–' + p.to); b.type = 'button'; b.title = p.label + ': ' + p.who + ', every ' + p.every + ' years'; b.setAttribute('aria-pressed', String(st.prog === p.id));
       b.addEventListener('click', () => { st.prog = p.id; st.userSet = false; autoN(); render(); });
       return b;
     }));
@@ -1450,17 +1468,19 @@
     const item = (color, label, prob) => { const s = RK.el('span'); s.style.marginRight = '12px'; s.style.display = 'inline-block'; s.appendChild(RK.sw(color)); s.appendChild(document.createTextNode(label + ': ')); s.appendChild(RK.el('b', 'rk-n', RK.val(prob))); cap.appendChild(s); };
     cap.appendChild(document.createTextNode('After ' + st.n + ' round' + (st.n > 1 ? 's' : '') + ': '));
     item(RK.col.true, 'disease found', m.found); item(RK.col.false, 'false alarm(s), nothing found', m.fa); item(RK.col.alive, 'never called back', m.never);
+    const fprTxt = 'a ' + RK.sieve.fpr + '% false-positive rate';
     $('rd-h').textContent = S.mode === 'rel'
-      ? 'Over ' + st.n + ' rounds, ' + RK.fmtPct(m.any) + ' of people screened get at least one false alarm, with your Sieve settings'
-      : 'Over ' + st.n + ' rounds, about ' + RK.fmtPeople(m.any * N) + ' in ' + f0(N) + ' people get at least one false alarm, with your Sieve settings';
+      ? 'In this model, with ' + fprTxt + ', ' + RK.fmtPct(m.any) + ' of people would get at least one false alarm over ' + st.n + ' round' + (st.n > 1 ? 's' : '')
+      : 'In this model, with ' + fprTxt + ', about ' + RK.fmtPeople(m.any * N) + ' in ' + f0(N) + ' people would get at least one false alarm over ' + st.n + ' round' + (st.n > 1 ? 's' : '');
     // notes linked to you
     const notes = [];
+    notes.push('Dutch schedule: ' + p.who + ', every ' + p.every + ' years.');
     if (p.sex === 'F' && S.sex === 'M') notes.push('The Dutch breast programme invites ' + p.who + '; the model works the same for anyone.');
     if (S.age < p.from) notes.push('At ' + S.age + ' you would not be invited yet: the Dutch programme starts at ' + p.from + ' and runs for up to ' + mx + ' rounds.');
     else if (S.age <= p.to + p.every - 1) notes.push('At ' + S.age + ', someone who has gone every time since ' + p.from + ' has had about ' + k + ' round' + (k > 1 ? 's' : '') + '.');
     else notes.push('At ' + S.age + ' the programme is behind you: up to ' + mx + ' rounds.');
     if (S.geo !== 'NL') notes.push('These are the Dutch schedules; programmes ' + RK.inC(S.geo) + ' may differ.');
-    notes.push('Sieve now: ' + RK.sieve.prev + '% have it, ' + RK.sieve.sens + '% sensitivity, ' + RK.sieve.fpr + '% false-positive rate' + (RK.sieve.revealed ? '' : ' (the classic question; reveal the Sieve to change it)') + '.');
+    notes.push('Sieve now: ' + RK.sieve.prev + '% have it, ' + RK.sieve.sens + '% sensitivity, ' + RK.sieve.fpr + '% false-positive rate' + (RK.sieve.revealed ? '' : ' (the classic question; reveal the Sieve to change it)') + '. The model treats every round as a fresh, independent test with the same settings. Real programmes publish their own call-back rates; they are not open data, so none is used here.');
     const nt = $('rd-note'); nt.replaceChildren(document.createTextNode(notes.join(' ') + ' Schedule: '));
     const a = RK.el('a', '', p.src); a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; nt.appendChild(a); nt.appendChild(document.createTextNode('.'));
   };
@@ -1469,4 +1489,149 @@
   RK.on((ch) => { if (ch.has('age')) autoN(); drawProgs(); render(); });
   RK.onResize.push(() => render());
 }
+</script>
+
+<script>
+/* ---------- Look up: across Europe ---------- */
+{
+  const RK = window.RK, S = RK.S, f0 = RK.f0;
+  const $ = (id) => document.getElementById(id);
+  const fig = $('ex-fig');
+  const st = {sort: 'v'};
+  const GEOS = RK.countries.map((c) => c.g).concat(['EU27_2020']);
+  document.querySelectorAll('#explore [data-sort]').forEach((b) => b.addEventListener('click', () => {
+    st.sort = b.dataset.sort; document.querySelectorAll('#explore [data-sort]').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); render();
+  }));
+  const render = () => {
+    const k = S.cause;
+    const rows = GEOS.map((g) => { const r = RK.risk(g, S.sex, S.age); return {g, name: g === 'EU27_2020' ? 'EU-27 average' : RK.cname(g), v: k ? r.by[k] : r.total, borrowed: !!(k && r.borrowed), small: RK.small(g)}; });
+    rows.sort(st.sort === 'v' ? (a, b) => b.v - a.v || a.name.localeCompare(b.name) : (a, b) => (a.g === 'EU27_2020') - (b.g === 'EU27_2020') || a.name.localeCompare(b.name));
+    const N = S.n, val = (p) => S.mode === 'rel' ? RK.fmtPct(p) : RK.fmtPeople(p * N);
+    fig.replaceChildren();
+    const W = fig.clientWidth, rh = 24, M = {t: 24, r: 64, b: 8, l: W < 420 ? 104 : 124}, H = M.t + rows.length * rh + M.b;
+    const mx = d3.max(rows, (d) => d.v) || 1e-9;
+    const X = d3.scaleLinear([0, mx], [M.l, W - M.r]).nice();
+    const color = k ? RK.col[k] : RK.col.case;
+    const svg = d3.select(fig).append('svg').attr('class', 'rk-svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Ten-year risk of dying' + (k ? ' from ' + RK.GS[k] : '') + ' for ' + RK.who(S.sex, S.age) + ', by country');
+    X.ticks(W < 420 ? 3 : 5).forEach((t) => {
+      svg.append('line').attr('class', 'grid').attr('x1', X(t)).attr('x2', X(t)).attr('y1', M.t - 4).attr('y2', H - M.b);
+      svg.append('text').attr('x', X(t)).attr('y', M.t - 9).attr('text-anchor', 'middle').text(S.mode === 'rel' ? d3.format(t * 100 < 1 ? '.1%' : '.0%')(t) : RK.fmtPeople(t * N));
+    });
+    const tip = RK.el('div', 'dw-tip'); tip.hidden = true; fig.appendChild(tip);
+    const g = svg.selectAll('g.r').data(rows, (d) => d.g).join('g').attr('class', 'r').attr('transform', (d, i) => 'translate(0,' + (M.t + i * rh) + ')').style('cursor', 'pointer');
+    g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rh).attr('fill', (d) => d.g === S.geo ? RK.col.grid : 'transparent');
+    g.append('text').attr('x', M.l - 8).attr('y', rh / 2).attr('dy', '0.32em').attr('text-anchor', 'end')
+      .style('fill', (d) => d.g === S.geo ? RK.col.ink : null).style('font-weight', (d) => d.g === S.geo ? 700 : null)
+      .text((d) => d.name + (d.borrowed ? ' *' : '') + (d.small ? ' †' : ''));
+    g.append('rect').attr('x', M.l).attr('y', 4).attr('height', rh - 8).attr('rx', 3).attr('width', (d) => Math.max(1, X(d.v) - M.l))
+      .attr('fill', (d) => d.g === 'EU27_2020' ? RK.col.panel : color)
+      .attr('stroke', (d) => d.g === S.geo || d.g === 'EU27_2020' ? RK.col.ink : 'none').attr('stroke-width', (d) => d.g === S.geo ? 2 : 1.5)
+      .attr('stroke-dasharray', (d) => d.g === 'EU27_2020' ? '4 3' : null);
+    g.append('text').attr('class', (d) => 'lbl' + (d.g === S.geo ? ' b' : '')).attr('x', (d) => X(d.v) + 5).attr('y', rh / 2).attr('dy', '0.32em').text((d) => val(d.v));
+    g.on('pointermove pointerdown', (ev, d) => {
+      const [px, py] = d3.pointer(ev, fig);
+      RK.fill(tip, d.name, [[d.g === 'EU27_2020' ? null : color, (k ? 'Die of ' + RK.GS[k] : 'Die') + ' within ten years', RK.val(d.v)], [null, 'Source: ' + RK.srcYear(d.g)]].concat(d.borrowed ? [[null, '* EU-27 cause mix used for a confidential age group']] : []).concat(d.g !== 'EU27_2020' && d.g !== S.geo ? [[null, 'Tap to make this your country']] : []));
+      RK.tipAt(fig, tip, px, py);
+    }).on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev, d) => { RK.set({geo: d.g}); });
+    const real = rows.filter((d) => d.g !== 'EU27_2020'), lo = d3.least(real, (d) => d.v), hi = d3.greatest(real, (d) => d.v);
+    const what = k ? 'die of ' + RK.GS[k] : 'die';
+    $('ex-cause').textContent = k ? 'Cause: ' + RK.GL[k] + ' (pick another in chapter 2 or 3)' : 'All causes (pick a cause in chapter 2 or 3)';
+    $('ex-h').textContent = S.mode === 'rel'
+      ? 'Of ' + RK.who(S.sex, S.age) + ', between ' + RK.fmtPct(lo.v) + ' (' + lo.name + ') and ' + RK.fmtPct(hi.v) + ' (' + hi.name + ') ' + what + ' within ten years'
+      : 'Of ' + f0(N) + ' ' + RK.who(S.sex, S.age) + ', between ' + RK.fmtPeople(lo.v * N) + ' (' + lo.name + ') and ' + RK.fmtPeople(hi.v * N) + ' (' + hi.name + ') ' + what + ' within ten years';
+    let note = 'Same model as the crowd in chapter 2, from each country’s 2024 life table and latest cause mix (Eurostat 2023; Netherlands CBS 2024). Outlined: your country. Dashed: EU-27 average.';
+    if (rows.some((d) => d.small)) note += ' † Small country: deaths pooled over 2021–2023 and life tables averaged over 2022–2024.';
+    if (rows.some((d) => d.borrowed)) note += ' * At least one age group is confidential, so the EU-27 cause mix stands in for it.';
+    note += ' Differences between countries also reflect how causes are certified and coded, not only health.';
+    $('ex-note').textContent = note;
+  };
+  render();
+  RK.on(() => render());
+  RK.onResize.push(() => render());
+}
+</script>
+
+<script>
+/* ---------- KPIs, data totals and the "you" bar ---------- */
+{
+  const RK = window.RK, S = RK.S, f0 = RK.f0;
+  const $ = (id) => document.getElementById(id);
+  // total deaths behind the page (latest year per country; small countries are three-year averages)
+  let tot = 0;
+  RK.countries.forEach((c) => ['F', 'M'].forEach((s) => (RK.CD.get(c.g + '|' + s) || []).forEach((r) => { if (r && !r.sup && r.tot) tot += r.tot; })));
+  $('ab-deaths').textContent = 'about ' + (tot / 1e6).toFixed(1) + ' million';
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const kpis = () => {
+    const r = RK.risk(S.geo, S.sex, S.age), N = S.n, who = RK.who(S.sex, S.age), inC = RK.inC(S.geo);
+    $('k1').textContent = S.mode === 'rel' ? RK.fmtPct(1 - r.total) : RK.fmtPeople((1 - r.total) * N) + ' in ' + f0(N);
+    $('k1-s').textContent = who + ' ' + inC + ' (' + RK.srcYear(S.geo) + ')';
+    const top = RK.topCause(r);
+    $('k2').textContent = cap(RK.GN[top]);
+    $('k2-s').textContent = S.mode === 'rel' ? RK.fmtPct(r.by[top] / r.total) + ' of the deaths in ten years' : 'about ' + RK.fmtPeople(r.by[top] * N) + ' in ' + f0(N) + ' within ten years';
+    const d = RK.doubling(S.geo, S.sex, null);
+    $('k3').textContent = d ? d.toFixed(1) + ' years' : '—';
+    $('k3-s').textContent = d ? (S.sex === 'F' ? 'Women' : 'Men') + ' aged 35–89 ' + inC : 'Not enough published age groups here';
+  };
+  // you bar
+  const ag = $('you-age'), ao = $('you-age-o'), geo = $('you-geo');
+  [...RK.countries].sort((a, b) => a.name.localeCompare(b.name)).forEach((c) => geo.add(new Option(c.name, c.g)));
+  geo.add(new Option('EU-27 average', 'EU27_2020'));
+  const sync = () => {
+    ag.value = S.age; ao.textContent = S.age; geo.value = S.geo;
+    document.querySelectorAll('.rk-you [data-sex]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sex === S.sex)));
+    document.querySelectorAll('.rk-you [data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
+    document.querySelectorAll('.rk-you [data-n]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.n === S.n)));
+  };
+  ag.addEventListener('input', () => { ao.textContent = ag.value; RK.set({age: +ag.value}); });
+  geo.addEventListener('change', () => RK.set({geo: geo.value}));
+  document.querySelectorAll('.rk-you [data-sex]').forEach((b) => b.addEventListener('click', () => RK.set({sex: b.dataset.sex})));
+  document.querySelectorAll('.rk-you [data-mode]').forEach((b) => b.addEventListener('click', () => RK.set({mode: b.dataset.mode})));
+  document.querySelectorAll('.rk-you [data-n]').forEach((b) => b.addEventListener('click', () => RK.set({n: +b.dataset.n})));
+  sync(); kpis();
+  RK.on(() => { sync(); kpis(); });
+}
+</script>
+
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
 </script>
