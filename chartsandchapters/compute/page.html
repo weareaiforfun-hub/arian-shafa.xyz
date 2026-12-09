@@ -46,7 +46,8 @@
 }
 /* ===================== end of THEME ===================== */
 
-.dw{display:grid;gap:22px;position:relative}
+.dw{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative}
+.dw>*{min-width:0}
 .dw *{box-sizing:border-box}
 .dw-brand{font-size:13px;color:var(--cm-muted);margin:0;letter-spacing:.02em}
 .dw-brand b{color:var(--cm-ink);font-weight:700}
@@ -55,7 +56,7 @@
 .dw-dek b,.dw-num{font-variant-numeric:tabular-nums}
 .cm-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
 .cm-peak{width:min(220px,30vw);height:auto;display:block}
-@media(max-width:640px){.cm-hero{grid-template-columns:1fr}.cm-peak{display:none}}
+@media(max-width:640px){.cm-hero{grid-template-columns:minmax(0,1fr)}.cm-peak{display:none}}
 .dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
 .dw-about>div{background:var(--cm-panel);border:1px solid var(--cm-line);border-radius:var(--cm-radius);padding:14px 18px}
 .dw-about h3{font-size:13px;font-weight:700;margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase;color:var(--cm-muted)}
@@ -68,7 +69,7 @@
 .dw-steps a:focus-visible{outline:2px solid var(--cm-acc);outline-offset:2px}
 
 /* sticky control bar */
-.cm-bar{position:sticky;top:0;z-index:30;background:var(--cm-ink);color:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 8px 22px rgba(18,26,43,.22);display:grid;gap:6px}
+.cm-bar{position:sticky;top:0;z-index:30;background:var(--cm-ink);color:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 8px 22px rgba(18,26,43,.22);display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .cm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .cm-bar label{display:inline-flex;align-items:center;gap:8px;font-size:13px}
 .cm-bar .lab{font-size:12px;opacity:.78;letter-spacing:.04em;text-transform:uppercase}
@@ -97,7 +98,9 @@
   .cm-bar.open .cm-sum{display:none}
   .cm-play{min-width:44px;padding:0 12px}
   .cm-bar .cm-row:first-child{flex-wrap:nowrap;gap:6px}
-  .cm-bar .cm-year{flex:1 1 auto;gap:6px}
+  .cm-bar .cm-year{flex:1 1 auto;gap:6px;min-width:0}
+  .cm-bar .cm-year input{min-width:48px}
+  .cm-more{padding:0 10px}
   .cm-bar .cm-year output{font-size:19px;min-width:2.2em}
   .cm-bar .cm-play .pt{display:none}
   .cm-sum{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -105,7 +108,7 @@
 
 /* KPI cards */
 .dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
-@media(max-width:640px){.dw-kpis{grid-template-columns:1fr 1fr;gap:10px}.dw-kpis .dw-card{padding:12px}.dw-kpi-v{font-size:22px}.dw-kpi-s{font-size:12px}}
+@media(max-width:640px){.dw-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dw-kpi-v{overflow-wrap:anywhere}.dw-kpis .dw-card{padding:12px}.dw-kpi-v{font-size:22px}.dw-kpi-s{font-size:12px}}
 .dw-card,.dw-about,.dw [id]{scroll-margin-top:136px}
 @media(max-width:640px){.dw-card,.dw-about,.dw [id]{scroll-margin-top:150px}}
 .dw-card{background:var(--cm-panel);border:1px solid var(--cm-line);border-radius:var(--cm-radius);padding:18px clamp(14px,2.4vw,24px);min-width:0}
@@ -459,7 +462,7 @@
     <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-logscale">
       <div class="cc-handle" aria-hidden="true"></div>
       <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
-      <section class="cc-term" data-k="logscale" hidden><h2 id="cc-h-logscale">Log scale</h2><p class="cc-txt">On a log scale, each gridline is 10 times the one below it, not 10 more. That lets one chart hold a model that used 40 calculations and one that used nearly a trillion trillion. A straight upward line on a log scale means the value multiplies by the same factor every year.</p><p class="cc-fact">From 10²¹ to 10²⁵ FLOP is just four gridlines, but a 10,000-fold climb.</p><p class="cc-src">Switch the control bar to Linear to see the same data on an ordinary scale.</p></section>
+      <section class="cc-term" data-k="logscale" hidden><h2 id="cc-h-logscale">Log scale</h2><p class="cc-txt">On a log scale, each gridline is 10 times the one below it, not 10 more. That lets one chart hold a model that used 40 calculations and one that used nearly a thousand trillion trillion (close to 10²⁷). A straight upward line on a log scale means the value multiplies by the same factor every year.</p><p class="cc-fact">From 10²¹ to 10²⁵ FLOP is just four gridlines, but a 10,000-fold climb.</p><p class="cc-src">Switch the control bar to Linear to see the same data on an ordinary scale.</p></section>
       <section class="cc-term" data-k="compute" hidden><h2 id="cc-h-compute">Training compute</h2><p class="cc-txt">The total number of arithmetic operations a computer performed to train a model, counted for the final training run. It leaves out experiments, failed runs and the compute used later to answer people’s questions. Epoch takes it from papers where reported, or estimates it from the model’s size and training data, or from the chips and how long they ran.</p><p class="cc-fact">GPT-3 (2020): about 3.1 × 10²³ FLOP, graded “confident”.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models-documentation/estimation" target="_blank" rel="noopener">Epoch AI, AI models documentation: estimation</a></p></section>
       <section class="cc-term" data-k="flop" hidden><h2 id="cc-h-flop">FLOP</h2><p class="cc-txt">A floating-point operation: one arithmetic step on decimal numbers, such as multiplying or adding two of them. Training compute is counted in FLOP; chip speed is counted in FLOP per second.</p><p class="cc-fact">10²³ FLOP is a 1 followed by 23 zeros: a hundred thousand billion billion steps.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models-documentation" target="_blank" rel="noopener">Epoch AI, AI models documentation</a></p></section>
       <section class="cc-term" data-k="confidence" hidden><h2 id="cc-h-confidence">Confident, likely, speculative</h2><p class="cc-txt">Epoch grades every estimate. “Confident” figures should be within about 3× either way; “likely” within 10×; “speculative” within about 30×, often because they rest on partial hardware details or leaks. On the mountain, speculative stones are drawn faint.</p><p class="cc-fact">These are 90% confidence intervals: roughly half, one and one-and-a-half gridlines on the log scale.</p><p class="cc-src">Source: <a href="https://epoch.ai/data/ai-models-documentation/estimation" target="_blank" rel="noopener">Epoch AI, estimating confidence</a></p></section>
@@ -1166,10 +1169,12 @@
     yt.forEach((t) => { svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)); svg.append('text').attr('x', m.l - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmt(t)); });
     const step = (y1 - y0) > 16 ? (phone ? 8 : 4) : (phone ? 4 : 2);
     d3.range(Math.ceil(y0 / step) * step, y1 + 1, step).forEach((v) => svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', x(v) - m.l < 14 ? 'start' : W - m.r - x(v) < 14 ? 'end' : 'middle').text(v));
-    const area = d3.area().curve(d3.curveMonotoneX).x((d) => x(d.data.year)).y0((d) => y(d[0])).y1((d) => y(d[1]));
+    const area = d3.area().curve(d3.curveMonotoneX).defined((d) => C3.mode !== 'share' || d.data.total > 0).x((d) => x(d.data.year)).y0((d) => y(d[0])).y1((d) => y(d[1]));
     svg.append('g').selectAll('path').data(stack).join('path').attr('d', area).style('fill', (s) => COL[s.key]).style('stroke', 'var(--cm-panel)').attr('stroke-width', 1.5)
       .style('opacity', (s) => (S.hl && S.hl[0] === 'c' ? (groupOf({ lead: S.hl.slice(2), cat: '' }) === s.key && C3.split === 'country' ? 1 : 0.45) : 0.92));
     if (hlc) svg.append('path').datum(hlc).attr('d', d3.line().curve(d3.curveMonotoneX).x((v, i) => x(years[i])).y((v) => y(v))).style('fill', 'none').style('stroke', 'var(--cm-ink)').attr('stroke-width', 2).attr('stroke-dasharray', '5 3');
+    if (C3.split === 'sector' && C3.sector !== 'all') svg.append('text').attr('class', 'note').attr('x', m.l + 6).attr('y', m.t + 12).text('One sector only: set Builders to All to compare.');
+    if (C3.mode === 'share' && tab.some((r) => !r.total)) svg.append('text').attr('class', 'note').attr('x', m.l + 6).attr('y', H - m.b - 8).text('Gaps: years with no models');
     // the newest year is incomplete: Epoch keeps adding models after release, so veil it and say so
     if (y1 === CM.MAXY) {
       const xa = x(y1 - 1), xb = x(y1);
@@ -1607,8 +1612,8 @@
     const W = Math.max(280, el.clientWidth), phone = W < 560, H = phone ? 290 : 330;
     const keys = BM.map((b) => b.key).filter((k) => C6.on.has(k));
     const recs = keys.map((k) => ({ k, r: record(k, S.year) })).filter((d) => d.r.length);
-    const labTxt = (d) => SHORT[d.k].replace('SWE-bench Verified', 'SWE-bench').replace('OTIS Mock AIME', 'AIME') + ' ' + Math.round(d.r[d.r.length - 1].s * 100) + '%';
-    const mr = recs.length ? Math.min(phone ? 112 : 150, d3.max(recs, (d) => CM.textW(labTxt(d), 12, 600)) + 12) : 10;
+    const labTxt = (d) => (phone ? SHORT[d.k].replace(' Diamond', '').replace(' Level 5', '') : SHORT[d.k]).replace('SWE-bench Verified', 'SWE-bench').replace('OTIS Mock AIME', 'AIME') + ' ' + Math.round(d.r[d.r.length - 1].s * 100) + '%';
+    const mr = recs.length ? Math.min(phone ? 124 : 160, d3.max(recs, (d) => CM.textW(labTxt(d), 12, 600)) + 12) : 10;
     const m = { l: 38, r: mr, t: 12, b: 24 };
     const x1 = Math.min(CM.MAXY + 1, S.year + 1);
     const x = d3.scaleLinear().domain([T0, Math.max(T0 + 1, x1)]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
