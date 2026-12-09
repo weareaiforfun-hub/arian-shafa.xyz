@@ -358,7 +358,7 @@
       <div><div class="dw-legend" id="cm-legend-stream"></div><div class="dw-fig" id="cm-stream" role="img" aria-label="Stacked area chart of models per year by country or sector"></div></div>
       <div><div class="dw-legend" id="cm-legend-swarm"></div><div class="dw-fig" id="cm-swarm" role="img" aria-label="Dots for each model in rows by organisation, placed by training compute"></div></div>
     </div>
-    <p class="dw-try"><b>Try this:</b> choose <b>Frontier</b> in the control bar, then <b>Share</b>. Then pick <b>Universities</b> and watch the top of the mountain empty out.</p>
+    <p class="dw-try"><b>Try this:</b> split by <b>Sector</b>, switch to <b>Share</b>, then choose <b>Frontier</b> in the control bar. Universities built about half of the frontier models up to 2015; watch what happens to their slice after that.</p>
     <p class="dw-take" data-k="t3">—</p>
   </section>
 
@@ -525,7 +525,7 @@
   const GPT3 = CM.byName.get('GPT-3 175B (davinci)');
   const R4090 = HWM.get('NVIDIA GeForce RTX 4090');
   CM.GPT3C = GPT3 ? GPT3.c : 3.14e23;
-  CM.GPUF = R4090 ? R4090.t16 : 3.3e14; // FLOP per second, peak 16-bit tensor
+  CM.GPUF = R4090.t16; // FLOP per second, peak 16-bit tensor, from Epoch's hardware table
   CM.YEAR_S = 365.25 * 86400;
   CM.GPUYR = CM.GPUF * CM.YEAR_S;
 
@@ -1439,7 +1439,9 @@
   const CM = window.CM, S = CM.S, M = CM.M;
   const $ = (s) => document.querySelector(s);
   const C5 = CM.C5 = { unknown: false, model: null, cty: null, lastSel: null };
-  const IEA = { dc2024: 415e6, dc2030: 945e6 }; // MWh, quoted from IEA (2025), Energy and AI
+  // quoted, not shipped as data: IEA (2025), Energy and AI; values and sources live in meta.json → quoted
+  const Q = CM.META.quoted;
+  const IEA = { dc2024: Q.iea_dc_2024_twh.v * 1e6, dc2030: Q.iea_dc_2030_twh.v * 1e6 }; // MWh
   const COSTED = M.filter((m) => m.cost);
   const ub = $('#cm-unknown');
   ub.addEventListener('click', () => { C5.unknown = !C5.unknown; ub.setAttribute('aria-pressed', String(C5.unknown)); CM.refresh(['cm-cost']); });
@@ -1549,10 +1551,10 @@
     if (!top) { CM.put('h5', 'The bill: dollars and terawatt-hours'); CM.put('t5', ''); return; }
     CM.put('h5', 'The priciest training run so far cost about ' + CM.usd(top.cost) + (f ? ', and frontier training bills grow about ' + (10 ** f.b).toFixed(1) + '× a year' : ''));
     const t = [];
-    if (f) t.push('Through ' + f.rows.length + ' frontier models with a cost estimate since 2016, the bill grew <b>×' + (10 ** f.b).toFixed(1) + '</b> a year; Cottier et al. (2024) found about ×2.4 with an earlier version of the data.');
+    if (f) t.push('Through ' + f.rows.length + ' frontier models with a cost estimate since 2016, the bill grew <b>×' + (10 ** f.b).toFixed(1) + '</b> a year; Cottier et al. (2024) found about ×' + Q.cost_growth_per_year.v + ' with an earlier version of the data.');
     if (en) t.push('The most energy-hungry run in the data, <b>' + CM.esc(en.m) + '</b>, used up to about ' + CM.energy(en.mwh) + ' (peak power × training time).');
-    const near = CM.ELEC.filter((e) => e.code !== 'WLD').reduce((a, b) => (Math.abs(b.twh - 415) < Math.abs(a.twh - 415) ? b : a));
-    t.push('That is a lot for one model, but small next to all the world’s data centres (AI and everything else): the IEA puts them at about 415 TWh in 2024, close to all the electricity used in ' + CM.esc(CM.the(near.name)) + ' (' + CM.comma(Math.round(near.twh)) + ' TWh in ' + near.y + '), heading for about 945 TWh by 2030 in its base case, with scenarios from about 700 to 1,700 TWh by 2035.');
+    const near = CM.ELEC.filter((e) => e.code !== 'WLD').reduce((a, b) => (Math.abs(b.twh - Q.iea_dc_2024_twh.v) < Math.abs(a.twh - Q.iea_dc_2024_twh.v) ? b : a));
+    t.push('That is a lot for one model, but small next to all the world’s data centres (AI and everything else): the IEA puts them at about ' + Q.iea_dc_2024_twh.v + ' TWh in 2024, close to all the electricity used in ' + CM.esc(CM.the(near.name)) + ' (' + CM.comma(Math.round(near.twh)) + ' TWh in ' + near.y + '), heading for about ' + Q.iea_dc_2030_twh.v + ' TWh by 2030 in its base case, with scenarios from about ' + CM.comma(Q.iea_dc_2035_twh_range.v[0]) + ' to ' + CM.comma(Q.iea_dc_2035_twh_range.v[1]) + ' TWh by 2035.');
     CM.put('t5', '<b>What it shows:</b> ' + t.join(' '));
   });
 }
@@ -1563,7 +1565,9 @@
   const CM = window.CM, S = CM.S, M = CM.M;
   const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
   // Quoted figures (Stanford AI Index 2025; the same two points appear in Epoch AI's price chart). Not a shipped dataset.
-  const PRICE = [{ l: 'November 2022', s: 'GPT-3.5', v: 20 }, { l: 'October 2024', s: 'Gemini 1.5 Flash-8B', v: 0.07 }];
+  // quoted from the AI Index 2025 (CC BY-ND, quote-only); values and sources live in meta.json → quoted
+  const Q = CM.META.quoted, q0 = Q.price_gpt35_nov2022_usd_per_mtok, q1 = Q.price_gpt35_oct2024_usd_per_mtok;
+  const PRICE = [{ l: 'November 2022', s: q0.model, v: q0.v }, { l: 'October 2024', s: q1.model, v: q1.v }];
   const C6 = CM.C6 = { lg: 2.5, tok: 1000, on: new Set(['gpqa', 'math5', 'aime', 'swe', 'fm']) };
   const ratio = PRICE[0].v / PRICE[1].v;
   const money = (v) => (v >= 100 ? '$' + CM.comma(Math.round(v)) : v >= 1 ? '$' + v.toFixed(2) : v >= 0.01 ? '$' + v.toFixed(2) : v > 0 ? 'under 1 cent' : '$0');

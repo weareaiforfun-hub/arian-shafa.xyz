@@ -258,6 +258,19 @@ meta = {
     'sources': {
         'epoch_models': 'https://epoch.ai/data/ai-models', 'epoch_hardware': 'https://epoch.ai/data/machine-learning-hardware',
         'epoch_bench': 'https://epoch.ai/benchmarks/use-this-data', 'ember_owid': 'https://ourworldindata.org/grapher/electricity-demand',
+    },    # Hand-entered, quoted figures (not data we redistribute). Each names its source; 'verified' says whether the
+    # figure was checked on the source page while building (iea.org, hai.stanford.edu and arxiv.org were blocked).
+    'quoted': {
+        'iea_dc_2024_twh': {'v': 415, 'what': 'Electricity used by all data centres worldwide, 2024', 'src': 'IEA (2025), Energy and AI', 'url': 'https://www.iea.org/reports/energy-and-ai', 'verified': False},
+        'iea_dc_2030_twh': {'v': 945, 'what': 'Data-centre electricity in 2030, IEA base case', 'src': 'IEA (2025), Energy and AI', 'url': 'https://www.iea.org/reports/energy-and-ai', 'verified': False},
+        'iea_dc_2035_twh_range': {'v': [700, 1700], 'what': 'Data-centre electricity in 2035 across IEA scenarios', 'src': 'IEA (2025), Energy and AI', 'url': 'https://www.iea.org/reports/energy-and-ai', 'verified': False},
+        'iea_dc_2024_share_pct': {'v': 1.5, 'what': 'Data centres as a share of world electricity use, 2024 (about)', 'src': 'IEA (2025), Energy and AI', 'url': 'https://www.iea.org/reports/energy-and-ai', 'verified': False},
+        'price_gpt35_nov2022_usd_per_mtok': {'v': 20, 'model': 'GPT-3.5', 'date': '2022-11', 'what': 'Cheapest price per million tokens for a model scoring at least GPT-3.5 level (64.8) on MMLU', 'src': 'Stanford HAI, AI Index Report 2025 (CC BY-ND 4.0)', 'url': 'https://hai.stanford.edu/ai-index/2025-ai-index-report', 'verified': False},
+        'price_gpt35_oct2024_usd_per_mtok': {'v': 0.07, 'model': 'Gemini 1.5 Flash-8B', 'date': '2024-10', 'what': 'Same threshold, October 2024', 'src': 'Stanford HAI, AI Index Report 2025 (CC BY-ND 4.0)', 'url': 'https://hai.stanford.edu/ai-index/2025-ai-index-report', 'verified': False},
+        'price_decline_per_year_range': {'v': [9, 900], 'what': 'Yearly fall in the price of a fixed performance level, across milestones', 'src': 'Cottier et al. (2025), LLM inference prices have fallen rapidly but unequally across tasks, Epoch AI', 'url': 'https://epoch.ai/data-insights/llm-inference-price-trends', 'verified': True},
+        'price_decline_gpt4_gpqa_per_year': {'v': 40, 'what': 'Yearly fall in the price of GPT-4-level performance on PhD-level science questions', 'src': 'Cottier et al. (2025), Epoch AI', 'url': 'https://epoch.ai/data-insights/llm-inference-price-trends', 'verified': True},
+        'cost_growth_per_year': {'v': 2.4, 'what': 'Growth of frontier training cost per year since 2016 (95% CI 2.0 to 3.1)', 'src': 'Cottier et al. (2024), The rising costs of training frontier AI models', 'url': 'https://epoch.ai/publications/how-much-does-it-cost-to-train-frontier-ai-models', 'verified': True},
+        'chinchilla_tokens_per_param': {'v': 20, 'what': 'Compute-optimal training tokens per parameter (rule of thumb)', 'src': 'Hoffmann et al. (2022), Training compute-optimal large language models', 'url': 'https://arxiv.org/abs/2203.15556', 'verified': False},
     },
 }
 with open(f'{OUT}/meta.json', 'w', encoding='utf-8') as f:
