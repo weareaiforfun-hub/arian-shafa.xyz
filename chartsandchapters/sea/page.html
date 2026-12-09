@@ -246,7 +246,7 @@
     <div>
       <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 11 · Sea level, 1880–2150</p>
       <h1 class="dw-title">The Sea at Your Door</h1>
-      <p class="dw-dek">Since 1880 the world’s oceans have risen about <b data-k="dek_rise">—</b>. At <b data-k="dek_g">—</b>, the <button type="button" class="cc-t" data-term="ar6" aria-haspopup="dialog" aria-expanded="false">IPCC’s projections</button> put the sea another <b data-k="dek_mid">—</b> higher by 2100 on a <button type="button" class="cc-t" data-term="ssp" aria-haspopup="dialog" aria-expanded="false">middle emissions path</button>, and <b data-k="dek_hi">—</b> on a high one. Pick your coast and see when the sea reaches your door.</p>
+      <p class="dw-dek">Since 1880 the world’s oceans have risen about <b data-k="dek_rise">—</b>. At <b data-k="dek_g">—</b>, the <button type="button" class="cc-t" data-term="ar6" aria-haspopup="dialog" aria-expanded="false">IPCC’s projections</button> put the sea <span data-k="dek_mid">—</span> by 2100 on a <button type="button" class="cc-t" data-term="ssp" aria-haspopup="dialog" aria-expanded="false">middle emissions path</button>, and <span data-k="dek_hi">—</span> on a high one. Pick your coast and see when the sea reaches your door.</p>
     </div>
     <svg class="sa-art" viewBox="0 0 150 210" aria-hidden="true">
       <rect x="0" y="120" width="150" height="90" fill="var(--sa-water-fill)"/>
@@ -656,8 +656,10 @@
     // hero
     SA.put('dek_rise', SA.fr(SA.rise));
     SA.put('dek_g', SA.gn() + ', ' + SA.esc(SA.the(g.country)));
-    SA.put('dek_mid', SA.fr(SA.p(null, '2', 't')[1][I]));
-    SA.put('dek_hi', SA.fr(SA.p(null, '5', 't')[1][I]));
+    const ab = (v) => '<b>' + SA.fr(Math.abs(v)) + '</b> ' + (v >= 0 ? 'above' : 'below');
+    const dm = SA.p(null, '2', 't')[1][I], dh = SA.p(null, '5', 't')[1][I];
+    SA.put('dek_mid', ab(dm) + ' its 1995–2014 level');
+    SA.put('dek_hi', ab(dh));
     SA.put('ab_n', d3.format(',')(SA.G.length));
     // KPIs
     SA.put('k1', SA.fr(SA.rise, { sign: true }));

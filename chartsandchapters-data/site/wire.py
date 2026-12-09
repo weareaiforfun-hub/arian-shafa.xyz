@@ -100,9 +100,12 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 # 4) offline list + new version from the content of every file
 files = []
 for d in ['assets'] + [s[0] for s in STORIES]:
-    for f in sorted(os.listdir(os.path.join(ROOT, d))):
-        if f.startswith('.'): continue
-        files.append(f'{d}/' if f == 'index.html' and d != 'assets' else f'{d}/{f}')
+    for base, dirs, names in os.walk(os.path.join(ROOT, d)):   # include sub-folders (e.g. streets/c/)
+        dirs[:] = sorted(x for x in dirs if not x.startswith('.'))
+        rel = os.path.relpath(base, ROOT).replace(os.sep, '/')
+        for f in sorted(names):
+            if f.startswith('.'): continue
+            files.append(f'{d}/' if f == 'index.html' and rel == d and d != 'assets' else f'{rel}/{f}')
 files = sorted(set(files + ['./', 'manifest.webmanifest']))
 h = hashlib.sha1()
 for f in files:
