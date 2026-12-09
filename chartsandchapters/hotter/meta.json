@@ -1,0 +1,12 @@
+{
+ "era5_first_year": 1940,
+ "era5_last_year": 2025,
+ "era5_last_month": "2026-10",
+ "baseline": "1991-2020",
+ "owid_last_updated": "2026-11-11",
+ "knmi_first_day": "19010101",
+ "knmi_last_day": "20261207",
+ "knmi_station": "De Bilt (260)",
+ "small_km2": 2000,
+ "downloaded": "2026-12-09"
+}

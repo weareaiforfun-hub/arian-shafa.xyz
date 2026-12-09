@@ -1,0 +1,38 @@
+g,name,short,group,alias
+EU,EU-27,EU-27,Aggregate,european union eu27
+BE,Belgium,Belgium,EU,belgie belgique belgien
+BG,Bulgaria,Bulgaria,EU,balgariya
+CZ,Czechia,Czechia,EU,czech republic cesko
+DK,Denmark,Denmark,EU,danmark
+DE,Germany,Germany,EU,deutschland
+EE,Estonia,Estonia,EU,eesti
+IE,Ireland,Ireland,EU,eire
+EL,Greece,Greece,EU,hellas ellada gr
+ES,Spain,Spain,EU,espana españa
+FR,France,France,EU,
+HR,Croatia,Croatia,EU,hrvatska
+IT,Italy,Italy,EU,italia
+CY,Cyprus,Cyprus,EU,kypros kibris
+LV,Latvia,Latvia,EU,latvija
+LT,Lithuania,Lithuania,EU,lietuva
+LU,Luxembourg,Luxembourg,EU,letzebuerg luxemburg
+HU,Hungary,Hungary,EU,magyarorszag
+MT,Malta,Malta,EU,
+NL,Netherlands,Netherlands,EU,nederland holland the netherlands
+AT,Austria,Austria,EU,osterreich österreich
+PL,Poland,Poland,EU,polska
+PT,Portugal,Portugal,EU,
+RO,Romania,Romania,EU,romania
+SI,Slovenia,Slovenia,EU,slovenija
+SK,Slovakia,Slovakia,EU,slovensko
+FI,Finland,Finland,EU,suomi
+SE,Sweden,Sweden,EU,sverige
+IS,Iceland,Iceland,EFTA,island
+NO,Norway,Norway,EFTA,norge noreg
+CH,Switzerland,Switzerland,EFTA,schweiz suisse svizzera
+AL,Albania,Albania,Candidate,shqiperia
+BA,Bosnia and Herzegovina,Bosnia & Herz.,Candidate,bosnia bih
+ME,Montenegro,Montenegro,Candidate,crna gora
+MK,North Macedonia,N. Macedonia,Candidate,macedonia
+RS,Serbia,Serbia,Candidate,srbija
+TR,Türkiye,Türkiye,Candidate,turkey turkiye

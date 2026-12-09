@@ -1,0 +1,1216 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* =====================================================================
+   THEME — every colour and font used by this story lives in this block.
+   Restyle the story by editing these custom properties only.
+   ===================================================================== */
+#dash-root{--dash-gutter:0}
+.dw.ht{
+  --ht-paper:#F6F1E9;        /* page background (sun-bleached paper) */
+  --ht-panel:#FFFFFF;        /* cards and chart surfaces */
+  --ht-ink:#211A16;          /* main text, your-country outlines */
+  --ht-muted:#5A5048;        /* secondary text */
+  --ht-line:#E3D9CB;         /* card borders */
+  --ht-line2:#C9BCAA;        /* control borders */
+  --ht-grid:#EFE8DD;         /* chart gridlines */
+  --ht-axis:#958879;         /* axis rules and reference lines */
+  --ht-acc:#1D5C78;          /* accent: buttons, links, chapter labels */
+  --ht-on-acc:#FFFFFF;
+  --ht-acc-soft:rgba(29,92,120,.10);
+  /* the sticky "you" bar */
+  --ht-bar-bg:#211A16; --ht-bar-ink:#FFF7EC; --ht-bar-muted:rgba(255,247,236,.74); --ht-bar-acc:#FFB06A; --ht-bar-field:#3A2F28; --ht-bar-line:rgba(255,247,236,.34);
+  /* warming-stripe ramp, coldest -> warmest (ColorBrewer RdBu, 11 classes) */
+  --ht-s0:#053061; --ht-s1:#2166AC; --ht-s2:#4393C3; --ht-s3:#92C5DE; --ht-s4:#D1E5F0; --ht-s5:#F7F7F7;
+  --ht-s6:#FDDBC7; --ht-s7:#F4A582; --ht-s8:#D6604D; --ht-s9:#B2182B; --ht-s10:#67001F;
+  /* map ramp for "how much warmer", 0 -> most */
+  --ht-m0:#FCEBD2; --ht-m1:#F9C98E; --ht-m2:#F3A15A; --ht-m3:#E2703A; --ht-m4:#C2432A; --ht-m5:#8E2318; --ht-m6:#4F1209;
+  --ht-nodata:#D6CFC4;      /* places with no series */
+  --ht-sea-bg:#E6EEF2;       /* sea behind the map */
+  /* series roles */
+  --ht-you:#211A16;          /* your country */
+  --ht-world:#5F7282;        /* the world (land + ocean) */
+  --ht-land:#B95E22;         /* continents */
+  --ht-sea:#2B789B;          /* oceans and seas */
+  --ht-then:#4A7FA7;         /* your birth decade */
+  --ht-now:#C0392B;          /* the last ten years */
+  --ht-guess:#1D5C78;        /* your guess */
+  --ht-hot:#C8553D;          /* De Bilt hot-day bars */
+  --ht-pre:rgba(33,26,22,.07);/* shading for De Bilt years before 1951 */
+  --ht-hl:#211A16;           /* hover outline across charts */
+  --ht-font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --ht-display:Rockwell,'Roboto Slab','Zilla Slab','Rockwell Nova','Cambria',Georgia,serif;
+  --ht-radius:12px;
+  /* map the shared drawer / runtime tokens onto this theme */
+  --color-fg:var(--ht-ink); --color-fg-muted:var(--ht-muted); --color-bg:var(--ht-paper); --color-panel:var(--ht-panel); --color-border-line:var(--ht-line2);
+  --cds-chart-grid:var(--ht-grid); --cds-text-secondary:var(--ht-muted); --cds-surface-popover:var(--ht-panel); --cds-border:var(--ht-line2);
+  --font-anthropic-sans:var(--ht-font); --font-anthropic-serif:var(--ht-display);
+  --cc-scrim:rgba(33,26,22,.34); --cc-acc:var(--ht-now); --cc-hl:var(--ht-acc-soft); --cc-dot:var(--ht-now); --cc-edge:var(--ht-ink); --cc-ring:var(--ht-acc);
+  background:var(--ht-paper);color:var(--ht-ink);color-scheme:light;font-family:var(--ht-font);
+  padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box
+}
+/* ===================== end of THEME ===================== */
+
+.dw{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative;max-width:1240px;margin:0 auto}
+.dw>*{min-width:0}
+.dw *{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--ht-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--ht-ink);font-weight:700}
+.ht-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.ht-hero-stripes{width:min(260px,28vw);height:150px;display:block;border-radius:6px;overflow:hidden}
+@media(max-width:700px){.ht-hero{grid-template-columns:minmax(0,1fr)}.ht-hero-stripes{width:100%;height:28px}}
+.dw-title{font-family:var(--ht-display);font-weight:700;font-size:clamp(36px,6vw,70px);line-height:1;letter-spacing:-.015em;margin:8px 0 14px}
+.dw-dek{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:64ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.dw-about>div{background:var(--ht-panel);border:1px solid var(--ht-line);border-radius:var(--ht-radius);padding:14px 18px;border-top:4px solid var(--ht-s8)}
+.dw-about>div:nth-child(2){border-top-color:var(--ht-s2)}
+.dw-about>div:nth-child(3){border-top-color:var(--ht-s7)}
+.dw-about>div:nth-child(4){border-top-color:var(--ht-s1)}
+.dw-about h3{font-size:13px;font-weight:700;margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase;color:var(--ht-muted)}
+.dw-about p{margin:0;font-size:15px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:14px}
+.dw-steps>span{color:var(--ht-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--ht-line2);background:var(--ht-panel);border-radius:999px;color:var(--ht-ink);text-decoration:none;font-weight:600}
+.dw-steps a:hover{border-color:var(--ht-ink)}
+.dw-steps a i{font-style:normal;font-weight:800;color:var(--ht-now);font-variant-numeric:tabular-nums}
+.dw-steps a:focus-visible{outline:2px solid var(--ht-acc);outline-offset:2px}
+
+/* sticky "you" bar */
+.ht-you{position:sticky;top:0;z-index:30;background:var(--ht-bar-bg);color:var(--ht-bar-ink);border-radius:14px;padding:8px 14px;box-shadow:0 8px 22px rgba(33,26,22,.24);display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;overflow:hidden}
+.ht-you::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--ht-s1),var(--ht-s3),var(--ht-s5),var(--ht-s7),var(--ht-s9))}
+.ht-you-t{font:700 15px/1 var(--ht-display);letter-spacing:.04em;color:var(--ht-bar-acc)}
+.ht-you label{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ht-bar-muted)}
+.ht-you select{font:inherit;font-size:15px;min-height:40px;border-radius:10px;border:1px solid var(--ht-bar-line);background:var(--ht-bar-field);color:var(--ht-bar-ink);padding:0 8px;max-width:230px}
+.ht-you select:focus-visible{outline:2px solid var(--ht-bar-acc);outline-offset:2px}
+.ht-you-sum{margin:0;font-size:14px;color:var(--ht-bar-muted);flex:1 1 260px;min-width:0}
+.ht-you-sum b{color:var(--ht-bar-ink);font-variant-numeric:tabular-nums}
+.ht-you-sum .hot{color:var(--ht-bar-acc)}
+@media(max-width:900px){.ht-you{flex-wrap:nowrap}.ht-you-sum{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;flex:1 1 80px}}
+@media(max-width:640px){
+  .ht-you{padding:7px 8px 6px;gap:6px;border-radius:12px;flex-wrap:nowrap}
+  .ht-you-t{display:none}
+  .ht-you label{gap:4px;font-size:12.5px;min-width:0}
+  .ht-you label.born{flex:0 0 auto}
+  .ht-you label.cty{flex:1 1 auto}
+  .ht-you select{font-size:14px;padding:0 4px;max-width:none}
+  .ht-you label.cty select{width:100%;min-width:0}
+  .ht-you-sum{display:none}
+}
+
+/* KPI cards */
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+@media(max-width:900px){.dw-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.dw-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dw-kpis .dw-card{padding:12px}.dw-kpi-v{font-size:24px!important}.dw-kpi-s{font-size:12px}}
+.dw-card,.dw-about,.dw [id]{scroll-margin-top:84px}
+.dw-card{background:var(--ht-panel);border:1px solid var(--ht-line);border-radius:var(--ht-radius);padding:18px clamp(14px,2.4vw,26px);min-width:0}
+.dw-kpis .dw-card{border-left:5px solid var(--c,var(--ht-now))}
+.dw-kpi-l{font-size:12px;color:var(--ht-muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.dw-kpi-v{font:700 clamp(28px,3.2vw,38px)/1.08 var(--ht-display);margin:6px 0 4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dw-kpi-s{font-size:13px;color:var(--ht-muted)}
+
+/* chapters */
+.dw-step{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ht-acc);margin:0 0 6px}
+.dw-h2{font:700 clamp(22px,2.6vw,31px)/1.15 var(--ht-display);margin:0 0 8px;letter-spacing:-.005em;max-width:36ch}
+.dw-h3{font-size:16px;font-weight:700;margin:4px 0 6px}
+.dw-sub{color:var(--ht-muted);margin:0 0 14px;max-width:76ch;font-size:15.5px}
+.dw-take{margin:16px 0 0;font-size:15px;line-height:1.55;max-width:80ch}
+.dw-take b{font-weight:700}
+.dw-try{margin:12px 0 0;font-size:14.5px;background:var(--ht-acc-soft);border-radius:10px;padding:9px 12px;max-width:80ch}
+.dw-try b{color:var(--ht-acc)}
+.dw-fig{position:relative;width:100%;min-height:220px}
+.dw-svg{display:block;overflow:visible;touch-action:pan-y}
+.dw-svg text{font-size:12px;fill:var(--ht-muted);font-family:var(--ht-font)}
+.dw-svg .grid{stroke:var(--ht-grid);stroke-width:1}
+.dw-svg .axis{stroke:var(--ht-axis);stroke-width:1}
+.dw-svg .ref{stroke:var(--ht-axis);stroke-dasharray:3 3}
+.dw-svg .lbl{fill:var(--ht-ink);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--ht-panel);stroke-width:4px;stroke-linejoin:round}
+.dw-svg .lbl.b{font-weight:800}
+.dw-svg .hl{fill:none;stroke:var(--ht-hl);stroke-width:2;pointer-events:none}
+.dw-tip{position:absolute;pointer-events:none;background:var(--ht-panel);border:1px solid var(--ht-line2);box-shadow:0 8px 24px rgba(33,26,22,.18);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;z-index:5;max-width:min(280px,86vw)}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-tip .t{font-weight:700;font-size:13.5px;margin-bottom:2px}
+.dw-tip .m{color:var(--ht-muted)}
+.dw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px 30px;align-items:start}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.dw-chips .lab{font-size:12px;color:var(--ht-muted);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ht-line2);background:var(--ht-panel);color:var(--ht-ink);cursor:pointer}
+.dw-chip:hover{border-color:var(--ht-ink)}
+.dw-chip[aria-pressed=true]{background:var(--ht-ink);color:var(--ht-panel);border-color:var(--ht-ink);font-weight:600}
+.dw-btn{background:var(--ht-acc);color:var(--ht-on-acc);border-color:var(--ht-acc);font-weight:700;border-radius:10px}
+.dw-btn.ghost{background:var(--ht-panel);color:var(--ht-ink);border-color:var(--ht-ink)}
+.dw-btn[disabled]{opacity:.5;cursor:default}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw-in:focus-visible,.dw select:focus-visible,.dw input[type=range]:focus-visible{outline:2px solid var(--ht-acc);outline-offset:2px}
+.dw-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--ht-line2);border-radius:10px;background:var(--ht-panel);color:var(--ht-ink);width:14em;max-width:100%}
+.dw-form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:12px}
+.dw-form label{display:grid;gap:4px;font-size:12px;color:var(--ht-muted);min-width:0;max-width:100%;flex:0 1 auto}
+.dw-form select.dw-in{width:auto;max-width:min(100%,22em)}
+@media(max-width:640px){.dw-form label{flex:1 1 100%}.dw-form .dw-in,.dw-form select.dw-in{width:100%;max-width:100%}}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ht-muted);margin:0 0 8px;align-items:center}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.dw-result{font-size:16px;min-height:3em;margin:6px 0}
+.dw-result b{font-variant-numeric:tabular-nums}
+.dw-note{font-size:13px;color:var(--ht-muted);margin:6px 0 0;max-width:80ch}
+.dw-score{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.dw-score span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--ht-line2);font-variant-numeric:tabular-nums;background:var(--ht-panel)}
+.dw-score span.done{border-color:var(--ht-ink)}
+.ht-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 10px}
+.ht-row input[type=range]{flex:1 1 200px;accent-color:var(--ht-acc);min-height:40px;min-width:0}
+.ht-row output{font:700 26px/1 var(--ht-display);min-width:4.4em;font-variant-numeric:tabular-nums}
+.ht-row label{font-size:15px}
+.ht-ramp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12.5px;color:var(--ht-muted);margin:8px 0 0}
+.ht-ramp svg{width:100%;max-width:380px;height:auto;display:block}
+.ht-banner{font-size:13.5px;background:var(--ht-paper);border:1px dashed var(--ht-line2);border-radius:10px;padding:8px 12px;margin:0 0 12px;max-width:80ch}
+.ht-banner[hidden]{display:none}
+.ht-flag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--ht-line2);border-radius:999px;padding:1px 7px;color:var(--ht-muted);vertical-align:1px;margin-left:4px}
+.ht-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:10px 0}
+.ht-out>div{border:1px solid var(--ht-line);border-radius:12px;padding:10px 12px;background:var(--ht-paper);border-left:5px solid var(--c,var(--ht-ink))}
+.ht-out h4{margin:0 0 4px;font-size:15px}
+.ht-out dl{margin:0;display:grid;gap:2px}
+.ht-out dl div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-bottom:1px solid var(--ht-grid);padding:3px 0}
+.ht-out dt{color:var(--ht-muted)}
+.ht-out dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.dw-foot{font-size:13px;color:var(--ht-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:80ch}
+.ht-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.dw *{transition:none!important}}
+</style>
+<style>
+/* Explain drawer (same pattern as the other stories): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:700 29px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:25px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<div class="dw ht">
+  <header id="top" class="ht-hero">
+    <div>
+      <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 15 · Temperatures by country since 1940, and one Dutch station since 1901</p>
+      <h1 class="dw-title">Hotter Than the Year You Were Born</h1>
+      <p class="dw-dek"><span data-k="dek_c">—</span> averaged <b data-k="dek_cv">—</b> warmer in 2016–2025 than in the 1960s, <span data-k="dek_ratio">—</span> the world’s <b data-k="dek_wv">—</b>. Land heats up faster than the oceans that cover most of the planet, so most countries have warmed more than the world as a whole. Tell the bar below when and where you were born, and every chart on this page becomes about your lifetime.</p>
+    </div>
+    <svg class="ht-hero-stripes" id="ht-hero" aria-hidden="true" preserveAspectRatio="none"></svg>
+  </header>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What’s measured</h3><p>The air temperature 2 metres above the ground, averaged over each country’s land, for every year from 1940 to 2025 and every month to <span data-k="ab_lastm">—</span>. Each value is an <button type="button" class="cc-t" data-term="anomaly" aria-haspopup="dialog" aria-expanded="false">anomaly</button>: how far it was from that country’s 1991–2020 average.</p></div>
+    <div><h3>Where it comes from</h3><p>Europe’s <button type="button" class="cc-t" data-term="era5" aria-haspopup="dialog" aria-expanded="false">ERA5 reanalysis</button> (Copernicus Climate Change Service), averaged by country by <button type="button" class="cc-t" data-term="owid" aria-haspopup="dialog" aria-expanded="false">Our World in Data</button>. Chapter 4 uses the daily record of the Dutch weather service <button type="button" class="cc-t" data-term="debilt" aria-haspopup="dialog" aria-expanded="false">KNMI at De Bilt</button>.</p></div>
+    <div><h3>What’s uncertain</h3><p>The 1940s and 1950s rest on far fewer observations. Tiny islands are too small for ERA5’s grid and are <button type="button" class="cc-t" data-term="small" aria-haspopup="dialog" aria-expanded="false">marked</button>. The De Bilt counts are the <button type="button" class="cc-t" data-term="raw" aria-haspopup="dialog" aria-expanded="false">raw station record</button>, which KNMI says is not fit for trend analysis.</p></div>
+    <div><h3>What’s left out</h3><p>Forecasts, rain, humidity and heat stress. Some places have no series (Taiwan, Singapore and Malta among them). The world figure covers <button type="button" class="cc-t" data-term="landsea" aria-haspopup="dialog" aria-expanded="false">land and ocean</button>, while country figures cover land only.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#stripes"><i>1</i>Your stripes</a><a href="#guess"><i>2</i>Guess your decade</a><a href="#land"><i>3</i>Land and sea</a><a href="#debilt"><i>4</i>Summer days</a><a href="#months"><i>5</i>Month by month</a><a href="#explore"><i>6</i>Look up any country</a></nav>
+
+  <div class="ht-you" id="ht-you" role="region" aria-label="You: your birth year and country. Every chapter follows these choices.">
+    <span class="ht-you-t" aria-hidden="true">YOU</span>
+    <label class="born">Born in <select id="ht-born" aria-label="Your birth year"></select></label>
+    <label class="cty">in <select id="ht-cty" aria-label="Your country"></select></label>
+    <p class="ht-you-sum" id="ht-you-sum" aria-live="polite">—</p>
+  </div>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card" style="--c:var(--ht-now)"><div class="dw-kpi-l" data-k="k1_l">Since the 1960s</div><div class="dw-kpi-v" data-k="k1">—</div><div class="dw-kpi-s">Average of 2016–2025 minus the average of 1960–1969</div></div>
+    <div class="dw-card" style="--c:var(--ht-world)"><div class="dw-kpi-l">The world, same years</div><div class="dw-kpi-v" data-k="k2">—</div><div class="dw-kpi-s">Land and <button type="button" class="cc-t" data-term="landsea" aria-haspopup="dialog" aria-expanded="false">ocean</button> together</div></div>
+    <div class="dw-card" style="--c:var(--ht-s9)"><div class="dw-kpi-l" data-k="k3_l">Warmest year since 1940</div><div class="dw-kpi-v" data-k="k3">—</div><div class="dw-kpi-s" data-k="k3_s">—</div></div>
+    <div class="dw-card" style="--c:var(--ht-then)"><div class="dw-kpi-l">Warmer than your birth year</div><div class="dw-kpi-v" data-k="k4">—</div><div class="dw-kpi-s" data-k="k4_s">—</div></div>
+  </div>
+
+  <section class="dw-card" id="stripes">
+    <p class="dw-step">Chapter 1 · Your lifetime in stripes</p>
+    <h2 class="dw-h2" data-k="h1">—</h2>
+    <p class="dw-sub">Each stripe is one year, coloured by how much warmer (red) or cooler (blue) it was than the 1991–2020 average for <span data-k="c_the">—</span>, as estimated by the ERA5 reanalysis. Years before you were born are faded. The thin row underneath is the whole world, land and ocean. These are <button type="button" class="cc-t" data-term="stripes" aria-haspopup="dialog" aria-expanded="false">warming stripes</button>; hover or tap any stripe for its value.</p>
+    <div class="dw-chips">
+      <span class="lab">Colours</span>
+      <span role="group" aria-label="Colour scale" class="dw-chips" style="margin:0"><button type="button" class="dw-chip ht-scale" data-scale="shared" aria-pressed="true">Same scale for every country</button><button type="button" class="dw-chip ht-scale" data-scale="own" aria-pressed="false">Stretched to this country</button></span>
+      <button type="button" class="dw-btn" id="ht-play" aria-label="Play your life: colour in one stripe per year since you were born">▶ Play your life</button>
+    </div>
+    <p class="dw-result" id="ht-life-out" aria-live="polite">—</p>
+    <div class="dw-fig" id="ht-stripes" role="img" aria-label="Warming stripes"></div>
+    <div class="ht-ramp" id="ht-ramp" aria-hidden="true"></div>
+    <p class="dw-try"><b>Try this:</b> press <b>Play your life</b>. Then switch to <b>Stretched to this country</b>: the colours now use the country’s own range, as the original warming stripes do, so even a slowly warming country turns deep red at the end.</p>
+    <p class="dw-take" data-k="t1">—</p>
+  </section>
+
+  <section class="dw-card" id="guess">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2">Guess first: how much warmer were the last ten years than the decade you were born in?</h2>
+    <p class="dw-sub" data-k="g_sub">—</p>
+    <div class="ht-row" id="ht-guessrow">
+      <label for="ht-guess">My guess:</label>
+      <input type="range" id="ht-guess" min="-0.5" max="3.5" step="0.1" value="1" aria-label="Guessed difference in degrees Celsius">
+      <output id="ht-guess-out" for="ht-guess">+1.0 °C</output>
+      <button type="button" class="dw-btn" id="ht-reveal">Reveal</button>
+    </div>
+    <p class="dw-result" id="ht-guess-res" aria-live="polite">—</p>
+    <div class="dw-fig" id="ht-gchart" style="min-height:170px" role="img" aria-label="Your guess compared with the real difference"></div>
+    <div class="dw-score" id="ht-score" aria-live="polite"></div>
+    <p class="dw-try"><b>Try this:</b> after the reveal, change your country to one in the tropics, such as <b>Brazil</b> or <b>India</b>, and guess again. Then try somewhere far north, such as <b>Finland</b>.</p>
+    <p class="dw-take" data-k="t2">—</p>
+  </section>
+
+  <section class="dw-card" id="land">
+    <p class="dw-step">Chapter 3 · Land and sea</p>
+    <h2 class="dw-h2" data-k="h3">—</h2>
+    <p class="dw-sub">How much warmer 2016–2025 was than the decade you choose, in ERA5 estimates. Countries count only their land; the world counts land and ocean, and oceans warm more slowly (<button type="button" class="cc-t" data-term="landsea" aria-haspopup="dialog" aria-expanded="false">why</button>). Left: your country against the world, the continents and the seas, as Our World in Data <button type="button" class="cc-t" data-term="regions" aria-haspopup="dialog" aria-expanded="false">groups them</button>. Right: every country. Hover or tap for values.</p>
+    <div class="dw-chips" role="group" aria-label="Measure from which decade">
+      <span class="lab">Measure from</span>
+      <button type="button" class="dw-chip ht-per" data-per="1950" aria-pressed="false">1950s</button>
+      <button type="button" class="dw-chip ht-per" data-per="1960" aria-pressed="true">1960s</button>
+      <button type="button" class="dw-chip ht-per" data-per="1970" aria-pressed="false">1970s</button>
+      <button type="button" class="dw-chip ht-per" data-per="1980" aria-pressed="false">1980s</button>
+      <button type="button" class="dw-chip ht-per" data-per="born" aria-pressed="false" data-k="per_born">Your decade</button>
+    </div>
+    <div class="dw-two">
+      <div>
+        <div class="dw-legend"><span><i class="dw-sw" style="background:var(--ht-you)"></i>Your country</span><span><i class="dw-sw" style="background:var(--ht-world)"></i>World (land + ocean)</span><span><i class="dw-sw" style="background:var(--ht-land)"></i>Continents</span><span><i class="dw-sw" style="background:var(--ht-sea)"></i>Oceans and seas</span></div>
+        <div class="dw-fig" id="ht-bars" role="img" aria-label="Bars: warming of your country, the world, continents and oceans"></div>
+      </div>
+      <div>
+        <div class="dw-fig" id="ht-map" style="min-height:120px" role="img" aria-label="Map of warming by country"></div>
+        <div class="ht-ramp" id="ht-mapramp" aria-hidden="true"></div>
+        <p class="dw-note" data-k="map_rank">—</p>
+      </div>
+    </div>
+    <p class="dw-try"><b>Try this:</b> look for the Arctic Ocean in the bars, then at the far north of the map. Switch between decades: the world line moves, but most countries stay to its right.</p>
+    <p class="dw-take" data-k="t3">—</p>
+  </section>
+
+  <section class="dw-card" id="debilt">
+    <p class="dw-step">Chapter 4 · One station, every day</p>
+    <h2 class="dw-h2" data-k="h4">—</h2>
+    <p class="dw-sub">Each bar counts the days in a year when the highest temperature at De Bilt, in the middle of the Netherlands, reached the threshold. KNMI calls 25 °C a <button type="button" class="cc-t" data-term="summerday" aria-haspopup="dialog" aria-expanded="false">summer day</button> and 30 °C a tropical day. This is the <button type="button" class="cc-t" data-term="raw" aria-haspopup="dialog" aria-expanded="false">raw station record</button>: until 1950 the thermometers stood in an <button type="button" class="cc-t" data-term="screen" aria-haspopup="dialog" aria-expanded="false">older type of screen</button> (shaded), so compare counts with care and don’t read a trend line into them.</p>
+    <p class="ht-banner" id="ht-nlnote" hidden>De Bilt is in the Netherlands. This chapter stays there whichever country you pick: daily station records for other countries are not part of this story. Your birth year still applies.</p>
+    <div class="ht-row" id="ht-thr-row">
+      <label for="ht-thr">Count days at or above</label>
+      <input type="range" id="ht-thr" min="20" max="36" step="1" value="25" aria-label="Temperature threshold in degrees Celsius">
+      <output id="ht-thr-out" for="ht-thr">25 °C</output>
+    </div>
+    <div class="dw-chips">
+      <span role="group" aria-label="Threshold presets" class="dw-chips" style="margin:0"><button type="button" class="dw-chip ht-thrp" data-thr="25" aria-pressed="true">Summer day, 25 °C</button><button type="button" class="dw-chip ht-thrp" data-thr="30" aria-pressed="false">Tropical day, 30 °C</button></span>
+      <span role="group" aria-label="Bars per year or per decade" class="dw-chips" style="margin:0"><span class="lab">Show</span><button type="button" class="dw-chip ht-dview" data-v="year" aria-pressed="true">Every year</button><button type="button" class="dw-chip ht-dview" data-v="decade" aria-pressed="false">Average per decade</button></span>
+    </div>
+    <p class="dw-result" id="ht-deb-out" aria-live="polite">—</p>
+    <div class="dw-fig" id="ht-debilt-fig" role="img" aria-label="Bars: hot days per year at De Bilt"></div>
+    <p class="dw-try"><b>Try this:</b> slide the threshold up to <b>35 °C</b> and switch to every year: most such days at De Bilt fall in the last few summers. Then slide down to <b>20 °C</b> and see how a warm day became an ordinary one.</p>
+    <p class="dw-take" data-k="t4">—</p>
+  </section>
+
+  <section class="dw-card" id="months">
+    <p class="dw-step">Chapter 5 · Month by month</p>
+    <h2 class="dw-h2" data-k="h5">—</h2>
+    <p class="dw-sub">Left: every month since January 1940 as one small block, a row per year (your birth year is outlined), coloured by how far it was from the 1991–2020 average for that calendar month (ERA5 estimates; colours stop at ±4 °C). Right: how much each month of the year warmed, from the decade you choose to 2016–2025. Ten years per month is a small sample: one very cold winter can make a month look like it warmed a lot.</p>
+    <div class="dw-form">
+      <label>Country (changes your country everywhere)<select class="dw-in" id="ht-cty5" aria-label="Country for the month-by-month chart; also changes your country in the You bar"></select></label>
+    </div>
+    <div class="dw-chips" role="group" aria-label="Measure months from">
+      <span class="lab">Measure from</span>
+      <button type="button" class="dw-chip ht-mbase" data-b="born" aria-pressed="true" data-k="mb_born">Your decade</button>
+      <button type="button" class="dw-chip ht-mbase" data-b="1960" aria-pressed="false">The 1960s</button>
+    </div>
+    <div class="dw-two">
+      <div><div class="dw-fig" id="ht-cal" role="img" aria-label="Calendar of monthly temperature anomalies"></div><div class="ht-ramp" id="ht-calramp" aria-hidden="true"></div></div>
+      <div><div class="dw-legend" data-k="m_leg"></div><div class="dw-fig" id="ht-mbars" role="img" aria-label="Bars: warming of each calendar month"></div><p class="dw-note" data-k="m_note">—</p></div>
+    </div>
+    <p class="dw-try"><b>Try this:</b> hover over your birth-year row, then over 2022 or 2024. Switch <b>Measure from</b> to the 1960s and watch which months jump.</p>
+    <p class="dw-take" data-k="t5">—</p>
+  </section>
+
+  <section class="dw-card" id="explore">
+    <p class="dw-step">Chapter 6 · Your turn</p>
+    <h2 class="dw-h2">Look up any country, from any decade</h2>
+    <p class="dw-sub">Find any of the <b data-k="n_cty">—</b> countries and territories, compare it with the world or a second country, and choose the decade to measure from. Thin lines are single years of ERA5 estimates against the 1991–2020 average; thick lines are 10-year averages (each point averages that year and the nine before it).</p>
+    <form class="dw-form" id="ht-find-form" role="search" onsubmit="return false">
+      <label>Country or territory<input class="dw-in" id="ht-q" type="search" list="ht-qlist" autocomplete="off" spellcheck="false" placeholder="e.g. Spain, Japan, Chile" style="width:15em"></label>
+      <button type="submit" class="dw-btn" id="ht-find">Show</button>
+      <label>Compare with<select class="dw-in" id="ht-xb" aria-label="Second country to compare"></select></label>
+      <label>Measure from<select class="dw-in" id="ht-xfrom" aria-label="Decade to measure from"></select></label>
+    </form>
+    <datalist id="ht-qlist"></datalist>
+    <p class="dw-note" id="ht-find-msg" aria-live="polite">—</p>
+    <div class="ht-out" id="ht-xout" aria-live="polite"></div>
+    <div class="dw-fig" id="ht-lines" role="img" aria-label="Lines: yearly temperature anomalies of two places"></div>
+    <div class="dw-chips" style="margin-top:12px"><button type="button" class="dw-btn ghost" id="ht-mine">Make this my country</button><button type="button" class="dw-btn ghost" id="ht-csv">Download these two series (CSV)</button></div>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Country, region and world temperatures are Our World in Data’s ERA5 anomalies (annual 1940–2025 and monthly January 1940 to October 2026, relative to 1991–2020), downloaded on 9 December 2026 and rounded to 0.01 °C (annual) and 0.1 °C (monthly). Every number in the text is computed in your browser from those files: decade averages are plain means of the yearly values, and “the last ten years” are 2016–2025. The De Bilt counts are taken directly from KNMI’s daily maximum temperatures (station 260, 1901 to 7 December 2026; 2026 has no data after 7 December, which does not affect summer counts). Countries with less than 2,000 km² of land (World Bank) are marked as unreliable at ERA5’s resolution. The map uses Natural Earth outlines; places on the map without a series are grey. Nothing on this page is a forecast.</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-anomaly">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="anomaly" hidden><h2 id="cc-h-anomaly">Temperature anomaly</h2><p class="cc-txt">The difference between a year’s (or a month’s) average temperature and a reference average for the same place. Here the reference is 1991–2020, the standard period used by the Copernicus Climate Change Service. +1 °C means one degree warmer than that 30-year average; −1 °C means one degree cooler. Anomalies let you compare a hot country with a cold one, because each is measured against its own normal.</p><p class="cc-fact">Every value on this page is relative to 1991–2020, for the same country and, for months, the same calendar month</p><p class="cc-src">Source: <a href="https://ourworldindata.org/grapher/annual-temperature-anomalies" target="_blank" rel="noopener">Our World in Data, “Annual temperature anomalies”, metadata</a></p></section>
+      <section class="cc-term" data-k="era5" hidden><h2 id="cc-h-era5">ERA5 reanalysis</h2><p class="cc-txt">A reanalysis combines millions of past observations (weather stations, balloons, ships, aircraft and, later, satellites) with a modern weather model to reconstruct the weather everywhere on Earth, hour by hour, back to 1940. ERA5 is produced by the European Centre for Medium-Range Weather Forecasts for the EU’s Copernicus Climate Change Service. Early decades rest on far fewer observations, so they are less certain, especially in Africa, South America and the oceans.</p><p class="cc-fact">Grid about 0.25° (roughly 28 km at the equator) · from 1940 to a few days ago</p><p class="cc-src">Source: <a href="https://doi.org/10.24381/cds.f17050d7" target="_blank" rel="noopener">Hersbach et al. (2023), ERA5 monthly averaged data on single levels, C3S Climate Data Store</a>; method in Hersbach et al. (2020), QJRMS 146:1999–2049</p></section>
+      <section class="cc-term" data-k="owid" hidden><h2 id="cc-h-owid">Our World in Data</h2><p class="cc-txt">A research and data publication based at the University of Oxford and run by the non-profit Global Change Data Lab. It turned ERA5’s grid into country averages by cutting the grid along country borders (World Bank boundaries) and weighting each cell by latitude. Its processing is published under CC BY 4.0.</p><p class="cc-fact">Data last updated by Our World in Data on <span data-k="owid_upd">—</span></p><p class="cc-src">Source: <a href="https://ourworldindata.org/grapher/annual-temperature-anomalies" target="_blank" rel="noopener">Our World in Data</a></p></section>
+      <section class="cc-term" data-k="debilt" hidden><h2 id="cc-h-debilt">De Bilt</h2><p class="cc-txt">A village near Utrecht where the Royal Netherlands Meteorological Institute (KNMI) has its headquarters and main weather station. Its daily temperature record starts on 1 January 1901, which makes it the reference station for the Netherlands.</p><p class="cc-fact">Hottest day in the file: <span data-k="db_max">—</span></p><p class="cc-src">Source: <a href="https://www.daggegevens.knmi.nl/klimatologie/daggegevens" target="_blank" rel="noopener">KNMI daily data, station 260</a></p></section>
+      <section class="cc-term" data-k="raw" hidden><h2 id="cc-h-raw">A raw, inhomogeneous record</h2><p class="cc-txt">KNMI’s download carries this warning: because of station relocations and changes in observation techniques, these series are inhomogeneous and not suitable for trend analysis. For climate change studies KNMI points to its homogenised daily series and the Central Netherlands Temperature, which adjust for those changes. Those series were not available for this story, so Chapter 4 shows raw counts, marks the oldest period, and compares counts without drawing trend lines.</p><p class="cc-fact">The warning is printed at the top of every KNMI daily-data file</p><p class="cc-src">Source: <a href="https://www.daggegevens.knmi.nl/klimatologie/daggegevens" target="_blank" rel="noopener">KNMI daily data, file header</a></p></section>
+      <section class="cc-term" data-k="screen" hidden><h2 id="cc-h-screen">The older thermometer screen</h2><p class="cc-txt">Thermometers sit in a ventilated shelter that keeps the sun off them. Until 1950 De Bilt used a different, more open shelter (often called a pagoda screen) than the closed screens used since. KNMI’s homogenised series corrects summer maximum temperatures from before 1951 downwards, because the older screen let them read too high in sunny weather. So the raw counts before 1951 are probably too high, which makes the recent increase look smaller, not larger.</p><p class="cc-fact">This page shades 1901–1950 and draws no trend through the raw counts</p><p class="cc-src">Source: KNMI, homogenised daily series for the main Dutch stations (Brandsma, 2016). Not shipped or re-checked here: the homogenised files were not reachable for this story.</p></section>
+      <section class="cc-term" data-k="summerday" hidden><h2 id="cc-h-summerday">Summer days and tropical days</h2><p class="cc-txt">In Dutch weather reports a <i>zomerse dag</i> (summer day) is a day when the maximum temperature reaches at least 25.0 °C, and a <i>tropische dag</i> (tropical day) one that reaches at least 30.0 °C. The slider lets you count any whole-degree threshold from 20 to 36 °C.</p><p class="cc-fact">Counted from KNMI’s daily maximum temperature (TX), measured 1.5 m above the ground</p><p class="cc-src">Source: <a href="https://www.daggegevens.knmi.nl/klimatologie/daggegevens" target="_blank" rel="noopener">KNMI daily data</a></p></section>
+      <section class="cc-term" data-k="landsea" hidden><h2 id="cc-h-landsea">Why land warms faster than the world</h2><p class="cc-txt">About 71% of the Earth’s surface is ocean. Water takes much more heat to warm than land does, and oceans can mix heat down into deep water and lose it by evaporation, so the air over the sea warms more slowly than the air over land. The world average mixes both; country averages here use land only. That is why most countries’ numbers are bigger than the world’s, and why small islands, surrounded by sea, look most like the ocean.</p><p class="cc-fact">World average: land and ocean · country averages: land only, per Our World in Data’s method notes</p><p class="cc-src">Source: <a href="https://ourworldindata.org/grapher/annual-temperature-anomalies" target="_blank" rel="noopener">Our World in Data, method notes</a></p></section>
+      <section class="cc-term" data-k="regions" hidden><h2 id="cc-h-regions">Continents and seas</h2><p class="cc-txt">Besides countries, Our World in Data publishes ERA5 averages for continents and ocean basins, using region outlines it labels “NIAID”. They are shown as published. Their borders do not always match the usual continents, and the seas include areas such as the Baltic and the Mediterranean region.</p><p class="cc-fact">Shown in Chapter 3 next to your country and the world</p><p class="cc-src">Source: <a href="https://ourworldindata.org/grapher/annual-temperature-anomalies" target="_blank" rel="noopener">Our World in Data</a></p></section>
+      <section class="cc-term" data-k="small" hidden><h2 id="cc-h-small">Small countries and islands</h2><p class="cc-txt">ERA5’s grid cells are about 28 km across, so a small island may sit inside a cell that is mostly sea. Our World in Data warns that its method may not give reliable values for countries with very small landmasses. This page marks places with less than 2,000 km² of land (about three grid cells), and places for which the World Bank lists no land area.</p><p class="cc-fact"><span data-k="n_small">—</span> places are marked</p><p class="cc-src">Sources: <a href="https://ourworldindata.org/grapher/annual-temperature-anomalies" target="_blank" rel="noopener">Our World in Data method notes</a>; land area from the World Bank (FAO)</p></section>
+      <section class="cc-term" data-k="stripes" hidden><h2 id="cc-h-stripes">Warming stripes</h2><p class="cc-txt">A chart with no axes: one vertical stripe per year, blue for cooler and red for warmer than average. Climate scientist Ed Hawkins introduced them in 2018. Here you can keep one colour scale for every country (so countries can be compared), or stretch it to each country’s own range, as the original stripes do.</p><p class="cc-fact">Same scale: −2.5 °C to +2.5 °C for every country</p><p class="cc-src">Source: <a href="https://showyourstripes.info/" target="_blank" rel="noopener">#ShowYourStripes, University of Reading</a></p></section>
+      <section class="cc-term" data-k="decade" hidden><h2 id="cc-h-decade">Decade averages</h2><p class="cc-txt">A decade here is a calendar decade: the 1990s are 1990 to 1999. Its value is the plain average of its ten yearly anomalies. “The last ten years” are 2016 to 2025, the latest complete years in the data. Ten-year averages smooth out single hot or cold years, but not every swing: a run of El Niño years, for example, can still lift a decade.</p><p class="cc-fact">Born before 1940? Your decade is then the 1940s, the first in the data</p><p class="cc-src">Definition used on this page</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="anomaly">Temperature anomaly</button><button type="button" class="cc-chip" data-term="era5">ERA5 reanalysis</button><button type="button" class="cc-chip" data-term="owid">Our World in Data</button><button type="button" class="cc-chip" data-term="debilt">De Bilt</button><button type="button" class="cc-chip" data-term="raw">A raw, inhomogeneous record</button><button type="button" class="cc-chip" data-term="screen">The older thermometer screen</button><button type="button" class="cc-chip" data-term="summerday">Summer days and tropical days</button><button type="button" class="cc-chip" data-term="landsea">Why land warms faster</button><button type="button" class="cc-chip" data-term="regions">Continents and seas</button><button type="button" class="cc-chip" data-term="small">Small countries and islands</button><button type="button" class="cc-chip" data-term="stripes">Warming stripes</button><button type="button" class="cc-chip" data-term="decade">Decade averages</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+  // ---------- Core: data, state, formatting and the shared render loop ----------
+  const H = window.HT = {};
+  const RM = H.RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  H.DUR = RM ? 0 : 550;
+  const META = H.META = dash.data('meta').data;
+  const Y0 = H.Y0 = META.era5_first_year, Y1 = H.Y1 = META.era5_last_year;
+  const L0 = H.L0 = Y1 - 9;
+  const YEARS = H.YEARS = d3.range(Y0, Y1 + 1);
+
+  // ----- data -----
+  const E = H.E = new Map();
+  dash.data('annual').data.forEach((r) => {
+    E.set(r.code, { code: r.code, name: r.name, kind: r.kind, small: +r.small, v: YEARS.map((y) => +r[y]) });
+  });
+  H.WORLD = E.get('OWID_WRL');
+  H.COUNTRIES = [...E.values()].filter((e) => e.kind === 'c').sort((a, b) => a.name.localeCompare(b.name));
+  H.REGIONS = [...E.values()].filter((e) => e.kind === 'r');
+  H.OCEANS = [...E.values()].filter((e) => e.kind === 'o');
+  const MON = H.MON = new Map();
+  dash.data('monthly').data.forEach((r) => {
+    let m = MON.get(r.code); if (!m) MON.set(r.code, (m = new Map()));
+    m.set(+r.year, [r.m1, r.m2, r.m3, r.m4, r.m5, r.m6, r.m7, r.m8, r.m9, r.m10, r.m11, r.m12].map((x) => (x === null || x === undefined ? null : +x / 10)));
+  });
+  H.TH = d3.range(20, 37);
+  H.DB = dash.data('debilt').data.map((r) => ({ y: +r.year, days: +r.days, c: H.TH.map((t) => +r['c' + t]), mx: +r.txmax, md: r.txmax_date, jja: +r.jja_tx }));
+  H.MAP = dash.data('map').data.f;
+
+  // ----- helpers -----
+  H.val = (e, y) => (y < Y0 || y > Y1 ? null : e.v[y - Y0]);
+  H.mean = (e, a, b) => { a = Math.max(a, Y0); b = Math.min(b, Y1); return d3.mean(d3.range(a, b + 1), (y) => H.val(e, y)); };
+  H.dec = (y) => Math.max(Y0, Math.floor(y / 10) * 10);
+  H.gap = (e, d) => H.mean(e, L0, Y1) - H.mean(e, d, d + 9);
+  H.lastMean = (e) => H.mean(e, L0, Y1);
+  const MONTHS = H.MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  H.MSHORT = MONTHS.map((m) => m.slice(0, 3));
+  H.minus = '−';
+  H.sgn = (v, dp = 1) => { if (v === null || v === undefined || isNaN(v)) return '—'; const r = +v.toFixed(dp); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(dp) + '\u00a0°C'; };
+  H.num = (v, dp = 1) => { const r = +v.toFixed(dp); return (r < 0 ? '−' : '') + Math.abs(r).toFixed(dp); };
+  const THE = /^(Netherlands|United States|United Kingdom|Philippines|United Arab Emirates|Bahamas|Gambia|Comoros|Seychelles|Maldives|Central African Republic|Democratic Republic of Congo|Dominican Republic|Cayman Islands|Cook Islands|Falkland Islands|Faroe Islands|Solomon Islands|United States Virgin Islands|Isle of Man|Heard Island and McDonald Islands)$/;
+  H.the = (n) => (THE.test(n) ? 'the ' + n : n);
+  H.The = (n) => (THE.test(n) ? 'The ' + n : n);
+  H.poss = (n) => H.the(n) + (/s$/.test(n) ? '’' : '’s');
+  H.Poss = (n) => H.The(n) + (/s$/.test(n) ? '’' : '’s');
+  H.decName = (d) => 'the ' + d + 's';
+  H.dayFmt = (s) => +s.slice(6, 8) + ' ' + MONTHS[+s.slice(4, 6) - 1] + ' ' + s.slice(0, 4);
+  const esc = H.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  H.words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  H.Words = H.words.map((w) => w[0].toUpperCase() + w.slice(1));
+
+  // colour ramps read from the THEME block, so restyling the variables restyles the charts
+  const root = document.querySelector('.dw.ht');
+  const cssv = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+  H.STOPS = d3.range(11).map((i) => cssv('--ht-s' + i));
+  H.MSTOPS = d3.range(7).map((i) => cssv('--ht-m' + i));
+  H.diverge = (D) => d3.scaleLinear().domain(d3.range(11).map((i) => -D + (i * 2 * D) / 10)).range(H.STOPS).interpolate(d3.interpolateLab).clamp(true);
+  H.CSS = (n) => cssv(n);
+
+  // ----- state + pub/sub -----
+  const S = H.S = { born: 1990, cty: 'NLD', scale: 'shared', per: 1960, thr: 25, dview: 'year', mbase: 'born', xa: 'NLD', xb: 'OWID_WRL', xfrom: 1960, guess: 1, revealed: false, play: null };
+  H.C = () => E.get(S.cty);
+  H.bornDec = () => H.dec(S.born);
+  const charts = [], texts = [];
+  let deferT = null;
+  const run = (c) => { c.dirty = false; try { c.render(c.el); } catch (e) { console.error('[hotter] ' + (c.el.id || 'chart') + ': ' + e.message, e); } };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    const c = charts.find((x) => x.el === e.target); if (!c) return; c.vis = e.isIntersecting; if (c.vis && c.dirty) run(c);
+  }), { rootMargin: '400px 0px' }) : null;
+  H.chart = (el, render) => { if (!el) return null; const c = { el, render, dirty: true, vis: !io }; charts.push(c); if (io) io.observe(el); run(c); return c; };
+  H.text = (fn) => { texts.push(fn); try { fn(); } catch (e) { console.error('[hotter] text: ' + e.message, e); } };
+  H.refresh = (only) => {
+    texts.forEach((f) => { try { f(); } catch (e) { console.error('[hotter] text: ' + e.message, e); } });
+    charts.forEach((c) => { if (only && !only.includes(c.el.id)) return; c.dirty = true; if (c.vis) run(c); });
+    clearTimeout(deferT);
+    deferT = setTimeout(() => charts.forEach((c) => { if (c.dirty) run(c); }), 700);
+  };
+  H.set = (patch, only) => { Object.assign(S, patch); H.refresh(only); };
+  H.put = (key, html) => document.querySelectorAll('[data-k="' + key + '"]').forEach((el) => { el.innerHTML = html; });
+  // linked highlighting: hovering a year in one chart outlines it in the others
+  H.hover = (y) => charts.forEach((c) => { if (c.el._hover) { try { c.el._hover(y); } catch (e) { /* chart not built yet */ } } });
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => { clearTimeout(H._rz); H._rz = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth; charts.forEach((c) => { c.el._w = 0; }); H.refresh(); }, 180); });
+
+  // ----- shared chart helpers -----
+  H.tip = (el) => { let t = el.querySelector(':scope > .dw-tip'); if (!t) { t = document.createElement('div'); t.className = 'dw-tip'; t.hidden = true; el.appendChild(t); } return t; };
+  H.showTip = (el, tip, html, x, y) => {
+    tip.innerHTML = html; tip.hidden = false;
+    const W = el.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let lx = x + 14; if (lx + tw > W) lx = Math.max(0, x - tw - 14);
+    let ly = y - th - 10; if (ly < 0) ly = y + 16;
+    tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+  };
+  H.hideTip = (el) => { const t = el.querySelector(':scope > .dw-tip'); if (t) t.hidden = true; };
+  H.svg = (el, W, Hh, label) => {
+    d3.select(el).selectAll('svg.dw-svg').remove();
+    const s = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('width', W).attr('height', Hh).attr('viewBox', '0 0 ' + W + ' ' + Hh).attr('aria-hidden', 'true');
+    if (label) el.setAttribute('aria-label', label);
+    return s;
+  };
+  H.ramp = (box, scale, lo, hi, ticks, fmt, marks = []) => {
+    if (!box) return;
+    const W = 380, Hh = 32, n = 60, pad = 26;
+    const x = d3.scaleLinear().domain([lo, hi]).range([pad, W - pad]);
+    let s = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="xMinYMid meet">';
+    for (let i = 0; i < n; i++) { const v = lo + ((hi - lo) * (i + 0.5)) / n; s += '<rect x="' + (pad + ((W - 2 * pad) * i) / n).toFixed(1) + '" y="2" width="' + ((W - 2 * pad) / n + 0.6).toFixed(1) + '" height="12" fill="' + scale(v) + '"/>'; }
+    ticks.forEach((t) => { s += '<text x="' + x(t).toFixed(1) + '" y="29" text-anchor="middle" style="font-size:13px;fill:var(--ht-muted)">' + fmt(t) + '</text>'; });
+    marks.forEach((m) => { s += '<line x1="' + x(m.v).toFixed(1) + '" x2="' + x(m.v).toFixed(1) + '" y1="0" y2="16" stroke="var(--ht-ink)" stroke-width="2.5"/>'; });
+    s += '</svg>';
+    box.innerHTML = s + (marks.length ? '<span>' + marks.map((m) => '<b style="color:var(--ht-ink)">|</b> ' + esc(m.label)).join(' · ') + '</span>' : '');
+  };
+  // year under the pointer for band-scale charts
+  H.bandYear = (x, px) => { const dom = x.domain(), step = x.step(), i = Math.floor((px - x.range()[0]) / step); return dom[Math.max(0, Math.min(dom.length - 1, i))]; };
+  H.smallNote = (e) => (e.small === 1 ? ' <span class="ht-flag" title="Less than 2,000 km² of land: ERA5 values may be unreliable">small</span>' : e.small === 2 ? ' <span class="ht-flag" title="No World Bank land area listed: may be too small for ERA5">size unknown</span>' : '');
+  H.ratioPhrase = (c, w) => {
+    const r = c / w;
+    if (r >= 2.15) return 'about ' + (Math.round(r * 2) / 2).toString().replace('.5', '½') + ' times';
+    if (r >= 1.85) return r < 2 ? 'almost double' : 'about double';
+    if (r >= 1.15) return Math.round((r - 1) * 100) + '% more than';
+    if (r >= 0.9) return 'about the same as';
+    return 'less than';
+  };
+}
+</script>
+
+<script>
+{
+  // ---------- The You bar, KPIs, dek and shared texts ----------
+  const H = window.HT, S = H.S;
+  const born = document.getElementById('ht-born'), cty = document.getElementById('ht-cty'), cty5 = document.getElementById('ht-cty5');
+  for (let y = 2009; y >= 1925; y--) { const o = document.createElement('option'); o.value = y; o.textContent = y; born.appendChild(o); }
+  born.value = S.born;
+  const opts = H.COUNTRIES.map((e) => '<option value="' + e.code + '">' + H.esc(e.name) + '</option>').join('');
+  cty.innerHTML = opts; cty5.innerHTML = opts; cty.value = S.cty; cty5.value = S.cty;
+  const setCty = (code) => { if (!H.E.has(code)) return; S.revealed = false; S.play = null; H.set({ cty: code, xa: code }); cty.value = code; cty5.value = code; };
+  H.setCty = setCty;
+  cty.addEventListener('change', () => setCty(cty.value));
+  cty5.addEventListener('change', () => setCty(cty5.value));
+  born.addEventListener('change', () => { S.revealed = false; S.play = null; H.set({ born: +born.value }); });
+
+  H.text(() => {
+    const C = H.C(), W = H.WORLD, d = H.bornDec(), g = H.gap(C, d);
+    H.put('c_the', H.esc(H.the(C.name)));
+    document.getElementById('ht-you-sum').innerHTML = 'Born <b>' + S.born + '</b> in <b>' + H.esc(H.the(C.name)) + '</b>: the last ten years were <b class="hot">' + H.sgn(g) + '</b> ' + (g >= 0 ? 'warmer' : 'cooler') + ' than ' + H.decName(d) + (S.born < H.Y0 ? ' (the first decade in the data)' : '') + '.';
+    // dek
+    const c60 = H.gap(C, 1960), w60 = H.gap(W, 1960);
+    H.put('dek_c', H.esc(H.The(C.name)));
+    H.put('dek_cv', H.sgn(c60));
+    H.put('dek_wv', H.sgn(w60));
+    H.put('dek_ratio', H.ratioPhrase(c60, w60));
+    // KPIs
+    H.put('k1_l', H.esc(H.The(C.name)) + ' since the 1960s');
+    H.put('k1', H.sgn(c60));
+    H.put('k2', H.sgn(w60));
+    const iMax = d3.maxIndex(C.v);
+    H.put('k3_l', H.esc(H.Poss(C.name)) + ' warmest year since ' + H.Y0);
+    H.put('k3', String(H.YEARS[iMax]));
+    H.put('k3_s', H.sgn(C.v[iMax], 2) + ' against the 1991–2020 average');
+    const by = Math.max(S.born, H.Y0), bv = H.val(C, by), after = H.YEARS.filter((y) => y > by), warmer = after.filter((y) => H.val(C, y) > bv).length;
+    H.put('k4', warmer + ' of ' + after.length);
+    H.put('k4_s', 'years from ' + (by + 1) + ' to ' + H.Y1 + ' in ' + H.esc(H.the(C.name)) + (S.born < H.Y0 ? ' (compared with 1940, the first year in the data)' : '') + '. ' + by + ' itself: ' + H.sgn(bv, 2) + '.');
+    H.put('per_born', 'Your decade (' + d + 's)');
+    H.put('mb_born', 'Your decade (' + d + 's)');
+    // about / drawer figures
+    const lm = H.META.era5_last_month; H.put('ab_lastm', H.MONTHS[+lm.slice(5, 7) - 1] + ' ' + lm.slice(0, 4));
+    H.put('owid_upd', (() => { const p = H.META.owid_last_updated.split('-'); return +p[2] + ' ' + H.MONTHS[+p[1] - 1] + ' ' + p[0]; })());
+    const mx = H.DB.reduce((a, b) => (b.mx > a.mx ? b : a));
+    H.put('db_max', H.num(mx.mx) + ' °C on ' + H.dayFmt(mx.md));
+    H.put('n_small', String(H.COUNTRIES.filter((e) => e.small).length));
+    H.put('n_cty', String(H.COUNTRIES.length));
+  });
+
+  // decorative hero stripes: the world, 1940-2025
+  H.chart(document.getElementById('ht-hero'), (el) => {
+    if (el._done) return; el._done = true;
+    const sc = H.diverge(0.9), n = H.YEARS.length;
+    el.setAttribute('viewBox', '0 0 ' + n + ' 10');
+    el.innerHTML = H.WORLD.v.map((v, i) => '<rect x="' + i + '" y="0" width="1.04" height="10" fill="' + sc(v) + '"/>').join('');
+  });
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 1: stripes ----------
+  const H = window.HT, S = H.S;
+  const el = document.getElementById('ht-stripes');
+  const scaleD = () => (S.scale === 'shared' ? 2.5 : Math.max(0.3, d3.max(H.C().v, Math.abs)));
+  document.querySelectorAll('.ht-scale').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.ht-scale').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    H.set({ scale: b.dataset.scale }, ['ht-stripes']);
+  }));
+
+  H.text(() => {
+    const C = H.C(), by = Math.max(S.born, H.Y0);
+    const top10 = H.YEARS.map((y) => ({ y, v: H.val(C, y) })).sort((a, b) => b.v - a.v).slice(0, 10);
+    const n = top10.filter((t) => t.y > S.born).length;
+    const name = H.Poss(C.name);
+    H.put('h1', n === 10 ? 'All ten of ' + H.esc(H.poss(C.name)) + ' warmest years since ' + H.Y0 + ' came after you were born'
+      : n === 0 ? 'None of ' + H.esc(H.poss(C.name)) + ' ten warmest years since ' + H.Y0 + ' came after you were born'
+      : H.Words[n] + ' of ' + H.esc(H.poss(C.name)) + ' ten warmest years since ' + H.Y0 + ' came after you were born');
+    const W = H.WORLD, wTop = H.YEARS.map((y) => ({ y, v: H.val(W, y) })).sort((a, b) => b.v - a.v).slice(0, 10).filter((t) => t.y > S.born).length;
+    const first = H.mean(C, by, Math.min(H.Y1, by + 9)), last = H.lastMean(C);
+    H.put('t1', '<b>What it shows:</b> ' + H.esc(name) + ' ten warmest years since ' + H.Y0 + ' are ' + top10.map((t) => t.y).sort().join(', ') + '. For the world as a whole, ' + H.words[wTop] + ' of the ten warmest came after ' + S.born + '. The colours carry the year-to-year noise too: a cold year still turns up now and then, but the red stripes pile up at the right.');
+    const out = document.getElementById('ht-life-out');
+    if (S.play === null) out.innerHTML = 'Born in <b>' + S.born + '</b>' + (S.born < H.Y0 ? ' (the data start in ' + H.Y0 + ')' : '') + '. Your first ten years in ' + H.esc(H.the(C.name)) + ' averaged <b>' + H.sgn(first) + '</b> against 1991–2020; the last ten averaged <b>' + H.sgn(last) + '</b>.';
+  });
+
+  let timer = null;
+  const playBtn = document.getElementById('ht-play');
+  const stop = () => { clearInterval(timer); timer = null; playBtn.textContent = '▶ Play your life'; playBtn.setAttribute('aria-label', 'Play your life: colour in one stripe per year since you were born'); };
+  playBtn.addEventListener('click', () => {
+    if (timer) { stop(); S.play = null; H.refresh(['ht-stripes']); return; }
+    const by = Math.max(S.born, H.Y0);
+    S.play = by; playBtn.textContent = '❚❚ Pause'; playBtn.setAttribute('aria-label', 'Pause');
+    const out = document.getElementById('ht-life-out');
+    const step = () => {
+      const C = H.C(), y = S.play, v = H.val(C, y);
+      out.innerHTML = '<b>' + y + '</b> · you were ' + (y - S.born) + ' · ' + H.esc(H.the(C.name)) + ': <b>' + H.sgn(v, 2) + '</b> against 1991–2020';
+      H.refresh(['ht-stripes']);
+    };
+    step();
+    timer = setInterval(() => {
+      if (S.play >= H.Y1) { stop(); setTimeout(() => { S.play = null; H.refresh(['ht-stripes']); }, RMwait()); return; }
+      S.play += 1; step();
+    }, H.RM ? 60 : 140);
+  });
+  const RMwait = () => (H.RM ? 0 : 1200);
+  H.stopPlay = stop;
+
+  H.chart(el, (el) => {
+    const C = H.C(), Wd = H.WORLD, W = Math.max(280, el.clientWidth), phone = W < 560;
+    const top = 30, hC = phone ? 120 : 170, gap = 22, hW = phone ? 22 : 28, axisH = 24, Hh = top + hC + gap + hW + axisH;
+    const x = d3.scaleBand().domain(H.YEARS).range([0, W]);
+    const sc = H.diverge(scaleD()), scW = H.diverge(S.scale === 'shared' ? 2.5 : Math.max(0.3, d3.max(Wd.v, Math.abs)));
+    const prev = el._prev || {};
+    const svg = H.svg(el, W, Hh, 'Warming stripes for ' + H.the(C.name) + ', ' + H.Y0 + ' to ' + H.Y1 + ', and the world below. Born ' + S.born + '.');
+    const g = svg.append('g');
+    const bw = x.bandwidth() + 0.6;
+    const playing = S.play !== null;
+    const cr = g.append('g').selectAll('rect').data(H.YEARS).join('rect')
+      .attr('x', (y) => x(y)).attr('y', top).attr('width', bw).attr('height', hC)
+      .attr('fill', (y) => prev[y] || sc(H.val(C, y)));
+    const wr = g.append('g').selectAll('rect').data(H.YEARS).join('rect')
+      .attr('x', (y) => x(y)).attr('y', top + hC + gap).attr('width', bw).attr('height', hW)
+      .attr('fill', (y) => scW(H.val(Wd, y)));
+    const target = (y) => (playing && y > S.play ? H.CSS('--ht-nodata') : sc(H.val(C, y)));
+    if (H.DUR && !playing) cr.transition().duration(H.DUR).delay((y, i) => i * 3).attr('fill', target); else cr.attr('fill', target);
+    const np = {}; H.YEARS.forEach((y) => { np[y] = sc(H.val(C, y)); }); el._prev = np;
+    if (playing) wr.attr('opacity', (y) => (y > S.play ? 0.15 : 1));
+    // faded years before birth
+    const by = Math.max(S.born, H.Y0);
+    if (S.born > H.Y0) {
+      const xb = x(S.born);
+      g.append('rect').attr('x', 0).attr('y', top).attr('width', xb).attr('height', hC + gap + hW).attr('fill', 'var(--ht-panel)').attr('opacity', 0.62);
+      if (xb > 120) g.append('text').attr('class', 'lbl').attr('x', xb / 2).attr('y', top + hC / 2).attr('text-anchor', 'middle').attr('dy', '0.35em').text('before you were born');
+    }
+    const xb = x(by);
+    g.append('line').attr('x1', xb).attr('x2', xb).attr('y1', top - 6).attr('y2', top + hC + gap + hW + 4).attr('stroke', 'var(--ht-ink)').attr('stroke-width', 2);
+    const left = xb > W - 150;
+    g.append('text').attr('class', 'lbl b').attr('x', xb + (left ? -6 : 6)).attr('y', top - 12).attr('text-anchor', left ? 'end' : 'start').text(S.born < H.Y0 ? 'You were born in ' + S.born + ' · data from ' + H.Y0 : 'You were born · ' + S.born);
+    g.append('text').attr('class', 'lbl').attr('x', 4).attr('y', top + hC + gap - 6).text('The world, land and ocean');
+    g.append('text').attr('x', 4).attr('y', top + hC - 8).attr('class', 'lbl').text(H.the(C.name).replace(/^the /, 'The ') + (C.small ? ' (small: treat with caution)' : ''));
+    // axis
+    const ticks = H.YEARS.filter((y) => y % (phone ? 20 : 10) === 0 && H.Y1 - y >= (phone ? 9 : 4)).concat([H.Y1]);
+    g.selectAll('.xt').data(ticks).join('text').attr('x', (y) => x(y) + x.bandwidth() / 2).attr('y', Hh - 6)
+      .attr('text-anchor', (y) => (y === H.Y1 ? 'end' : y === H.Y0 ? 'start' : 'middle')).text((y) => y);
+    // hover
+    const hl = g.append('rect').attr('class', 'hl').attr('y', top - 2).attr('height', hC + gap + hW + 4).attr('width', x.bandwidth() + 2).style('opacity', 0);
+    el._hover = (y) => { if (y === null || y < H.Y0 || y > H.Y1) { hl.style('opacity', 0); return; } hl.attr('x', x(y) - 1).style('opacity', 1); };
+    const tip = H.tip(el);
+    const move = (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node()); const y = H.bandYear(x, px);
+      H.hover(y);
+      const age = y - S.born;
+      H.showTip(el, tip, '<div class="t">' + y + (age >= 0 ? ' · you were ' + age : ' · before you were born') + '</div><div>' + H.esc(H.The(C.name)) + ': <b>' + H.sgn(H.val(C, y), 2) + '</b></div><div class="m">World: ' + H.sgn(H.val(Wd, y), 2) + ' · against 1991–2020</div>', px, Math.min(py, top + hC));
+    };
+    svg.append('rect').attr('width', W).attr('height', Hh).attr('fill', 'transparent').style('cursor', 'crosshair')
+      .on('pointermove', move).on('pointerdown', move).on('pointerleave', () => { tip.hidden = true; H.hover(null); });
+    // legend ramp
+    const D = scaleD();
+    H.ramp(document.getElementById('ht-ramp'), sc, -D, D, [-D, -D / 2, 0, D / 2, D], (t) => H.sgn(t, 1), []);
+  });
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 2: guess first ----------
+  const H = window.HT, S = H.S;
+  const el = document.getElementById('ht-gchart');
+  const range = document.getElementById('ht-guess'), out = document.getElementById('ht-guess-out'), res = document.getElementById('ht-guess-res');
+  const scores = H.scores = {};
+  range.addEventListener('input', () => { S.guess = +range.value; S.revealed = false; out.textContent = H.sgn(S.guess); H.refresh(['ht-gchart']); });
+  out.textContent = H.sgn(S.guess);
+  document.getElementById('ht-reveal').addEventListener('click', () => {
+    S.revealed = true;
+    const C = H.C(), d = H.bornDec(), real = H.gap(C, d);
+    scores[C.name + ' · ' + d + 's'] = Math.abs(S.guess - real);
+    H.refresh(['ht-gchart']);
+  });
+  H.text(() => {
+    const C = H.C(), d = H.bornDec(), real = H.gap(C, d), W = H.WORLD, wr = H.gap(W, d);
+    H.put('g_sub', 'Your decade: <b>' + H.decName(d) + '</b> in <b>' + H.esc(H.the(C.name)) + '</b>' + (S.born < H.Y0 ? ' (born before ' + H.Y0 + ', so the first decade in the data)' : '') + '. Drag the slider to guess how much warmer 2016–2025 was on average than that <button type="button" class="cc-t" data-term="decade" aria-haspopup="dialog" aria-expanded="false">decade</button>, then press Reveal. The dots are single years.');
+    if (!S.revealed) res.innerHTML = 'The dots for ' + H.decName(d) + ' are shown. Make your guess for 2016–2025, then press <b>Reveal</b>.';
+    else {
+      const off = S.guess - real, a = Math.abs(off);
+      res.innerHTML = '2016–2025 was <b>' + H.sgn(real) + '</b> ' + (real >= 0 ? 'warmer' : 'cooler') + ' than ' + H.decName(d) + ' in ' + H.esc(H.the(C.name)) + ' (the world: ' + H.sgn(wr) + '). ' +
+        (a < 0.15 ? 'You nailed it.' : 'You guessed ' + H.sgn(S.guess) + ': <b>' + a.toFixed(1) + ' °C too ' + (off > 0 ? 'high' : 'low') + '</b>.');
+    }
+    const sc = document.getElementById('ht-score'), keys = Object.keys(scores);
+    sc.innerHTML = keys.length ? keys.map((k) => '<span class="done">' + H.esc(k) + ': off by ' + scores[k].toFixed(1) + ' °C</span>').join('') + (keys.length > 1 ? '<span>Average miss: <b>' + (d3.mean(keys, (k) => scores[k])).toFixed(1) + ' °C</b> over ' + keys.length + ' guesses</span>' : '') : '<span>No guesses yet</span>';
+    const all = H.COUNTRIES.map((e) => ({ e, g: H.gap(e, d) })).sort((a, b) => a.g - b.g);
+    const lo = all[0], hi = all[all.length - 1], above = all.filter((x) => x.g > wr).length;
+    H.put('t2', '<b>What it shows:</b> measured from ' + H.decName(d) + ', the rise ranges from ' + H.sgn(lo.g) + ' in ' + H.esc(H.the(lo.e.name)) + ' to ' + H.sgn(hi.g) + ' in ' + H.esc(H.the(hi.e.name)) + '; ' + above + ' of ' + all.length + ' countries and territories warmed more than the world’s ' + H.sgn(wr) + '. A single year can sit far from its decade, which is why the dots scatter.');
+  });
+
+  H.chart(el, (el) => {
+    const C = H.C(), Wd = H.WORLD, d = H.bornDec(), W = Math.max(280, el.clientWidth), phone = W < 560;
+    const rows = [{ k: 'then', label: H.decName(d).replace(/^the /, 'The '), a: d, b: d + 9, e: C }, { k: 'now', label: '2016–2025', a: H.L0, b: H.Y1, e: C }];
+    const lm = phone ? 8 : 110, rm = 16, rowH = phone ? 64 : 62, top = 10, Hh = top + rows.length * rowH + (S.revealed ? 46 : 0) + 48;
+    const vals = [];
+    rows.forEach((r) => d3.range(r.a, r.b + 1).forEach((y) => vals.push(H.val(C, y))));
+    const real = H.gap(C, d), mThen = H.mean(C, d, d + 9), mNow = H.lastMean(C), gPos = mThen + S.guess;
+    const lo = Math.min(d3.min(vals), gPos, H.mean(Wd, d, d + 9)) - 0.2, hi = Math.max(d3.max(vals), gPos, H.lastMean(Wd)) + 0.2;
+    const x = d3.scaleLinear().domain([Math.min(lo, -0.5), Math.max(hi, 0.5)]).nice().range([lm, W - rm]);
+    const svg = H.svg(el, W, Hh, 'The last ten years against ' + H.decName(d) + ' in ' + H.the(C.name) + (S.revealed ? ': ' + H.sgn(real) : ': hidden until you reveal'));
+    const g = svg.append('g');
+    const xt = x.ticks(phone ? 5 : 8);
+    g.selectAll('.grid').data(xt).join('line').attr('class', 'grid').attr('x1', x).attr('x2', x).attr('y1', top).attr('y2', Hh - 40);
+    g.append('line').attr('class', 'axis').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', Hh - 40);
+    g.selectAll('.xt').data(xt).join('text').attr('x', x).attr('y', Hh - 24).attr('text-anchor', 'middle').text((t) => H.sgn(t, 1).replace(/\s°C/, '°'));
+    g.append('text').attr('x', (x.range()[0] + x.range()[1]) / 2).attr('y', Hh - 4).attr('text-anchor', 'middle').text('°C against the 1991–2020 average (0)');
+    const tip = H.tip(el);
+    rows.forEach((r, i) => {
+      const cy = top + i * rowH + rowH / 2 + (phone ? 8 : 0);
+      if (phone) g.append('text').attr('class', 'lbl').attr('x', lm).attr('y', cy - 20).text(r.label);
+      else g.append('text').attr('class', 'lbl').attr('x', lm - 10).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end').text(r.label);
+      const hidden = r.k === 'now' && !S.revealed;
+      const ys = d3.range(r.a, r.b + 1);
+      const col = r.k === 'then' ? 'var(--ht-then)' : 'var(--ht-now)';
+      const dots = g.append('g').selectAll('circle').data(ys).join('circle').attr('cy', cy).attr('r', phone ? 5 : 6)
+        .style('fill', col).style('fill-opacity', 0.55).style('stroke', col)
+        .attr('cx', (y) => (hidden ? x(mThen) : r.k === 'now' && H.DUR ? x(mThen) : x(H.val(C, y)))).style('opacity', hidden ? 0 : 1);
+      if (r.k === 'now' && !hidden && H.DUR) dots.transition().duration(H.DUR * 1.4).delay((y, j) => j * 40).attr('cx', (y) => x(H.val(C, y)));
+      dots.on('pointerenter pointerdown', (ev, y) => { if (hidden) return; const [px, py] = d3.pointer(ev, el); H.hover(y); H.showTip(el, tip, '<div class="t">' + y + '</div><div><b>' + H.sgn(H.val(C, y), 2) + '</b> against 1991–2020</div>', px, py); })
+        .on('pointerleave', () => { tip.hidden = true; H.hover(null); });
+      const m = r.k === 'then' ? mThen : mNow;
+      if (!hidden) {
+        const ml = g.append('line').attr('y1', cy - 18).attr('y2', cy + 18).attr('stroke', col).attr('stroke-width', 3)
+          .attr('x1', r.k === 'now' && H.DUR ? x(mThen) : x(m)).attr('x2', r.k === 'now' && H.DUR ? x(mThen) : x(m));
+        if (r.k === 'now' && H.DUR) ml.transition().duration(H.DUR * 1.4).attr('x1', x(m)).attr('x2', x(m));
+        g.append('text').attr('class', 'lbl b').attr('x', x(m)).attr('y', cy - 22).attr('text-anchor', 'middle').text('avg ' + H.sgn(m, 2).replace(/\s°C/, '°'));
+      }
+      if (r.k === 'now') {
+        // the guess
+        g.append('line').attr('x1', x(gPos)).attr('x2', x(gPos)).attr('y1', cy - 24).attr('y2', cy + 24).attr('stroke', 'var(--ht-guess)').attr('stroke-width', 2.5).attr('stroke-dasharray', '5 3');
+        g.append('text').attr('class', 'lbl').attr('x', x(gPos)).attr('y', cy + 36).attr('text-anchor', 'middle').style('fill', 'var(--ht-guess)').text('your guess ' + H.sgn(S.guess).replace(/\s°C/, '°'));
+        if (hidden) g.append('text').attr('class', 'lbl').attr('x', (x.range()[0] + x.range()[1]) / 2).attr('y', cy - 20).attr('text-anchor', 'middle').text('? hidden until you reveal');
+      }
+    });
+    if (S.revealed) {
+      const cy = top + rows.length * rowH + 22;
+      const ax = x(mThen), bx = x(mNow);
+      g.append('line').attr('x1', ax).attr('x2', ax).attr('y1', top + rowH / 2).attr('y2', cy).attr('class', 'ref');
+      g.append('line').attr('x1', bx).attr('x2', bx).attr('y1', top + rowH * 1.5).attr('y2', cy).attr('class', 'ref');
+      const arr = g.append('line').attr('x1', ax).attr('x2', H.DUR ? ax : bx).attr('y1', cy).attr('y2', cy).attr('stroke', 'var(--ht-now)').attr('stroke-width', 3).attr('marker-end', null);
+      if (H.DUR) arr.transition().duration(H.DUR * 1.4).attr('x2', bx);
+      g.append('text').attr('class', 'lbl b').attr('x', (ax + bx) / 2).attr('y', cy + 16).attr('text-anchor', 'middle').text(H.sgn(real) + (phone ? '' : ' in ' + H.the(C.name) + ' · world ' + H.sgn(H.gap(Wd, d))));
+    }
+    el._hover = null;
+  });
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 3: land and sea (bars + map) ----------
+  const H = window.HT, S = H.S;
+  const perDec = () => (S.per === 'born' ? H.bornDec() : S.per);
+  document.querySelectorAll('.ht-per').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.ht-per').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    H.set({ per: b.dataset.per === 'born' ? 'born' : +b.dataset.per });
+  }));
+  H.text(() => {
+    const d = perDec(), w = H.gap(H.WORLD, d), C = H.C();
+    const all = H.COUNTRIES.map((e) => ({ e, g: H.gap(e, d) })).sort((a, b) => b.g - a.g);
+    const above = all.filter((x) => x.g > w).length;
+    H.put('h3', above + ' of ' + all.length + ' countries and territories warmed more than the world as a whole since ' + H.decName(d));
+    const rank = all.findIndex((x) => x.e === C) + 1;
+    H.put('map_rank', H.esc(H.The(C.name)) + ': ' + H.sgn(H.gap(C, d)) + ' since ' + H.decName(d) + ', number ' + rank + ' of ' + all.length + '. Grey: no series in the data. Small islands are too small to see; find them in Chapter 6.');
+    const oc = H.OCEANS.map((e) => ({ e, g: H.gap(e, d) })).sort((a, b) => b.g - a.g);
+    const slow = oc.filter((x) => x.g < w).length;
+    const isl = all.slice(-10).filter((x) => x.e.small || /Island|Samoa|Kiribati|Verde|Polynesia|Barbuda|Helena|Seychelles|Vincent|Caledonia|Fiji|Vanuatu|Mauritius|Comoros|Bahamas|Jamaica|Cuba|Tome|Timor|Puerto|Trinidad|Sri Lanka/.test(x.e.name)).length;
+    H.put('t3', '<b>What it shows:</b> ' + slow + ' of the ' + oc.length + ' seas warmed less than the world average; the exceptions are the northern ones, led by the ' + H.esc(oc[0].e.name) + ' (' + H.sgn(oc[0].g) + '). The countries that warmed most are ' + all.slice(0, 3).map((x) => H.esc(H.the(x.e.name)) + ' (' + H.sgn(x.g) + ')').join(', ') + '. ' + (isl === 10 ? 'All ten places that warmed least are islands' : H.Words[isl] + ' of the ten places that warmed least are islands') + ', whose numbers look like the sea around them.');
+  });
+
+  // bars
+  H.chart(document.getElementById('ht-bars'), (el) => {
+    const d = perDec(), C = H.C(), W = Math.max(280, el.clientWidth), phone = W < 560;
+    const groups = [
+      { t: 'You and the world', items: [{ e: C, col: 'var(--ht-you)' }, { e: H.WORLD, col: 'var(--ht-world)' }] },
+      { t: 'Continents', items: H.REGIONS.map((e) => ({ e, col: 'var(--ht-land)' })) },
+      { t: 'Oceans and seas', items: H.OCEANS.map((e) => ({ e, col: 'var(--ht-sea)' })) },
+    ];
+    groups.forEach((gr) => { gr.items.forEach((it) => { it.g = H.gap(it.e, d); }); if (gr.t !== 'You and the world') gr.items.sort((a, b) => b.g - a.g); });
+    const rh = 22, gh = 26, lw = phone ? Math.min(150, W * 0.42) : 190;
+    let yy = 4; const rows = [];
+    groups.forEach((gr) => { rows.push({ head: gr.t, y: yy + 14 }); yy += gh; gr.items.forEach((it) => { rows.push({ ...it, y: yy }); yy += rh; }); yy += 6; });
+    const Hh = yy + 26;
+    const all = rows.filter((r) => r.e).map((r) => r.g);
+    const x = d3.scaleLinear().domain([Math.min(0, d3.min(all)), Math.max(0.5, d3.max(all))]).nice().range([lw, W - 52]);
+    const prev = el._prev || {};
+    const svg = H.svg(el, W, Hh, 'Warming since ' + H.decName(d) + ': ' + H.the(C.name) + ' ' + H.sgn(H.gap(C, d)) + ', world ' + H.sgn(H.gap(H.WORLD, d)));
+    const g = svg.append('g');
+    const xt = x.ticks(phone ? 4 : 6);
+    g.selectAll('.grid').data(xt).join('line').attr('class', 'grid').attr('x1', x).attr('x2', x).attr('y1', 0).attr('y2', Hh - 20);
+    g.selectAll('.xt').data(xt).join('text').attr('x', x).attr('y', Hh - 4).attr('text-anchor', 'middle').text((t) => H.sgn(t, 1).replace(/\s°C/, '°'));
+    const wx = x(H.gap(H.WORLD, d));
+    g.append('line').attr('class', 'ref').attr('x1', wx).attr('x2', wx).attr('y1', 0).attr('y2', Hh - 20).style('stroke', 'var(--ht-world)');
+    const tip = H.tip(el);
+    rows.forEach((r) => {
+      if (r.head) { g.append('text').attr('x', 0).attr('y', r.y).style('font-weight', 700).style('fill', 'var(--ht-ink)').text(r.head); return; }
+      const nm = r.e.kind === 'w' ? 'World (land + ocean)' : r.e.name;
+      const lab = g.append('text').attr('class', 'lbl' + (r.e === C ? ' b' : '')).attr('x', lw - 8).attr('y', r.y + rh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(nm);
+      if (lab.node().getComputedTextLength() > lw - 12) { let s = nm; while (s.length > 4 && lab.node().getComputedTextLength() > lw - 12) { s = s.slice(0, -1); lab.text(s + '…'); } }
+      const x0 = x(0), from = prev[r.e.code] !== undefined ? prev[r.e.code] : 0;
+      const bar = g.append('rect').attr('y', r.y + 3).attr('height', rh - 6).attr('rx', 3).style('fill', r.col)
+        .attr('x', x(Math.min(0, from))).attr('width', Math.abs(x(from) - x0));
+      const vt = g.append('text').attr('class', 'lbl').attr('y', r.y + rh / 2).attr('dy', '0.35em').attr('x', x(Math.max(0, from)) + 4).text(H.sgn(r.g));
+      const t = H.DUR ? (s) => s.transition().duration(H.DUR) : (s) => s;
+      t(bar).attr('x', x(Math.min(0, r.g))).attr('width', Math.max(1, Math.abs(x(r.g) - x0)));
+      t(vt).attr('x', x(Math.max(0, r.g)) + 4);
+      g.append('rect').attr('x', 0).attr('y', r.y).attr('width', W).attr('height', rh).attr('fill', 'transparent')
+        .on('pointerenter pointerdown', (ev) => { const [px, py] = d3.pointer(ev, el); H.showTip(el, tip, '<div class="t">' + H.esc(nm) + '</div><div><b>' + H.sgn(r.g, 2) + '</b> from ' + H.decName(d) + ' to 2016–2025</div><div class="m">' + (r.e.kind === 'c' ? 'Land only' : r.e.kind === 'w' ? 'Land and ocean' : r.e.kind === 'o' ? 'Sea region (Our World in Data)' : 'Continent region (Our World in Data)') + '</div>', px, py); })
+        .on('pointerleave', () => { tip.hidden = true; });
+    });
+    const np = {}; rows.forEach((r) => { if (r.e) np[r.e.code] = r.g; }); el._prev = np;
+    g.append('text').attr('class', 'lbl').attr('x', Math.min(wx + 4, W - 60)).attr('y', 12).style('fill', 'var(--ht-world)').text('world');
+  });
+
+  // map
+  const mapEl = document.getElementById('ht-map');
+  H.chart(mapEl, (el) => {
+    const d = perDec(), C = H.C(), W = Math.max(280, el.clientWidth);
+    const feats = H.MAP.map((f) => ({ type: 'Feature', properties: { c: f.c, n: f.n }, geometry: { type: 'MultiPolygon', coordinates: f.p } }));
+    const fc = { type: 'FeatureCollection', features: feats };
+    const proj = d3.geoEqualEarth().fitWidth(W, fc);
+    const path = d3.geoPath(proj);
+    const b = path.bounds(fc), Hh = Math.ceil(b[1][1] - b[0][1]) + 4;
+    proj.translate([proj.translate()[0], proj.translate()[1] - b[0][1] + 2]);
+    const sc = d3.scaleLinear().domain(d3.range(7).map((i) => (i * 3.6) / 6)).range(H.MSTOPS).interpolate(d3.interpolateLab).clamp(true);
+    const prev = el._prev || {};
+    const svg = H.svg(el, W, Hh, 'Map of warming by country since ' + H.decName(d) + '. ' + H.the(C.name) + ' outlined.');
+    svg.append('rect').attr('width', W).attr('height', Hh).attr('rx', 8).attr('fill', 'var(--ht-sea-bg)');
+    const g = svg.append('g');
+    const fill = (f) => { const e = H.E.get(f.properties.c); return e ? sc(H.gap(e, d)) : 'var(--ht-nodata)'; };
+    const ps = g.selectAll('path').data(feats).join('path').attr('d', path)
+      .attr('fill', (f) => prev[f.properties.c] || fill(f)).attr('stroke', 'var(--ht-panel)').attr('stroke-width', 0.5);
+    if (H.DUR) ps.transition().duration(H.DUR).attr('fill', fill); else ps.attr('fill', fill);
+    const np = {}; feats.forEach((f) => { np[f.properties.c] = fill(f); }); el._prev = np;
+    const mine = feats.filter((f) => f.properties.c === C.code);
+    g.selectAll('.me').data(mine).join('path').attr('d', path).attr('fill', 'none').attr('stroke', 'var(--ht-ink)').attr('stroke-width', 2.2).style('pointer-events', 'none');
+    const hl = g.append('path').attr('fill', 'none').attr('stroke', 'var(--ht-ink)').attr('stroke-width', 1.5).style('pointer-events', 'none');
+    const tip = H.tip(el);
+    ps.on('pointerenter pointerdown pointermove', (ev, f) => {
+      const [px, py] = d3.pointer(ev, el), e = H.E.get(f.properties.c);
+      hl.attr('d', path(f));
+      H.showTip(el, tip, e ? '<div class="t">' + H.esc(e.name) + H.smallNote(e) + '</div><div><b>' + H.sgn(H.gap(e, d), 2) + '</b> from ' + H.decName(d) + ' to 2016–2025</div><div class="m">World: ' + H.sgn(H.gap(H.WORLD, d), 2) + '</div>' : '<div class="t">' + H.esc(f.properties.n) + '</div><div class="m">No series in the data</div>', px, py);
+    }).on('pointerleave', () => { tip.hidden = true; hl.attr('d', null); });
+    H.ramp(document.getElementById('ht-mapramp'), sc, 0, 3.6, [0, 1, 2, 3], (t) => '+' + t + ' °C', [{ v: Math.max(0, H.gap(H.WORLD, d)), label: 'world ' + H.sgn(H.gap(H.WORLD, d)) }]);
+  });
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 4: De Bilt hot days ----------
+  const H = window.HT, S = H.S;
+  const el = document.getElementById('ht-debilt-fig');
+  const thr = document.getElementById('ht-thr'), thrOut = document.getElementById('ht-thr-out');
+  const syncThr = () => { thr.value = S.thr; thrOut.textContent = S.thr + ' °C'; document.querySelectorAll('.ht-thrp').forEach((c) => c.setAttribute('aria-pressed', String(+c.dataset.thr === S.thr))); };
+  thr.addEventListener('input', () => { S.thr = +thr.value; syncThr(); H.refresh(['ht-debilt-fig']); });
+  document.querySelectorAll('.ht-thrp').forEach((b) => b.addEventListener('click', () => { S.thr = +b.dataset.thr; syncThr(); H.refresh(['ht-debilt-fig']); }));
+  document.querySelectorAll('.ht-dview').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.ht-dview').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    H.set({ dview: b.dataset.v }, ['ht-debilt-fig']);
+  }));
+  syncThr();
+  const cnt = (r) => r.c[S.thr - 20];
+  const lastDay = H.META.knmi_last_day;
+  const decades = () => {
+    const by = d3.group(H.DB, (r) => Math.floor(r.y / 10) * 10);
+    return [...by].map(([d, rs]) => ({ d, n: rs.length, a: d3.mean(rs, cnt), y0: rs[0].y, y1: rs[rs.length - 1].y })).sort((a, b) => a.d - b.d);
+  };
+  H.text(() => {
+    document.getElementById('ht-nlnote').hidden = S.cty === 'NLD';
+    const ds = decades(), last = ds[ds.length - 1], earlier = ds.slice(0, -1), best = earlier.reduce((a, b) => (b.a > a.a ? b : a));
+    const lbl = S.thr === 25 ? 'summer days (25 °C or more)' : S.thr === 30 ? 'tropical days (30 °C or more)' : 'days of ' + S.thr + ' °C or more';
+    const f = (v) => (v >= 10 ? Math.round(v) : v.toFixed(1));
+    const tail = last.a > best.a + 0.05 ? ', more than any earlier decade in the raw record' : Math.abs(last.a - best.a) <= 0.05 ? ', as many as the ' + best.d + 's, the most of any earlier decade' : '; the ' + best.d + 's averaged ' + f(best.a) + ', the most of any decade';
+    H.put('h4', 'De Bilt’s 2020s so far: ' + f(last.a) + ' ' + lbl + ' a year' + tail);
+    const rb = H.DB.find((r) => r.y === S.born), r26 = H.DB[H.DB.length - 1];
+    const mx = H.DB.reduce((a, b) => (b.mx > a.mx ? b : a));
+    document.getElementById('ht-deb-out').innerHTML = (rb ? 'In <b>' + S.born + '</b>, your birth year, De Bilt had <b>' + cnt(rb) + '</b> ' + (cnt(rb) === 1 ? 'day' : 'days') + ' at ' + S.thr + ' °C or more; its hottest day reached ' + H.num(rb.mx) + ' °C. ' : '') +
+      'In <b>' + r26.y + '</b> (to ' + H.dayFmt(lastDay).replace(/ \d{4}$/, '') + '): <b>' + cnt(r26) + '</b>. The hottest day in the whole record: <b>' + H.num(mx.mx) + ' °C</b> on ' + H.dayFmt(mx.md) + '.';
+    // the ten highest counts, with every year that ties the tenth included (no tie-breaking by date)
+    const k10 = H.DB.map(cnt).sort((a, b) => b - a)[9];
+    const top = H.DB.filter((r) => cnt(r) >= k10 && k10 > 0);
+    const since = top.filter((r) => r.y >= 1991).length;
+    H.put('t4', '<b>What it shows:</b> ' + (top.length ? (H.Words[since] || since) + ' of the ' + (H.words[top.length] || top.length) + ' years with ' + k10 + ' or more ' + lbl.replace(/ \(.*\)$/, '') + ' came after 1990: ' + top.map((r) => r.y).sort().join(', ') + '. ' : 'Such days are rare at De Bilt. ') + 'The shaded years before 1951 were measured differently and probably read high in summer, so treat their bars as upper values. KNMI’s own homogenised series is the one to use for a trend; this chart only counts what the raw record says.');
+  });
+
+  H.chart(el, (el) => {
+    const W = Math.max(280, el.clientWidth), phone = W < 560, Hh = phone ? 250 : 300;
+    const m = { t: 26, r: 8, b: 24, l: 30 };
+    const dec = S.dview === 'decade';
+    const data = dec ? decades().map((d) => ({ k: d.d, v: d.a, lab: d.d + 's', n: d.n, y0: d.y0, y1: d.y1 })) : H.DB.map((r) => ({ k: r.y, v: cnt(r), r }));
+    const x = d3.scaleBand().domain(data.map((d) => d.k)).range([m.l, W - m.r]).paddingInner(dec ? 0.18 : 0.12);
+    const ymax = Math.max(4, d3.max(data, (d) => d.v));
+    const y = d3.scaleLinear().domain([0, ymax]).nice().range([Hh - m.b, m.t]);
+    const prev = (el._prev && el._prev.dec === dec) ? el._prev : null;
+    const svg = H.svg(el, W, Hh, 'Days per ' + (dec ? 'year, averaged by decade,' : 'year') + ' at De Bilt reaching ' + S.thr + ' °C, 1901 to 2026');
+    const g = svg.append('g');
+    // shading for the older screen
+    const x1951 = dec ? x(1950) : x(1951);
+    g.append('rect').attr('x', m.l).attr('y', m.t - 18).attr('width', x1951 - m.l - (dec ? x.step() * 0.09 : 0)).attr('height', Hh - m.b - m.t + 18).attr('fill', 'var(--ht-pre)');
+    g.append('text').attr('class', 'lbl').attr('x', m.l + 4).attr('y', m.t - 6).style('font-weight', 400).text(phone ? 'Older screen, to 1950' : 'Older thermometer screen, 1901–1950: read with care');
+    const yt = y.ticks(phone ? 4 : 5);
+    g.selectAll('.grid').data(yt).join('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    g.selectAll('.yt').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => t);
+    const bornKey = dec ? Math.floor(S.born / 10) * 10 : S.born;
+    const col = (d) => (d.k === bornKey ? 'var(--ht-you)' : 'var(--ht-hot)');
+    const bars = g.append('g').selectAll('rect').data(data).join('rect').attr('x', (d) => x(d.k)).attr('width', Math.max(1, x.bandwidth()))
+      .style('fill', col)
+      .attr('y', (d) => y(prev && prev[d.k] !== undefined ? prev[d.k] : 0)).attr('height', (d) => y(0) - y(prev && prev[d.k] !== undefined ? prev[d.k] : 0));
+    const tr = H.DUR ? bars.transition().duration(H.DUR * 0.8) : bars;
+    tr.attr('y', (d) => y(d.v)).attr('height', (d) => Math.max(0, y(0) - y(d.v)));
+    const np = { dec }; data.forEach((d) => { np[d.k] = d.v; }); el._prev = np;
+    if (dec) {
+      g.selectAll('.vl').data(data).join('text').attr('class', 'lbl').attr('x', (d) => x(d.k) + x.bandwidth() / 2).attr('y', (d) => y(d.v) - 4).attr('text-anchor', 'middle')
+        .style('font-size', phone ? '10px' : '12px').text((d) => (d.v >= 10 ? Math.round(d.v) : d.v.toFixed(1)));
+      const step = phone ? 3 : 1;
+      g.selectAll('.xt').data(data.filter((d, i) => i % step === 0 || d.k === 2020)).join('text').attr('x', (d) => x(d.k) + x.bandwidth() / 2).attr('y', Hh - 6).attr('text-anchor', 'middle').text((d) => (phone ? "'" + String(d.k).slice(2) : d.lab));
+    } else {
+      const ticks = data.filter((d) => d.k % (phone ? 25 : 10) === 0 || d.k === 1901);
+      g.selectAll('.xt').data(ticks).join('text').attr('x', (d) => x(d.k) + x.bandwidth() / 2).attr('y', Hh - 6).attr('text-anchor', (d) => (d.k === 1901 ? 'start' : 'middle')).text((d) => d.k);
+    }
+    // your birth year label
+    const bd = data.find((d) => d.k === bornKey);
+    if (bd) {
+      const bx = x(bd.k) + x.bandwidth() / 2, left = bx > W - 120;
+      g.append('text').attr('class', 'lbl b').attr('x', bx + (left ? -4 : 4)).attr('y', Math.min(y(bd.v) - (dec ? 18 : 6), Hh - m.b - 6)).attr('text-anchor', left ? 'end' : 'start').text(dec ? 'your decade' : 'you · ' + S.born);
+    }
+    const hl = g.append('rect').attr('class', 'hl').style('opacity', 0);
+    el._hover = (yr) => {
+      if (yr === null) { hl.style('opacity', 0); return; }
+      const k = dec ? Math.floor(yr / 10) * 10 : yr, d = data.find((q) => q.k === k);
+      if (!d) { hl.style('opacity', 0); return; }
+      hl.attr('x', x(k) - 1.5).attr('width', x.bandwidth() + 3).attr('y', m.t - 2).attr('height', Hh - m.b - m.t + 2).style('opacity', 1);
+    };
+    const tip = H.tip(el);
+    const move = (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node()); const k = H.bandYear(x, px), d = data.find((q) => q.k === k); if (!d) return;
+      if (!dec) H.hover(k);
+      else el._hover(k);
+      const html = dec ? '<div class="t">' + d.lab + ' (' + d.y0 + '–' + d.y1 + ')</div><div><b>' + d.v.toFixed(1) + '</b> days a year at ' + S.thr + ' °C or more</div><div class="m">' + d.n + ' years' + (d.k === 2020 ? ', to 2026' : '') + (d.k < 1950 ? ' · older screen' : '') + '</div>'
+        : '<div class="t">' + d.k + (d.k === S.born ? ' · your birth year' : '') + '</div><div><b>' + d.v + '</b> ' + (d.v === 1 ? 'day' : 'days') + ' at ' + S.thr + ' °C or more</div><div class="m">Hottest: ' + H.num(d.r.mx) + ' °C on ' + H.dayFmt(d.r.md) + (d.k < 1951 ? ' · older screen' : '') + (d.k === 2026 ? ' · data to ' + H.dayFmt(lastDay) : '') + '</div>';
+      H.showTip(el, tip, html, px, py);
+    };
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', Hh).attr('fill', 'transparent')
+      .on('pointermove', move).on('pointerdown', move).on('pointerleave', () => { tip.hidden = true; H.hover(null); });
+  });
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 5: month by month ----------
+  const H = window.HT, S = H.S;
+  const baseDec = () => (S.mbase === 'born' ? H.bornDec() : 1960);
+  document.querySelectorAll('.ht-mbase').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.ht-mbase').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    H.set({ mbase: b.dataset.b === 'born' ? 'born' : 1960 }, ['ht-mbars', 'ht-cal']);
+  }));
+  const monthGap = (code, d) => {
+    const M = H.MON.get(code); if (!M) return null;
+    return d3.range(12).map((i) => d3.mean(d3.range(H.L0, H.Y1 + 1), (y) => (M.get(y) || [])[i]) - d3.mean(d3.range(d, d + 10), (y) => (M.get(y) || [])[i]));
+  };
+  H.text(() => {
+    const C = H.C(), d = baseDec(), mg = monthGap(C.code, d);
+    if (!mg) { H.put('h5', 'No monthly series for ' + H.esc(H.the(C.name))); return; }
+    const iMax = d3.maxIndex(mg), iMin = d3.minIndex(mg);
+    H.put('h5', 'In ' + H.esc(H.the(C.name)) + ', ' + H.MONTHS[iMax] + ' warmed most: ' + H.sgn(mg[iMax]) + ' from ' + H.decName(d) + ' to 2016–2025');
+    const M = H.MON.get(C.code); let hot = null;
+    M.forEach((row, y) => row.forEach((v, i) => { if (v !== null && (!hot || v > hot.v)) hot = { y, i, v }; }));
+    const lm = H.META.era5_last_month;
+    H.put('m_note', 'Smallest change: ' + H.MONTHS[iMin] + ' (' + H.sgn(mg[iMin]) + '). The month furthest above its 1991–2020 average since 1940: ' + H.MONTHS[hot.i] + ' ' + hot.y + ' (' + H.sgn(hot.v) + '). Months are shown to ' + H.MONTHS[+lm.slice(5, 7) - 1] + ' ' + lm.slice(0, 4) + '.');
+    H.put('m_leg', '<span><i class="dw-sw" style="background:var(--ht-m3)"></i>' + H.esc(H.The(C.name)) + '</span><span><i class="dw-sw" style="background:var(--ht-now)"></i>Month that warmed most</span><span><i style="display:inline-block;width:16px;height:3px;background:var(--ht-world)"></i>World</span>');
+    const pos = mg.filter((v) => v > 0).length;
+    const W = monthGap('OWID_WRL', d), wi = d3.maxIndex(W);
+    H.put('t5', '<b>What it shows:</b> ' + (pos === 12 ? 'every month of the year' : H.words[pos] + ' of the twelve months') + ' got warmer in ' + H.esc(H.the(C.name)) + ' between ' + H.decName(d) + ' and 2016–2025, but not evenly. For the world as a whole the biggest change was in ' + H.MONTHS[wi] + ' (' + H.sgn(W[wi]) + '). Look down the calendar: the blue blocks thin out and the red ones crowd the bottom rows.');
+  });
+
+  H.chart(document.getElementById('ht-cal'), (el) => {
+    const C = H.C(), M = H.MON.get(C.code), W = Math.max(260, el.clientWidth), phone = W < 520;
+    if (!M) { el.textContent = 'No monthly series for this place.'; return; }
+    const years = [...M.keys()].sort((a, b) => a - b);
+    const lm = 40, top = 22, ch = phone ? 5 : 5.5, Hh = top + years.length * ch + 8;
+    const cw = Math.min(46, (W - lm - 40) / 12);
+    const sc = H.diverge(4);
+    const svg = H.svg(el, lm + cw * 12 + 40, Hh, 'Calendar of monthly anomalies for ' + H.the(C.name) + ', January ' + years[0] + ' onwards');
+    const g = svg.append('g');
+    const cells = [];
+    years.forEach((y, r) => M.get(y).forEach((v, i) => { if (v !== null) cells.push({ y, i, v, r }); }));
+    const prev = el._prev || {};
+    const rects = g.append('g').selectAll('rect').data(cells).join('rect').attr('x', (c) => lm + c.i * cw).attr('y', (c) => top + c.r * ch).attr('width', cw + 0.3).attr('height', ch + 0.3)
+      .attr('fill', (c) => prev[c.y * 12 + c.i] || sc(c.v));
+    if (H.DUR) rects.transition().duration(H.DUR).attr('fill', (c) => sc(c.v)); else rects.attr('fill', (c) => sc(c.v));
+    const np = {}; cells.forEach((c) => { np[c.y * 12 + c.i] = sc(c.v); }); el._prev = np;
+    g.selectAll('.mt').data(H.MSHORT).join('text').attr('x', (m, i) => lm + i * cw + cw / 2).attr('y', top - 8).attr('text-anchor', 'middle').text((m) => (cw < 30 ? m[0] : m));
+    g.selectAll('.yt').data(years.filter((y) => y % 10 === 0)).join('text').attr('x', lm - 6).attr('y', (y) => top + years.indexOf(y) * ch + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((y) => y);
+    const by = Math.max(S.born, H.Y0), br = years.indexOf(by);
+    if (br >= 0) {
+      g.append('rect').attr('x', lm - 1).attr('y', top + br * ch - 1).attr('width', cw * 12 + 2).attr('height', ch + 2).attr('fill', 'none').attr('stroke', 'var(--ht-ink)').attr('stroke-width', 1.5);
+      g.append('text').attr('class', 'lbl b').attr('x', lm + cw * 12 + 5).attr('y', top + br * ch + ch / 2).attr('dy', '0.35em').style('font-size', '11px').text('◂ ' + by);
+    }
+    const hl = g.append('rect').attr('class', 'hl').attr('x', lm - 2).attr('width', cw * 12 + 4).attr('height', ch + 4).style('opacity', 0);
+    el._hover = (y) => { const r = years.indexOf(y); if (y === null || r < 0) { hl.style('opacity', 0); return; } hl.attr('y', top + r * ch - 2).style('opacity', 1); };
+    const tip = H.tip(el);
+    const move = (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      const i = Math.floor((px - lm) / cw), r = Math.floor((py - top) / ch);
+      if (i < 0 || i > 11 || r < 0 || r >= years.length) { tip.hidden = true; return; }
+      const y = years[r], v = M.get(y)[i];
+      H.hover(y);
+      H.showTip(el, tip, '<div class="t">' + H.MONTHS[i] + ' ' + y + (y === S.born ? ' · your birth year' : '') + '</div><div>' + (v === null ? 'Not published yet' : '<b>' + H.sgn(v) + '</b> against the 1991–2020 ' + H.MONTHS[i] + ' average') + '</div>', px, py);
+    };
+    svg.append('rect').attr('x', lm).attr('y', top).attr('width', cw * 12).attr('height', years.length * ch).attr('fill', 'transparent')
+      .on('pointermove', move).on('pointerdown', move).on('pointerleave', () => { tip.hidden = true; H.hover(null); });
+    H.ramp(document.getElementById('ht-calramp'), sc, -4, 4, [-4, -2, 0, 2, 4], (t) => H.sgn(t, 0), []);
+  });
+
+  H.chart(document.getElementById('ht-mbars'), (el) => {
+    const C = H.C(), d = baseDec(), mg = monthGap(C.code, d), wg = monthGap('OWID_WRL', d), W = Math.max(260, el.clientWidth), phone = W < 520, Hh = phone ? 230 : 300;
+    if (!mg) { el.textContent = 'No monthly series for this place.'; return; }
+    const m = { t: 24, r: 6, b: 26, l: 40 };
+    const x = d3.scaleBand().domain(d3.range(12)).range([m.l, W - m.r]).paddingInner(0.22);
+    const lo = Math.min(0, d3.min(mg), d3.min(wg)), hi = Math.max(0.5, d3.max(mg), d3.max(wg));
+    const y = d3.scaleLinear().domain([lo, hi]).nice().range([Hh - m.b, m.t]);
+    const prev = el._prev || {};
+    const svg = H.svg(el, W, Hh, 'Warming of each calendar month in ' + H.the(C.name) + ' from ' + H.decName(d) + ' to 2016–2025');
+    const g = svg.append('g');
+    const yt = y.ticks(5);
+    g.selectAll('.grid').data(yt).join('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    g.selectAll('.yt').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => H.sgn(t, 1).replace(/\s°C/, '°'));
+    g.append('line').attr('class', 'axis').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
+    const iMax = d3.maxIndex(mg);
+    const bars = g.append('g').selectAll('rect').data(mg).join('rect').attr('x', (v, i) => x(i)).attr('width', x.bandwidth()).attr('rx', 2)
+      .style('fill', (v, i) => (i === iMax ? 'var(--ht-now)' : 'var(--ht-m3)'))
+      .attr('y', (v, i) => y(Math.max(0, prev[i] || 0))).attr('height', (v, i) => Math.abs(y(prev[i] || 0) - y(0)));
+    (H.DUR ? bars.transition().duration(H.DUR) : bars).attr('y', (v) => y(Math.max(0, v))).attr('height', (v) => Math.max(1, Math.abs(y(v) - y(0))));
+    el._prev = mg.slice();
+    // world as a tick mark per month
+    g.selectAll('.wt').data(wg).join('line').attr('x1', (v, i) => x(i) - 2).attr('x2', (v, i) => x(i) + x.bandwidth() + 2).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).attr('stroke', 'var(--ht-world)').attr('stroke-width', 2.5);
+    g.selectAll('.mt').data(H.MSHORT).join('text').attr('x', (mm, i) => x(i) + x.bandwidth() / 2).attr('y', Hh - 8).attr('text-anchor', 'middle').text((mm) => (phone ? mm[0] : mm));
+    g.append('text').attr('class', 'lbl b').attr('x', x(iMax) + x.bandwidth() / 2).attr('y', y(Math.max(0, mg[iMax])) - 6).attr('text-anchor', iMax > 9 ? 'end' : iMax < 2 ? 'start' : 'middle').text(H.sgn(mg[iMax]));
+    const tip = H.tip(el);
+    g.selectAll('.hit').data(mg).join('rect').attr('x', (v, i) => x(i) - x.step() * 0.11).attr('width', x.step()).attr('y', m.t).attr('height', Hh - m.t - m.b).attr('fill', 'transparent')
+      .on('pointerenter pointerdown', (ev, v) => { const i = mg.indexOf(v); const [px, py] = d3.pointer(ev, el); H.showTip(el, tip, '<div class="t">' + H.MONTHS[i] + '</div><div>' + H.esc(H.The(C.name)) + ': <b>' + H.sgn(v, 2) + '</b></div><div class="m">World: ' + H.sgn(wg[i], 2) + ' · ' + H.decName(d) + ' to 2016–2025</div>', px, py); })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 6: look up any country ----------
+  const H = window.HT, S = H.S;
+  const q = document.getElementById('ht-q'), msg = document.getElementById('ht-find-msg'), xb = document.getElementById('ht-xb'), xfrom = document.getElementById('ht-xfrom');
+  const list = [H.WORLD].concat(H.COUNTRIES);
+  document.getElementById('ht-qlist').innerHTML = H.COUNTRIES.map((e) => '<option value="' + H.esc(e.name) + '"></option>').join('');
+  xb.innerHTML = '<option value="OWID_WRL">World (land + ocean)</option>' + H.REGIONS.concat(H.OCEANS).sort((a, b) => a.name.localeCompare(b.name)).map((e) => '<option value="' + e.code + '">' + H.esc(e.name) + ' (region)</option>').join('') + H.COUNTRIES.map((e) => '<option value="' + e.code + '">' + H.esc(e.name) + '</option>').join('');
+  xb.value = S.xb;
+  for (let d = H.Y0; d <= 2000; d += 10) { const o = document.createElement('option'); o.value = d; o.textContent = 'the ' + d + 's'; xfrom.appendChild(o); }
+  xfrom.value = S.xfrom;
+  q.value = H.E.get(S.xa).name;
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, '').trim();
+  const find = (s) => {
+    const n = norm(s); if (!n) return null;
+    return H.COUNTRIES.find((e) => norm(e.name) === n || e.code.toLowerCase() === n) || H.COUNTRIES.find((e) => norm(e.name).startsWith(n)) || H.COUNTRIES.find((e) => norm(e.name).includes(n)) || null;
+  };
+  document.getElementById('ht-find-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const e = find(q.value);
+    if (!e) { msg.innerHTML = q.value.trim() ? 'No country or territory matches “' + H.esc(q.value.trim()) + '”. Try a name such as <b>Spain</b>, or a code such as <b>NLD</b>. Some places, such as Taiwan, Singapore and Malta, have no series in the data.' : 'Type a country name first.'; msg.dataset.state = 'nomatch'; return; }
+    q.value = e.name; msg.dataset.state = 'ok';
+    H.set({ xa: e.code }, ['ht-lines']);
+  });
+  q.addEventListener('change', () => { if (find(q.value) && norm(q.value) === norm(find(q.value).name)) document.getElementById('ht-find-form').requestSubmit(); });
+  xb.addEventListener('change', () => H.set({ xb: xb.value }, ['ht-lines']));
+  xfrom.addEventListener('change', () => H.set({ xfrom: +xfrom.value }, ['ht-lines']));
+  document.getElementById('ht-mine').addEventListener('click', () => { if (S.xa !== S.cty) H.setCty(S.xa); });
+  document.getElementById('ht-csv').addEventListener('click', () => {
+    const A = H.E.get(S.xa), B = H.E.get(S.xb);
+    const rows = [['year', A.name + ' (°C vs 1991-2020)', B.name + ' (°C vs 1991-2020)']].concat(H.YEARS.map((y) => [y, H.val(A, y).toFixed(2), H.val(B, y).toFixed(2)]));
+    const csv = rows.map((r) => r.map((c) => (/[",]/.test(String(c)) ? '"' + String(c).replace(/"/g, '""') + '"' : c)).join(',')).join('\n') + '\n# Source: Our World in Data, ERA5 temperature anomalies (contains modified Copernicus Climate Change Service information, 2026). CC BY 4.0.\n';
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'temperature-' + A.code.toLowerCase() + '-' + B.code.toLowerCase() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  // follow the You bar country unless the reader searched for another one
+  let lastCty = S.cty;
+  H.text(() => {
+    if (S.cty !== lastCty) { lastCty = S.cty; S.xa = S.cty; q.value = H.C().name; msg.dataset.state = 'ok'; }
+    if (!msg.dataset.state || msg.dataset.state === 'ok') msg.innerHTML = 'Showing <b>' + H.esc(H.E.get(S.xa).name) + '</b>' + H.smallNote(H.E.get(S.xa)) + (S.xa === S.cty ? ' (your country)' : '') + ' against <b>' + H.esc(H.E.get(S.xb).kind === 'w' ? 'the world' : H.E.get(S.xb).name) + '</b>.';
+    document.getElementById('ht-mine').disabled = S.xa === S.cty;
+    const out = document.getElementById('ht-xout');
+    out.innerHTML = [[S.xa, 'var(--ht-you)'], [S.xb, 'var(--ht-world)']].map(([code, col]) => {
+      const e = H.E.get(code), iMax = d3.maxIndex(e.v), iMin = d3.minIndex(e.v);
+      const lastBelow = H.YEARS.filter((y) => H.val(e, y) < 0).pop();
+      const above = H.YEARS.filter((y) => y >= 2000 && H.val(e, y) > 0).length;
+      return '<div style="--c:' + col + '"><h4>' + H.esc(e.kind === 'w' ? 'World (land + ocean)' : e.name) + H.smallNote(e) + '</h4><dl>' +
+        '<div><dt>From ' + H.decName(S.xfrom) + ' to 2016–2025</dt><dd>' + H.sgn(H.gap(e, S.xfrom), 2) + '</dd></div>' +
+        '<div><dt>Warmest year</dt><dd>' + H.YEARS[iMax] + ' (' + H.sgn(e.v[iMax], 2) + ')</dd></div>' +
+        '<div><dt>Coolest year</dt><dd>' + H.YEARS[iMin] + ' (' + H.sgn(e.v[iMin], 2) + ')</dd></div>' +
+        '<div><dt>Last year below the 1991–2020 average</dt><dd>' + (lastBelow || 'none') + '</dd></div>' +
+        '<div><dt>Years since 2000 above that average</dt><dd>' + above + ' of ' + (H.Y1 - 1999) + '</dd></div></dl></div>';
+    }).join('');
+  });
+
+  H.chart(document.getElementById('ht-lines'), (el) => {
+    const A = H.E.get(S.xa), B = H.E.get(S.xb), W = Math.max(280, el.clientWidth), phone = W < 560, Hh = phone ? 260 : 340;
+    const m = { t: 24, r: phone ? 10 : 110, b: 24, l: 40 };
+    const x = d3.scaleLinear().domain([H.Y0, H.Y1]).range([m.l, W - m.r]);
+    const vals = A.v.concat(B.v);
+    const y = d3.scaleLinear().domain([Math.min(-0.5, d3.min(vals)), Math.max(0.5, d3.max(vals))]).nice().range([Hh - m.b, m.t]);
+    const svg = H.svg(el, W, Hh, H.the(A.name) + ' and ' + (B.kind === 'w' ? 'the world' : B.name) + ', yearly anomalies ' + H.Y0 + ' to ' + H.Y1);
+    const g = svg.append('g');
+    // periods
+    [[S.xfrom, S.xfrom + 9, H.decName(S.xfrom)], [H.L0, H.Y1, 'last 10 years']].forEach(([a, b, t]) => {
+      g.append('rect').attr('x', x(a - 0.5)).attr('width', x(b + 0.5) - x(a - 0.5)).attr('y', m.t).attr('height', Hh - m.b - m.t).attr('fill', 'var(--ht-acc-soft)');
+      g.append('text').attr('class', 'lbl').style('font-weight', 400).attr('x', x((a + b) / 2)).attr('y', m.t - 8).attr('text-anchor', 'middle').text(t);
+    });
+    const yt = y.ticks(phone ? 5 : 7);
+    g.selectAll('.grid').data(yt).join('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    g.selectAll('.yt').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => H.sgn(t, 1).replace(/\s°C/, '°'));
+    g.append('line').attr('class', 'axis').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
+    const xt = x.ticks(phone ? 4 : 8).filter(Number.isInteger);
+    g.selectAll('.xt').data(xt).join('text').attr('x', x).attr('y', Hh - 6).attr('text-anchor', 'middle').text((d) => d);
+    const roll = (e) => H.YEARS.filter((yy) => yy >= H.Y0 + 9).map((yy) => ({ x: yy, y: H.mean(e, yy - 9, yy) }));
+    const line = d3.line().x((p) => x(p.x)).y((p) => y(p.y));
+    const series = [[B, 'var(--ht-world)'], [A, 'var(--ht-you)']];
+    series.forEach(([e, col]) => {
+      const pts = H.YEARS.map((yy) => ({ x: yy, y: H.val(e, yy) }));
+      g.append('path').datum(pts).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 1.2).attr('stroke-opacity', 0.55).attr('d', line);
+      const p = g.append('path').datum(roll(e)).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 3).attr('stroke-linejoin', 'round').attr('d', line);
+      if (H.DUR) { const L = p.node().getTotalLength(); p.attr('stroke-dasharray', L + ' ' + L).attr('stroke-dashoffset', L).transition().duration(H.DUR * 1.6).attr('stroke-dashoffset', 0).on('end', () => p.attr('stroke-dasharray', null)); }
+    });
+    // end labels
+    const ends = series.map(([e, col]) => ({ e, col, y: y(H.mean(e, H.L0, H.Y1)) }));
+    if (Math.abs(ends[0].y - ends[1].y) < 14) { const mid = (ends[0].y + ends[1].y) / 2; const up = ends[0].y < ends[1].y ? 0 : 1; ends[up].y = mid - 8; ends[1 - up].y = mid + 8; }
+    if (!phone) ends.forEach((t) => g.append('text').attr('class', 'lbl b').attr('x', W - m.r + 6).attr('y', t.y).attr('dy', '0.35em').style('fill', t.col).text((t.e.kind === 'w' ? 'World' : t.e.name).slice(0, 15)));
+    else g.append('text').attr('x', m.l + 4).attr('y', m.t + 12).style('font-weight', 700).style('fill', 'var(--ht-ink)').text(A.name.slice(0, 22)).append('tspan').style('fill', 'var(--ht-world)').text(' · ' + (B.kind === 'w' ? 'World' : B.name.slice(0, 16)));
+    const rule = g.append('line').attr('class', 'ref').attr('y1', m.t).attr('y2', Hh - m.b).style('opacity', 0);
+    el._hover = (yy) => { if (yy === null || yy < H.Y0 || yy > H.Y1) { rule.style('opacity', 0); return; } rule.attr('x1', x(yy)).attr('x2', x(yy)).style('opacity', 1); };
+    const tip = H.tip(el);
+    const move = (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node()); const yy = Math.max(H.Y0, Math.min(H.Y1, Math.round(x.invert(px))));
+      H.hover(yy);
+      H.showTip(el, tip, '<div class="t">' + yy + '</div><div>' + H.esc(A.name) + ': <b>' + H.sgn(H.val(A, yy), 2) + '</b></div><div>' + H.esc(B.kind === 'w' ? 'World' : B.name) + ': <b>' + H.sgn(H.val(B, yy), 2) + '</b></div><div class="m">against 1991–2020</div>', px, py);
+    };
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', Hh).attr('fill', 'transparent')
+      .on('pointermove', move).on('pointerdown', move).on('pointerleave', () => { tip.hidden = true; H.hover(null); });
+  });
+}
+</script>
+
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>

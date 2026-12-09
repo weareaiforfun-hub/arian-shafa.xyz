@@ -1,0 +1,1353 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* ================= THEME TOKENS: every colour and font in this story lives here. Restyle by editing this block only. ================= */
+.mama{
+  --m-paper:#F6EEE4;--m-card:#FFFBF5;--m-ink:#2A1E2C;--m-muted:#5F5161;--m-line:rgba(42,30,44,.14);--m-line2:rgba(42,30,44,.32);
+  --m-acc:#A3361F;--m-on-acc:#FFFFFF;--m-tint:rgba(42,30,44,.05);--m-bar:rgba(255,251,245,.97);--m-shade:rgba(42,30,44,.16);--m-scrim:rgba(42,30,44,.34);
+  /* you, the EU, picked countries, everything else */
+  --m-you:#C2412B;--m-you-ink:#A3361F;--m-you-tint:rgba(194,65,43,.11);--m-eu:#2A1E2C;--m-pick:#5A4B66;--m-faint:#D6CABE;
+  --m-grid:#ECE2D7;--m-axis:#8F8379;
+  /* women and men (chapter 1 and 3) */
+  --m-women:#7A3FA6;--m-men:#B8690A;
+  /* economic status (chapter 5): validated categorical set */
+  --m-st-ft:#1F5FAE;--m-st-pt:#4C93D9;--m-st-ed:#C47A0C;--m-st-un:#A23A86;--m-st-ot:#5E7F2A;
+  --m-st-ft-ink:#FFFFFF;--m-st-pt-ink:#2A1E2C;--m-st-ed-ink:#2A1E2C;--m-st-un-ink:#FFFFFF;--m-st-ot-ink:#FFFFFF;
+  /* house-price ramp (chapter 4): one hue, light to dark */
+  --m-seq-lo:#7DAEDB;--m-seq-hi:#0B3F70;
+  /* waffle (chapter 6) */
+  --m-waffle-on:#C2412B;--m-waffle-off:#EADFD3;
+  --m-font:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --m-display:'Rockwell','Rockwell Nova','Roboto Slab','Zilla Slab','DejaVu Serif',Georgia,serif;
+  --m-radius:14px;--m-shadow:0 1px 0 rgba(42,30,44,.05),0 10px 26px rgba(42,30,44,.06);
+}
+/* ================= end of theme tokens ================= */
+</style>
+<style>
+#dash-root{--dash-gutter:0}
+.dw.mama{--color-fg:var(--m-ink);--color-fg-muted:var(--m-muted);--color-bg:var(--m-paper);--color-panel:var(--m-card);--color-border-line:var(--m-line2);
+  --cc-scrim:var(--m-scrim);--cc-acc:var(--m-acc);--cc-hl:var(--m-you-tint);--cc-dot:var(--m-acc);--cc-edge:var(--m-ink);--cc-ring:var(--m-acc);
+  background:var(--m-paper);color:var(--m-ink);color-scheme:light;padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box}
+.dw{display:grid;gap:22px;font-family:var(--m-font);color:var(--m-ink);max-width:1180px;margin:0 auto;position:relative}
+.dw *,.dw *::before,.dw *::after{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--m-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--m-acc);font-weight:700}
+.hm-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 32px;align-items:center}
+.hm-tag{width:clamp(150px,18vw,210px);height:auto;transform:rotate(-7deg);filter:drop-shadow(4px 6px 0 var(--m-shade))}
+.hm-tag text{font-family:var(--m-display)}
+@media (max-width:640px){.hm-head{grid-template-columns:1fr}.hm-tag{display:none}}
+.dw-title{font-family:var(--m-display);font-weight:700;font-size:clamp(40px,7vw,78px);line-height:.98;letter-spacing:-.02em;margin:8px 0 6px}
+.hm-kicker{font-family:var(--m-display);font-size:clamp(19px,2.4vw,26px);margin:0 0 14px;color:var(--m-acc)}
+.dw-dek{font-size:clamp(17px,1.8vw,20px);line-height:1.5;max-width:64ch;margin:0}
+.dw-dek b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.dw-about>div{background:var(--m-card);border:1px solid var(--m-line);border-radius:var(--m-radius);padding:14px 18px}
+.dw-about h3{font-size:14px;font-weight:700;margin:0 0 4px}
+.dw-about p{margin:0;font-size:14.5px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:14px}
+.dw-steps>span{color:var(--m-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--m-line2);border-radius:999px;color:var(--m-ink);text-decoration:none;background:var(--m-card)}
+.dw-steps a:hover{border-color:var(--m-ink)}
+.dw-steps a i{font-style:normal;font-weight:700;color:var(--m-acc);font-variant-numeric:tabular-nums}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.dw-card{background:var(--m-card);border:1px solid var(--m-line);border-radius:var(--m-radius);padding:clamp(16px,2.4vw,28px);min-width:0;box-shadow:var(--m-shadow)}
+.dw-kpis .dw-card{padding:14px 16px;box-shadow:none;border-top:4px solid var(--c,var(--m-acc))}
+.dw-kpi-l{font-size:13px;color:var(--m-muted);font-weight:600}
+.dw-kpi-v{font-family:var(--m-display);font-size:clamp(32px,3.6vw,42px);line-height:1.08;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.dw-kpi-s{font-size:12.5px;color:var(--m-muted);line-height:1.4}
+.dw-step{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--m-acc);margin:0 0 6px}
+.dw-h2{font-family:var(--m-display);font-weight:700;font-size:clamp(23px,2.8vw,33px);line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;max-width:34ch}
+.dw-sub{color:var(--m-muted);margin:0 0 16px;max-width:76ch;font-size:15.5px}
+.dw-take{margin:16px 0 0;font-size:15.5px;line-height:1.55;max-width:80ch}
+.dw-take b,.hm-try b{font-weight:700}
+.hm-try{margin:16px 0 0;font-size:15px;padding:10px 14px;border-left:3px solid var(--m-you);background:var(--m-tint);border-radius:0 10px 10px 0;max-width:80ch}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--m-line2);background:var(--m-card);color:var(--m-ink);cursor:pointer;touch-action:manipulation}
+.dw-chip.sm{font-size:13.5px;padding:0 12px}
+.dw-chip[aria-pressed=true]{background:var(--m-ink);color:var(--m-card);border-color:var(--m-ink)}
+.dw-btn{background:var(--m-acc);color:var(--m-on-acc);border-color:var(--m-acc);font-weight:700;padding:0 20px}
+.dw-btn.hm-ghost{background:transparent;color:var(--m-acc);border-color:var(--m-acc)}
+.dw-btn[disabled]{opacity:.5;cursor:not-allowed}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw input:focus-visible,.dw select:focus-visible,.dw button:focus-visible,.dw [tabindex]:focus-visible,.dw summary:focus-visible{outline:2px solid var(--m-acc);outline-offset:2px}
+.dw-result{font-size:16px;min-height:1.6em;margin:8px 0 12px;max-width:80ch}
+.dw>section[id]{scroll-margin-top:84px}
+@media (max-width:640px){.dw>section[id]{scroll-margin-top:110px}}
+.dw-foot{font-size:13.5px;color:var(--m-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600;color:var(--m-ink)}
+.dw-foot p{max-width:90ch}
+.hm-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.hm-lab{font-size:12.5px;color:var(--m-muted);margin-right:2px;font-weight:600}
+.hm-sep{width:1px;align-self:stretch;background:var(--m-line);margin:0 4px}
+.hm-fig{position:relative;width:100%;min-width:0}
+.hm-svg{display:block;overflow:visible;font-family:var(--m-font);-webkit-user-select:none;user-select:none}
+.hm-svg text{font-size:12px;fill:var(--m-muted)}
+.hm-svg .hm-grid{stroke:var(--m-grid);stroke-width:1}
+.hm-svg .hm-base{stroke:var(--m-axis);stroke-width:1}
+.hm-svg .hm-halo{paint-order:stroke;stroke:var(--m-card);stroke-width:4px;stroke-linejoin:round}
+.hm-svg .hm-ink{fill:var(--m-ink)}
+.hm-svg .hm-youtxt{fill:var(--m-you-ink);font-weight:700}
+.hm-svg .hm-b{font-weight:700}
+.hm-tip{position:absolute;z-index:6;pointer-events:none;background:var(--m-card);border:1px solid var(--m-line2);box-shadow:0 6px 18px var(--m-shade);border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;max-width:260px;color:var(--m-ink)}
+.hm-tip b{font-variant-numeric:tabular-nums}
+.hm-tip .h{font-weight:700;margin-bottom:2px}
+.hm-tip .m{color:var(--m-muted)}
+.hm-tip .fl{color:var(--m-acc);font-size:12px}
+.hm-tip i.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:baseline}
+.hm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--m-muted);margin:0 0 10px}
+.hm-legend span{display:inline-flex;align-items:center;gap:6px}
+.hm-sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.hm-sw.ln{height:3px;border-radius:2px;width:18px}
+.hm-sw.dash{height:0;width:18px;border-top:2px dashed var(--m-eu);border-radius:0}
+.hm-note{font-size:12.5px;color:var(--m-muted);margin:8px 0 0;line-height:1.45;max-width:80ch}
+.hm-empty{padding:24px 12px;text-align:center;color:var(--m-muted);font-size:15px;border:1px dashed var(--m-line2);border-radius:12px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hm-table{margin-top:12px;font-size:13.5px}
+.hm-table summary{cursor:pointer;min-height:40px;display:inline-flex;align-items:center;color:var(--m-acc);font-weight:600}
+.hm-table .wrap{max-height:340px;overflow:auto;border:1px solid var(--m-line);border-radius:10px;margin-top:6px}
+.hm-table table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.hm-table th,.hm-table td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--m-line);white-space:nowrap}
+.hm-table th:first-child,.hm-table td:first-child{text-align:left}
+.hm-table thead th{position:sticky;top:0;background:var(--m-card);color:var(--m-muted);font-weight:600}
+/* range inputs */
+.dw input[type=range].hm-range{-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:0;min-width:0;cursor:pointer;touch-action:pan-y}
+.dw input[type=range].hm-range::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--m-grid)}
+.dw input[type=range].hm-range::-moz-range-track{height:8px;border-radius:4px;background:var(--m-grid)}
+.dw input[type=range].hm-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:var(--m-ink);border:3px solid var(--m-card);margin-top:-10px;box-shadow:0 1px 4px var(--m-shade)}
+.dw input[type=range].hm-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--m-ink);border:3px solid var(--m-card);box-shadow:0 1px 4px var(--m-shade)}
+.hm-play{min-width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--m-ink);background:var(--m-ink);color:var(--m-card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;font:inherit;font-size:14px;font-weight:600}
+.hm-play svg{width:13px;height:13px;fill:currentColor}
+/* sticky "you" bar */
+.hm-you{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;background:var(--m-bar);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--m-line2);border-radius:var(--m-radius);box-shadow:0 6px 18px var(--m-shade)}
+.hm-you-t{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--m-acc)}
+.hm-f{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--m-muted)}
+.hm-sel{font:inherit;font-size:15px;min-height:40px;max-width:230px;padding:0 8px;border:1px solid var(--m-line2);border-radius:10px;background:var(--m-card);color:var(--m-ink)}
+.hm-seg{display:inline-flex;border:1px solid var(--m-line2);border-radius:999px;overflow:hidden;background:var(--m-card)}
+.hm-seg button{font:inherit;font-size:13.5px;min-height:40px;min-width:40px;padding:0 12px;border:0;background:transparent;color:var(--m-ink);cursor:pointer;white-space:nowrap}
+.hm-seg button+button{border-left:1px solid var(--m-line)}
+.hm-seg button[aria-pressed=true]{background:var(--m-ink);color:var(--m-card)}
+.hm-you-x{display:contents}
+.hm-more{display:none;font:inherit;font-size:13.5px;min-height:40px;min-width:44px;padding:0 10px;border:1px solid var(--m-line2);border-radius:999px;background:var(--m-card);color:var(--m-ink);cursor:pointer}
+.hm-more[aria-expanded=true]{background:var(--m-ink);color:var(--m-card)}
+@media (max-width:760px){
+  .hm-you{padding:6px 8px;gap:6px;border-radius:12px}
+  .hm-you-t,.hm-f .hm-fl{display:none}
+  .hm-f-geo{flex:1 1 100px;min-width:0}
+  .hm-f-geo .hm-sel{max-width:none;width:100%;font-size:14px;padding:0 4px}
+  .hm-seg button{padding:0 8px;font-size:13px}
+  .hm-more{display:inline-block}
+  .hm-you-x{display:none;width:100%;flex-wrap:wrap;gap:6px;align-items:center}
+  .hm-you.hm-x-on .hm-you-x{display:flex}
+  @media (max-width:400px){.hm-f-geo{flex-basis:80px}.hm-seg button{padding:0 6px}.hm-more{padding:0 7px}}
+  .hm-you-x .hm-f{flex:1 1 140px}
+  .hm-you-x .hm-sel{width:100%;max-width:none;font-size:14px}
+}
+/* chapter 1 */
+.hm-c1 .hm-row{cursor:pointer}
+.hm-c1 .hm-row:focus{outline:none}
+.hm-c1 .hm-row:focus-visible .hm-band{stroke:var(--m-acc);stroke-width:2}
+/* chapter 2 */
+.hm-guess{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 6px;padding:12px 14px;border-radius:12px;background:var(--m-tint)}
+.hm-guess label{font-weight:600}
+.hm-guess .hm-range{flex:1 1 200px}
+.hm-guess output{font-family:var(--m-display);font-size:28px;min-width:3.2em;font-variant-numeric:tabular-nums;font-weight:700}
+.hm-score{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.hm-score span{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--m-line2);font-variant-numeric:tabular-nums;background:var(--m-card)}
+.hm-score span.tot{border-color:var(--m-ink);font-weight:700}
+/* chapter 4 */
+.hm-c4ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
+.hm-yr{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
+.hm-yr .hm-range{flex:1;min-width:80px}
+.hm-yr output{font-family:var(--m-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;min-width:2.4em}
+.hm-r{font-size:15px;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--m-tint);max-width:80ch}
+.hm-r b{font-variant-numeric:tabular-nums}
+.hm-ramp{display:inline-block;width:90px;height:10px;border-radius:3px;border:1px solid var(--m-line2)}
+.hm-hollow{width:12px;height:12px;border-radius:50%;border:1.5px dashed var(--m-ink);display:inline-block}
+.hm-why{margin-top:4px}
+/* chapter 6 */
+.hm-lookup{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--m-tint)}
+.hm-lookup label{display:grid;gap:4px;font-size:12.5px;color:var(--m-muted);font-weight:600}
+.hm-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--m-line2);border-radius:10px;background:var(--m-card);color:var(--m-ink);width:13em;max-width:100%}
+.hm-in[aria-invalid=true]{border-color:var(--m-acc);border-width:2px}
+.hm-lookup .hm-sel{max-width:none}
+.hm-out{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px 26px;align-items:start}
+@media (max-width:700px){.hm-out{grid-template-columns:1fr}}
+.hm-big{font-family:var(--m-display);font-size:clamp(21px,2.4vw,27px);line-height:1.25;margin:0 0 8px}
+.hm-big b{color:var(--m-you-ink);font-variant-numeric:tabular-nums}
+.hm-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.hm-cards{grid-template-columns:1fr}}
+.hm-cards>div{border:1px solid var(--m-line);border-radius:12px;padding:12px 14px;background:var(--m-card)}
+.hm-cards h3{font-size:13px;font-weight:700;margin:0 0 4px;color:var(--m-muted)}
+.hm-cards p{margin:0 0 6px;font-size:14.5px;line-height:1.45}
+.hm-cards .v{font-family:var(--m-display);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--m-ink);line-height:1.1;margin:2px 0 4px}
+.hm-mini{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;font-size:12.5px;color:var(--m-muted);margin-top:6px}
+.hm-mini i{display:block;height:9px;border-radius:0 3px 3px 0;min-width:2px}
+.hm-mini b{font-variant-numeric:tabular-nums;color:var(--m-ink);font-weight:600}
+.hm-msg{font-size:15.5px;padding:10px 14px;border-radius:10px;border:1px solid var(--m-acc);background:var(--m-you-tint);margin:0 0 12px}
+.hm-msg[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.dw *{scroll-behavior:auto!important}}
+</style>
+<style>
+/* Explain drawer: dotted-underline terms, side drawer on desktop, bottom sheet on phone (same pattern as the other stories). */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--m-card);color:var(--m-ink);border-left:2px solid var(--cc-edge,var(--m-ink));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px var(--m-shade);font-family:var(--m-font);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--m-line2);background:transparent;color:var(--m-ink);font:400 26px/1 var(--m-font);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:700 28px/1.15 var(--m-display);margin:4px 0 14px;color:var(--m-ink)}
+.cc-txt{font-size:16.5px;line-height:1.55;margin:0 0 14px}
+.cc-txt ul{margin:6px 0 0;padding-left:20px}
+.cc-txt li{margin-bottom:6px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--m-ink))}
+.cc-src{font-size:12px;color:var(--m-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--m-line2)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--m-line2);background:transparent;color:var(--m-ink);font:600 14px/1.2 var(--m-font);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--m-ink)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:80vh;border-left:0;border-top:2px solid var(--cc-edge,var(--m-ink));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px var(--m-shade)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--m-line2);margin:2px auto 10px}
+  .cc-term h2{font-size:25px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<div class="dw mama" id="mama">
+  <header id="top" class="hm-head">
+    <div>
+      <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 13 · Young adults and their parents’ home, Europe 2000–2025</p>
+      <h1 class="dw-title">Hotel Mama</h1>
+      <p class="hm-kicker">when Europe leaves home</p>
+      <p class="dw-dek">Half of young Finns have moved out of their parents’ home by <b id="hm-dek-fi">—</b>. In Croatia it takes until <b id="hm-dek-hr">—</b>; across the EU, <b id="hm-dek-eu">—</b>. That is a ten-year spread inside one continent. Guess your own country, watch 25 years of staying put, test whether housing costs explain it, and find out how many people like you still live with Mama and Papa.</p>
+    </div>
+    <svg class="hm-tag" id="hm-tag" viewBox="0 0 200 250" role="img" aria-label="Hotel key tag showing your country’s leaving age">
+      <circle cx="100" cy="22" r="15" fill="none" style="stroke:var(--m-axis)" stroke-width="5"/>
+      <path d="M100 38 C150 38 176 62 176 104 L176 196 C176 226 146 244 100 244 C54 244 24 226 24 196 L24 104 C24 62 50 38 100 38 Z" style="fill:var(--m-you)"/>
+      <circle cx="100" cy="62" r="8" style="fill:var(--m-paper)"/>
+      <text x="100" y="98" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="3" style="fill:var(--m-paper)">HOTEL MAMA</text>
+      <text x="100" y="124" text-anchor="middle" font-size="12" letter-spacing="2" style="fill:var(--m-paper)">CHECK-OUT AGE</text>
+      <text id="hm-tag-v" x="100" y="180" text-anchor="middle" font-size="54" font-weight="700" style="fill:var(--m-paper)">—</text>
+      <text id="hm-tag-g" x="100" y="212" text-anchor="middle" font-size="14" style="fill:var(--m-paper)">—</text>
+    </svg>
+  </header>
+
+  <section class="dw-about" aria-label="About the data">
+    <div><h3>What’s measured</h3><p>The <button type="button" class="cc-t" data-term="leaveage" aria-haspopup="dialog" aria-expanded="false">leaving age</button>: the age by which half of young people no longer live with a parent. Plus the share of 18–34-year-olds <button type="button" class="cc-t" data-term="athome" aria-haspopup="dialog" aria-expanded="false">living with their parents</button>, who they are, and how they are housed.</p></div>
+    <div><h3>Two surveys, one publisher</h3><p>All figures are from <button type="button" class="cc-t" data-term="eurostat" aria-haspopup="dialog" aria-expanded="false">Eurostat</button>. The leaving age comes from the <button type="button" class="cc-t" data-term="lfs" aria-haspopup="dialog" aria-expanded="false">Labour Force Survey</button>; everything else from <button type="button" class="cc-t" data-term="silc" aria-haspopup="dialog" aria-expanded="false">EU-SILC</button>. Both are samples, so every number has some error.</p></div>
+    <div><h3>When</h3><p>2000 to 2025, one figure per year. Most series have a <button type="button" class="cc-t" data-term="break" aria-haspopup="dialog" aria-expanded="false">break in 2021</button>, when the surveys changed. Breaks and other <button type="button" class="cc-t" data-term="flags" aria-haspopup="dialog" aria-expanded="false">warning flags</button> are shown wherever a value appears.</p></div>
+    <div><h3>What’s left out</h3><p>The UK and Kosovo (their Eurostat data is licensed for non-commercial use only), and anyone not living in a private household, such as students in halls or people in care homes. Countries with gaps are shown only where Eurostat has figures.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#spread"><i>1</i>A ten-year gap</a><a href="#guess"><i>2</i>Guess first</a><a href="#years"><i>3</i>25 years</a><a href="#rent"><i>4</i>The rent question</a><a href="#who"><i>5</i>Who’s at home</a><a href="#you"><i>6</i>People like you</a></nav>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card" style="--c:var(--m-eu)"><div class="dw-kpi-l">EU-27: half have left home by</div><div class="dw-kpi-v" id="kpi-eu">—</div><div class="dw-kpi-s" id="kpi-eu-s">—</div></div>
+    <div class="dw-card" style="--c:var(--m-pick)"><div class="dw-kpi-l">Gap between earliest and latest country</div><div class="dw-kpi-v" id="kpi-gap">—</div><div class="dw-kpi-s" id="kpi-gap-s">—</div></div>
+    <div class="dw-card" style="--c:var(--m-st-ft)"><div class="dw-kpi-l" id="kpi-home-l">EU-27: young adults living with their parents</div><div class="dw-kpi-v" id="kpi-home">—</div><div class="dw-kpi-s" id="kpi-home-s">—</div></div>
+    <div class="dw-card" style="--c:var(--m-you)"><div class="dw-kpi-l" id="kpi-you-l">Your country</div><div class="dw-kpi-v" id="kpi-you">—</div><div class="dw-kpi-s" id="kpi-you-s">—</div></div>
+  </div>
+
+  <div class="hm-you" id="hm-you" role="region" aria-label="You: these choices apply to every chapter">
+    <span class="hm-you-t" aria-hidden="true">You</span>
+    <label class="hm-f hm-f-geo"><span class="hm-fl">Country</span><select class="hm-sel" id="hm-geo" aria-label="Your country"></select></label>
+    <div class="hm-seg" id="hm-sex" role="group" aria-label="Sex"><button type="button" data-v="T" aria-pressed="true">All</button><button type="button" data-v="F" aria-pressed="false">Women</button><button type="button" data-v="M" aria-pressed="false">Men</button></div>
+    <button type="button" class="hm-more" id="hm-more" aria-expanded="false" aria-controls="hm-you-x" aria-label="More choices: age band and situation">More</button>
+    <div class="hm-you-x" id="hm-you-x">
+      <div class="hm-seg" id="hm-age" role="group" aria-label="Age band"><button type="button" data-v="1824" aria-pressed="false">18–24</button><button type="button" data-v="2534" aria-pressed="false">25–34</button><button type="button" data-v="1834" aria-pressed="true">All 18–34</button></div>
+      <label class="hm-f"><span class="hm-fl">Situation</span><select class="hm-sel" id="hm-status" aria-label="Your situation"></select></label>
+    </div>
+  </div>
+
+  <!-- ============ Chapter 1 ============ -->
+  <section class="dw-card" id="spread">
+    <p class="dw-step">Chapter 1 · The spread</p>
+    <h2 class="dw-h2" id="c1-h">A ten-year gap across one continent</h2>
+    <p class="dw-sub">Each dot is a country’s <button type="button" class="cc-t" data-term="leaveage" aria-haspopup="dialog" aria-expanded="false">leaving age</button> in <span id="c1-year">2025</span>: the age by which half of its young people no longer live with a parent. Earliest at the top. The dashed line is the <button type="button" class="cc-t" data-term="eu27" aria-haspopup="dialog" aria-expanded="false">EU-27</button> figure. Hover or tap for exact values; tap a country to make it yours.</p>
+    <div class="hm-chips" id="c1-controls">
+      <div class="hm-chips" role="group" aria-label="What to show" style="margin:0"><span class="hm-lab">Show</span><button type="button" class="dw-chip sm c1-view" data-v="one" aria-pressed="true" id="c1-one">Your choice in the bar</button><button type="button" class="dw-chip sm c1-view" data-v="both" aria-pressed="false">Women and men</button></div>
+      <span class="hm-sep" aria-hidden="true"></span>
+      <div class="hm-chips" role="group" aria-label="Sort order" style="margin:0"><span class="hm-lab">Sort</span><button type="button" class="dw-chip sm c1-sort" data-v="age" aria-pressed="true">Earliest first</button><button type="button" class="dw-chip sm c1-sort" data-v="gap" aria-pressed="false">Biggest gap, men vs women</button></div>
+    </div>
+    <div class="hm-legend" id="c1-legend"></div>
+    <div class="hm-fig hm-c1" id="hm-dots"></div>
+    <p class="hm-note" id="c1-note"></p>
+    <details class="hm-table"><summary>Show the numbers as a table</summary><div class="wrap"><table id="c1-table"></table></div></details>
+    <p class="hm-try"><b>Try this:</b> switch to <i>Women and men</i>, then sort by the biggest gap. <span id="c1-try">—</span></p>
+    <p class="dw-take" id="c1-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 2 ============ -->
+  <section class="dw-card" id="guess">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2" id="c2-h">Guess first: when do young people leave home where you live?</h2>
+    <p class="dw-sub" id="c2-sub">Drag the slider to the age by which you think half of young people in your country have moved out, then press Reveal. The country and sex come from the bar at the top, so you can guess again for any of them.</p>
+    <div class="hm-guess" id="hm-guessrow">
+      <label for="c2-range" id="c2-lab">My guess</label>
+      <input type="range" class="hm-range" id="c2-range" min="18" max="36" step="0.1" value="25" aria-describedby="c2-result">
+      <output id="c2-out" for="c2-range">25.0</output>
+      <button type="button" class="dw-btn" id="c2-reveal">Reveal</button>
+      <button type="button" class="dw-btn hm-ghost" id="c2-again" hidden>Guess again</button>
+    </div>
+    <p class="dw-result" id="c2-result" aria-live="polite">Make your guess, then press Reveal.</p>
+    <div class="hm-fig" id="c2-fig"></div>
+    <div class="hm-score" id="c2-score" aria-label="Your guesses so far"></div>
+    <p class="hm-try"><b>Try this:</b> after the reveal, switch the bar to <i>Women</i> or <i>Men</i>, or pick a neighbouring country, and guess again. Your average miss is kept below.</p>
+    <p class="dw-take" id="c2-take"><b>What it shows:</b> make your guess first.</p>
+  </section>
+
+  <!-- ============ Chapter 3 ============ -->
+  <section class="dw-card" id="years">
+    <p class="dw-step">Chapter 3 · 25 years</p>
+    <h2 class="dw-h2" id="c3-h">25 years of staying put</h2>
+    <p class="dw-sub" id="c3-sub">Every grey line is a country. Your country is in red, the EU-27 dashed, and the chips add others. Where a line turns dashed, the survey changed that year (a <button type="button" class="cc-t" data-term="break" aria-haspopup="dialog" aria-expanded="false">break in series</button>, marked with an open circle), so part of that step may be the new method rather than real change.</p>
+    <div id="hm-c3-controls">
+      <div class="hm-chips" role="group" aria-label="Measure"><span class="hm-lab">Show</span><button type="button" class="dw-chip sm c3-m" data-v="age" aria-pressed="true">Leaving age</button><button type="button" class="dw-chip sm c3-m" data-v="home" aria-pressed="false">Share living with parents</button><span class="hm-sep" aria-hidden="true"></span><button type="button" class="hm-play" id="c3-play" aria-pressed="false" aria-label="Play the years from the start"></button></div>
+      <div class="hm-chips" role="group" aria-label="Compare with" id="c3-chips"><span class="hm-lab">Compare</span></div>
+    </div>
+    <div class="hm-legend" id="c3-legend"></div>
+    <div class="hm-fig" id="c3-fig"></div>
+    <p class="hm-note" id="c3-note"></p>
+    <p class="hm-try"><b>Try this:</b> press Play, then add Lithuania and Greece: one has moved steadily earlier, the other later. Switch to <i>Share living with parents</i> and change the age band in the bar.</p>
+    <p class="dw-take" id="c3-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 4 ============ -->
+  <section class="dw-card" id="rent">
+    <p class="dw-step">Chapter 4 · The rent question</p>
+    <h2 class="dw-h2" id="c4-h">Does it go with the rent?</h2>
+    <p class="dw-sub" id="c4-sub">Each dot is a country in one year: up is a later leaving age, right is more of the housing measure you pick. Colour shows how much house prices rose over the previous five years. The dashed line is the straight-line trend and <i>r</i> its <button type="button" class="cc-t" data-term="r" aria-haspopup="dialog" aria-expanded="false">correlation</button>. This compares countries, so it shows what <b>goes with</b> a late exit, not what <b>causes</b> it.</p>
+    <div id="hm-c4-controls">
+      <div class="hm-chips" role="group" aria-label="Horizontal axis"><span class="hm-lab">Across</span><button type="button" class="dw-chip sm c4-x" data-v="ob" aria-pressed="true">Young people overburdened</button><button type="button" class="dw-chip sm c4-x" data-v="mb" aria-pressed="false">Typical housing-cost share</button><button type="button" class="dw-chip sm c4-x" data-v="hpi" aria-pressed="false">House prices, 5-year rise</button></div>
+      <div class="hm-c4ctl"><div class="hm-yr"><button type="button" class="hm-play" id="c4-play" aria-pressed="false" aria-label="Play the years"></button><input type="range" class="hm-range" id="c4-year" min="2010" max="2025" step="1" value="2025" aria-label="Year"><output id="c4-yo" for="c4-year">2025</output></div>
+      <button type="button" class="dw-btn hm-ghost hm-why" id="hm-goeswith" data-term="goeswith" aria-haspopup="dialog">Goes with, not causes: why</button></div>
+    </div>
+    <p class="hm-r" id="c4-r" aria-live="polite">—</p>
+    <div class="hm-legend" id="c4-legend"></div>
+    <div class="hm-fig" id="hm-scatter"></div>
+    <p class="hm-note" id="c4-note"></p>
+    <details class="hm-table"><summary>Show the numbers as a table</summary><div class="wrap"><table id="c4-table"></table></div></details>
+    <p class="hm-try"><b>Try this:</b> press Play and watch <i>r</i> change from year to year. Then switch the axis to <i>House prices, 5-year rise</i>, and change the sex and age band in the bar.</p>
+    <p class="dw-take" id="c4-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 5 ============ -->
+  <section class="dw-card" id="who">
+    <p class="dw-step">Chapter 5 · Who’s at home</p>
+    <h2 class="dw-h2" id="c5-h">Who is still at home?</h2>
+    <p class="dw-sub" id="c5-sub">Each bar splits the young adults who live with their parents into five groups by their <button type="button" class="cc-t" data-term="status" aria-haspopup="dialog" aria-expanded="false">own description of their situation</button>. Every bar adds up to 100%. It shows who is at home, not how likely each group is to be at home. The age band comes from the bar; Eurostat publishes this split for women and men together only.</p>
+    <div class="hm-chips" role="group" aria-label="Sort by situation" id="hm-status-chips"><span class="hm-lab">Sort by</span></div>
+    <div class="hm-legend" id="c5-legend"></div>
+    <div class="hm-fig" id="c5-fig"></div>
+    <p class="hm-note" id="c5-note"></p>
+    <details class="hm-table"><summary>Show the numbers as a table</summary><div class="wrap"><table id="c5-table"></table></div></details>
+    <p class="hm-try"><b>Try this:</b> set the age band in the bar to 25–34, then to 18–24, and see the students and the workers swap places.</p>
+    <p class="dw-take" id="c5-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 6 ============ -->
+  <section class="dw-card" id="you">
+    <p class="dw-step">Chapter 6 · You in the data</p>
+    <h2 class="dw-h2" id="c6-h">People like you: how many still live with their parents?</h2>
+    <p class="dw-sub">Type your country and set your sex, age band and situation. The answer uses the latest Eurostat figures for people like you, with the EU-27 alongside. Your choices also update the bar at the top and every chapter above.</p>
+    <form class="hm-lookup" id="hm-lookup-form" autocomplete="off">
+      <label>Country<input class="hm-in" id="c6-q" list="c6-list" spellcheck="false" aria-describedby="c6-msg"></label>
+      <datalist id="c6-list"></datalist>
+      <label>Sex<select class="hm-sel" id="c6-sex"><option value="T">All</option><option value="F">Women</option><option value="M">Men</option></select></label>
+      <label>Age band<select class="hm-sel" id="c6-age"><option value="1824">18–24</option><option value="2534">25–34</option><option value="1834">All 18–34</option></select></label>
+      <label>Situation<select class="hm-sel" id="c6-status"></select></label>
+      <button class="dw-btn" type="submit">Look up</button>
+    </form>
+    <p class="hm-msg" id="c6-msg" role="alert" hidden></p>
+    <div class="hm-out">
+      <div><p class="hm-big" id="c6-big" aria-live="polite">—</p><div class="hm-fig" id="c6-waffle"></div><p class="hm-note" id="c6-waffle-note"></p></div>
+      <div><div class="hm-cards" id="c6-cards"></div><p class="hm-lab" style="margin:14px 0 4px" id="c6-spark-h">—</p><div class="hm-fig" id="c6-spark"></div></div>
+    </div>
+    <p class="hm-try"><b>Try this:</b> look up the same person in two countries, for example Finland and then Italy, or type a country Eurostat does not cover to see what happens.</p>
+    <p class="dw-take" id="c6-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Seven Eurostat tables were downloaded through the Eurostat API on 9 December 2026 (yth_demo_030, ilc_lvps08, ilc_lvps09, ilc_lvho05a, ilc_lvho07a, ilc_lvho08a, prc_hpi_a) and reshaped into small files with one row per country and series. Values are kept as published (one decimal) with Eurostat’s flags. Everything else is calculated in your browser: rankings, gaps, five-year house-price rises (the index in one year divided by the index five years earlier), the Pearson correlation <i>r</i> and the least-squares trend line in Chapter 4 (countries only; the EU-27 is shown but not counted), and the ranks in the lookup.</p>
+    <p>Age bands differ between tables. The shares at home and the split by situation use 18–24, 25–34 and 18–34. The overburden and overcrowding tables do not publish those bands, so the closest published ones are used and named on screen: 18–24, 25–29 and 16–29 for overburden; 20–24, 25–29 and 16–29 for overcrowding. The typical housing-cost share is published for adults 18–64 only.</p>
+    <p>Breaks in series: lines are drawn dashed across a break and the break year is marked; tooltips and the lookup name every flag. Nothing is adjusted for breaks, because Eurostat does not publish the size of each break. Changes across 2021 should be read with care, especially for Sweden, whose leaving age jumps from 17.5 to 22.0 at the break.</p>
+    <p>The data-prep scripts and a full description of each source are kept with the site’s source files (chartsandchapters-data/mama).</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-leaveage">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="leaveage" hidden><h2 id="cc-h-leaveage">Leaving age</h2><p class="cc-txt">Eurostat calls it the “estimated average age of young people leaving the parental household”. It is really a midpoint: the age at which 50% of the population no longer live in a household with their parent(s). It says when half have gone, not when any one person left, and it counts moving out for any reason: studies, a partner, work.</p><p class="cc-fact" data-fill="leaveage">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table?lang=en" target="_blank" rel="noopener">Eurostat, yth_demo_030</a> (EU Labour Force Survey)</p></section>
+      <section class="cc-term" data-k="athome" hidden><h2 id="cc-h-athome">Living with parents</h2><p class="cc-txt">The share of people aged 18–34 who live in the same household as at least one of their parents. Students who live away during term may still be counted at home: in Belgium, for example, students registered at their parents’ address belong to their parents’ household in the survey.</p><p class="cc-fact" data-fill="athome">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps08/default/table?lang=en" target="_blank" rel="noopener">Eurostat, ilc_lvps08</a>; household rules from the <a href="https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm" target="_blank" rel="noopener">EU-SILC metadata</a></p></section>
+      <section class="cc-term" data-k="eurostat" hidden><h2 id="cc-h-eurostat">Eurostat</h2><p class="cc-txt">The statistical office of the European Union. It collects figures from national statistics offices, harmonises them so countries can be compared, and publishes them free of charge.</p><p class="cc-fact">Data on this page: licensed CC BY 4.0, © European Union</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/web/main/help/copyright-notice" target="_blank" rel="noopener">Eurostat copyright notice</a></p></section>
+      <section class="cc-term" data-k="lfs" hidden><h2 id="cc-h-lfs">EU Labour Force Survey</h2><p class="cc-txt">A large household survey run by every country’s statistics office, mainly about work. Because it records who lives with whom, Eurostat also uses it to estimate when young people leave the parental home.</p><p class="cc-fact">It is a different survey from EU-SILC, so the leaving age and the shares at home do not line up exactly</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/lfst_hh_esms.htm" target="_blank" rel="noopener">Eurostat, LFS household statistics metadata</a></p></section>
+      <section class="cc-term" data-k="silc" hidden><h2 id="cc-h-silc">EU-SILC</h2><p class="cc-txt">The EU Statistics on Income and Living Conditions: a yearly survey of households about income, housing and living standards. The shares living with parents, who they are, overcrowding and housing costs all come from it.</p><p class="cc-fact">Figures based on few interviews are flagged “low reliability” (u)</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm" target="_blank" rel="noopener">Eurostat, EU-SILC metadata</a></p></section>
+      <section class="cc-term" data-k="break" hidden><h2 id="cc-h-break">Break in series</h2><p class="cc-txt">A year in which the way a figure is collected or calculated changed, so it is not fully comparable with earlier years. In 2021 both the Labour Force Survey and EU-SILC moved to new EU rules, which put a break into most countries’ series. Some countries have breaks in other years too.</p><p class="cc-fact" data-fill="break">—</p><p class="cc-src">Source: Eurostat flag “b”; <a href="https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm" target="_blank" rel="noopener">EU-SILC metadata, comparability over time</a></p></section>
+      <section class="cc-term" data-k="flags" hidden><h2 id="cc-h-flags">Warning flags</h2><p class="cc-txt">Eurostat attaches a letter to some values. This page shows them in tooltips and in the lookup:</p><div class="cc-txt"><ul><li><b>b</b>: break in series</li><li><b>e</b>: estimated</li><li><b>p</b>: provisional, may be revised</li><li><b>u</b>: low reliability, based on a small sample</li><li><b>d</b>: definition differs from the standard</li></ul></div><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm" target="_blank" rel="noopener">Eurostat, EU-SILC metadata, section 7</a></p></section>
+      <section class="cc-term" data-k="eu27" hidden><h2 id="cc-h-eu27">EU-27</h2><p class="cc-txt">The European Union as it has been since 2020, without the UK. Eurostat calculates it for all 27 countries together, so big countries weigh more. It is not the simple average of the countries on the chart.</p><p class="cc-fact" data-fill="eu27">—</p><p class="cc-src">Source: Eurostat, aggregate EU27_2020</p></section>
+      <section class="cc-term" data-k="overburden" hidden><h2 id="cc-h-overburden">Overburdened by housing costs</h2><p class="cc-txt">The share of people living in households where total housing costs (rent or mortgage interest, utilities, insurance, repairs and taxes, after any housing allowance) take more than 40% of the household’s disposable income (also after housing allowances). It is measured for the whole household, so a young person living with their parents counts with their parents’ costs and income.</p><p class="cc-fact" data-fill="overburden">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Housing_cost_overburden_rate" target="_blank" rel="noopener">Eurostat glossary</a>; data <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table?lang=en" target="_blank" rel="noopener">ilc_lvho07a</a></p></section>
+      <section class="cc-term" data-k="burden" hidden><h2 id="cc-h-burden">Typical housing-cost share</h2><p class="cc-txt">Eurostat’s “median housing cost burden”: line up all adults aged 18–64 by the share of their household’s disposable income that goes on housing, and take the one in the middle. Half spend more, half less. Costs and income are both counted after housing allowances.</p><p class="cc-fact" data-fill="burden">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho08a/default/table?lang=en" target="_blank" rel="noopener">Eurostat, ilc_lvho08a</a></p></section>
+      <section class="cc-term" data-k="overcrowd" hidden><h2 id="cc-h-overcrowd">Overcrowded home</h2><p class="cc-txt">A household is overcrowded if it has fewer rooms than one for the household, plus one per couple, one per single person aged 18 or over, one per pair of same-sex 12–17-year-olds (or one each otherwise), and one per pair of children under 12.</p><p class="cc-fact" data-fill="overcrowd">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Overcrowding_rate" target="_blank" rel="noopener">Eurostat glossary</a>; data <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en" target="_blank" rel="noopener">ilc_lvho05a</a></p></section>
+      <section class="cc-term" data-k="hpi" hidden><h2 id="cc-h-hpi">House price index</h2><p class="cc-txt">How the prices of homes bought by households, new and existing, changed, with 2015 set to 100. The five-year rise on this page is the index in a year divided by the index five years earlier. Prices are not adjusted for inflation, and a rise in prices is not the same as a rise in rents.</p><p class="cc-fact" data-fill="hpi">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_a/default/table?lang=en" target="_blank" rel="noopener">Eurostat, prc_hpi_a</a>. No index is published for Greece and several candidate countries.</p></section>
+      <section class="cc-term" data-k="r" hidden><h2 id="cc-h-r">Correlation (r)</h2><p class="cc-txt">A number from −1 to +1 that says how closely the dots follow a straight line. Near +1: up together. Near −1: one up, the other down. Near 0: no straight-line pattern. Here, below 0.3 either way is called weak, 0.3 to 0.5 moderate, above 0.5 strong. With about 30 countries, an r of 0.3 could easily arise by chance.</p><p class="cc-fact">r describes a pattern; it never shows which way cause and effect run, or whether they run at all</p><p class="cc-src">Pearson’s correlation, calculated on this page from the Eurostat figures shown</p></section>
+      <section class="cc-term" data-k="goeswith" hidden><h2 id="cc-h-goeswith">Goes with, not causes</h2><p class="cc-txt">If high housing costs kept young people at home, the dots would climb to the right. In recent years they mostly slope the other way. That does not prove that cheap housing keeps people at home either. Four reasons to be careful:</p><div class="cc-txt"><ul><li><b>Cause can run backwards.</b> Leaving home is what brings the rent bill. Young people who live with their parents share their parents’ housing costs and income; those who move out pay their own from a first salary, a grant or a student job, so more of them cross the 40% line.</li><li><b>Other things move together.</b> Student grants and housing allowances, how easy it is to find a first job, the welfare system, religion and family traditions all differ between north and south, and all go with the age of leaving.</li><li><b>Countries are not people.</b> A pattern across country averages says nothing certain about any one family.</li><li><b>The numbers are estimates.</b> About 30 dots, survey error, breaks in series and prices that are not adjusted for inflation all add noise.</li></ul></div><p class="cc-fact">Researchers link late leaving in southern Europe mainly to family and welfare traditions, alongside housing and jobs (Billari &amp; Liefbroer 2010)</p><p class="cc-src">Background: F. C. Billari and A. C. Liefbroer (2010), “Towards a new pattern of transition to adulthood?”, <i>Advances in Life Course Research</i> 15: 59–75. Definitions: Eurostat.</p></section>
+      <section class="cc-term" data-k="status" hidden><h2 id="cc-h-status">Self-defined situation</h2><p class="cc-txt">EU-SILC asks people what their main activity is, in their own words: working full-time, working part-time, unemployed, in education, or something else outside the labour force (for example caring for family, or unable to work). A student with a small side job usually calls themselves a student.</p><p class="cc-fact" data-fill="status">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps09/default/table?lang=en" target="_blank" rel="noopener">Eurostat, ilc_lvps09</a></p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="leaveage">Leaving age</button><button type="button" class="cc-chip" data-term="athome">Living with parents</button><button type="button" class="cc-chip" data-term="eurostat">Eurostat</button><button type="button" class="cc-chip" data-term="lfs">Labour Force Survey</button><button type="button" class="cc-chip" data-term="silc">EU-SILC</button><button type="button" class="cc-chip" data-term="break">Break in series</button><button type="button" class="cc-chip" data-term="flags">Warning flags</button><button type="button" class="cc-chip" data-term="eu27">EU-27</button><button type="button" class="cc-chip" data-term="overburden">Overburdened</button><button type="button" class="cc-chip" data-term="burden">Housing-cost share</button><button type="button" class="cc-chip" data-term="overcrowd">Overcrowded</button><button type="button" class="cc-chip" data-term="hpi">House price index</button><button type="button" class="cc-chip" data-term="r">Correlation</button><button type="button" class="cc-chip" data-term="goeswith">Goes with, not causes</button><button type="button" class="cc-chip" data-term="status">Self-defined situation</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ===================== Core: data, state, formatting, shared helpers ===================== */
+{
+  const H = window.HM = {};
+  const $ = H.$ = (s, r = document) => r.querySelector(s);
+  H.$$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  H.RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  H.dur = (ms) => (H.RM ? 0 : ms);
+  H.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  H.css = (v) => getComputedStyle(document.getElementById('mama')).getPropertyValue(v).trim();
+
+  /* ---------- data: every cell is "value[flags]", e.g. 26.6b ---------- */
+  const P = (s) => { if (s == null || s === '') return null; const m = /^(-?\d+(?:\.\d+)?)([a-z]*)$/.exec(String(s)); return m ? {v: +m[1], f: m[2]} : null; };
+  const yrsOf = (r) => Object.keys(r).filter((k) => /^\d{4}$/.test(k)).map(Number).sort((a, b) => a - b);
+  const ser = (r) => { const m = new Map(); yrsOf(r).forEach((y) => { const p = P(r[y]); if (p) m.set(y, p); }); return m; };
+  const idx = (id, key) => { const m = new Map(); dash.data(id).data.forEach((r) => m.set(key(r), ser(r))); return m; };
+  const D = H.D = {};
+  D.leave = idx('leave', (r) => r.g + '|' + r.s);
+  D.home = idx('home', (r) => r.g + '|' + r.s + '|' + r.a);
+  D.status = idx('status', (r) => r.g + '|' + r.a + '|' + r.k);
+  D.housing = idx('housing', (r) => r.g + '|' + r.s + '|' + r.k);
+  D.prices = idx('prices', (r) => r.g);
+  D.C = new Map(dash.data('countries').data.map((r) => [r.g, r]));
+  H.get = (m, k, y) => { const s = m.get(k); return (s && s.get(y)) || null; };
+  H.v = (m, k, y) => { const p = H.get(m, k, y); return p ? p.v : null; };
+  H.last = (m, k, maxY = 9999) => { const s = m.get(k); if (!s) return null; let b = null; s.forEach((p, y) => { if (y <= maxY && (!b || y > b.y)) b = {y, v: p.v, f: p.f}; }); return b; };
+  H.pts = (m, k) => { const s = m.get(k); return s ? Array.from(s, ([y, p]) => ({y, v: p.v, f: p.f})).sort((a, b) => a.y - b.y) : []; };
+  const span = (m) => { let a = 9999, b = 0; m.forEach((s) => s.forEach((p, y) => { a = Math.min(a, y); b = Math.max(b, y); })); return [a, b]; };
+  H.Y = {leave: span(D.leave), home: span(D.home), status: span(D.status), housing: span(D.housing), prices: span(D.prices)};
+  H.Y1 = H.Y.leave[1];
+  H.name = (g) => (D.C.get(g) || {name: g}).name;
+  H.short = (g) => (D.C.get(g) || {short: g}).short;
+  /* in running text: 'the Netherlands' */
+  H.nm = (g) => (g === 'NL' ? 'the Netherlands' : H.name(g));
+  H.Nm = (g) => (g === 'NL' ? 'The Netherlands' : H.name(g));
+  H.countries = Array.from(D.C.keys()).filter((g) => g !== 'EU');
+
+  /* ---------- words and formats ---------- */
+  H.SEX = {T: 'All', F: 'Women', M: 'Men'};
+  H.young = {T: 'young people', F: 'young women', M: 'young men'};
+  H.people = {T: 'people', F: 'women', M: 'men'};
+  H.AGE = {'1824': '18–24', '2534': '25–34', '1834': '18–34'};
+  H.OB = {'1824': ['ob1824', '18–24'], '2534': ['ob2529', '25–29'], '1834': ['ob1629', '16–29']};
+  H.OC = {'1824': ['oc2024', '20–24'], '2534': ['oc2529', '25–29'], '1834': ['oc1629', '16–29']};
+  H.ST = [
+    {k: 'ft', label: 'Working full-time', short: 'Full-time work', noun: 'working full-time', group: 'of full-time workers'},
+    {k: 'pt', label: 'Working part-time', short: 'Part-time work', noun: 'working part-time', group: 'of part-time workers'},
+    {k: 'ed', label: 'Student', short: 'Students', noun: 'students', group: 'of students'},
+    {k: 'un', label: 'Unemployed', short: 'Unemployed', noun: 'unemployed', group: 'of unemployed people'},
+    {k: 'ot', label: 'Other, outside the labour force', short: 'Other', noun: 'outside the labour force for another reason (caring, illness and so on)', group: 'of people outside the labour force for other reasons'},
+  ];
+  H.st = (k) => H.ST.find((s) => s.k === k) || H.ST[0];
+  H.stCol = (k) => 'var(--m-st-' + k + ')';
+  const FL = {b: 'break in series', e: 'estimated', p: 'provisional', u: 'low reliability', d: 'definition differs', n: 'not significant'};
+  H.flagText = (f) => (f || '').split('').map((c) => FL[c]).filter(Boolean).join(', ');
+  H.flagHtml = (f) => { const t = H.flagText(f); return t ? ' <span class="fl">(' + H.esc(t) + ')</span>' : ''; };
+  H.f1 = (v) => (v == null || !isFinite(v) ? '—' : (+v).toFixed(1));
+  H.pc = (v) => (v == null || !isFinite(v) ? '—' : (+v).toFixed(1) + '%');
+  H.sgn = (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(1);
+  H.ord = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+  H.words = (n) => (['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'][n] || String(n));
+  H.cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /* ---------- state + tiny pub/sub ---------- */
+  const S = H.S = {geo: 'NL', sex: 'T', age: '1834', status: 'ft'};
+  try {
+    const s = JSON.parse(localStorage.getItem('mama-you') || 'null');
+    if (s && typeof s === 'object') {
+      if (D.C.has(s.geo) && s.geo !== 'EU') S.geo = s.geo;
+      if (H.SEX[s.sex]) S.sex = s.sex;
+      if (H.AGE[s.age]) S.age = s.age;
+      if (H.ST.some((x) => x.k === s.status)) S.status = s.status;
+    }
+  } catch (e) { /* storage blocked: keep defaults */ }
+  const subs = [];
+  H.on = (keys, fn) => subs.push({keys: keys.split(/\s+/), fn});
+  H.set = (o) => {
+    const ch = new Set();
+    Object.keys(o).forEach((k) => { if (S[k] !== o[k]) { S[k] = o[k]; ch.add(k); } });
+    if (!ch.size) return;
+    try { localStorage.setItem('mama-you', JSON.stringify(S)); } catch (e) { /* ignore */ }
+    subs.forEach((s) => { if (s.keys.some((k) => ch.has(k))) { try { s.fn(ch); } catch (e) { console.error('[mama]', e); } } });
+  };
+
+  /* ---------- redraw on width change ---------- */
+  const resizers = [];
+  H.onResize = (fn) => resizers.push(fn);
+  let lastW = 0;
+  const ro = new ResizeObserver((ents) => {
+    const w = Math.round(ents[0].contentRect.width);
+    if (!lastW) { lastW = w; return; }
+    if (Math.abs(w - lastW) < 2) return;
+    lastW = w; clearTimeout(H._rt);
+    H._rt = setTimeout(() => resizers.forEach((f) => { try { f(); } catch (e) { console.error('[mama]', e); } }), 120);
+  });
+  ro.observe(document.getElementById('mama'));
+
+  /* ---------- tooltips and svg helpers ---------- */
+  H.tip = (fig) => {
+    let t = fig.querySelector(':scope > .hm-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'hm-tip'; t.hidden = true; t.setAttribute('role', 'status'); fig.appendChild(t); }
+    return {
+      show(html, x, y) {
+        t.innerHTML = html; t.hidden = false;
+        const W = fig.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+        let lx = x + 14; if (lx + tw > W) lx = x - tw - 14; if (lx < 0) lx = Math.max(0, Math.min(W - tw, x - tw / 2));
+        let ly = y - th - 12; if (ly < -8) ly = y + 18;
+        t.style.left = lx + 'px'; t.style.top = ly + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  };
+  H.clear = (fig) => { Array.from(fig.childNodes).forEach((n) => { if (!(n.classList && n.classList.contains('hm-tip'))) n.remove(); }); };
+  H.empty = (fig, msg) => { H.clear(fig); const p = document.createElement('p'); p.className = 'hm-empty'; p.textContent = msg; fig.appendChild(p); };
+  H.svg = (fig, W, Ht, label) => d3.select(fig).append('svg').attr('class', 'hm-svg').attr('width', W).attr('height', Ht).attr('viewBox', '0 0 ' + W + ' ' + Ht).attr('role', 'img').attr('aria-label', label);
+  H.textW = (svg, labels, cls) => { const g = svg.append('g'); let w = 0; labels.forEach((l) => { const t = g.append('text').text(l); if (cls) t.attr('class', cls); w = Math.max(w, t.node().getComputedTextLength()); }); g.remove(); return Math.ceil(w); };
+  H.width = (fig) => Math.max(260, Math.floor(fig.clientWidth || fig.parentNode.clientWidth || 320));
+  H.phone = () => window.innerWidth <= 640;
+  /* Spread labels vertically so they do not overlap: items {y}, returns items with .ly */
+  H.dodge = (items, gap, lo, hi) => {
+    const a = items.slice().sort((p, q) => p.y - q.y);
+    a.forEach((d, i) => { d.ly = Math.max(d.y, i ? a[i - 1].ly + gap : lo); });
+    for (let i = a.length - 1; i >= 0; i--) { const lim = i === a.length - 1 ? hi : a[i + 1].ly - gap; if (a[i].ly > lim) a[i].ly = lim; }
+    return a;
+  };
+  H.table = (el, head, rows) => {
+    el.replaceChildren();
+    const th = el.createTHead().insertRow();
+    head.forEach((h) => { const c = document.createElement('th'); c.scope = 'col'; c.textContent = h; th.appendChild(c); });
+    const tb = el.createTBody();
+    rows.forEach((r) => { const tr = tb.insertRow(); r.forEach((v) => { tr.insertCell().textContent = v == null ? '—' : v; }); });
+  };
+  const ICON_PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.1" y="1.5" width="3.4" height="11" rx="1"/></svg>';
+  H.playIcon = (btn, on, label) => { btn.innerHTML = (on ? ICON_PAUSE : ICON_PLAY) + '<span>' + (on ? 'Pause' : 'Play') + '</span>'; btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Pause' : label); };
+
+  /* ---------- country ranks for the leaving age ---------- */
+  H.rankLeave = (sex, y) => H.countries.map((g) => ({g, v: H.v(D.leave, g + '|' + sex, y)})).filter((d) => d.v != null).sort((a, b) => a.v - b.v);
+  H.corr = (pts) => {
+    const n = pts.length; if (n < 3) return null;
+    const mx = d3.mean(pts, (p) => p.x), my = d3.mean(pts, (p) => p.y);
+    let sxy = 0, sxx = 0, syy = 0;
+    pts.forEach((p) => { sxy += (p.x - mx) * (p.y - my); sxx += (p.x - mx) ** 2; syy += (p.y - my) ** 2; });
+    if (!sxx || !syy) return null;
+    return {r: sxy / Math.sqrt(sxx * syy), slope: sxy / sxx, icpt: my - (sxy / sxx) * mx, n};
+  };
+  H.strength = (r) => { const a = Math.abs(r); return a < 0.1 ? 'no' : a < 0.3 ? 'a weak' : a < 0.5 ? 'a moderate' : 'a strong'; };
+}
+</script>
+
+<script>
+/* ===================== The "you" bar, header, KPIs and drawer facts ===================== */
+{
+  const {S, D, $, $$} = HM;
+  const sel = $('#hm-geo');
+  const hasAny = (g) => ['T'].some((s) => D.leave.has(g + '|' + s)) || D.home.has(g + '|T|1834');
+  HM.selectable = HM.countries.filter(hasAny).sort((a, b) => HM.name(a).localeCompare(HM.name(b)));
+  HM.selectable.forEach((g) => { const o = document.createElement('option'); o.value = g; o.textContent = HM.name(g); sel.appendChild(o); });
+  if (!HM.selectable.includes(S.geo)) S.geo = 'NL';
+  sel.value = S.geo;
+  sel.addEventListener('change', () => HM.set({geo: sel.value}));
+  HM.on('geo', () => { sel.value = S.geo; });
+  const seg = (id, key) => {
+    const g = $(id);
+    g.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => HM.set({[key]: b.dataset.v})));
+    const paint = () => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S[key])));
+    HM.on(key, paint); paint();
+  };
+  seg('#hm-sex', 'sex'); seg('#hm-age', 'age');
+  const ss = $('#hm-status');
+  HM.ST.forEach((s) => { const o = document.createElement('option'); o.value = s.k; o.textContent = s.label; ss.appendChild(o); });
+  ss.value = S.status;
+  ss.addEventListener('change', () => HM.set({status: ss.value}));
+  HM.on('status', () => { ss.value = S.status; });
+  const more = $('#hm-more'), bar = $('#hm-you');
+  const paintMore = () => { more.textContent = HM.AGE[S.age] + ' ▾'; };
+  more.addEventListener('click', () => { const on = !bar.classList.contains('hm-x-on'); bar.classList.toggle('hm-x-on', on); more.setAttribute('aria-expanded', String(on)); });
+  HM.on('age', paintMore); paintMore();
+
+  /* header, dek and KPIs */
+  const Y = HM.Y1;
+  const lv = (g, s) => HM.get(D.leave, g + '|' + s, Y);
+  $('#hm-dek-fi').textContent = HM.f1((lv('FI', 'T') || {}).v);
+  $('#hm-dek-hr').textContent = HM.f1((lv('HR', 'T') || {}).v);
+  $('#hm-dek-eu').textContent = HM.f1((lv('EU', 'T') || {}).v);
+  const paint = () => {
+    const sx = S.sex, eu = lv('EU', sx);
+    $('#kpi-eu').textContent = eu ? HM.f1(eu.v) : '—';
+    $('#kpi-eu-s').textContent = (sx === 'T' ? 'Women and men' : HM.SEX[sx]) + ', ' + Y + '. The age at which half no longer live with a parent';
+    const rk = HM.rankLeave(sx, Y);
+    if (rk.length) { const a = rk[0], b = rk[rk.length - 1]; $('#kpi-gap').textContent = HM.f1(b.v - a.v) + ' years'; $('#kpi-gap-s').textContent = HM.name(a.g) + ' ' + HM.f1(a.v) + ' · ' + HM.name(b.g) + ' ' + HM.f1(b.v) + ' (' + HM.SEX[sx].toLowerCase() + ', ' + Y + ')'; }
+    const h = HM.last(D.home, 'EU|' + sx + '|' + S.age);
+    $('#kpi-home-l').textContent = 'EU-27: ' + HM.AGE[S.age] + '-year-olds living with their parents';
+    $('#kpi-home').textContent = h ? HM.pc(h.v) : '—';
+    $('#kpi-home-s').textContent = h ? (sx === 'T' ? 'Women and men' : HM.SEX[sx]) + ', ' + h.y + HM.flagText(h.f).replace(/^(.+)$/, ' ($1)') : '—';
+    const me = HM.last(D.leave, S.geo + '|' + sx);
+    $('#kpi-you-l').textContent = HM.Nm(S.geo) + ': half have left home by';
+    if (me) {
+      $('#kpi-you').textContent = HM.f1(me.v);
+      const r = HM.rankLeave(sx, me.y), i = r.findIndex((d) => d.g === S.geo);
+      $('#kpi-you-s').textContent = (i >= 0 ? HM.ord(i + 1) + ' earliest of ' + r.length + ' countries' : '') + ', ' + me.y + (me.y < Y ? ' (latest year available)' : '');
+    } else { $('#kpi-you').textContent = '—'; $('#kpi-you-s').textContent = 'Eurostat publishes no leaving age for ' + HM.nm(S.geo); }
+    $('#hm-tag-v').textContent = me ? HM.f1(me.v) : '—';
+    $('#hm-tag-g').textContent = HM.short(S.geo) + (sx === 'T' ? '' : ' · ' + HM.SEX[sx].toLowerCase());
+    $('#hm-tag').setAttribute('aria-label', 'Hotel key tag: check-out age ' + (me ? HM.f1(me.v) : 'not published') + ' in ' + HM.nm(S.geo));
+  };
+  HM.on('geo sex age', paint); paint();
+
+  /* facts in the explain drawer, computed from the data */
+  const fill = (k, t) => { const el = document.querySelector('.cc-term [data-fill="' + k + '"]'); if (el) el.textContent = t; };
+  const eu = lv('EU', 'T'), euF = lv('EU', 'F'), euM = lv('EU', 'M');
+  fill('leaveage', 'EU-27, ' + Y + ': ' + HM.f1(eu.v) + ' (women ' + HM.f1(euF.v) + ', men ' + HM.f1(euM.v) + ')');
+  const h18 = HM.last(D.home, 'EU|T|1834'), h25 = HM.last(D.home, 'EU|T|2534');
+  fill('athome', 'EU-27, ' + h18.y + ': ' + HM.pc(h18.v) + ' of 18–34-year-olds, ' + HM.pc(h25.v) + ' of 25–34-year-olds');
+  let nb = 0, nb21 = 0; D.leave.forEach((s, k) => { if (!/\|T$/.test(k) || k.startsWith('EU')) return; let any = false; s.forEach((p, y) => { if (p.f.includes('b')) { any = true; if (y === 2021) nb21++; } }); if (any) nb++; });
+  fill('break', 'Leaving age: ' + nb21 + ' of the ' + HM.rankLeave('T', Y).length + ' countries in the ' + Y + ' chart have a break in 2021');
+  const avgEU = d3.mean(HM.rankLeave('T', Y), (d) => d.v);
+  fill('eu27', 'Leaving age ' + Y + ': EU-27 ' + HM.f1(eu.v) + '; simple average of the countries ' + HM.f1(avgEU));
+  const ob = HM.last(D.housing, 'EU|T|ob2529'), obT = HM.last(D.housing, 'EU|T|obT');
+  fill('overburden', 'EU-27, ' + ob.y + ': ' + HM.pc(ob.v) + ' of 25–29-year-olds, ' + HM.pc(obT.v) + ' of all ages');
+  const mb = HM.last(D.housing, 'EU|T|mb1864');
+  fill('burden', 'EU-27, ' + mb.y + ': ' + HM.pc(mb.v) + ' of disposable income for adults 18–64');
+  const oc = HM.last(D.housing, 'EU|T|oc2529'), ocT = HM.last(D.housing, 'EU|T|ocT');
+  fill('overcrowd', 'EU-27, ' + oc.y + ': ' + HM.pc(oc.v) + ' of 25–29-year-olds, ' + HM.pc(ocT.v) + ' of all ages');
+  const p1 = HM.last(D.prices, 'EU'), p0 = HM.get(D.prices, 'EU', p1.y - 5);
+  fill('hpi', 'EU-27: index ' + HM.f1(p1.v) + ' in ' + p1.y + ' (2015 = 100), up ' + Math.round((p1.v / p0.v - 1) * 100) + '% in five years');
+  const sEd = HM.last(D.status, 'EU|1834|ed'), sFt = HM.last(D.status, 'EU|1834|ft');
+  fill('status', 'EU-27, ' + sEd.y + ', 18–34s living with their parents: ' + HM.pc(sEd.v) + ' students, ' + HM.pc(sFt.v) + ' working full-time');
+}
+</script>
+
+<script>
+/* ===================== Chapter 1: dot plot of leaving ages ===================== */
+{
+  const {S, D, $, $$} = HM;
+  const fig = $('#hm-dots'), tip = HM.tip(fig), Y = HM.Y1;
+  $('#c1-year').textContent = Y;
+  const st = {view: 'one', sort: 'age'};
+  const geos = Array.from(D.C.keys()).filter((g) => HM.v(D.leave, g + '|T', Y) != null);
+  const allV = [];
+  geos.forEach((g) => ['T', 'F', 'M'].forEach((s) => { const v = HM.v(D.leave, g + '|' + s, Y); if (v != null) allV.push(v); }));
+  const dom = [Math.floor(d3.min(allV)) - 0.5, Math.ceil(d3.max(allV)) + 0.5];
+  HM.leaveDom = dom;
+  const rowsData = () => geos.map((g) => {
+    const t = HM.get(D.leave, g + '|' + S.sex, Y), f = HM.get(D.leave, g + '|F', Y), m = HM.get(D.leave, g + '|M', Y);
+    return {g, v: t ? t.v : null, fl: t ? t.f : '', f: f ? f.v : null, m: m ? m.v : null, gap: f && m ? m.v - f.v : null};
+  }).filter((d) => d.v != null);
+  const order = (rows) => rows.slice().sort(st.sort === 'gap' ? (a, b) => (b.gap ?? -99) - (a.gap ?? -99) || a.v - b.v : (a, b) => a.v - b.v || a.g.localeCompare(b.g));
+  let svg = null, W = 0, x, m, rowH, inner;
+  const sym = d3.symbol().type(d3.symbolDiamond).size(80);
+
+  const build = () => {
+    HM.clear(fig);
+    W = HM.width(fig); const phone = W < 520;
+    rowH = phone ? 21 : 23;
+    const n = rowsData().length;
+    const Ht = n * rowH + 40;
+    svg = HM.svg(fig, W, Ht, 'Leaving age by country, ' + Y + '. Each row is a country; select one to make it yours.').attr('role', 'group');
+    const lw = HM.textW(svg, geos.map((g) => HM.short(g)), 'hm-b');
+    m = {t: 28, r: phone ? 34 : 48, b: 8, l: lw + 12};
+    x = d3.scaleLinear().domain(dom).range([m.l, W - m.r]);
+    const ticks = d3.range(Math.ceil(dom[0]), Math.floor(dom[1]) + 1).filter((t) => t % (phone ? 2 : 1) === 0);
+    const ax = svg.append('g').attr('class', 'ax');
+    ax.selectAll('line').data(ticks).join('line').attr('class', 'hm-grid').attr('x1', x).attr('x2', x).attr('y1', m.t - 6).attr('y2', Ht - m.b);
+    ax.selectAll('text').data(ticks).join('text').attr('x', x).attr('y', 12).attr('text-anchor', 'middle').text((d) => d);
+    svg.append('text').attr('x', W - m.r).attr('y', 12).attr('dx', phone ? 10 : 14).attr('text-anchor', 'start').text('age');
+    svg.append('line').attr('class', 'c1-eu').style('stroke', 'var(--m-eu)').attr('stroke-dasharray', '4 3').attr('y1', m.t - 4).attr('y2', Ht - m.b);
+    inner = svg.append('g').attr('class', 'rows');
+    st.built = true;
+  };
+
+  const draw = (animate) => {
+    if (!svg || HM.width(fig) !== W) build();
+    const rows = order(rowsData()), both = st.view === 'both';
+    const t = animate ? svg.transition().duration(HM.dur(650)).ease(d3.easeCubicInOut) : null;
+    const pos = new Map(rows.map((d, i) => [d.g, m.t + i * rowH + rowH / 2]));
+    const eu = rows.find((d) => d.g === 'EU');
+    const euL = svg.select('.c1-eu');
+    (t ? euL.transition(t) : euL).attr('x1', eu && !both ? x(eu.v) : -10).attr('x2', eu && !both ? x(eu.v) : -10).style('opacity', eu && !both ? 0.7 : 0);
+    const g = inner.selectAll('g.hm-row').data(rows, (d) => d.g).join((en) => {
+      const r = en.append('g').attr('class', 'hm-row').attr('data-g', (d) => d.g).attr('tabindex', 0).attr('role', 'button')
+        .attr('transform', (d) => 'translate(0,' + pos.get(d.g) + ')');
+      r.append('rect').attr('class', 'hm-band').attr('rx', 6);
+      r.append('text').attr('class', 'lab').attr('dy', '0.32em').attr('text-anchor', 'end');
+      r.append('line').attr('class', 'conn').style('stroke', 'var(--m-axis)').attr('stroke-width', 2);
+      r.append('circle').attr('class', 'dot').attr('r', 5.5);
+      r.append('circle').attr('class', 'wd').attr('r', 5).style('fill', 'var(--m-women)').style('stroke', 'var(--m-card)').attr('stroke-width', 1.5);
+      r.append('path').attr('class', 'md').attr('d', sym).style('fill', 'var(--m-men)').style('stroke', 'var(--m-card)').attr('stroke-width', 1.5);
+      r.append('text').attr('class', 'val').attr('dy', '0.32em');
+      return r;
+    });
+    g.attr('aria-label', (d) => HM.name(d.g) + ': ' + HM.f1(d.v) + (d.g === 'EU' ? '' : '. Press Enter to make it your country.'));
+    g.select('.hm-band').attr('x', 2).attr('y', -rowH / 2 + 1).attr('width', W - 4).attr('height', rowH - 2)
+      .style('fill', (d) => (d.g === S.geo ? 'var(--m-you-tint)' : 'transparent'));
+    g.select('.lab').attr('x', m.l - 10).text((d) => HM.short(d.g))
+      .attr('class', (d) => 'lab' + (d.g === S.geo ? ' hm-youtxt' : d.g === 'EU' ? ' hm-ink hm-b' : ''))
+      .style('font-style', (d) => (d.g === 'EU' ? 'italic' : null));
+    const tr = (sel) => (t ? sel.transition(t) : sel);
+    tr(g).attr('transform', (d) => 'translate(0,' + pos.get(d.g) + ')');
+    tr(g.select('.dot')).attr('cx', (d) => x(d.v)).attr('r', (d) => (d.g === S.geo ? 7 : 5.5))
+      .style('opacity', both ? 0 : 1)
+      .style('fill', (d) => (d.g === S.geo ? 'var(--m-you)' : d.g === 'EU' ? 'var(--m-card)' : 'var(--m-pick)'))
+      .style('stroke', (d) => (d.g === 'EU' ? 'var(--m-eu)' : 'var(--m-card)')).attr('stroke-width', (d) => (d.g === 'EU' ? 2 : 1.5));
+    tr(g.select('.conn')).attr('x1', (d) => x(d.f ?? d.v)).attr('x2', (d) => x(d.m ?? d.v)).style('opacity', both ? 1 : 0);
+    tr(g.select('.wd')).attr('cx', (d) => x(d.f ?? d.v)).style('opacity', (d) => (both && d.f != null ? 1 : 0));
+    tr(g.select('.md')).attr('transform', (d) => 'translate(' + x(d.m ?? d.v) + ',0)').style('opacity', (d) => (both && d.m != null ? 1 : 0));
+    g.select('.val').attr('class', (d) => 'val' + (d.g === S.geo ? ' hm-youtxt' : ' hm-ink'))
+      .text((d) => (both ? (d.g === S.geo ? HM.sgn(d.gap) + ' yr' : '') : d.g === S.geo || d.g === 'EU' ? HM.f1(d.v) : ''));
+    tr(g.select('.val')).attr('x', (d) => (both ? x(Math.max(d.f ?? d.v, d.m ?? d.v)) + 10 : x(d.v) + 11));
+    g.on('pointerenter pointermove', (ev, d) => {
+      const [px, py] = d3.pointer(ev, fig);
+      tip.show('<div class="h">' + HM.esc(HM.name(d.g)) + '</div>' +
+        '<div>' + (S.sex === 'T' ? 'Everyone' : HM.SEX[S.sex]) + ': <b>' + HM.f1(d.v) + '</b>' + HM.flagHtml(d.fl) + '</div>' +
+        (d.f != null ? '<div><i class="sw" style="background:var(--m-women);border-radius:50%"></i>Women <b>' + HM.f1(d.f) + '</b> · <i class="sw" style="background:var(--m-men);transform:rotate(45deg) scale(.85)"></i>Men <b>' + HM.f1(d.m) + '</b></div>' : '') +
+        (d.g !== 'EU' ? '<div class="m">' + HM.ord(rows.filter((q) => q.g !== 'EU').findIndex((q) => q.g === d.g) + 1) + ' in this order · tap to make it yours</div>' : '<div class="m">All 27 EU countries together</div>'), px, py);
+    }).on('pointerleave', () => tip.hide())
+      .on('click', (ev, d) => { if (d.g !== 'EU') HM.set({geo: d.g}); })
+      .on('keydown', (ev, d) => { if ((ev.key === 'Enter' || ev.key === ' ') && d.g !== 'EU') { ev.preventDefault(); HM.set({geo: d.g}); } });
+    words(rows);
+  };
+
+  const notShown = () => {
+    const miss = HM.selectable.filter((g) => HM.v(D.leave, g + '|' + S.sex, Y) == null);
+    if (!miss.length) return '';
+    const old = miss.map((g) => ({g, l: HM.last(D.leave, g + '|' + S.sex)})).filter((d) => d.l), none = miss.filter((g) => !HM.last(D.leave, g + '|' + S.sex));
+    return 'Not shown: ' + old.map((d) => HM.name(d.g) + ' (latest figure ' + d.l.y + ')').concat(none.length ? [none.map(HM.name).join(', ') + ' (no leaving age published)'] : []).join('; ') + '.';
+  };
+  const words = (rows) => {
+    const c = rows.filter((d) => d.g !== 'EU').sort((a, b) => a.v - b.v);
+    if (!c.length) return;
+    const a = c[0], b = c[c.length - 1], gap = b.v - a.v, eu = rows.find((d) => d.g === 'EU');
+    $('#c1-h').textContent = 'A ' + HM.words(Math.round(gap)) + '-year gap across one continent: ' + HM.young[S.sex] + ' in ' + HM.nm(a.g) + ' have left home by ' + HM.f1(a.v) + ', in ' + HM.nm(b.g) + ' not until ' + HM.f1(b.v);
+    const fe = c.filter((d) => d.gap != null), earlier = fe.filter((d) => d.gap > 0), excl = fe.filter((d) => d.gap <= 0).map((d) => HM.nm(d.g));
+    const big = fe.slice().sort((p, q) => q.gap - p.gap)[0];
+    $('#c1-try').textContent = 'Young women leave home earlier than young men in ' + earlier.length + ' of ' + fe.length + ' countries' + (excl.length ? ' (the exception' + (excl.length > 1 ? 's: ' : ': ') + excl.join(', ') + ')' : '') + '. The widest gap is in ' + HM.nm(big.g) + ': ' + HM.f1(big.gap) + ' years.';
+    const me = c.find((d) => d.g === S.geo), euGap = eu && eu.gap;
+    const nN = c.filter((d) => ['DK', 'FI', 'SE', 'NO', 'EE', 'LT'].includes(d.g)), nS = c.filter((d) => ['HR', 'SK', 'EL', 'IT', 'ES', 'MK', 'RS', 'BA'].includes(d.g));
+    $('#c1-take').innerHTML = '<b>What it shows:</b> the spread between countries (' + HM.f1(gap) + ' years) is many times the gap between women and men in the EU-27 (' + HM.f1(euGap) + ' years). The Nordic countries, Estonia and Lithuania cluster near the top, between ' + HM.f1(d3.min(nN, (d) => d.v)) + ' and ' + HM.f1(d3.max(nN, (d) => d.v)) + '; Spain, Italy, Greece, Croatia, Slovakia and the Western Balkans fill the bottom, between ' + HM.f1(d3.min(nS, (d) => d.v)) + ' and ' + HM.f1(d3.max(nS, (d) => d.v)) + '. ' +
+      (me ? HM.esc(HM.Nm(me.g)) + ' sits at ' + HM.f1(me.v) + ', ' + Math.abs(me.v - eu.v).toFixed(1) + ' years ' + (me.v < eu.v ? 'earlier' : me.v > eu.v ? 'later' : 'the same') + ' than the EU-27. ' : '') + 'Neighbours a few tenths apart may swap places from year to year: these are survey estimates.';
+    const miss = HM.last(D.leave, S.geo + '|' + S.sex);
+    $('#c1-note').textContent = !me ? (miss ? HM.Nm(S.geo) + ' is not in this ' + Y + ' chart; its latest figure is ' + HM.f1(miss.v) + ' (' + miss.y + ').' : 'Eurostat publishes no leaving age for ' + HM.nm(S.geo) + '.') : notShown();
+    $('#c1-legend').innerHTML = st.view === 'both'
+      ? '<span><i class="hm-sw" style="background:var(--m-women);border-radius:50%"></i>Women</span><span><i class="hm-sw" style="background:var(--m-men);transform:rotate(45deg) scale(.8)"></i>Men</span><span><i class="hm-sw" style="background:var(--m-you-tint);border:1px solid var(--m-you)"></i>' + HM.esc(HM.name(S.geo)) + ' (you)</span>'
+      : '<span><i class="hm-sw" style="background:var(--m-you);border-radius:50%"></i>' + HM.esc(HM.name(S.geo)) + ' (you)</span><span><i class="hm-sw" style="background:var(--m-pick);border-radius:50%"></i>Other countries</span><span><i class="hm-sw dash"></i>EU-27</span><span>' + (S.sex === 'T' ? 'Women and men together' : HM.SEX[S.sex] + ' only') + '</span>';
+    HM.table($('#c1-table'), ['Country', 'All', 'Women', 'Men', 'Men minus women'], rows.map((d) => [HM.name(d.g), HM.f1(HM.v(D.leave, d.g + '|T', Y)) + (HM.get(D.leave, d.g + '|T', Y).f ? ' ' + HM.get(D.leave, d.g + '|T', Y).f : ''), HM.f1(d.f), HM.f1(d.m), d.gap == null ? null : HM.sgn(d.gap)]));
+  };
+
+  $$('.c1-view').forEach((b) => b.addEventListener('click', () => { st.view = b.dataset.v; $$('.c1-view').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); draw(true); }));
+  $$('.c1-sort').forEach((b) => b.addEventListener('click', () => { st.sort = b.dataset.v; $$('.c1-sort').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); draw(true); }));
+  HM.on('geo sex', () => draw(true));
+  HM.onResize(() => { svg = null; draw(false); });
+  draw(false);
+}
+</script>
+
+<script>
+/* ===================== Chapter 2: guess first ===================== */
+{
+  const {S, D, $} = HM;
+  const fig = $('#c2-fig'), range = $('#c2-range'), out = $('#c2-out'), res = $('#c2-result'), rev = $('#c2-reveal'), again = $('#c2-again');
+  const st = {guess: 25, revealed: false, tries: new Map()};
+  const target = () => HM.last(D.leave, S.geo + '|' + S.sex);
+  const who = () => HM.young[S.sex] + ' in ' + HM.nm(S.geo);
+  const paintHead = () => {
+    $('#c2-h').textContent = 'Guess first: by what age have half of ' + who() + ' left home?';
+    $('#c2-lab').textContent = 'My guess for ' + HM.short(S.geo);
+  };
+  const result = () => {
+    const a = target();
+    rev.disabled = !a; again.hidden = !st.revealed; rev.hidden = st.revealed;
+    if (!a) { res.textContent = 'Eurostat publishes no leaving age for ' + HM.nm(S.geo) + '. Pick another country in the bar at the top.'; return; }
+    if (!st.revealed) { res.textContent = 'Your guess: ' + st.guess.toFixed(1) + '. Press Reveal when you are ready.'; return; }
+    const off = st.guess - a.v, ab = Math.abs(off);
+    res.innerHTML = 'Half of ' + HM.esc(who()) + ' had left home by <b>' + HM.f1(a.v) + '</b> in ' + a.y + (a.f ? ' (' + HM.esc(HM.flagText(a.f)) + ')' : '') + '. You guessed ' + st.guess.toFixed(1) + ': ' +
+      (ab < 0.35 ? '<b>spot on</b>, within a few months.' : 'you were off by <b>' + ab.toFixed(1) + ' years</b>, ' + (off > 0 ? 'too late.' : 'too early.'));
+  };
+  const score = () => {
+    const el = $('#c2-score'); el.replaceChildren();
+    if (!st.tries.size) return;
+    st.tries.forEach((v, k) => { const [g, s] = k.split('|'); const sp = document.createElement('span'); sp.textContent = HM.short(g) + (s === 'T' ? '' : ' (' + HM.SEX[s].toLowerCase() + ')') + ': off by ' + v.toFixed(1); el.appendChild(sp); });
+    const t = document.createElement('span'); t.className = 'tot';
+    const arr = Array.from(st.tries.values()); t.textContent = 'Average miss: ' + d3.mean(arr).toFixed(1) + ' years over ' + arr.length + ' guess' + (arr.length > 1 ? 'es' : '');
+    el.appendChild(t);
+  };
+  const take = () => {
+    const a = target(), el = $('#c2-take');
+    if (!st.revealed || !a) { el.innerHTML = '<b>What it shows:</b> make your guess first.'; return; }
+    const r = HM.rankLeave(S.sex, a.y), i = r.findIndex((d) => d.g === S.geo), eu = HM.get(D.leave, 'EU|' + S.sex, a.y);
+    el.innerHTML = '<b>What it shows:</b> ' + HM.esc(HM.Nm(S.geo)) + ' is ' + HM.ord(i + 1) + ' earliest of ' + r.length + ' countries in ' + a.y + (eu ? ', ' + Math.abs(a.v - eu.v).toFixed(1) + ' years ' + (a.v < eu.v ? 'earlier than' : a.v > eu.v ? 'later than' : 'level with') + ' the EU-27 (' + HM.f1(eu.v) + ')' : '') + '. The grey ticks are all the other countries; the whole range runs from ' + HM.f1(r[0].v) + ' in ' + HM.esc(HM.nm(r[0].g)) + ' to ' + HM.f1(r[r.length - 1].v) + ' in ' + HM.esc(HM.nm(r[r.length - 1].g)) + '.';
+  };
+  let lastKey = '';
+  const draw = (animate) => {
+    fig.replaceChildren();
+    const W = HM.width(fig), Ht = 160, a = target(), dom = HM.leaveDom;
+    const m = {l: 14, r: 14};
+    const x = d3.scaleLinear().domain([Math.min(dom[0], 18), Math.max(dom[1], 36)]).range([m.l, W - m.r]).clamp(true);
+    const svg = HM.svg(fig, W, Ht, a ? (st.revealed ? 'Your guess ' + st.guess.toFixed(1) + ' against the real ' + HM.f1(a.v) : 'Your guess ' + st.guess.toFixed(1) + ' on a scale of ages') : 'No figure for this country');
+    const base = 112;
+    svg.append('line').attr('class', 'hm-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', base).attr('y2', base);
+    const tk = x.ticks(W < 420 ? 5 : 10);
+    svg.selectAll('.tk').data(tk).join('text').attr('x', x).attr('y', base + 22).attr('text-anchor', 'middle').text((d) => d);
+    svg.selectAll('.tl').data(tk).join('line').attr('class', 'hm-grid').attr('x1', x).attr('x2', x).attr('y1', base).attr('y2', base + 6);
+    const gx = x(st.guess);
+    const gg = svg.append('g').attr('transform', 'translate(' + gx + ',0)');
+    gg.append('path').attr('d', 'M0 ' + (base - 2) + ' l-8 -13 h16 Z').style('fill', 'var(--m-pick)');
+    gg.append('text').attr('class', 'hm-ink hm-b hm-halo').attr('y', base - 22).attr('text-anchor', gx < 70 ? 'start' : gx > W - 70 ? 'end' : 'middle').attr('dx', gx < 70 ? -6 : gx > W - 70 ? 6 : 0).text('You: ' + st.guess.toFixed(1));
+    if (!a || !st.revealed) return;
+    const key = S.geo + S.sex + st.guess;
+    const anim = animate && key !== lastKey; lastKey = key;
+    const r = HM.rankLeave(S.sex, a.y);
+    svg.append('g').selectAll('line').data(r.filter((d) => d.g !== S.geo)).join('line')
+      .attr('x1', (d) => x(d.v)).attr('x2', (d) => x(d.v)).attr('y1', base - 1).attr('y2', base - 1)
+      .style('stroke', 'var(--m-faint)').attr('stroke-width', 2)
+      .transition().delay((d, i) => (anim ? HM.dur(500 + i * 18) : 0)).duration(HM.dur(300)).attr('y1', base - 16);
+    const eu = HM.get(D.leave, 'EU|' + S.sex, a.y);
+    if (eu) {
+      const e = svg.append('g').attr('transform', 'translate(' + x(eu.v) + ',0)').style('opacity', anim ? 0 : 1);
+      e.append('line').attr('y1', base + 30).attr('y2', base - 2).style('stroke', 'var(--m-eu)').attr('stroke-dasharray', '3 2');
+      e.append('text').attr('class', 'hm-ink').attr('y', base + 42).attr('text-anchor', 'middle').text('EU-27 ' + HM.f1(eu.v));
+      if (anim) e.transition().delay(HM.dur(900)).duration(HM.dur(300)).style('opacity', 1);
+    }
+    const ax = x(a.v), lo = Math.min(gx, ax), hi = Math.max(gx, ax);
+    const br = svg.append('path').attr('d', 'M' + gx + ' 30 V24 H' + gx + ' V30').attr('fill', 'none').style('stroke', 'var(--m-axis)').attr('stroke-width', 1.5);
+    br.transition().duration(HM.dur(900)).attr('d', 'M' + lo + ' 30 V24 H' + hi + ' V30');
+    svg.append('text').attr('class', 'hm-ink').attr('x', Math.max(40, Math.min(W - 40, (lo + hi) / 2))).attr('y', 17).attr('text-anchor', 'middle').style('opacity', anim ? 0 : 1)
+      .text(Math.abs(st.guess - a.v) < 0.35 ? 'spot on' : 'off by ' + Math.abs(st.guess - a.v).toFixed(1))
+      .transition().delay(HM.dur(800)).duration(HM.dur(300)).style('opacity', 1);
+    const ag = svg.append('g').attr('transform', 'translate(' + (anim ? gx : ax) + ',0)');
+    ag.append('circle').attr('cy', base - 8).attr('r', 9).style('fill', 'var(--m-you)').style('stroke', 'var(--m-card)').attr('stroke-width', 2);
+    ag.append('text').attr('class', 'hm-youtxt hm-halo').attr('y', base - 50).attr('text-anchor', ax < 70 ? 'start' : ax > W - 70 ? 'end' : 'middle').attr('dx', ax < 70 ? -6 : ax > W - 70 ? 6 : 0).text(HM.short(S.geo) + ': ' + HM.f1(a.v));
+    if (anim) ag.transition().duration(HM.dur(900)).ease(d3.easeBackOut.overshoot(1.2)).attr('transform', 'translate(' + ax + ',0)');
+  };
+  const all = (animate) => { paintHead(); out.textContent = st.guess.toFixed(1); result(); score(); take(); draw(animate); };
+  range.addEventListener('input', () => { st.guess = +range.value; st.revealed = false; all(false); });
+  rev.addEventListener('click', () => { const a = target(); if (!a) return; st.revealed = true; st.tries.set(S.geo + '|' + S.sex, Math.abs(st.guess - a.v)); all(true); again.focus({preventScroll: true}); });
+  again.addEventListener('click', () => { st.revealed = false; all(false); range.focus({preventScroll: true}); });
+  HM.on('geo sex', () => { st.revealed = false; all(false); });
+  HM.onResize(() => draw(false));
+  all(false);
+}
+</script>
+
+<script>
+/* ===================== Chapter 3: 25 years of lines ===================== */
+{
+  const {S, D, $, $$} = HM;
+  const fig = $('#c3-fig'), tip = HM.tip(fig), play = $('#c3-play');
+  const st = {m: 'age', picks: new Set(['FI', 'HR']), year: null, timer: null};
+  const PRESET = ['FI', 'HR', 'SE', 'LT', 'EL', 'ES', 'IT', 'DE', 'PL', 'FR', 'IE', 'PT'];
+  const chipsEl = $('#c3-chips');
+  PRESET.forEach((g) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dw-chip sm c3-c'; b.dataset.g = g; b.textContent = HM.short(g); b.setAttribute('aria-pressed', String(st.picks.has(g))); chipsEl.appendChild(b); });
+  chipsEl.addEventListener('click', (e) => { const b = e.target.closest('.c3-c'); if (!b) return; const g = b.dataset.g; if (st.picks.has(g)) st.picks.delete(g); else st.picks.add(g); b.setAttribute('aria-pressed', String(st.picks.has(g))); draw(); });
+  const key = (g) => (st.m === 'age' ? g + '|' + S.sex : g + '|' + S.sex + '|' + S.age);
+  const src = () => (st.m === 'age' ? D.leave : D.home);
+  const span = () => (st.m === 'age' ? HM.Y.leave : HM.Y.home);
+  const fmt = (v) => (st.m === 'age' ? HM.f1(v) : HM.pc(v));
+  /* path strings: solid segments, dashed connectors across breaks, gaps where a year is missing */
+  const paths = (pts, x, y, maxY) => {
+    let sol = '', dsh = ''; const brk = [];
+    let prev = null;
+    pts.filter((p) => p.y <= maxY).forEach((p) => {
+      const X = x(p.y).toFixed(1), Yv = y(p.v).toFixed(1);
+      if (prev && p.y - prev.y === 1) {
+        if (p.f.includes('b')) { dsh += 'M' + x(prev.y).toFixed(1) + ',' + y(prev.v).toFixed(1) + 'L' + X + ',' + Yv; sol += 'M' + X + ',' + Yv; brk.push(p); }
+        else sol += 'L' + X + ',' + Yv;
+      } else { sol += 'M' + X + ',' + Yv; if (prev && p.f.includes('b')) brk.push(p); }
+      prev = p;
+    });
+    return {sol, dsh, brk};
+  };
+  let lastYear = null;
+  const draw = () => {
+    HM.clear(fig);
+    const W = HM.width(fig), phone = W < 520, Ht = phone ? 320 : 380;
+    const [y0, y1] = span(), cur = st.year == null ? y1 : st.year;
+    const all = HM.countries.map((g) => ({g, pts: HM.pts(src(), key(g))})).filter((s) => s.pts.length);
+    const vals = all.flatMap((s) => s.pts.map((p) => p.v)).concat(HM.pts(src(), key('EU')).map((p) => p.v));
+    if (!vals.length) { HM.empty(fig, 'No data for this choice.'); return; }
+    const yd = st.m === 'age' ? [Math.floor(d3.min(vals)) - 0.5, Math.ceil(d3.max(vals)) + 0.5] : [0, Math.min(100, Math.ceil(d3.max(vals) / 10) * 10)];
+    const svg = HM.svg(fig, W, Ht, (st.m === 'age' ? 'Leaving age' : 'Share of ' + HM.AGE[S.age] + '-year-olds living with their parents') + ' by country, ' + y0 + ' to ' + cur);
+    const m = {t: 16, r: phone ? 92 : 118, b: 26, l: 34};
+    const x = d3.scaleLinear().domain([y0, y1]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain(yd).range([Ht - m.b, m.t]);
+    const yt = y.ticks(phone ? 5 : 7);
+    svg.append('g').selectAll('line').data(yt).join('line').attr('class', 'hm-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').selectAll('text').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text((d) => (st.m === 'age' ? d : d + '%'));
+    const xt = x.ticks(phone ? 4 : 6).filter(Number.isInteger);
+    svg.append('g').selectAll('text').data(xt).join('text').attr('x', x).attr('y', Ht - 6).attr('text-anchor', 'middle').text((d) => d);
+    svg.append('text').attr('x', m.l - 6).attr('y', 8).attr('text-anchor', 'end').text(st.m === 'age' ? 'age' : '');
+    const line = d3.line().defined((p) => p != null).x((p) => x(p.y)).y((p) => y(p.v));
+    const fill = (pts) => { const out = []; pts.forEach((p, i) => { if (i && p.y - pts[i - 1].y > 1) out.push(null); out.push(p); }); return out; };
+    const bg = svg.append('g');
+    all.forEach((s) => bg.append('path').attr('d', line(fill(s.pts.filter((p) => p.y <= cur)))).attr('fill', 'none').style('stroke', 'var(--m-faint)').attr('stroke-width', 1.2));
+    if (st.year != null) svg.append('line').attr('x1', x(cur)).attr('x2', x(cur)).attr('y1', m.t).attr('y2', Ht - m.b).style('stroke', 'var(--m-axis)').attr('stroke-dasharray', '2 3');
+    const hl = [{g: 'EU', col: 'var(--m-eu)', w: 2, dash: '5 3', cls: 'hm-ink'}]
+      .concat(Array.from(st.picks).filter((g) => g !== S.geo).map((g) => ({g, col: 'var(--m-pick)', w: 2, cls: 'hm-ink'})))
+      .concat([{g: S.geo, col: 'var(--m-you)', w: 3.2, cls: 'hm-youtxt'}]);
+    const labels = [];
+    hl.forEach((h) => {
+      const pts = HM.pts(src(), key(h.g)); if (!pts.length) return;
+      const p = paths(pts, x, y, cur), gg = svg.append('g');
+      if (h.dash) gg.append('path').attr('d', line(fill(pts.filter((q) => q.y <= cur)))).attr('fill', 'none').style('stroke', h.col).attr('stroke-width', h.w).attr('stroke-dasharray', h.dash);
+      else {
+        gg.append('path').attr('d', p.sol).attr('fill', 'none').style('stroke', h.col).attr('stroke-width', h.w).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+        gg.append('path').attr('d', p.dsh).attr('fill', 'none').style('stroke', h.col).attr('stroke-width', h.w * 0.7).attr('stroke-dasharray', '3 3');
+      }
+      gg.selectAll('circle').data(p.brk).join('circle').attr('cx', (q) => x(q.y)).attr('cy', (q) => y(q.v)).attr('r', 3.6).style('fill', 'var(--m-card)').style('stroke', h.col).attr('stroke-width', 1.6);
+      const lastP = pts.filter((q) => q.y <= cur).pop();
+      if (lastP) { gg.append('circle').attr('cx', x(lastP.y)).attr('cy', y(lastP.v)).attr('r', h.g === S.geo ? 4.5 : 3).style('fill', h.col); labels.push({g: h.g, y: y(lastP.v), x: x(lastP.y), txt: HM.short(h.g) + ' ' + fmt(lastP.v), cls: h.cls}); }
+    });
+    HM.dodge(labels, 14, m.t, Ht - m.b).forEach((l) => {
+      svg.append('line').attr('x1', l.x + 5).attr('x2', W - m.r + 4).attr('y1', l.y).attr('y2', l.ly).style('stroke', 'var(--m-line2)');
+      svg.append('text').attr('class', l.cls + ' hm-halo').attr('x', W - m.r + 7).attr('y', l.ly).attr('dy', '0.32em').text(l.txt);
+    });
+    if (st.year != null) svg.append('text').attr('class', 'hm-ink hm-b').attr('x', m.l + 8).attr('y', m.t + 20).style('font-size', '26px').style('font-family', 'var(--m-display)').text(cur);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', Ht - m.b).style('stroke', 'var(--m-ink)').style('opacity', 0);
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', Ht).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px, py] = d3.pointer(ev, svg.node()); const yr = Math.max(y0, Math.min(cur, Math.round(x.invert(px))));
+        rule.attr('x1', x(yr)).attr('x2', x(yr)).style('opacity', 0.35);
+        const rows = hl.slice().reverse().map((h) => { const p = HM.get(src(), key(h.g), yr); return p ? '<div><i class="sw" style="background:' + h.col + '"></i>' + HM.esc(HM.name(h.g)) + ' <b>' + fmt(p.v) + '</b>' + HM.flagHtml(p.f) + '</div>' : ''; }).join('');
+        tip.show('<div class="h">' + yr + '</div>' + (rows || '<div class="m">No data this year</div>'), px, py);
+      })
+      .on('pointerleave', () => { tip.hide(); rule.style('opacity', 0); });
+    words();
+  };
+  const words = () => {
+    const y1 = span()[1], eu = HM.pts(src(), key('EU'));
+    if (!eu.length) return;
+    const a = eu[0], b = eu[eu.length - 1], d = b.v - a.v, small = st.m === 'age' ? 1 : 3;
+    const moved = Math.abs(d) < small ? 'barely moved' : d > 0 ? 'rose' : 'fell';
+    $('#c3-h').textContent = st.m === 'age'
+      ? (moved === 'barely moved' ? (b.y - a.y) + ' years of staying put: the EU-27 leaving age barely moved' : 'In ' + (b.y - a.y) + ' years, the EU-27 leaving age ' + moved) + ', from ' + HM.f1(a.v) + ' in ' + a.y + ' to ' + HM.f1(b.v) + ' in ' + b.y
+      : 'The share of ' + HM.AGE[S.age] + '-year-olds living with their parents in the EU-27 ' + moved + ': ' + HM.pc(a.v) + ' in ' + a.y + ', ' + HM.pc(b.v) + ' in ' + b.y;
+    const from = st.m === 'age' ? 2010 : Math.max(2010, HM.Y.home[0]);
+    const ch = HM.countries.map((g) => { const p = HM.get(src(), key(g), from), q = HM.get(src(), key(g), y1); if (!p || !q) return null;
+      const b21 = HM.get(src(), key(g), 2021), b20 = HM.get(src(), key(g), 2020);
+      const jump = b21 && b20 && b21.f.includes('b') ? b21.v - b20.v : 0;
+      return {g, d: q.v - p.v, jump}; }).filter(Boolean).sort((p, q) => p.d - q.d);
+    if (ch.length < 4) { $('#c3-take').innerHTML = '<b>What it shows:</b> too few countries have data for this choice.'; return; }
+    const lim = st.m === 'age' ? 1 : 3;
+    const nm = (c) => HM.esc(HM.nm(c.g)) + ' (' + HM.sgn(c.d) + (st.m === 'age' ? '' : ' points') + (Math.abs(c.jump) >= lim ? ', ' + HM.f1(Math.abs(c.jump)) + ' of it at the 2021 break' : '') + ')';
+    const f = ch.slice(0, 2), r = ch.slice(-2).reverse();
+    const me = ch.find((c) => c.g === S.geo);
+    $('#c3-take').innerHTML = '<b>What it shows:</b> since ' + from + ' the ' + (st.m === 'age' ? 'leaving age' : 'share at home') + ' fell most in ' + nm(f[0]) + ' and ' + nm(f[1]) + ', and rose most in ' + nm(r[0]) + ' and ' + nm(r[1]) + '. ' +
+      (me ? HM.esc(HM.Nm(me.g)) + ': ' + HM.sgn(me.d) + (st.m === 'age' ? ' years' : ' points') + '. ' : '') + 'Changes across 2021 mix real change with the new survey rules; Eurostat does not publish how much of each step is method.';
+    $('#c3-legend').innerHTML = '<span><i class="hm-sw ln" style="background:var(--m-you)"></i>' + HM.esc(HM.name(S.geo)) + ' (you)</span><span><i class="hm-sw dash"></i>EU-27</span><span><i class="hm-sw ln" style="background:var(--m-pick)"></i>Compared</span><span><i class="hm-sw ln" style="background:var(--m-faint)"></i>Other countries</span><span>' + (S.sex === 'T' ? 'Women and men' : HM.SEX[S.sex]) + (st.m === 'home' ? ', aged ' + HM.AGE[S.age] : '') + '</span>';
+    const mine = HM.pts(src(), key(S.geo));
+    $('#c3-note').textContent = mine.length ? (st.m === 'age' ? 'Leaving age from the Labour Force Survey; ' : 'Share at home from EU-SILC; ') + HM.nm(S.geo) + ' has figures for ' + mine[0].y + '–' + mine[mine.length - 1].y + '.' : 'Eurostat has no figures for ' + HM.nm(S.geo) + ' on this measure.';
+  };
+  const stop = () => { if (st.timer) clearInterval(st.timer); st.timer = null; HM.playIcon(play, false, 'Play the years from the start'); };
+  play.addEventListener('click', () => {
+    if (st.timer) { stop(); return; }
+    const [y0, y1] = span();
+    st.year = st.year == null || st.year >= y1 ? y0 + 1 : st.year;
+    HM.playIcon(play, true); draw();
+    st.timer = setInterval(() => { if (st.year >= y1) { stop(); st.year = null; draw(); return; } st.year++; draw(); }, HM.RM ? 60 : 180);
+  });
+  HM.playIcon(play, false, 'Play the years from the start');
+  $$('.c3-m').forEach((b) => b.addEventListener('click', () => { st.m = b.dataset.v; stop(); st.year = null; $$('.c3-m').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); draw(); }));
+  HM.on('geo sex age', draw);
+  HM.onResize(draw);
+  draw();
+}
+</script>
+
+<script>
+/* ===================== Chapter 4: housing costs vs leaving age ===================== */
+{
+  const {S, D, $, $$} = HM;
+  const fig = $('#hm-scatter'), tip = HM.tip(fig), play = $('#c4-play'), yr = $('#c4-year'), yo = $('#c4-yo');
+  const Y1 = Math.min(HM.Y1, HM.Y.housing[1]);
+  const st = {x: 'ob', year: Y1, timer: null};
+  yr.max = Y1; yr.value = Y1; yo.textContent = Y1;
+  const hpi5 = (g, y) => { const a = HM.get(D.prices, g, y), b = HM.get(D.prices, g, y - 5); return a && b ? {v: (a.v / b.v - 1) * 100, f: a.f + b.f} : null; };
+  const XM = {
+    ob: {get: (g, y) => HM.get(D.housing, g + '|' + S.sex + '|' + HM.OB[S.age][0], y), lab: () => (S.sex === 'T' ? 'People' : HM.SEX[S.sex]) + ' aged ' + HM.OB[S.age][1] + ' overburdened by housing costs (%)', short: 'more young people are overburdened', phrase: () => 'more ' + HM.young[S.sex] + ' tend to be overburdened by housing costs', noun: 'young people’s housing-cost overburden', term: 'overburden'},
+    mb: {get: (g, y) => HM.get(D.housing, g + '|' + S.sex + '|mb1864', y), lab: () => 'Typical share of income spent on housing, ' + (S.sex === 'T' ? '' : HM.SEX[S.sex].toLowerCase() + ' ') + 'aged 18–64 (%)', short: 'households spend more of their income on housing', phrase: () => 'households tend to spend a bigger share of income on housing', noun: 'the typical housing-cost share', term: 'burden'},
+    hpi: {get: (g, y) => hpi5(g, y), lab: () => 'House prices: rise over the previous five years (%)', short: 'house prices rose faster', phrase: () => 'house prices tend to have risen faster', noun: 'house-price rises', term: 'hpi'},
+  };
+  const yOf = (g, y) => HM.get(D.leave, g + '|' + S.sex, y);
+  const ptsFor = (y) => HM.countries.concat(['EU']).map((g) => { const a = XM[st.x].get(g, y), b = yOf(g, y); return a && b ? {g, x: a.v, y: b.v, xf: a.f, yf: b.f, c: st.x === 'hpi' ? null : hpi5(g, y)} : null; }).filter(Boolean);
+  let col = null;
+  const colour = () => {
+    if (col) return col;
+    const all = []; HM.countries.forEach((g) => { for (let y = 2010; y <= Y1; y++) { const h = hpi5(g, y); if (h) all.push(h.v); } });
+    const lo = Math.floor(d3.quantile(all.sort(d3.ascending), 0.05) / 10) * 10, hi = Math.ceil(d3.quantile(all, 0.95) / 10) * 10;
+    col = d3.scaleSequential(d3.interpolateLab(HM.css('--m-seq-lo'), HM.css('--m-seq-hi'))).domain([lo, hi]).clamp(true);
+    return col;
+  };
+  const domains = () => {
+    const xs = [], ys = [];
+    for (let y = 2010; y <= Y1; y++) ptsFor(y).forEach((p) => { xs.push(p.x); ys.push(p.y); });
+    if (!xs.length) return null;
+    const xp = (d3.max(xs) - d3.min(xs)) * 0.05 || 1;
+    return {x: [Math.min(0, d3.min(xs) - xp), d3.max(xs) + xp], y: [Math.floor(d3.min(ys)) - 0.5, Math.ceil(d3.max(ys)) + 0.5]};
+  };
+  let svg = null, W = 0, sx, sy, m, key = '', doms = null;
+  const draw = (animate) => {
+    const k = st.x + S.sex + S.age;
+    const W2 = HM.width(fig);
+    if (!svg || k !== key || W2 !== W) {
+      key = k; W = W2; doms = domains(); HM.clear(fig);
+      if (!doms) { HM.empty(fig, 'No data for this choice.'); svg = null; return; }
+      const phone = W < 520, Ht = phone ? 360 : 440;
+      svg = HM.svg(fig, W, Ht, 'Scatter of leaving age against ' + XM[st.x].noun);
+      const xl = XM[st.x].lab() + ' →', xw = HM.textW(svg, [xl], 'hm-ink');
+      let xl2 = [xl];
+      if (xw > W - 24) { const ws = xl.split(' '); let best = 1, bd = 1e9; for (let i = 1; i < ws.length; i++) { const d = Math.abs(ws.slice(0, i).join(' ').length - ws.slice(i).join(' ').length); if (d < bd) { bd = d; best = i; } } xl2 = [ws.slice(0, best).join(' '), ws.slice(best).join(' ')]; }
+      m = {t: 14, r: 16, b: xl2.length > 1 ? 60 : 44, l: 40};
+      sx = d3.scaleLinear().domain(doms.x).range([m.l, W - m.r]).nice();
+      sy = d3.scaleLinear().domain(doms.y).range([Ht - m.b, m.t]);
+      const xt = sx.ticks(phone ? 5 : 8), ytk = sy.ticks(phone ? 6 : 8);
+      svg.append('g').selectAll('line').data(ytk).join('line').attr('class', 'hm-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', sy).attr('y2', sy);
+      svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'hm-grid').attr('x1', sx).attr('x2', sx).attr('y1', m.t).attr('y2', Ht - m.b);
+      svg.append('g').selectAll('text').data(ytk).join('text').attr('x', m.l - 6).attr('y', sy).attr('dy', '0.32em').attr('text-anchor', 'end').text((d) => d);
+      svg.append('g').selectAll('text').data(xt).join('text').attr('x', sx).attr('y', Ht - m.b + 16).attr('text-anchor', 'middle').text((d) => d);
+      xl2.forEach((l, i) => svg.append('text').attr('class', 'hm-ink').attr('x', W - m.r).attr('y', Ht - 6 - (xl2.length - 1 - i) * 16).attr('text-anchor', 'end').text(l));
+      svg.append('text').attr('class', 'hm-ink').attr('x', m.l + 4).attr('y', m.t + 10).text('↑ Leaving age, ' + (S.sex === 'T' ? 'all' : HM.SEX[S.sex].toLowerCase()));
+      svg.append('line').attr('class', 'trend').style('stroke', 'var(--m-ink)').attr('stroke-width', 1.5).attr('stroke-dasharray', '6 4').style('opacity', 0.55);
+      svg.append('g').attr('class', 'pts');
+      svg.append('g').attr('class', 'labs');
+      animate = false;
+    }
+    const P = ptsFor(st.year), C = P.filter((p) => p.g !== 'EU'), fit = HM.corr(C);
+    const t = animate ? svg.transition().duration(HM.dur(500)).ease(d3.easeCubicInOut) : null, tr = (s) => (t ? s.transition(t) : s);
+    const tl = svg.select('.trend');
+    if (fit && C.length >= 5) { const [a, b] = d3.extent(C, (p) => p.x); tr(tl).attr('x1', sx(a)).attr('x2', sx(b)).attr('y1', sy(fit.icpt + fit.slope * a)).attr('y2', sy(fit.icpt + fit.slope * b)).style('opacity', 0.55); }
+    else tl.style('opacity', 0);
+    const cs = colour(), sym = d3.symbol().type(d3.symbolSquare).size(90);
+    const g = svg.select('.pts').selectAll('g.pt').data(P, (d) => d.g).join((en) => {
+      const e = en.append('g').attr('class', 'pt').attr('transform', (d) => 'translate(' + sx(d.x) + ',' + sy(d.y) + ')').style('opacity', 0);
+      e.append('circle').attr('class', 'ring').attr('r', 11).attr('fill', 'none').style('stroke', 'var(--m-you)').attr('stroke-width', 2.5);
+      e.append('circle').attr('class', 'c');
+      e.append('path').attr('class', 's').attr('d', sym);
+      return e;
+    }, (up) => up, (ex) => ex.transition().duration(HM.dur(250)).style('opacity', 0).remove());
+    g.raise().filter((d) => d.g === S.geo).raise();
+    tr(g).attr('transform', (d) => 'translate(' + sx(d.x) + ',' + sy(d.y) + ')').style('opacity', 1);
+    g.select('.ring').style('opacity', (d) => (d.g === S.geo ? 1 : 0));
+    g.select('.c').attr('r', W < 520 ? 5.5 : 6.5).style('display', (d) => (d.g === 'EU' ? 'none' : null))
+      .style('fill', (d) => (st.x === 'hpi' ? 'var(--m-pick)' : d.c ? cs(d.c.v) : 'var(--m-card)'))
+      .style('stroke', 'var(--m-ink)').attr('stroke-width', (d) => (d.c || st.x === 'hpi' ? 0.8 : 1.4)).attr('stroke-dasharray', (d) => (d.c || st.x === 'hpi' ? null : '2 2'));
+    g.select('.s').style('display', (d) => (d.g === 'EU' ? null : 'none')).style('fill', 'var(--m-card)').style('stroke', 'var(--m-eu)').attr('stroke-width', 2);
+    g.on('pointerenter pointermove', (ev, d) => {
+      const [px, py] = d3.pointer(ev, fig);
+      tip.show('<div class="h">' + HM.esc(HM.name(d.g)) + ', ' + st.year + '</div><div>Leaving age: <b>' + HM.f1(d.y) + '</b>' + HM.flagHtml(d.yf) + '</div><div>' + HM.esc(H2(st.x)) + ': <b>' + (st.x === 'hpi' ? HM.sgn(d.x) + '%' : HM.pc(d.x)) + '</b>' + HM.flagHtml(d.xf) + '</div>' + (st.x !== 'hpi' ? '<div class="m">House prices, 5-year rise: ' + (d.c ? HM.sgn(d.c.v) + '%' : 'no index') + '</div>' : '') + (d.g === 'EU' ? '<div class="m">Shown, not counted in r</div>' : '<div class="m">Tap to make it your country</div>'), px, py);
+    }).on('pointerleave', () => tip.hide()).on('click', (ev, d) => { if (d.g !== 'EU') HM.set({geo: d.g}); });
+    /* labels: you, the EU and the extremes */
+    const pick = new Map();
+    const add = (d, cls) => { if (d && !pick.has(d.g)) pick.set(d.g, {d, cls}); };
+    add(P.find((d) => d.g === S.geo), 'hm-youtxt');
+    add(P.find((d) => d.g === 'EU'), 'hm-ink');
+    if (C.length) { add(C.reduce((a, b) => (b.y > a.y ? b : a)), ''); add(C.reduce((a, b) => (b.y < a.y ? b : a)), ''); add(C.reduce((a, b) => (b.x > a.x ? b : a)), ''); }
+    const L = svg.select('.labs').selectAll('text').data(Array.from(pick.values()), (d) => d.d.g).join('text');
+    L.attr('class', (d) => 'hm-halo ' + (d.cls || 'hm-ink')).attr('dy', '0.32em').text((d) => HM.short(d.d.g))
+      .attr('text-anchor', (d) => (sx(d.d.x) > W - 110 ? 'end' : 'start'));
+    tr(L).attr('x', (d) => sx(d.d.x) + (sx(d.d.x) > W - 110 ? -14 : 14)).attr('y', (d) => sy(d.d.y));
+    words(P, C, fit);
+  };
+  const H2 = (k) => ({ob: (S.sex === 'T' ? 'People' : HM.SEX[S.sex]) + ' aged ' + HM.OB[S.age][1] + ' overburdened', mb: 'Typical housing-cost share', hpi: 'House prices, 5-year rise'}[k]);
+  const words = (P, C, fit) => {
+    const xm = XM[st.x];
+    if (!fit || C.length < 5) {
+      $('#c4-h').textContent = 'Does it go with the rent? Too few countries have both figures in ' + st.year;
+      $('#c4-r').textContent = 'Only ' + C.length + ' countries have both figures in ' + st.year + ': too few for a trend.';
+      $('#c4-take').innerHTML = '<b>What it shows:</b> pick a later year.'; return;
+    }
+    const r = fit.r, s = HM.strength(r), rTxt = (r < 0 ? '−' : '+') + Math.abs(r).toFixed(2);
+    $('#c4-h').textContent = Math.abs(r) < 0.3
+      ? 'In ' + st.year + ', the leaving age and ' + xm.noun + ' barely line up (r = ' + rTxt + ')'
+      : 'In countries where young people leave home ' + (r < 0 ? 'earlier' : 'later') + ', ' + xm.phrase() + ' (' + st.year + ')';
+    $('#c4-r').innerHTML = '<b>r = ' + rTxt + '</b> across ' + C.length + ' countries in ' + st.year + ': ' + s + (s === 'no' ? ' straight-line link.' : ' link, ' + 'the leaving age tends to be ' + (r < 0 ? 'lower' : 'higher') + ' where ' + xm.short + '.');
+    const rs = []; for (let y = +yr.min; y <= Y1; y++) { const c = ptsFor(y).filter((p) => p.g !== 'EU'); const f = HM.corr(c); if (f && c.length >= 10) rs.push({y, r: f.r}); }
+    const rLo = rs.length ? rs.reduce((a, b) => (b.r < a.r ? b : a)) : null, rHi = rs.length ? rs.reduce((a, b) => (b.r > a.r ? b : a)) : null;
+    const rf = (v) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
+    const me = P.find((d) => d.g === S.geo);
+    $('#c4-take').innerHTML = '<b>What it shows:</b> ' + (rLo ? 'Year by year, r swings between ' + rf(rLo.r) + ' (' + rLo.y + ') and ' + rf(rHi.r) + ' (' + rHi.y + '), so the pattern is not stable. ' : '') +
+      (st.x === 'hpi' ? 'Faster price rises go only loosely, and not always in the same direction, with the age of leaving. ' : (rHi && rHi.r < 0.3 ? 'If housing costs kept young people at home, the dots would climb to the right (r clearly above zero); that happens in no year. ' : '') + 'Where there is a link, it mostly runs the other way. A likely reason: moving out is what brings the rent bill, while those at home share their parents’ costs. ') +
+      (me ? HM.esc(HM.Nm(me.g)) + ': leaving age ' + HM.f1(me.y) + ', ' + HM.esc(H2(st.x).toLowerCase()) + ' ' + (st.x === 'hpi' ? HM.sgn(me.x) + '%' : HM.pc(me.x)) + '. ' : HM.esc(HM.Nm(S.geo)) + ' lacks one of the two figures in ' + st.year + '. ') + 'None of this shows cause and effect: open “Goes with, not causes”.';
+    const lo = colour().domain();
+    $('#c4-legend').innerHTML = (st.x === 'hpi' ? '<span><i class="hm-sw" style="background:var(--m-pick);border-radius:50%"></i>Country</span>' :
+      '<span>House prices, 5-year rise: ' + lo[0] + '% <i class="hm-ramp" style="background:linear-gradient(90deg,' + HM.css('--m-seq-lo') + ',' + HM.css('--m-seq-hi') + ')"></i> ' + lo[1] + '% or more</span><span><i class="hm-hollow"></i>No price index</span>') +
+      '<span><i class="hm-sw" style="border:2px solid var(--m-you);border-radius:50%;background:transparent"></i>' + HM.esc(HM.name(S.geo)) + ' (you)</span><span><i class="hm-sw" style="border:2px solid var(--m-eu);background:var(--m-card)"></i>EU-27 (not in r)</span>';
+    $('#c4-note').innerHTML = (st.x === 'ob' ? 'Overburden is for ages ' + HM.OB[S.age][1] + ', the closest band Eurostat publishes to ' + HM.AGE[S.age] + '. ' : st.x === 'mb' ? 'The typical housing-cost share is published for adults 18–64 only. ' : 'Nominal prices, not adjusted for inflation. ') + 'Terms: <button type="button" class="cc-t" data-term="' + xm.term + '" aria-haspopup="dialog" aria-expanded="false">' + HM.esc(xm.noun) + '</button>, <button type="button" class="cc-t" data-term="hpi" aria-haspopup="dialog" aria-expanded="false">house price index</button>.';
+    HM.table($('#c4-table'), ['Country', 'Leaving age', H2(st.x), st.x === 'hpi' ? '' : 'Prices, 5-yr rise'].filter(Boolean), P.slice().sort((a, b) => a.y - b.y).map((d) => [HM.name(d.g), HM.f1(d.y) + (d.yf ? ' ' + d.yf : ''), (st.x === 'hpi' ? HM.sgn(d.x) + '%' : HM.pc(d.x)) + (d.xf ? ' ' + d.xf : '')].concat(st.x === 'hpi' ? [] : [d.c ? HM.sgn(d.c.v) + '%' : null])));
+  };
+  const setYear = (y, animate) => { st.year = y; yr.value = y; yo.textContent = y; draw(animate); };
+  const stop = () => { if (st.timer) clearInterval(st.timer); st.timer = null; HM.playIcon(play, false, 'Play the years'); };
+  play.addEventListener('click', () => {
+    if (st.timer) { stop(); return; }
+    if (st.year >= Y1) setYear(+yr.min, false);
+    HM.playIcon(play, true);
+    st.timer = setInterval(() => { if (st.year >= Y1) { stop(); return; } setYear(st.year + 1, true); }, HM.RM ? 400 : 750);
+  });
+  HM.playIcon(play, false, 'Play the years');
+  yr.addEventListener('input', () => { stop(); setYear(+yr.value, true); });
+  $$('.c4-x').forEach((b) => b.addEventListener('click', () => { st.x = b.dataset.v; $$('.c4-x').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); draw(false); }));
+  HM.on('geo sex age', () => draw(false));
+  HM.onResize(() => { svg = null; draw(false); });
+  draw(false);
+}
+</script>
+
+<script>
+/* ===================== Chapter 5: who is at home ===================== */
+{
+  const {S, D, $, $$} = HM;
+  const fig = $('#c5-fig'), tip = HM.tip(fig), Y = HM.Y.status[1];
+  const chips = $('#hm-status-chips');
+  HM.ST.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dw-chip sm c5-s'; b.dataset.k = s.k; b.innerHTML = '<i class="hm-sw" style="background:' + HM.stCol(s.k) + ';margin-right:6px;vertical-align:-1px"></i>' + HM.esc(s.short); chips.appendChild(b); });
+  chips.addEventListener('click', (e) => { const b = e.target.closest('.c5-s'); if (b) HM.set({status: b.dataset.k}); });
+  const paintChips = () => $$('.c5-s').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === S.status)));
+  $('#c5-legend').innerHTML = HM.ST.map((s) => '<span><i class="hm-sw" style="background:' + HM.stCol(s.k) + '"></i>' + HM.esc(s.short) + '</span>').join('') + '<span><i class="hm-sw" style="background:var(--m-you-tint);border:1px solid var(--m-you)"></i>you</span>';
+  const rowsData = () => Array.from(D.C.keys()).map((g) => {
+    const o = {g}; let ok = true, fl = '';
+    HM.ST.forEach((s) => { const p = HM.get(D.status, g + '|' + S.age + '|' + s.k, Y); if (!p) ok = false; else { o[s.k] = p.v; if (p.f) fl += p.f; } });
+    const h = HM.get(D.home, g + '|T|' + S.age, Y); o.home = h ? h.v : null; o.fl = Array.from(new Set(fl.split(''))).join('');
+    return ok ? o : null;
+  }).filter(Boolean);
+  let svg = null, W = 0, x, m, rowH, inner, lastAge = '';
+  const draw = (animate) => {
+    const rows = rowsData().sort((a, b) => b[S.status] - a[S.status] || a.g.localeCompare(b.g));
+    const Wn = HM.width(fig);
+    if (!svg || Wn !== W || lastAge !== S.age || inner.selectAll('g.r').size() !== rows.length) {
+      W = Wn; lastAge = S.age; HM.clear(fig);
+      if (!rows.length) { HM.empty(fig, 'No data for this age band.'); svg = null; return; }
+      const phone = W < 560; rowH = phone ? 22 : 24;
+      const Ht = rows.length * rowH + 30;
+      svg = HM.svg(fig, W, Ht, 'Young adults living with their parents, by situation, ' + Y);
+      const lw = HM.textW(svg, rows.map((d) => HM.short(d.g)), 'hm-b');
+      m = {t: 24, r: phone ? 8 : 92, l: lw + 12};
+      x = d3.scaleLinear().domain([0, 100]).range([m.l, W - m.r]);
+      [0, 25, 50, 75, 100].forEach((v) => { svg.append('line').attr('class', 'hm-grid').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t - 4).attr('y2', Ht); svg.append('text').attr('x', x(v)).attr('y', 12).attr('text-anchor', v === 0 ? 'start' : v === 100 ? 'end' : 'middle').text(v + '%'); });
+      if (!phone) svg.append('text').attr('x', W - m.r + 8).attr('y', 12).text('all at home');
+      inner = svg.append('g');
+      animate = false;
+    }
+    const phone = W < 560;
+    const t = animate ? svg.transition().duration(HM.dur(600)).ease(d3.easeCubicInOut) : null, tr = (s) => (t ? s.transition(t) : s);
+    const ordK = [S.status].concat(HM.ST.map((s) => s.k).filter((k) => k !== S.status));
+    const pos = new Map(rows.map((d, i) => [d.g, m.t + i * rowH]));
+    const g = inner.selectAll('g.r').data(rows, (d) => d.g).join((en) => {
+      const r = en.append('g').attr('class', 'r').attr('transform', (d) => 'translate(0,' + pos.get(d.g) + ')');
+      r.append('rect').attr('class', 'band').attr('x', 0).attr('y', 0).attr('height', rowH).attr('rx', 5);
+      r.append('text').attr('class', 'lab').attr('x', m.l - 8).attr('y', rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'end');
+      HM.ST.forEach((s) => r.append('rect').attr('class', 'seg seg-' + s.k).attr('y', 3).attr('height', rowH - 6).style('fill', HM.stCol(s.k)));
+      r.append('text').attr('class', 'v').attr('y', rowH / 2).attr('dy', '0.32em');
+      r.append('text').attr('class', 'home').attr('y', rowH / 2).attr('dy', '0.32em');
+      return r;
+    });
+    g.select('.band').attr('width', W).style('fill', (d) => (d.g === S.geo ? 'var(--m-you-tint)' : 'transparent'));
+    g.select('.lab').text((d) => HM.short(d.g)).attr('class', (d) => 'lab' + (d.g === S.geo ? ' hm-youtxt' : d.g === 'EU' ? ' hm-ink hm-b' : '')).style('font-style', (d) => (d.g === 'EU' ? 'italic' : null));
+    tr(g).attr('transform', (d) => 'translate(0,' + pos.get(d.g) + ')');
+    HM.ST.forEach((s) => {
+      tr(g.select('.seg-' + s.k)).attr('x', (d) => { let c = 0; for (const k of ordK) { if (k === s.k) break; c += d[k]; } return x(c) + 1; })
+        .attr('width', (d) => Math.max(0, x(d[s.k]) - x(0) - 2)).style('opacity', s.k === S.status ? 1 : 0.38);
+    });
+    g.select('.v').text((d) => (x(d[S.status]) - x(0) > 34 ? HM.f1(d[S.status]) : '')).style('fill', 'var(--m-st-' + S.status + '-ink)').style('font-weight', 700).style('font-size', '11.5px');
+    tr(g.select('.v')).attr('x', m.l + 6);
+    g.select('.home').attr('x', W - m.r + 8).text((d) => (phone || d.home == null ? '' : HM.pc(d.home))).attr('class', (d) => 'home' + (d.g === S.geo ? ' hm-youtxt' : ''));
+    g.on('pointerenter pointermove', (ev, d) => {
+      const [px, py] = d3.pointer(ev, fig);
+      tip.show('<div class="h">' + HM.esc(HM.name(d.g)) + ', ' + HM.AGE[S.age] + ', ' + Y + '</div>' + HM.ST.map((s) => '<div' + (s.k === S.status ? ' style="font-weight:700"' : '') + '><i class="sw" style="background:' + HM.stCol(s.k) + '"></i>' + HM.esc(s.short) + ' <b>' + HM.pc(d[s.k]) + '</b></div>').join('') +
+        '<div class="m">of those living with their parents' + (d.fl ? HM.flagHtml(d.fl) : '') + '</div>' + (d.home != null ? '<div class="m">Living with parents: ' + HM.pc(d.home) + ' of all ' + HM.AGE[S.age] + 's</div>' : ''), px, py);
+    }).on('pointerleave', () => tip.hide()).on('click', (ev, d) => { if (d.g !== 'EU') HM.set({geo: d.g}); });
+    words(rows);
+  };
+  const words = (rows) => {
+    const c = rows.filter((d) => d.g !== 'EU'), band = HM.AGE[S.age];
+    const work = c.filter((d) => d.ft + d.pt > 50);
+    const big = (d) => HM.ST.reduce((a, s) => (d[s.k] > d[a] ? s.k : a), 'ft');
+    const stud = c.filter((d) => big(d) === 'ed');
+    $('#c5-h').textContent = work.length > c.length / 2
+      ? 'Staying home is not just for students: most ' + band + '-year-olds living with their parents have a job, in ' + work.length + ' of ' + c.length + ' countries'
+      : stud.length > c.length / 2 ? 'Among ' + band + '-year-olds living with their parents, students are the biggest group in ' + stud.length + ' of ' + c.length + ' countries'
+      : 'Among ' + band + '-year-olds living with their parents, those with a job are the majority in ' + work.length + ' of ' + c.length + ' countries';
+    const top = c[0], me = rows.find((d) => d.g === S.geo), eu = rows.find((d) => d.g === 'EU'), lab = HM.st(S.status);
+    const hw = HM.corr(c.filter((d) => d.home != null).map((d) => ({x: d.home, y: d.ft + d.pt})));
+    $('#c5-take').innerHTML = '<b>What it shows:</b> the share ' + HM.esc(lab.group) + ' among those at home is highest in ' + HM.esc(HM.nm(top.g)) + ' (' + HM.pc(top[S.status]) + ')' + (eu ? ', against ' + HM.pc(eu[S.status]) + ' in the EU-27' : '') + '. ' +
+      (me ? 'In ' + HM.esc(HM.nm(me.g)) + ', ' + (me.home != null ? HM.pc(me.home) + ' of ' + band + '-year-olds live with their parents; of them, ' : 'of the ' + band + '-year-olds at home, ') + HM.pc(me.ft + me.pt) + ' have a job and ' + HM.pc(me.ed) + ' are students. ' : 'There is no ' + Y + ' split for ' + HM.esc(HM.nm(S.geo)) + '. ') +
+      (hw ? (hw.r >= 0.3 ? 'Across countries, the more ' + band + 's live at home, the larger the share of workers among them (r = +' + hw.r.toFixed(2) + '): where staying home is common, it is less a student phase and more a long stay.' : 'For ' + band + 's, how many live at home and how many of them work are not clearly related (r = ' + (hw.r < 0 ? '−' : '+') + Math.abs(hw.r).toFixed(2) + ').') : '');
+    $('#c5-note').textContent = 'Situation as people describe it themselves. ' + (W < 560 ? 'Tap a bar for the share of all ' + band + 's living at home.' : 'The right-hand column is the share of all ' + band + '-year-olds who live with their parents.');
+    HM.table($('#c5-table'), ['Country'].concat(HM.ST.map((s) => s.short + ' %'), ['At home, % of all']), rows.map((d) => [HM.name(d.g)].concat(HM.ST.map((s) => HM.f1(d[s.k])), [HM.f1(d.home)])));
+  };
+  HM.on('status', () => { paintChips(); draw(true); });
+  HM.on('age', () => draw(false));
+  HM.on('geo', () => draw(false));
+  HM.onResize(() => { svg = null; draw(false); });
+  paintChips(); draw(false);
+}
+</script>
+
+<script>
+/* ===================== Chapter 6: people like you ===================== */
+{
+  const {S, D, $} = HM;
+  const form = $('#hm-lookup-form'), q = $('#c6-q'), msg = $('#c6-msg');
+  const list = $('#c6-list');
+  HM.selectable.forEach((g) => { const o = document.createElement('option'); o.value = HM.name(g); list.appendChild(o); });
+  const stSel = $('#c6-status');
+  HM.ST.forEach((s) => { const o = document.createElement('option'); o.value = s.k; o.textContent = s.label; stSel.appendChild(o); });
+  const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const find = (txt) => {
+    const t = norm(txt); if (!t) return null;
+    const c = HM.selectable.map((g) => ({g, code: g.toLowerCase(), name: norm(HM.name(g)), words: norm(HM.name(g) + ' ' + (D.C.get(g).alias || '')).split(' ')}));
+    return (c.find((d) => d.code === t || d.name === t) || c.find((d) => d.words.includes(t)) || c.find((d) => d.name.startsWith(t)) || (t.length >= 3 && c.find((d) => d.words.some((w) => w.startsWith(t)))) || {}).g || null;
+  };
+  const sync = () => { q.value = HM.name(S.geo); $('#c6-sex').value = S.sex; $('#c6-age').value = S.age; stSel.value = S.status; };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const g = find(q.value);
+    if (!g) {
+      const t = q.value.trim();
+      msg.hidden = false; q.setAttribute('aria-invalid', 'true');
+      msg.textContent = t ? (norm(t) === 'eu' || norm(t).startsWith('europe') ? 'Pick one country: the EU-27 figures are already shown next to every answer.' : 'No country called “' + t + '” in the Eurostat data. Try a name such as Spain or Polska, or a code such as ES. The UK and Kosovo are not included.') : 'Type a country first.';
+      return;
+    }
+    msg.hidden = true; msg.textContent = ''; q.removeAttribute('aria-invalid');
+    HM.set({geo: g, sex: $('#c6-sex').value, age: $('#c6-age').value, status: stSel.value});
+    sync(); render();
+  });
+  ['#c6-sex', '#c6-age', '#c6-status'].forEach((id) => $(id).addEventListener('change', () => form.requestSubmit()));
+  const card = (title, valTxt, body, mini, foot) => {
+    const d = document.createElement('div');
+    d.innerHTML = '<h3>' + title + '</h3><div class="v">' + valTxt + '</div><p>' + body + '</p>' + (mini || '') + (foot ? '<p class="hm-note">' + foot + '</p>' : '');
+    return d;
+  };
+  const mini = (rows) => {
+    const max = d3.max(rows, (r) => r.v) || 1;
+    return '<div class="hm-mini">' + rows.map((r) => '<span>' + HM.esc(r.l) + '</span><i style="width:' + Math.max(2, r.v / max * 100) + '%;background:' + r.c + '"></i><b>' + r.t + '</b>').join('') + '</div>';
+  };
+  const waffle = (share) => {
+    const fig = $('#c6-waffle'); fig.replaceChildren();
+    const W = Math.min(260, HM.width(fig)), cell = W / 10, n = share == null ? 0 : Math.round(share);
+    const svg = HM.svg(fig, W, W, share == null ? 'No figure' : n + ' of 100 people like you live with their parents');
+    svg.selectAll('rect').data(d3.range(100)).join('rect')
+      .attr('x', (i) => (i % 10) * cell + 1.5).attr('y', (i) => Math.floor(i / 10) * cell + 1.5).attr('width', cell - 3).attr('height', cell - 3).attr('rx', 3)
+      .style('fill', 'var(--m-waffle-off)')
+      .transition().delay((i) => HM.dur(i * 6)).duration(HM.dur(200))
+      .style('fill', (i) => (i < n ? 'var(--m-waffle-on)' : 'var(--m-waffle-off)'));
+  };
+  const spark = () => {
+    const fig = $('#c6-spark'); fig.replaceChildren();
+    const k = '|' + S.sex + '|' + S.age, me = HM.pts(D.home, S.geo + k), eu = HM.pts(D.home, 'EU' + k);
+    $('#c6-spark-h').textContent = 'Living with their parents over time: ' + HM.people[S.sex] + ' aged ' + HM.AGE[S.age];
+    if (!me.length && !eu.length) { HM.empty(fig, 'No time series for this choice.'); return; }
+    const W = HM.width(fig), Ht = 150, m = {t: 10, r: 124, b: 22, l: 34};
+    const all = me.concat(eu), x = d3.scaleLinear().domain(d3.extent(all, (p) => p.y)).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, Math.max(10, d3.max(all, (p) => p.v))]).nice().range([Ht - m.b, m.t]);
+    const svg = HM.svg(fig, W, Ht, 'Share living with parents over time, ' + HM.nm(S.geo) + ' and EU-27');
+    y.ticks(3).forEach((t) => { svg.append('line').attr('class', 'hm-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)); svg.append('text').attr('x', m.l - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t + '%'); });
+    x.ticks(4).filter(Number.isInteger).forEach((t) => svg.append('text').attr('x', x(t)).attr('y', Ht - 6).attr('text-anchor', 'middle').text(t));
+    const ln = d3.line().defined((p) => p != null).x((p) => x(p.y)).y((p) => y(p.v));
+    const fill = (pts) => { const o = []; pts.forEach((p, i) => { if (i && p.y - pts[i - 1].y > 1) o.push(null); o.push(p); }); return o; };
+    const labs = [];
+    [[eu, 'var(--m-eu)', '5 3', 2, 'EU-27', 'hm-ink'], [me, 'var(--m-you)', null, 3, HM.short(S.geo), 'hm-youtxt']].forEach(([p, c, dsh, w, l, cls]) => {
+      if (!p.length) return;
+      svg.append('path').attr('d', ln(fill(p))).attr('fill', 'none').style('stroke', c).attr('stroke-width', w).attr('stroke-dasharray', dsh);
+      svg.selectAll(null).data(p.filter((q) => q.f.includes('b'))).join('circle').attr('cx', (q) => x(q.y)).attr('cy', (q) => y(q.v)).attr('r', 3).style('fill', 'var(--m-card)').style('stroke', c).attr('stroke-width', 1.5);
+      const lp = p[p.length - 1]; labs.push({y: y(lp.v), txt: l + ' ' + HM.pc(lp.v), cls, x: x(lp.y)});
+    });
+    HM.dodge(labs, 14, m.t, Ht - m.b).forEach((l) => svg.append('text').attr('class', l.cls + ' hm-halo').attr('x', l.x + 6).attr('y', l.ly).attr('dy', '0.32em').text(l.txt));
+  };
+  const render = () => {
+    const g = S.geo, sx = S.sex, age = S.age, band = HM.AGE[age], ppl = HM.people[sx], nm = HM.esc(HM.nm(g));
+    const h = HM.last(D.home, g + '|' + sx + '|' + age), he = h ? HM.get(D.home, 'EU|' + sx + '|' + age, h.y) : null;
+    if (h) {
+      const all = HM.countries.map((c) => ({c, v: HM.v(D.home, c + '|' + sx + '|' + age, h.y)})).filter((d) => d.v != null).sort((a, b) => a.v - b.v);
+      const i = all.findIndex((d) => d.c === g);
+      $('#c6-big').innerHTML = 'In ' + nm + ', <b>' + Math.round(h.v) + ' in 100</b> ' + ppl + ' aged ' + band + ' live with their parents.';
+      $('#c6-h').textContent = 'People like you: ' + Math.round(h.v) + ' in 100 ' + ppl + ' aged ' + band + ' in ' + HM.nm(g) + ' still live with their parents';
+      $('#c6-waffle-note').innerHTML = 'Exactly ' + HM.pc(h.v) + ' in ' + h.y + HM.flagHtml(h.f) + '. EU-27: ' + (he ? HM.pc(he.v) : '—') + '. ' + (i >= 0 ? HM.ord(i + 1) + ' lowest of ' + all.length + ' countries.' : '');
+      waffle(h.v);
+    } else {
+      $('#c6-big').innerHTML = 'Eurostat publishes no share living with parents for ' + ppl + ' aged ' + band + ' in ' + nm + '.';
+      $('#c6-h').textContent = 'People like you: how many still live with their parents?';
+      $('#c6-waffle-note').textContent = ''; waffle(null);
+    }
+    const cards = $('#c6-cards'); cards.replaceChildren();
+    const lv = HM.last(D.leave, g + '|' + sx), lve = lv ? HM.get(D.leave, 'EU|' + sx, lv.y) : null;
+    cards.appendChild(lv ? card('Leaving age', HM.f1(lv.v), 'Half of ' + HM.young[sx] + ' in ' + nm + ' have left home by this age (' + lv.y + HM.flagHtml(lv.f) + ').', mini([{l: HM.short(g), v: lv.v, t: HM.f1(lv.v), c: 'var(--m-you)'}, {l: 'EU-27', v: lve ? lve.v : 0, t: lve ? HM.f1(lve.v) : '—', c: 'var(--m-eu)'}])) : card('Leaving age', '—', 'No leaving age is published for ' + nm + '.'));
+    const sp = HM.last(D.status, g + '|' + age + '|' + S.status), spe = sp ? HM.get(D.status, 'EU|' + age + '|' + S.status, sp.y) : null, lab = HM.st(S.status);
+    cards.appendChild(sp ? card('Of those at home: ' + HM.esc(lab.short.toLowerCase()), HM.pc(sp.v), 'of the ' + band + '-year-olds living with their parents in ' + nm + ' are ' + HM.esc(lab.noun) + ', like you (' + sp.y + HM.flagHtml(sp.f) + ').', mini([{l: HM.short(g), v: sp.v, t: HM.pc(sp.v), c: HM.stCol(S.status)}, {l: 'EU-27', v: spe ? spe.v : 0, t: spe ? HM.pc(spe.v) : '—', c: 'var(--m-eu)'}]), 'Women and men together: Eurostat does not split this by sex, nor publish the share at home for each situation.') : card('Your situation', '—', 'No split by situation for ' + nm + '.'));
+    const [ock, ocb] = HM.OC[age], oc = HM.last(D.housing, g + '|' + sx + '|' + ock), oce = oc ? HM.get(D.housing, 'EU|' + sx + '|' + ock, oc.y) : null, ocT = oc ? HM.get(D.housing, g + '|' + sx + '|ocT', oc.y) : null;
+    cards.appendChild(oc ? card('<button type="button" class="cc-t" data-term="overcrowd" aria-haspopup="dialog" aria-expanded="false">Overcrowded home</button>', HM.pc(oc.v), 'of ' + ppl + ' aged ' + ocb + ' in ' + nm + ' live in a home with too few rooms (' + oc.y + HM.flagHtml(oc.f) + ').', mini([{l: HM.short(g), v: oc.v, t: HM.pc(oc.v), c: 'var(--m-you)'}, {l: 'EU-27', v: oce ? oce.v : 0, t: oce ? HM.pc(oce.v) : '—', c: 'var(--m-eu)'}, {l: 'All ages', v: ocT ? ocT.v : 0, t: ocT ? HM.pc(ocT.v) : '—', c: 'var(--m-pick)'}]), ocb !== band ? 'Ages ' + ocb + ': the closest band Eurostat publishes.' : '') : card('Overcrowded home', '—', 'No overcrowding figure for ' + nm + '.'));
+    const [obk, obb] = HM.OB[age], ob = HM.last(D.housing, g + '|' + sx + '|' + obk), obe = ob ? HM.get(D.housing, 'EU|' + sx + '|' + obk, ob.y) : null;
+    cards.appendChild(ob ? card('<button type="button" class="cc-t" data-term="overburden" aria-haspopup="dialog" aria-expanded="false">Overburdened by housing costs</button>', HM.pc(ob.v), 'of ' + ppl + ' aged ' + obb + ' in ' + nm + ' live in a household spending over 40% of its income on housing (' + ob.y + HM.flagHtml(ob.f) + ').', mini([{l: HM.short(g), v: ob.v, t: HM.pc(ob.v), c: 'var(--m-you)'}, {l: 'EU-27', v: obe ? obe.v : 0, t: obe ? HM.pc(obe.v) : '—', c: 'var(--m-eu)'}]), obb !== band ? 'Ages ' + obb + ': the closest band Eurostat publishes.' : '') : card('Overburdened by housing costs', '—', 'No overburden figure for ' + nm + '.'));
+    spark();
+    $('#c6-take').innerHTML = '<b>What it shows:</b> ' + (h ? 'for ' + ppl + ' aged ' + band + ' in ' + nm + ', living with parents is ' + (h.v >= 50 ? 'the norm: more than half do.' : h.v >= 25 ? 'common but not the norm.' : 'the exception.') + ' ' : '') + 'These are averages for everyone who shares your country, sex and age band; your own family, city and income matter more than any of them.';
+  };
+  HM.on('geo sex age status', () => { sync(); render(); });
+  HM.onResize(render);
+  sync(); render();
+}
+</script>
+
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({preventScroll: true});
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({preventScroll: true});
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>

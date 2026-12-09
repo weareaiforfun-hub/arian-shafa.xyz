@@ -1,0 +1,81 @@
+q,label,g,b,x,desc,role,ncity,nstreet,cities
+Q7186,Marie Curie,F,1867,1934,Polish-born French physicist and chemist,science,27,31,0 4 7 11 21 22 23 26 28 29 30 34 35 39 41 44 45 47 48 49 51 52 53 54 60 64 65
+Q345,Mary,F,-18,48,mother of Jesus Christ,religion,26,38,0 4 5 6 8 9 11 15 20 21 25 26 29 31 35 37 38 40 41 43 45 51 53 55 59 66
+Q230238,Astrid of Sweden,F,1905,1935,queen consort of the Belgians,royal,16,25,0 4 5 6 7 8 9 10 11 12 13 14 15 22 23 45
+Q164294,Saint Anne,F,-55,12,mother of Virgin Mary in Christian and Islamic traditions; unnamed in the New Testament or Quran,religion,15,30,0 4 5 6 7 9 11 13 16 23 33 35 51 60 65
+Q56189,Lise Meitner,F,1878,1968,Austrian-Swedish physicist,science,12,13,26 28 29 30 31 33 34 36 37 38 44 45
+Q179718,Catherine of Alexandria,F,287,305,"Egyptian missionary, saint depicted with a wheel",religion,11,15,0 4 6 7 8 20 21 27 29 45 55
+Q7231,Rosa Luxemburg,F,1871,1919,Polish-German Marxist revolutionary,politics,11,14,0 3 26 27 28 29 30 34 36 38 57
+Q142472,Käthe Kollwitz,F,1867,1945,German printmaker and sculptor,arts,11,14,26 28 29 30 33 34 35 36 37 38 41
+Q469673,Elsa Brändström,F,1888,1948,Swedish nurse,science,11,12,2 26 28 29 30 33 34 36 37 38 41
+Q75823,Clara Zetkin,F,1857,1933,"German communist activist, and advocate for women's rights",activism,10,12,2 3 23 26 27 28 33 34 36 57
+Q192816,Saint Barbara,F,273,306,"early Christian saint and martyr, from Nicomedia",religion,10,10,7 9 11 28 30 38 51 52 54 60
+Q159862,Elizabeth of Hungary,F,1207,1231,Catholic saint,religion,9,11,4 7 27 29 30 40 41 43 53
+Q18456,Bertha von Suttner,F,1843,1914,"Austrian novelist, radical (organizational) pacifist, editor",arts,9,10,16 26 28 29 30 33 34 41 48
+Q131706,Maria Theresa of Austria,F,1717,1780,ruler of the Habsburg Dominions,royal,9,9,0 2 4 7 11 23 30 43 45
+Q4583,Anne Frank,F,1929,1945,German-born Dutch Jewish diarist and Holocaust victim,activism,9,9,26 28 29 34 41 44 49 57 61
+Q235186,"Elisabeth of Bavaria, Queen of the Belgians",F,1876,1965,Queen of the Belgians from 1909 to 1934,royal,8,14,0 4 6 7 8 9 11 14
+Q70991,Hildegard of Bingen,F,1098,1179,"German Benedictine abbess, polymath, mystic and Doctor of Church",religion,8,10,22 26 29 30 37 38 45 47
+Q60785,Ricarda Huch,F,1864,1947,German writer,arts,8,8,28 29 30 34 37 38 39 65
+Q60025,Hannah Arendt,F,1906,1975,German-American political theorist and philosopher,science,7,8,2 7 23 26 29 30 34
+Q76972,Sophie Scholl,F,1921,1943,"German resistance fighter during the Nazi regime, member of the White Rose",activism,7,8,7 27 28 30 32 33 36
+Q63070,Mary Magdalene,F,,100,follower of Jesus,other,7,7,0 4 6 53 54 57 63
+Q44519,Selma Lagerlöf,F,1858,1940,Swedish writer,arts,7,7,2 7 26 29 34 38 47
+Q30547,Mother Teresa,F,1910,1997,Albanian-Indian Catholic nun and missionary,religion,7,7,16 23 38 47 52 53 54
+Q298180,Simone Veil,F,1927,2017,French politician,politics,6,7,0 10 11 22 41 45
+Q31129,Queen Paola of Belgium,F,1937,,queen consort of the Belgians,royal,6,7,0 6 7 8 11 14
+Q131117,Maria Montessori,F,1870,1952,Italian physician and educator,science,6,7,34 38 39 44 47 49
+Q85820,Marie Juchacz,F,1879,1956,German politician,politics,6,6,26 30 32 35 37 41
+Q234047,Marie Henriette of Austria,F,1836,1902,queen consort of Belgium,royal,5,9,0 4 7 8 14
+Q116728,"Victoria, Princess Royal",F,1840,1901,"British princess , Empress of Germany and Queen consort of Prussia from March to June 1888",royal,5,9,26 34 36 38 41
+Q7197,Simone de Beauvoir,F,1908,1986,"French philosopher, social theorist and activist",science,5,6,2 22 23 30 45
+Q38203,Helen Keller,F,1880,1968,"American deafblind author, political activist, lecturer, scholar",arts,5,5,22 34 41 54 65
+Q7474,Rosalind Franklin,F,1920,1958,"British chemist, biophysicist, and X-ray crystallographer",science,5,5,22 34 45 49 57
+Q76948,Caroline Herschel,F,1750,1848,German-British astronomer,science,5,5,22 23 26 34 38
+Q150782,Empress Elisabeth of Austria,F,1837,1898,Empress of Austria and Queen of Hungary from 1854 to 1898,royal,4,9,2 4 38 43
+Q156723,Louise of Mecklenburg-Strelitz,F,1776,1810,Queen consort of Prussia,royal,4,9,26 32 37 41
+Q232453,Martha,F,100,100,biblical figure,religion,4,7,23 26 38 54
+Q123053,Johanna Spyri,F,1827,1901,Swiss writer,arts,4,7,26 29 64 65
+Q9439,Victoria,F,1819,1901,Queen of the United Kingdom from 1837 to 1901,royal,4,6,0 1 23 58
+Q235619,Gertrude of Nivelles,F,626,659,Benedictine abbess and saint,religion,4,6,0 13 16 26
+Q97003,Amelie Beese,F,1886,1925,early German aviator,science,4,6,26 28 29 32
+Q254,Wolfgang Amadeus Mozart,M,1756,1791,Austrian composer of the Classical period,arts,30,39,0 2 4 5 16 22 23 26 27 28 30 31 33 34 35 36 37 38 40 41 44 45 47 48 49 52 53 57 60 66
+Q255,Ludwig van Beethoven,M,1770,1827,German composer,arts,26,29,0 2 4 16 22 23 26 27 28 29 30 32 33 34 35 36 37 38 40 41 45 47 48 49 52 65
+Q937,Albert Einstein,M,1879,1955,German-born theoretical physicist,science,23,27,22 23 26 27 28 29 30 32 33 34 35 36 37 38 44 45 47 49 52 54 57 62 65
+Q5879,Johann Wolfgang von Goethe,M,1749,1832,"German writer, artist, natural scientist and politician",arts,22,33,2 4 23 26 27 28 29 30 31 33 34 35 36 37 38 40 41 45 57 64 65 66
+Q8958,Johannes Gutenberg,M,1400,1468,German inventor and craftsman,science,22,25,0 2 13 22 23 26 27 28 29 30 31 34 35 36 37 41 43 44 45 62 64 65
+Q12091,Henry Dunant,M,1828,1910,Swiss businessman and co-founder of the Red Cross,business,22,24,0 6 7 11 22 23 26 29 30 32 34 37 41 45 47 48 49 60 62 64 65 66
+Q49325,Albert Schweitzer,M,1875,1965,"French-German physician, theologian, musician, and philosopher",science,22,24,0 2 7 11 14 16 20 22 26 28 29 32 33 34 35 36 37 39 41 47 48 61
+Q7312,Franz Schubert,M,1797,1828,Austrian composer,arts,22,23,0 2 16 23 26 27 28 30 32 33 34 35 36 37 40 41 47 48 49 53 64 65
+Q8743,Thomas Edison,M,1847,1931,American inventor and businessman,science,21,21,0 4 7 11 13 22 23 26 29 33 34 36 41 43 44 49 52 54 61 64 65
+Q22670,Friedrich Schiller,M,1759,1805,"German playwright, poet, philosopher and historian",arts,20,32,2 4 26 27 28 29 30 33 34 35 36 37 38 40 41 45 57 61 64 65
+Q529,Louis Pasteur,M,1822,1895,French chemist and microbiologist,science,20,25,0 7 9 16 20 21 22 23 25 26 29 34 45 48 49 52 53 54 57 64
+Q619,Nicolaus Copernicus,M,1473,1543,Polish mathematician and astronomer,science,20,23,0 2 4 11 22 23 26 28 29 32 33 36 37 41 44 51 52 53 57 60
+Q9696,John F. Kennedy,M,1917,1963,president of the United States from 1961 to 1963,politics,19,22,2 4 6 7 10 11 14 22 23 26 29 32 37 41 45 48 49 57 68
+Q7294,Johannes Brahms,M,1833,1897,German composer,arts,19,20,2 23 26 27 28 29 30 32 33 34 35 37 38 40 41 47 49 53 65
+Q105428,Johann Heinrich Pestalozzi,M,1746,1827,Swiss pedagogue and educational reformer,science,18,25,4 23 26 28 29 30 32 33 34 36 37 38 41 53 61 62 64 65
+Q1511,Richard Wagner,M,1813,1883,German composer,arts,18,21,16 26 28 29 30 32 33 34 35 36 37 38 40 41 45 47 48 65
+Q5598,Rembrandt,M,1606,1669,Dutch painter and printmaker,arts,18,20,0 4 23 26 28 29 33 34 36 37 38 41 47 48 49 52 57 58
+Q1339,Johann Sebastian Bach,M,1685,1750,German composer,arts,18,18,0 5 23 26 27 28 30 33 34 37 40 41 47 48 49 52 53 56
+Q9554,Martin Luther,M,1483,1546,German priest and theologian,religion,17,26,0 2 26 28 29 31 32 33 34 35 36 37 40 41 43 48 65
+Q44403,Heinrich Heine,M,1797,1856,"German poet, writer and literary critic",arts,17,21,2 23 26 27 28 29 30 31 33 34 35 36 37 38 41 45 64
+Q8007,Franklin Delano Roosevelt,M,1882,1945,president of the United States from 1933 to 1945,politics,17,18,0 2 4 7 10 11 14 22 23 33 41 45 48 51 53 57 58
+Q33923,Saint Peter,M,-1,65,apostle of Jesus Christ,religion,16,27,0 6 7 11 22 23 25 26 37 51 54 58 59 60 63 66
+Q7302,George Frideric Handel,M,1685,1759,German-British Baroque composer,arts,16,18,16 23 26 28 29 30 33 34 35 36 37 40 41 47 48 49
+Q8027,Martin Luther King Jr.,M,1929,1968,American Baptist minister and civil rights leader,politics,16,17,0 7 10 14 16 22 24 37 38 47 48 49 52 54 57 68
+Q8963,Johannes Kepler,M,1571,1630,German mathematician and astronomer,science,16,17,2 16 23 26 28 29 32 33 34 36 37 41 44 45 57 62
+Q5580,Albrecht Dürer,M,1471,1528,"German painter, printmaker, mathematician, and theorist",arts,15,19,4 7 26 28 29 32 33 34 35 36 37 41 43 44 57
+Q2492,Konrad Adenauer,M,1876,1967,"German politician, Chancellor of West Germany , Zentrum and CDU",politics,15,17,0 13 22 23 26 29 30 32 34 35 36 37 41 45 48
+Q7349,Joseph Haydn,M,1732,1809,Austrian composer,arts,15,16,16 26 27 28 30 32 33 34 35 36 40 41 47 48 49
+Q307,Galileo Galilei,M,1564,1642,Italian polymath,science,15,15,0 11 22 23 26 28 32 36 37 41 44 49 52 57 60
+Q34628,Gotthold Ephraim Lessing,M,1729,1781,"German writer, philosopher, publicist, and art critic",arts,14,21,26 28 29 30 32 33 34 35 36 37 40 41 64 65
+Q7322,Christopher Columbus,M,1450,1506,"Italian navigator, explorer, and colonist",science,14,17,2 4 7 23 26 28 34 38 43 45 52 57 58 60
+Q133704,Martin of Tours,M,316,397,Christian saint,religion,14,16,0 5 6 7 8 29 30 33 35 37 48 53 54 63
+Q61058,Ludwig Uhland,M,1787,1862,German poet and politician,arts,14,15,2 26 28 29 30 32 33 34 36 37 40 41 61 65
+Q5599,Peter Paul Rubens,M,1577,1640,Flemish painter,arts,14,14,0 4 6 7 23 26 28 29 34 36 37 41 48 57
+Q55008046,Albert I of Belgium,M,1875,1934,King of the Belgians from 1909 to 1934,royal,13,31,0 4 5 6 7 9 10 11 12 14 20 23 45
+Q6694,Alexander von Humboldt,M,1769,1859,"Prussian geographer, naturalist and explorer",science,13,19,2 23 26 27 31 33 34 35 36 38 41 60 62
+Q159834,Hubertus,M,655,727,"Christian saint, first bishop of Liège",religion,13,17,0 4 6 7 11 23 26 28 32 33 34 36 64
+Q535,Victor Hugo,M,1802,1885,"French novelist, poet, dramatist and politician",arts,13,17,0 4 5 11 20 21 22 23 37 43 45 54 57
+Q37193,Robert Koch,M,1843,1910,"German physician, bacteriologist",science,13,17,26 27 28 29 30 32 33 34 36 37 41 47 48
+Q9047,Gottfried Wilhelm Leibniz,M,1646,1716,German mathematician and philosopher,science,13,16,23 26 28 29 32 33 34 35 36 37 38 41 52

@@ -1,0 +1,1202 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* =====================================================================
+   THEME — every colour and font used by this story lives in this block.
+   Restyle the story by editing these custom properties only.
+   ===================================================================== */
+#dash-root{--dash-gutter:0}
+.dw.wr{
+  --wr-paper:#F3F0F7;        /* page background (lilac endpaper) */
+  --wr-panel:#FFFFFF;        /* cards and chart surfaces */
+  --wr-ink:#1D1A2B;          /* main text */
+  --wr-muted:#4F4A63;        /* secondary text (7.9:1 on white) */
+  --wr-line:#DAD5E3;         /* borders */
+  --wr-grid:#ECE9F1;         /* chart gridlines */
+  --wr-axis:#8C869C;         /* axis rules, reference lines */
+  --wr-acc:#6B2FA0;          /* accent: buttons, links, step labels (violet ink) */
+  --wr-on-acc:#FFFFFF;
+  --wr-acc-soft:rgba(107,47,160,.10);
+  --wr-bar-bg:#2A1F3D;       /* sticky control bar */
+  --wr-bar-ink:#FFFFFF;
+  --wr-bar-hi:#E3C9FF;       /* bar highlights and focus rings */
+  --wr-nodata:#F1EEF5;       /* years with too few books */
+  /* series (validated categorical trio: violet, vermilion, green) */
+  --wr-s1:#6B2FA0; --wr-s2:#D2541A; --wr-s3:#0B8A6E;
+  --wr-guess:#1D1A2B;        /* the reader's guess */
+  --wr-truth:#D2541A;        /* the revealed answer */
+  --wr-you:#0B8A6E;          /* "your year" marker */
+  --wr-flag:#8A5A00;         /* scanning-error / old-spelling badges (text) */
+  --wr-flag-bg:#FFF4D6;
+  --wr-font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --wr-font-display:'Bodoni 72','Didot','Bodoni MT','Bodoni Moda',Georgia,'Times New Roman',serif;
+  --wr-radius:12px;
+  /* map the shared drawer / runtime tokens onto this theme */
+  --color-fg:var(--wr-ink); --color-fg-muted:var(--wr-muted); --color-bg:var(--wr-paper); --color-panel:var(--wr-panel); --color-border-line:var(--wr-line);
+  --cds-chart-grid:var(--wr-grid); --cds-text-secondary:var(--wr-muted); --cds-surface-popover:var(--wr-panel); --cds-border:var(--wr-line);
+  --font-anthropic-sans:var(--wr-font); --font-anthropic-serif:var(--wr-font-display);
+  --cc-scrim:rgba(29,26,43,.34); --cc-acc:var(--wr-acc); --cc-hl:var(--wr-acc-soft); --cc-dot:var(--wr-acc); --cc-edge:var(--wr-ink);
+  background:var(--wr-paper);color:var(--wr-ink);color-scheme:light;font-family:var(--wr-font);
+  padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box
+}
+/* ===================== end of THEME ===================== */
+
+.dw{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative;max-width:1180px;margin:0 auto}
+.dw>*{min-width:0}
+.dw *{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--wr-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--wr-ink);font-weight:700}
+.dw-title{font-family:var(--wr-font-display);font-weight:700;font-size:clamp(40px,6.6vw,80px);line-height:.98;letter-spacing:-.015em;margin:8px 0 14px}
+.dw-title em{font-style:italic;font-weight:400;color:var(--wr-acc)}
+.dw-dek{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:64ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums}
+.wr-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.wr-mark{width:min(200px,28vw);height:auto;display:block}
+@media(max-width:640px){.wr-hero{grid-template-columns:minmax(0,1fr)}.wr-mark{display:none}}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.dw-about>div{background:var(--wr-panel);border:1px solid var(--wr-line);border-radius:var(--wr-radius);padding:14px 18px}
+.dw-about h3{font-size:13px;font-weight:700;margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase;color:var(--wr-muted)}
+.dw-about p{margin:0;font-size:15px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:14px}
+.dw-steps>span{color:var(--wr-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--wr-line);background:var(--wr-panel);border-radius:999px;color:var(--wr-ink);text-decoration:none;font-weight:600}
+.dw-steps a:hover{border-color:var(--wr-ink)}
+.dw-steps a i{font-style:normal;font-weight:800;color:var(--wr-acc);font-variant-numeric:tabular-nums}
+.dw-steps a:focus-visible{outline:2px solid var(--wr-acc);outline-offset:2px}
+
+/* sticky "you" bar */
+.wr-bar{position:sticky;top:0;z-index:30;background:var(--wr-bar-bg);color:var(--wr-bar-ink);border-radius:14px;padding:8px 12px;box-shadow:0 8px 22px rgba(29,26,43,.22);display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.wr-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.wr-bar label{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.wr-bar .lab{font-size:12px;opacity:.85;letter-spacing:.04em;text-transform:uppercase}
+.wr-bar select,.wr-bar input[type=number]{font:inherit;font-size:16px;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:#3A2C52;color:#fff;padding:0 8px}
+.wr-bar select{max-width:190px}
+.wr-bar input[type=number]{width:5.2em;font-variant-numeric:tabular-nums}
+.wr-bar input[type=range]{accent-color:var(--wr-bar-hi);min-height:40px;width:130px}
+.wr-bar output{font-weight:700;min-width:4.6em;font-variant-numeric:tabular-nums;font-size:13px}
+.wr-bar button:focus-visible,.wr-bar select:focus-visible,.wr-bar input:focus-visible{outline:2px solid var(--wr-bar-hi);outline-offset:2px}
+.wr-more{display:none;font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+.wr-status{font-size:13px;margin:0;color:var(--wr-bar-hi);min-height:0}
+.wr-status:empty{display:none}
+.wr-step{display:inline-flex;border:1px solid rgba(255,255,255,.4);border-radius:10px;overflow:hidden}
+.wr-step button{font:inherit;font-size:18px;width:40px;min-height:40px;border:0;background:transparent;color:#fff;cursor:pointer}
+.wr-step input{border:0!important;border-radius:0!important;text-align:center}
+@media(max-width:640px){
+  .wr-bar{padding:6px 8px;border-radius:12px}
+  .wr-more{display:inline-block}
+  .wr-opts{display:none}
+  .wr-bar.open .wr-opts{display:flex}
+  .wr-bar .wr-row:first-child{flex-wrap:nowrap;gap:6px}
+  .wr-bar .wr-row:first-child .lab{display:none}
+  .wr-bar select{max-width:104px;min-width:0;padding:0 4px}
+  .wr-bar label{min-width:0}
+  .wr-bar input[type=number]{width:4.7em;padding:0 2px}
+  .wr-step button{width:32px}
+  .wr-more{padding:0 9px;margin-left:auto}
+}
+
+/* KPI cards */
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+@media(max-width:640px){.dw-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dw-kpis .dw-card{padding:12px}.dw-kpi-v{font-size:22px}.dw-kpi-s{font-size:12px}}
+.dw-card,.dw-about,.dw [id]{scroll-margin-top:110px}
+.dw-card{background:var(--wr-panel);border:1px solid var(--wr-line);border-radius:var(--wr-radius);padding:18px clamp(14px,2.4vw,26px);min-width:0}
+.dw-kpi-l{font-size:12px;color:var(--wr-muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.dw-kpi-v{font:700 clamp(26px,3.2vw,36px)/1.08 var(--wr-font-display);margin:6px 0 4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dw-kpi-s{font-size:13px;color:var(--wr-muted)}
+
+/* chapters */
+.dw-step{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wr-acc);margin:0 0 6px}
+.dw-h2{font:700 clamp(23px,2.7vw,32px)/1.15 var(--wr-font-display);margin:0 0 8px;letter-spacing:-.005em}
+.dw-h3{font-size:17px;font-weight:700;margin:22px 0 4px}
+.dw-sub{color:var(--wr-muted);margin:0 0 14px;max-width:74ch;font-size:15.5px}
+.dw-take{margin:16px 0 0;font-size:15px;line-height:1.55;max-width:80ch}
+.dw-take b{font-weight:700}
+.dw-try{margin:12px 0 0;font-size:14.5px;background:var(--wr-acc-soft);border-radius:10px;padding:9px 12px;max-width:80ch}
+.dw-try b{color:var(--wr-acc)}
+.dw-fig{position:relative;width:100%;min-height:240px}
+.dw-fig:focus-visible{outline:2px solid var(--wr-acc);outline-offset:4px;border-radius:6px}
+.dw-svg{display:block;overflow:visible;touch-action:pan-y}
+.dw-svg text{font-size:12px;fill:var(--wr-muted);font-family:var(--wr-font)}
+.dw-svg .grid{stroke:var(--wr-grid);stroke-width:1}
+.dw-svg .axis{stroke:var(--wr-axis);stroke-width:1}
+.dw-svg .ref{stroke:var(--wr-axis);stroke-dasharray:4 4;stroke-width:1.2}
+.dw-svg .lbl{fill:var(--wr-ink);font-size:12.5px;font-weight:700;paint-order:stroke;stroke:var(--wr-panel);stroke-width:4px;stroke-linejoin:round}
+.dw-svg .note{fill:var(--wr-ink);font-size:12px;paint-order:stroke;stroke:var(--wr-panel);stroke-width:4px;stroke-linejoin:round}
+.dw-svg .you{stroke:var(--wr-you);stroke-width:1.5;stroke-dasharray:2 3}
+.dw-svg .youtx{fill:var(--wr-you);font-weight:700;paint-order:stroke;stroke:var(--wr-panel);stroke-width:4px}
+.dw-svg .nodata{fill:var(--wr-nodata)}
+.dw-svg .line{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.dw-svg .cursor{stroke:var(--wr-ink);stroke-width:1;opacity:.5}
+.dw-tip{position:absolute;pointer-events:none;background:var(--wr-panel);border:1px solid var(--wr-line);box-shadow:0 8px 24px rgba(29,26,43,.18);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;z-index:5;max-width:min(280px,80vw)}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-tip .t{font-weight:700;font-size:13.5px;margin-bottom:2px}
+.dw-tip .m{color:var(--wr-muted)}
+.dw-tip i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:3px;margin-right:5px}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.dw-chips[hidden],.dw-btn[hidden]{display:none}
+.dw-chips .lab{font-size:12px;color:var(--wr-muted);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--wr-line);background:var(--wr-panel);color:var(--wr-ink);cursor:pointer}
+.dw-chip:hover{border-color:var(--wr-ink)}
+.dw-chip[aria-pressed=true]{background:var(--wr-ink);color:#fff;border-color:var(--wr-ink);font-weight:600}
+.dw-btn{background:var(--wr-acc);color:var(--wr-on-acc);border-color:var(--wr-acc);font-weight:700;border-radius:10px}
+.dw-btn.ghost{background:var(--wr-panel);color:var(--wr-ink);border-color:var(--wr-ink)}
+.dw-btn[disabled]{opacity:.5;cursor:default}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw-in:focus-visible,.dw select:focus-visible,.dw input:focus-visible,.dw button:focus-visible{outline:2px solid var(--wr-acc);outline-offset:2px}
+.dw-in{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--wr-line);border-radius:10px;background:var(--wr-panel);color:var(--wr-ink);width:14em;max-width:100%}
+.dw-form{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end;margin-bottom:10px}
+.dw-form label{display:grid;gap:4px;font-size:12px;color:var(--wr-muted);min-width:0;max-width:100%;flex:0 1 auto}
+@media(max-width:640px){.dw-form label{flex:1 1 100%}.dw-form .dw-in{width:100%}}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--wr-muted);margin:0 0 8px}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-legend i{display:inline-block;width:18px;height:3px;border-radius:2px}
+.dw-legend i.dash{background:none!important;border-top:2px dashed var(--wr-axis);height:0}
+.dw-result{font-size:16px;min-height:3em;margin:8px 0}
+.dw-result b{font-variant-numeric:tabular-nums}
+.dw-note{font-size:13px;color:var(--wr-muted);margin:6px 0 0;max-width:80ch}
+.dw-msg{font-size:15px;background:var(--wr-flag-bg);border-left:3px solid var(--wr-flag);border-radius:8px;padding:10px 12px;margin:0 0 12px;max-width:80ch}
+.dw-msg[hidden]{display:none}
+.dw-msg .sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wr-sugg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;min-height:0}
+.wr-sugg:empty{display:none}
+.wr-sugg button,.dw-msg .sugg button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--wr-line);background:var(--wr-panel);color:var(--wr-ink);cursor:pointer}
+.wr-sugg button:hover,.dw-msg .sugg button:hover{border-color:var(--wr-ink)}
+.dw-foot{font-size:13px;color:var(--wr-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:80ch}
+.wr-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wr-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:1px 7px;color:var(--wr-flag);background:var(--wr-flag-bg);vertical-align:1px;white-space:nowrap}
+.wr-w{font-weight:700;unicode-bidi:isolate}
+
+/* chapter 2 guess */
+.wr-guess{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0}
+.wr-guess input[type=range]{flex:1 1 220px;accent-color:var(--wr-acc);min-height:40px}
+.wr-guess output{font:700 28px/1 var(--wr-font-display);min-width:4.2em;font-variant-numeric:tabular-nums}
+
+/* chapter 3 small multiples */
+.wr-sm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.wr-sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wr-sm>div{border:1px solid var(--wr-line);border-radius:10px;padding:8px 8px 4px;position:relative;background:var(--wr-panel)}
+.wr-sm>div.me{border:2px solid var(--wr-acc);padding:7px 7px 3px}
+.wr-sm h4{margin:0;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.wr-sm h4 small{font-weight:600;color:var(--wr-muted);font-size:12px;unicode-bidi:isolate;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wr-sm .pk{font-size:12px;color:var(--wr-muted);margin:0;min-height:1.4em}
+.wr-sm .me-tag{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--wr-acc)}
+
+/* chapter 4 list */
+.wr-list{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.wr-list li{margin:0}
+.wr-row4{width:100%;display:grid;grid-template-columns:2em minmax(6.5em,9em) minmax(0,1fr) minmax(90px,200px);gap:10px;align-items:center;min-height:46px;padding:4px 10px;border:1px solid var(--wr-line);border-radius:10px;background:var(--wr-panel);font:inherit;color:var(--wr-ink);text-align:left;cursor:pointer}
+.wr-row4:hover{border-color:var(--wr-ink)}
+.wr-row4[aria-pressed=true]{border-color:var(--wr-acc);background:var(--wr-acc-soft)}
+.wr-row4 .rk{color:var(--wr-muted);font-variant-numeric:tabular-nums;font-size:13px}
+.wr-row4 .wd{font-weight:700;overflow:hidden;text-overflow:ellipsis;unicode-bidi:isolate}
+.wr-row4 .br{position:relative;height:22px}
+.wr-row4 .br i{position:absolute;left:0;top:3px;height:16px;border-radius:0 4px 4px 0;background:var(--wr-s1);transition:width .45s ease}
+.wr-row4 .br b{position:absolute;top:2px;font-size:13px;font-variant-numeric:tabular-nums;transition:left .45s ease;white-space:nowrap}
+.wr-row4 svg{display:block;width:100%;height:30px}
+@media(max-width:640px){.wr-row4{grid-template-columns:1.6em minmax(0,1fr) 92px;grid-template-rows:auto auto;row-gap:2px}.wr-row4 .br{grid-column:2/4;grid-row:2}.wr-row4 svg{grid-column:3;grid-row:1}}
+@media (prefers-reduced-motion:reduce){.wr-row4 .br i,.wr-row4 .br b{transition:none}}
+
+/* chapter 5 grid */
+.wr-grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+@media(max-width:640px){.wr-grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wr-c5{border:1px solid var(--wr-line);border-radius:10px;padding:8px 10px 6px;background:var(--wr-panel);min-width:0}
+.wr-c5 .w{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:isolate}
+.wr-c5 .p{font:700 22px/1.1 var(--wr-font-display);font-variant-numeric:tabular-nums;margin:2px 0}
+.wr-c5 .s{font-size:12px;color:var(--wr-muted);font-variant-numeric:tabular-nums}
+.wr-c5 svg{display:block;width:100%;height:46px;margin-top:4px}
+.wr-c5 .rk{font-size:11px;color:var(--wr-muted);float:right;font-variant-numeric:tabular-nums}
+
+/* chapter 6 */
+.wr-vs{align-self:center;font-weight:700;color:var(--wr-muted);padding-bottom:10px}
+.wr-swap{min-width:44px}
+</style>
+<style>
+/* Explain drawer (same pattern as the other stories): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.wr-bar .cc-t{text-decoration-color:var(--wr-bar-hi)}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:700 30px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:26px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<div class="dw wr">
+  <header id="top" class="wr-hero">
+    <div>
+      <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 17 · Printed words, 1800–2019</p>
+      <h1 class="dw-title">Words That <em>Rose</em> and Fell</h1>
+      <p class="dw-dek">In English books of the 1800s, for every 100 “he” there were about <b data-k="dek_a">—</b> “she”. In <b data-k="dek_y">—</b> there were <b data-k="dek_b">—</b>. Two centuries of printed words in eight languages, counted in the <button type="button" class="cc-t" data-term="corpus" aria-haspopup="dialog" aria-expanded="false">Google Books Ngram data</button>: type a word and watch it rise and fall, guess first, and find the words of the year you were born.</p>
+    </div>
+    <svg class="wr-mark" viewBox="0 0 200 140" aria-hidden="true"><path d="M8 120 C40 118 52 108 70 96 S100 40 118 34 S150 70 170 92 S186 104 194 106" fill="none" stroke="var(--wr-s1)" stroke-width="4" stroke-linecap="round"/><path d="M8 40 C40 44 60 52 84 70 S130 112 160 116 S186 118 194 119" fill="none" stroke="var(--wr-s2)" stroke-width="4" stroke-linecap="round"/><line x1="8" y1="128" x2="194" y2="128" stroke="var(--wr-axis)" stroke-width="1.5"/></svg>
+  </header>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What’s counted</h3><p>How often a word appears in the books Google scanned, year by year, as a share of all words printed that year: <button type="button" class="cc-t" data-term="permillion" aria-haspopup="dialog" aria-expanded="false">times per million words</button>. Eight languages, <b data-k="ab_tok">—</b> words of print from 1800 to 2019.</p></div>
+    <div><h3>What we kept</h3><p>Only single words, and only <button type="button" class="cc-t" data-term="vocab" aria-haspopup="dialog" aria-expanded="false">the words we track</button>: the most printed words of every 20-year period, plus some hand-picked ones. <b data-k="ab_n">—</b> words in all. Upper and lower case are <button type="button" class="cc-t" data-term="merge" aria-haspopup="dialog" aria-expanded="false">added together</button>.</p></div>
+    <div><h3>What it can’t tell you</h3><p>Books are not speech, each book counts once however many people read it, and the mix of books changes over time. Scanning errors, reprints and misdated books also leave marks. See <button type="button" class="cc-t" data-term="caveats" aria-haspopup="dialog" aria-expanded="false">the corpus caveats</button> and <button type="button" class="cc-t" data-term="odd" aria-haspopup="dialog" aria-expanded="false">why odd words show up</button>.</p></div>
+    <div><h3>Who publishes it</h3><p>Google Books’ Ngram Viewer team, as open files (version 3, February 2020) under a Creative Commons Attribution licence. The idea goes back to <button type="button" class="cc-t" data-term="culturomics" aria-haspopup="dialog" aria-expanded="false">“culturomics”</button>. There is no Dutch corpus.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#live"><i>1</i>Watch a word</a><a href="#guess"><i>2</i>Guess first</a><a href="#eight"><i>3</i>Eight languages</a><a href="#born"><i>4</i>Your birth year</a><a href="#fade"><i>5</i>Fell and rose</a><a href="#compare"><i>6</i>Compare</a></nav>
+
+  <div class="wr-bar" id="wr-bar" role="region" aria-label="Your choices: these apply to every chapter">
+    <div class="wr-row">
+      <label><span class="lab">Language</span><select id="wr-lang" aria-label="Language of the books"></select></label>
+      <label><span class="lab">Born in</span><span class="wr-step"><button type="button" id="wr-born-dn" aria-label="One year earlier">−</button><input type="number" id="wr-born" min="1800" max="2019" step="1" value="1990" inputmode="numeric" aria-label="Your birth year"><button type="button" id="wr-born-up" aria-label="One year later">+</button></span></label>
+      <button type="button" class="wr-more" id="wr-more" aria-expanded="false" aria-controls="wr-opts">Options</button>
+    </div>
+    <div class="wr-row wr-opts" id="wr-opts">
+      <label><span class="lab"><button type="button" class="cc-t" data-term="smoothing" aria-haspopup="dialog" aria-expanded="false">Smoothing</button></span><input type="range" id="wr-smooth" min="0" max="10" step="1" value="3" aria-label="Smoothing: number of years averaged on each side"><output id="wr-smooth-out" for="wr-smooth">3 years</output></label>
+      <label><input type="checkbox" id="wr-ocr" checked style="width:20px;height:20px;accent-color:var(--wr-bar-hi)"> <span>Hide likely <button type="button" class="cc-t" data-term="longs" aria-haspopup="dialog" aria-expanded="false">scanning errors</button></span></label>
+    </div>
+    <p class="wr-status" id="wr-status" aria-live="polite"></p>
+  </div>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card"><div class="dw-kpi-l" data-k="k_tok_l">Words in the books</div><div class="dw-kpi-v" data-k="k_tok">—</div><div class="dw-kpi-s" data-k="k_tok_s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Words we track</div><div class="dw-kpi-v" data-k="k_n">—</div><div class="dw-kpi-s">The most printed of every 20-year period, plus hand-picked ones</div></div>
+    <div class="dw-card"><div class="dw-kpi-l" data-k="k_up_l">Rose most since you were born</div><div class="dw-kpi-v" data-k="k_up">—</div><div class="dw-kpi-s" data-k="k_up_s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l" data-k="k_dn_l">Fell most since you were born</div><div class="dw-kpi-v" data-k="k_dn">—</div><div class="dw-kpi-s" data-k="k_dn_s">—</div></div>
+  </div>
+
+  <section class="dw-card" id="live">
+    <p class="dw-step">Chapter 1 · Type a word, watch it live</p>
+    <h2 class="dw-h2" data-k="h1">—</h2>
+    <p class="dw-sub">The line shows how many times in every <button type="button" class="cc-t" data-term="permillion" aria-haspopup="dialog" aria-expanded="false">million printed words</button> the word appeared each year, <span data-k="s1_smooth">—</span>. The dotted green line is the year you were born. Hover or tap the chart for exact values; Play draws it year by year.</p>
+    <form class="dw-form" id="w1-form" role="search" onsubmit="return false">
+      <label>A word in <span data-k="lang_name">English</span><input class="dw-in" id="w1-q" type="search" autocomplete="off" spellcheck="false" autocapitalize="none" dir="auto" aria-describedby="w1-msg"></label>
+      <button type="submit" class="dw-btn" id="w1-go">Show</button>
+      <button type="button" class="dw-btn ghost" id="w1-play" aria-label="Play: draw the line year by year">▶ Play</button>
+    </form>
+    <div class="wr-sugg" id="w1-sugg" aria-label="Matching words"></div>
+    <div class="dw-msg" id="w1-msg" role="status" hidden></div>
+    <div class="dw-chips" id="w1-chips" role="group" aria-label="Suggested words"></div>
+    <div class="dw-fig" id="w1-fig" role="img" tabindex="0" aria-label="Line chart of the word’s frequency per million words, by year"></div>
+    <p class="dw-try"><b>Try this:</b> <span data-k="try1">—</span></p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="t1">—</span></p>
+  </section>
+
+  <section class="dw-card" id="guess">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2">Guess first: when did “she” reach half of “he”?</h2>
+    <p class="dw-sub">In English books of the 1800s, “she” appeared about <b data-k="g_a">—</b> times for every 100 “he”. Move the slider to the decade in which you think “she” first reached 50 for every 100 “he”, and stayed there. Then press Reveal. (<button type="button" class="cc-t" data-term="shehe" aria-haspopup="dialog" aria-expanded="false">Why only English?</button>)</p>
+    <div class="wr-guess" id="w2-guess">
+      <input type="range" id="w2-range" min="1800" max="2010" step="10" value="1960" aria-label="Your guess: the decade when she reached half of he" aria-valuetext="1960s">
+      <output id="w2-out" for="w2-range">1960s</output>
+      <button type="button" class="dw-btn" id="w2-reveal">Reveal</button>
+      <button type="button" class="dw-btn ghost" id="w2-again" hidden>Guess again</button>
+    </div>
+    <p class="dw-result" id="w2-res" aria-live="polite">Your guess is drawn as a grey band. Press Reveal to draw the real line.</p>
+    <div class="dw-chips" id="w2-forms" role="group" aria-label="Which pronouns to count" hidden><span class="lab">Count</span><button type="button" class="dw-chip w2-form" data-form="she" aria-pressed="true">she ÷ he</button><button type="button" class="dw-chip w2-form" data-form="all" aria-pressed="false">all forms: she, her, hers, herself ÷ he, him, his, himself</button></div>
+    <div class="dw-legend" id="w2-legend"><span><i style="background:var(--wr-truth)"></i>“she” per 100 “he”</span><span><i class="dash"></i>50 = half</span><span><i style="background:rgba(29,26,43,.18);height:10px"></i>your guess</span></div>
+    <div class="dw-fig" id="w2-fig" role="img" tabindex="0" aria-label="Line chart: she per 100 he in English books, by year"></div>
+    <p class="dw-try"><b>Try this:</b> after the reveal, switch to <b>all forms</b>, which also counts her, hers, herself and him, his, himself. <span data-k="try2">—</span></p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="t2">Reveal your guess to see the answer.</span></p>
+  </section>
+
+  <section class="dw-card" id="eight">
+    <p class="dw-step">Chapter 3 · One idea, eight languages</p>
+    <h2 class="dw-h2" data-k="h3">—</h2>
+    <p class="dw-sub">The same idea, translated into each language, as times per million words. Each panel has its own scale, so compare the shapes and the timing, not the heights, unless you switch to one scale. Shaded years have <button type="button" class="cc-t" data-term="gaps" aria-haspopup="dialog" aria-expanded="false">too few books</button>. Your language has a coloured frame.</p>
+    <div class="dw-chips" id="w3-chips" role="group" aria-label="Concept"></div>
+    <div class="dw-chips" role="group" aria-label="Vertical scale"><span class="lab">Scale</span><button type="button" class="dw-chip w3-scale" data-scale="own" aria-pressed="true">Each its own</button><button type="button" class="dw-chip w3-scale" data-scale="same" aria-pressed="false">One scale for all</button></div>
+    <div class="wr-sm" id="w3-grid" role="img" aria-label="Eight small line charts, one per language"></div>
+    <p class="dw-note" data-k="n3">—</p>
+    <p class="dw-try"><b>Try this:</b> pick <b>Revolution</b> and look at Russian around 1917 and Chinese in the 1960s and 70s; then <b>Coffee</b> and <b>Tea</b> with one scale for all.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="t3">—</span></p>
+  </section>
+
+  <section class="dw-card" id="born">
+    <p class="dw-step">Chapter 4 · Words of your birth year</p>
+    <h2 class="dw-h2" data-k="h4">—</h2>
+    <p class="dw-sub">Among the <b data-k="n_lang">—</b> <span data-k="lang_name">English</span> words we track, the ten most <button type="button" class="cc-t" data-term="overrep" aria-haspopup="dialog" aria-expanded="false">over-represented</button> in <b data-k="born">—</b>: how many times as often each was printed that year as in the ten years before and after (leaving out the five years next to it). The small line shows thirty years either side. Tap a word to see it in Chapter 1.</p>
+    <div class="dw-chips"><button type="button" class="dw-btn ghost" id="w4-prev" aria-label="One year earlier">◀ <span data-k="born_prev">—</span></button><button type="button" class="dw-btn ghost" id="w4-next" aria-label="One year later"><span data-k="born_next">—</span> ▶</button></div>
+    <div class="dw-msg" id="w4-msg" role="status" hidden></div>
+    <ol class="wr-list" id="w4-list" aria-label="Most over-represented words in your birth year"></ol>
+    <p class="dw-note" data-k="n4">—</p>
+    <p class="dw-try"><b>Try this:</b> set your year to <b>1918</b>, then <b>1945</b>, then <b>2001</b>. Then switch the language: the same year sounds different in German or Russian.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="t4">—</span></p>
+  </section>
+
+  <section class="dw-card" id="fade">
+    <p class="dw-step">Chapter 5 · Words that fell, words that rose</p>
+    <h2 class="dw-h2" data-k="h5">—</h2>
+    <p class="dw-sub">Among the <b data-k="n_lang">—</b> words we track in this language, the twelve with the biggest fall (or rise) in how often they are printed, comparing the last ten years of data with <span data-k="s5_ref">—</span>. Each small line covers all years; the shaded bands are the two periods compared.</p>
+    <div class="dw-chips" id="w5-langs" role="group" aria-label="Language"></div>
+    <div class="dw-chips" role="group" aria-label="Compare with"><span class="lab">Compare with</span><button type="button" class="dw-chip w5-mode" data-mode="peak" aria-pressed="true">Its peak decade</button><button type="button" class="dw-chip w5-mode" data-mode="1950" aria-pressed="false">The 1950s</button><button type="button" class="dw-chip w5-mode" data-mode="born" aria-pressed="false">Your birth year</button></div>
+    <div class="dw-chips" role="group" aria-label="Direction"><button type="button" class="dw-chip w5-dir" data-dir="fell" aria-pressed="true">Fell most</button><button type="button" class="dw-chip w5-dir" data-dir="rose" aria-pressed="false">Rose most</button></div>
+    <div class="dw-msg" id="w5-msg" role="status" hidden></div>
+    <div class="wr-grid5" id="w5-grid" role="list" aria-label="Words with the biggest change"></div>
+    <p class="dw-note" data-k="n5">—</p>
+    <p class="dw-try"><b>Try this:</b> look at <b>German</b>, <b>French</b> and <b>Russian</b> with “its peak decade”: many of the words that fell are old <button type="button" class="cc-t" data-term="spelling" aria-haspopup="dialog" aria-expanded="false">spellings</button>. Then pick <b>Rose most</b> and <b>your birth year</b>.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="t5">—</span></p>
+  </section>
+
+  <section class="dw-card" id="compare">
+    <p class="dw-step">Chapter 6 · Explore and compare</p>
+    <h2 class="dw-h2" data-k="h6">—</h2>
+    <p class="dw-sub">Put any two words we track head to head. Lines shows both in times per million words; <button type="button" class="cc-t" data-term="share" aria-haspopup="dialog" aria-expanded="false">Share</button> shows the first word’s share of the two together, so the lead changes where the line crosses 50%.</p>
+    <form class="dw-form" id="w6-form" role="search" onsubmit="return false">
+      <label>First word<input class="dw-in" id="w6-a" type="search" autocomplete="off" spellcheck="false" autocapitalize="none" dir="auto" style="width:10em"></label>
+      <button type="button" class="dw-btn ghost wr-swap" id="w6-swap" aria-label="Swap the two words">⇄</button>
+      <label>Second word<input class="dw-in" id="w6-b" type="search" autocomplete="off" spellcheck="false" autocapitalize="none" dir="auto" style="width:10em"></label>
+      <button type="submit" class="dw-btn" id="w6-go">Compare</button>
+    </form>
+    <div class="wr-sugg" id="w6-sugg" aria-label="Matching words"></div>
+    <div class="dw-msg" id="w6-msg" role="status" hidden></div>
+    <div class="dw-chips" id="w6-pairs" role="group" aria-label="Suggested pairs"></div>
+    <div class="dw-chips" role="group" aria-label="View"><span class="lab">View</span><button type="button" class="dw-chip w6-view" data-view="lines" aria-pressed="true">Lines</button><button type="button" class="dw-chip w6-view" data-view="share" aria-pressed="false">Share</button><button type="button" class="dw-btn ghost" id="w6-csv">Download these two (CSV)</button></div>
+    <div class="dw-legend" id="w6-legend"></div>
+    <div class="dw-fig" id="w6-fig" role="img" tabindex="0" aria-label="Line chart comparing two words"></div>
+    <p class="dw-result" id="w6-res" aria-live="polite">—</p>
+    <p class="dw-try"><b>Try this:</b> <span data-k="try6">—</span></p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="t6">—</span></p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>We streamed Google’s version 3 (February 2020) 1-gram files for eight languages, 47 files and about 36 GB compressed, and kept only plain words made of the language’s own letters. Upper and lower case were added together; Google’s part-of-speech rows (such as <i>she_PRON</i>) are subsets of the plain word’s row, so they were not added again. Each year’s count was divided by Google’s total count of words for that language and year, as the Ngram Viewer does, and multiplied by a million.</p>
+    <p>The words we track are, for each language, the union of the most printed words in every 20-year period of its range, with the cut-off raised until the list reached its size (4,000 for English, 1,500 for German and French, 1,200 for Spanish and Chinese, 1,000 for Italian and Russian, 600 for Hebrew), plus the words used in Chapters 2, 3 and 6. Frequencies are stored in steps of 2% (rounding changes any value by at most 1%), and the page computes every number in the text from those files in your browser.</p>
+    <p>Chapter 4: a word’s frequency in your year divided by its average in the ten years before and the ten years after, leaving out the five years on each side; words below a tenth of the language’s list cut-off in that year, and two-letter abbreviations, are skipped. Chapter 5: the average of the last ten years of data compared with the word’s highest ten-year average up to twenty years before the end (or its lowest, for risers), with the 1950s, or with the five years around your birth year; rises from almost nothing are measured from 0.1 per million. “Likely scanning error” marks a word that turns into a much more common word when an f and an s are swapped and that faded by over 90%: the trace of an old long s (ſ) read as f.</p>
+    <p>Smoothing averages each year with the chosen number of years on either side, as the Ngram Viewer does; headline numbers use the smoothing you choose, except Chapter 2’s answer, which uses single years.</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-permillion">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="permillion" hidden><h2 id="cc-h-permillion">Times per million words</h2><p class="cc-txt">A word’s count in one year’s books, divided by all the words printed in that language that year, times a million. It is a share, so it does not grow just because more books were printed. The Ngram Viewer shows the same number as a percentage.</p><p class="cc-fact" data-k="f_perm">—</p><p class="cc-src">Source: computed from <a href="https://storage.googleapis.com/books/ngrams/books/datasetsv3.html" target="_blank" rel="noopener">Google Books Ngram data, version 3</a> (CC BY 3.0)</p></section>
+      <section class="cc-term" data-k="corpus" hidden><h2 id="cc-h-corpus">Google Books Ngram data</h2><p class="cc-txt">Google counted every word, and every run of up to five words (an n-gram), in the books it scanned, per language and per year of publication. The counts behind the public Ngram Viewer are free to download. This story uses version 3, published in February 2020, which runs to 2019.</p><p class="cc-fact" data-k="f_corpus">—</p><p class="cc-src">Source: <a href="https://storage.googleapis.com/books/ngrams/books/datasetsv3.html" target="_blank" rel="noopener">Google Books Ngram Viewer Exports</a>, licensed CC BY 3.0</p></section>
+      <section class="cc-term" data-k="smoothing" hidden><h2 id="cc-h-smoothing">Smoothing</h2><p class="cc-txt">Each year is shown as the average of itself and the chosen number of years on either side. Three years (the Ngram Viewer’s default) averages seven years. It calms the year-to-year jitter of a small corpus, but also blunts sharp peaks such as a single war year.</p><p class="cc-fact">Set it to 0 to see the raw yearly values.</p><p class="cc-src">Applied in your browser to the yearly values.</p></section>
+      <section class="cc-term" data-k="vocab" hidden><h2 id="cc-h-vocab">The words we track</h2><p class="cc-txt">The full files hold hundreds of millions of rows, far too much for one web page. We kept, per language, the most printed words of every 20-year period, so words that were common in 1850 but faded are kept too, plus a few hand-picked words for the chapters. Everything else, including rare words, most names and all phrases, is left out.</p><p class="cc-fact" data-k="f_vocab">—</p><p class="cc-src">Method: see “How this was made” at the end of the story.</p></section>
+      <section class="cc-term" data-k="merge" hidden><h2 id="cc-h-merge">Upper case, lower case and word tags</h2><p class="cc-txt">Google counts “She”, “she” and “SHE” separately. We add them together, so a word at the start of a sentence still counts. Google also tags words with their part of speech, such as she_PRON. Those tagged rows are a breakdown of the plain word’s count, so adding them again would count the word twice; we use the plain rows only.</p><p class="cc-fact">Example from the files: the Italian “Giani” has 135,374 plain hits and 135,337 tagged as a noun.</p><p class="cc-src">Checked in the version 3 Italian files.</p></section>
+      <section class="cc-term" data-k="caveats" hidden><h2 id="cc-h-caveats">What the corpus can’t tell you</h2><p class="cc-txt">Pechenick, Danforth and Dodds showed that the Google Books data is a library, not a record of what people read or said. Each book appears once, whether it sold ten copies or ten million, and the mix of books shifts over time: in English, scientific and technical writing takes a growing share during the 20th century. A word can rise or fall because the kind of books changed, not because people used it more or less.</p><p class="cc-fact">Read every line here as “in the books Google scanned”, not “in the language”.</p><p class="cc-src">Source: <a href="https://doi.org/10.1371/journal.pone.0137041" target="_blank" rel="noopener">Pechenick, Danforth &amp; Dodds (2015), PLOS ONE 10(10): e0137041</a></p></section>
+      <section class="cc-term" data-k="odd" hidden><h2 id="cc-h-odd">Why odd words show up</h2><p class="cc-txt">Three things leave marks in the counts. Scanners misread old type, such as the long s (ſ) taken for an f. Old books were reprinted, and a reprint counts in the year it came out: around the late 1960s, old spellings jump in several languages at once. And some books carry the wrong year.</p><p class="cc-fact" data-k="f_odd">—</p><p class="cc-src">Computed from the Google Books Ngram data, version 3.</p></section>
+      <section class="cc-term" data-k="longs" hidden><h2 id="cc-h-longs">The long s and scanning errors</h2><p class="cc-txt">Old typefaces used a long s (ſ) that looks almost like an f, and German Fraktur type kept it into the 20th century. Scanners often read it as f, so “ſeyn” became “feyn” and “ſich” became “fich”. With “Hide likely scanning errors” on, Chapters 4 and 5 leave out words that turn into a much more common word when an f and an s are swapped and that later faded by more than 90%.</p><p class="cc-fact" data-k="f_longs">—</p><p class="cc-src">Rule applied in your browser to the words we track; it can miss errors or catch a real word.</p></section>
+      <section class="cc-term" data-k="spelling" hidden><h2 id="cc-h-spelling">Spelling changes</h2><p class="cc-txt">Many “fading words” are spellings that changed. The Académie française’s 1835 dictionary made “était” (for “étoit”) and “enfants” (for “enfans”) official. German dropped the “th” of words like Theil (Teil) in the 1901 reform, and the 1996 reform replaced “daß” with “dass”. Russian’s 1917–18 reform removed letters such as ѣ and і and the hard sign at the end of words (“онъ” became “он”).</p><p class="cc-fact" data-k="f_spell">—</p><p class="cc-src">Frequencies from the Google Books Ngram data, version 3.</p></section>
+      <section class="cc-term" data-k="overrep" hidden><h2 id="cc-h-overrep">Over-represented</h2><p class="cc-txt">A word printed far more in one year than in the years around it. We divide its frequency in your year by its average over the ten years before and the ten years after, leaving out the five years on each side so a slow rise does not count. ×3 means three times as often as usual.</p><p class="cc-fact">Events leave the clearest marks: wars, epidemics, new technologies, elections.</p><p class="cc-src">Method used on this page.</p></section>
+      <section class="cc-term" data-k="shehe" hidden><h2 id="cc-h-shehe">Why only English?</h2><p class="cc-txt">In German, “sie” means she, they and the polite you. In French, Russian and Hebrew the words for he and she also stand for things whose noun is grammatically masculine or feminine, and Italian “lei” is also the polite you. Chinese wrote 他 for everyone until 她 was coined around 1920. So a she-to-he ratio only reads cleanly in English here.</p><p class="cc-fact">Twenge, Campbell and Gentile found the same rise in American books from the 1960s on, using all pronoun forms.</p><p class="cc-src">Source: <a href="https://doi.org/10.1007/s11199-012-1203-x" target="_blank" rel="noopener">Twenge, Campbell &amp; Gentile (2012), Sex Roles 67:488–493</a></p></section>
+      <section class="cc-term" data-k="gaps" hidden><h2 id="cc-h-gaps">Too few books</h2><p class="cc-txt">Some languages have very few scanned books in some years, so one book can swing the numbers. We leave out Russian before 1840, Hebrew before 1850 and after 2011, Chinese before 1956 and after 2018, and Chinese years with fewer than 3 million words (1961, 1967, 1968, 1970 and 1971).</p><p class="cc-fact" data-k="f_gaps">—</p><p class="cc-src">Yearly totals from Google’s total-counts files.</p></section>
+      <section class="cc-term" data-k="culturomics" hidden><h2 id="cc-h-culturomics">Culturomics</h2><p class="cc-txt">In 2011 a team led by Jean-Baptiste Michel and Erez Lieberman Aiden, with Google Books, published word counts from millions of scanned books and called the study of culture through such counts “culturomics”. Their first corpus held about 5 million books, around 4% of all books ever printed by their estimate.</p><p class="cc-fact">The public Ngram Viewer grew out of that project.</p><p class="cc-src">Source: <a href="https://doi.org/10.1126/science.1199644" target="_blank" rel="noopener">Michel et al. (2011), Science 331:176–182</a></p></section>
+      <section class="cc-term" data-k="share" hidden><h2 id="cc-h-share">Share of the two</h2><p class="cc-txt">The first word’s frequency divided by both words’ frequencies added together. 50% means equal; 75% means the first word was printed three times as often as the second. It shows who led when, even if one word is far rarer than the other.</p><p class="cc-fact">The share view uses the same smoothing as the lines.</p><p class="cc-src">Computed in your browser.</p></section>
+      <section class="cc-term" data-k="hebrew" hidden><h2 id="cc-h-hebrew">Hebrew word forms</h2><p class="cc-txt">Hebrew attaches small words to the front of the next word: ה (the), ו (and), ב (in), ל (to). The corpus counts “המלחמה” (the war) as a different word from “מלחמה” (war), so a single form undercounts the idea. Older Hebrew books are also mostly religious texts, which is why biblical words lead the early years.</p><p class="cc-fact">Hebrew panels and lists show the bare form only.</p><p class="cc-src">Tokenisation as in the Google Books Ngram data.</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="permillion">Per million words</button><button type="button" class="cc-chip" data-term="corpus">Ngram data</button><button type="button" class="cc-chip" data-term="smoothing">Smoothing</button><button type="button" class="cc-chip" data-term="vocab">Words we track</button><button type="button" class="cc-chip" data-term="merge">Case and tags</button><button type="button" class="cc-chip" data-term="caveats">Corpus caveats</button><button type="button" class="cc-chip" data-term="odd">Odd words</button><button type="button" class="cc-chip" data-term="longs">Long s</button><button type="button" class="cc-chip" data-term="spelling">Spelling changes</button><button type="button" class="cc-chip" data-term="overrep">Over-represented</button><button type="button" class="cc-chip" data-term="shehe">Why only English</button><button type="button" class="cc-chip" data-term="gaps">Too few books</button><button type="button" class="cc-chip" data-term="hebrew">Hebrew forms</button><button type="button" class="cc-chip" data-term="culturomics">Culturomics</button><button type="button" class="cc-chip" data-term="share">Share</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+  // ---------- Core: data, state, decoding, formatting ----------
+  const WR = window.WR = {};
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  WR.RM = RM; WR.DUR = RM ? 0 : 450;
+  const META = WR.META = dash.data('meta').data;
+  const ENC = META.enc, SL = ENC.S, FMIN = ENC.F;
+  const IDX = new Int8Array(128).fill(-1);
+  ENC.alpha.split('').forEach((c, i) => { IDX[c.charCodeAt(0)] = i; });
+  // Decode one word: Exp-Golomb(k) zigzag deltas of 2%-step frequency levels, 6 bits per letter.
+  WR.decode = (s, n) => {
+    const k = IDX[s.charCodeAt(0)]; let p = 1, buf = 0, nb = 0, prev = 0;
+    const bit = () => { if (nb === 0) { buf = IDX[s.charCodeAt(p++)]; nb = 6; } nb--; return (buf >> nb) & 1; };
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let q = 0; while (bit() === 0) q++;
+      let w = 1; for (let j = 0; j < q + k; j++) w = w * 2 + bit();
+      const z = w - (1 << k), d = z % 2 ? -(z + 1) / 2 : z / 2;
+      prev += d; out[i] = prev === 0 ? 0 : FMIN * Math.pow(10, prev / SL);
+    }
+    return out;
+  };
+  WR.LM = {}; META.langs.forEach((l) => { WR.LM[l.id] = l; });
+  WR.LIDS = META.langs.map((l) => l.id);
+  WR.X0 = 1800; WR.X1 = 2019;
+  const LD = WR.LD = {}; // loaded languages
+  const prep = (raw) => {
+    const m = WR.LM[raw.lang], n = raw.y1 - raw.y0 + 1, gaps = new Set(raw.gaps);
+    const L = { id: raw.lang, name: m.name, y0: raw.y0, y1: raw.y1, n, words: raw.words, enc: raw.enc, cut: m.cut, gaps,
+      idx: new Map(raw.words.map((w, i) => [w, i])), cache: new Array(raw.words.length), mean: null };
+    L.get = (i) => {
+      if (!L.cache[i]) { const v = WR.decode(L.enc[i], n); gaps.forEach((g) => { v[g - L.y0] = NaN; }); L.cache[i] = v; }
+      return L.cache[i];
+    };
+    L.byWord = (w) => (L.idx.has(w) ? L.get(L.idx.get(w)) : null);
+    L.all = () => { for (let i = 0; i < L.words.length; i++) L.get(i); return L.cache; };
+    LD[raw.lang] = L; return L;
+  };
+  WR.prep = prep;
+  prep(dash.data('eng').data);
+  WR.load = (id) => {
+    if (LD[id]) return Promise.resolve(LD[id]);
+    return fetch(WR.LM[id].file).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(prep);
+  };
+  // Concept series (chapter 3) for all languages, from meta.json
+  WR.CONCEPTS = META.concepts.map((c) => {
+    const ser = {};
+    WR.LIDS.forEach((id) => {
+      const m = WR.LM[id], n = m.y1 - m.y0 + 1;
+      if (c.enc[id]) { const v = WR.decode(c.enc[id], n); m.gaps.forEach((g) => { v[g - m.y0] = NaN; }); ser[id] = v; }
+    });
+    return { id: c.id, label: c.label, words: c.words, note: c.note, ser };
+  });
+
+  // ---------- state + pub/sub ----------
+  const DEF = WR.DEF = {
+    eng: { word: 'war', chips: ['war', 'love', 'god', 'telephone', 'internet', 'slavery', 'women', 'atomic', 'okay', 'steam'],
+      pairs: [['tea', 'coffee'], ['war', 'peace'], ['god', 'science'], ['horse', 'car'], ['she', 'he'], ['letter', 'email'], ['king', 'president'], ['thee', 'you']] },
+    ger: { word: 'krieg', chips: ['krieg', 'liebe', 'gott', 'frieden', 'telefon', 'computer', 'freiheit', 'frau', 'eisenbahn', 'kaiser'],
+      pairs: [['tee', 'kaffee'], ['krieg', 'frieden'], ['daß', 'dass'], ['theil', 'teil'], ['gott', 'wissenschaft'], ['pferd', 'auto'], ['kaiser', 'republik']] },
+    fre: { word: 'guerre', chips: ['guerre', 'amour', 'dieu', 'paix', 'téléphone', 'ordinateur', 'liberté', 'femme', 'roi', 'révolution'],
+      pairs: [['thé', 'café'], ['guerre', 'paix'], ['étoit', 'était'], ['dieu', 'science'], ['roi', 'république'], ['cheval', 'voiture']] },
+    spa: { word: 'guerra', chips: ['guerra', 'amor', 'dios', 'paz', 'teléfono', 'internet', 'libertad', 'mujer', 'rey', 'revolución'],
+      pairs: [['té', 'café'], ['guerra', 'paz'], ['dios', 'ciencia'], ['rey', 'presidente'], ['caballo', 'coche']] },
+    ita: { word: 'guerra', chips: ['guerra', 'amore', 'dio', 'pace', 'telefono', 'computer', 'libertà', 'donna', 're', 'rivoluzione'],
+      pairs: [['tè', 'caffè'], ['guerra', 'pace'], ['dio', 'scienza'], ['re', 'presidente'], ['cavallo', 'automobile']] },
+    rus: { word: 'война', chips: ['война', 'любовь', 'бог', 'мир', 'революция', 'советский', 'царь', 'телефон', 'компьютер', 'свобода'],
+      pairs: [['чай', 'кофе'], ['война', 'мир'], ['какъ', 'как'], ['бог', 'наука'], ['царь', 'президент'], ['лошадь', 'машина']] },
+    heb: { word: 'מלחמה', chips: ['מלחמה', 'שלום', 'אהבה', 'אלוהים', 'ישראל', 'מדע', 'טלפון', 'מחשב', 'חופש', 'מהפכה'],
+      pairs: [['תה', 'קפה'], ['מלחמה', 'שלום'], ['אלוהים', 'מדע'], ['אשה', 'אישה'], ['מלך', 'נשיא']] },
+    chi_sim: { word: '革命', chips: ['革命', '战争', '经济', '改革', '市场', '阶级', '科学', '电脑', '自由', '妇女'],
+      pairs: [['茶', '咖啡'], ['战争', '和平'], ['革命', '改革'], ['阶级', '市场'], ['计算机', '电脑'], ['上帝', '科学']] },
+  };
+  const S = WR.S = { lang: 'eng', born: 1990, smooth: 3, ocr: true, word: 'war', concept: 'war', scale3: 'own',
+    mode5: 'peak', dir5: 'fell', a: 'tea', b: 'coffee', view6: 'lines', form2: 'she', revealed: false, guess: 1960 };
+  const subs = [];
+  WR.on = (f) => subs.push(f);
+  WR.render = (what) => { subs.forEach((f) => { try { f(what); } catch (e) { console.warn('[words]', e); } }); };
+  WR.set = (k, v) => { S[k] = v; WR.render(k); };
+  WR.L = () => LD[S.lang];
+  WR.lname = (id) => WR.LM[id || S.lang].name;
+
+  // translate a word to another language via the concept sets (else null)
+  WR.translate = (w, from, to) => {
+    for (const c of WR.CONCEPTS) if (c.words[from] === w) return c.words[to];
+    return null;
+  };
+
+  // ---------- helpers ----------
+  WR.smooth = (v, h) => {
+    if (!h) return v;
+    const n = v.length, out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      if (isNaN(v[i])) { out[i] = NaN; continue; }
+      let s = 0, c = 0;
+      for (let j = Math.max(0, i - h); j <= Math.min(n - 1, i + h); j++) if (!isNaN(v[j])) { s += v[j]; c++; }
+      out[i] = s / c;
+    }
+    return out;
+  };
+  WR.mean = (v, a, b) => { // mean of v[a..b] inclusive, skipping NaN and out-of-range
+    let s = 0, c = 0;
+    for (let i = Math.max(0, a); i <= Math.min(v.length - 1, b); i++) if (!isNaN(v[i])) { s += v[i]; c++; }
+    return c ? s / c : NaN;
+  };
+  WR.count = (v, a, b) => { let c = 0; for (let i = Math.max(0, a); i <= Math.min(v.length - 1, b); i++) if (!isNaN(v[i])) c++; return c; };
+  const f3 = d3.format(',.3~r'), f2 = d3.format(',.2~r');
+  WR.pm = (v) => (v == null || isNaN(v) ? '—' : v >= 1000 ? d3.format(',.0f')(v) : v >= 0.01 ? f3(v) : v > 0 ? '<0.01' : '0');
+  WR.pm2 = (v) => (v == null || isNaN(v) ? '—' : v >= 100 ? d3.format(',.0f')(v) : v >= 0.1 ? f2(v) : v > 0 ? '<0.1' : '0');
+  WR.comma = d3.format(',');
+  WR.big = (n) => (n >= 1e12 ? (n / 1e12).toFixed(2).replace(/\.?0+$/, '') + ' trillion' : n >= 1e9 ? Math.round(n / 1e9) + ' billion' : Math.round(n / 1e6) + ' million');
+  WR.every = (v) => { if (!(v > 0)) return ''; const n = 1e6 / v; const r = n >= 100000 ? Math.round(n / 10000) * 10000 : n >= 10000 ? Math.round(n / 1000) * 1000 : n >= 1000 ? Math.round(n / 100) * 100 : Math.round(n); return 'about once every ' + WR.comma(r) + ' words'; };
+  WR.q = (w) => '“' + w + '”';
+  WR.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  WR.wspan = (w) => '<span class="wr-w" dir="auto">“' + WR.esc(w) + '”</span>';
+  WR.setK = (k, html) => { document.querySelectorAll('[data-k="' + k + '"]').forEach((el) => { el.innerHTML = html; }); };
+  WR.norm = (s) => String(s || '').normalize('NFC').trim().replace(/^["“”'‘’«»„]+|["“”'‘’«»„]+$/g, '').toLowerCase();
+  // likely long-s scanning error (Latin-script languages only)
+  WR.flagOCR = (L, i) => {
+    if (!/^(eng|ger|fre|spa|ita)$/.test(L.id)) return false;
+    if (L.ocr) return L.ocr[i];
+    L.ocr = new Array(L.words.length).fill(false);
+    const tot = L.words.map((w, j) => WR.mean(L.get(j), 0, L.n - 1));
+    L.words.forEach((w, j) => {
+      if (!/[fs]/.test(w)) return;
+      const cands = new Set([w.replace(/f/g, 's'), w.replace(/s/g, 'f')]);
+      for (let p = 0; p < w.length; p++) { if (w[p] === 'f') cands.add(w.slice(0, p) + 's' + w.slice(p + 1)); if (w[p] === 's') cands.add(w.slice(0, p) + 'f' + w.slice(p + 1)); }
+      cands.delete(w);
+      let hit = false;
+      cands.forEach((c) => { if (L.idx.has(c) && tot[L.idx.get(c)] >= 5 * tot[j]) hit = true; });
+      if (!hit) return;
+      const v = L.get(j), late = WR.mean(v, L.n - 10, L.n - 1);
+      let peak = 0; for (let a = 0; a + 9 < L.n - 20; a++) peak = Math.max(peak, WR.mean(v, a, a + 9));
+      if (late <= 0.1 * peak) L.ocr[j] = true;
+    });
+    return L.ocr[i];
+  };
+  WR.oldSpell = (L, w) => L.id === 'rus' && (/[ѣіѳѵ]/.test(w) || /ъ$/.test(w));
+  WR.badge = (L, i) => (WR.flagOCR(L, i) ? ' <span class="wr-badge" title="Probably an old long s (ſ) read as f">scanning error?</span>' : WR.oldSpell(L, L.words[i]) ? ' <span class="wr-badge" title="Spelling used before the 1917–18 reform">pre-1918 spelling</span>' : '');
+  WR.short = (w) => w.length <= 2 && !/[一-鿿]/.test(w);
+
+  // ---------- tooltip ----------
+  WR.tip = (host) => {
+    let t = host.querySelector(':scope > .dw-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'dw-tip'; t.setAttribute('aria-hidden', 'true'); t.hidden = true; host.appendChild(t); }
+    return {
+      show(html, x, y) { t.innerHTML = html; t.hidden = false; const W = host.clientWidth, tw = t.offsetWidth, th = t.offsetHeight; let L = x + 14; if (L + tw > W) L = Math.max(0, x - tw - 14); let T = y - th - 10; if (T < 0) T = y + 14; t.style.left = L + 'px'; t.style.top = T + 'px'; },
+      hide() { t.hidden = true; },
+    };
+  };
+
+  // ---------- generic line chart ----------
+  // opts: series [{key,label,color,vals,y0}], born, height, share (0-100 scale), refs [{v,label}], band {a,b,label}, clip (year), fmt, unit
+  WR.lineChart = (el, opts) => {
+    const W = Math.max(280, el.clientWidth), phone = W < 560;
+    const H = opts.height || (phone ? 250 : 330);
+    const M = { t: 26, r: phone ? 64 : 96, b: 26, l: phone ? 40 : 52 };
+    let svg = d3.select(el).select('svg.dw-svg');
+    if (svg.empty()) {
+      svg = d3.select(el).append('svg').attr('class', 'dw-svg');
+      svg.append('defs').append('clipPath').attr('id', el.id + '-clip').append('rect');
+      ['nd', 'grid', 'axis', 'band', 'refs', 'you', 'lines', 'labels', 'marks', 'hover'].forEach((g) => svg.append('g').attr('class', 'g-' + g));
+      svg.select('.g-lines').attr('clip-path', 'url(#' + el.id + '-clip)');
+      svg.select('.g-hover').append('line').attr('class', 'cursor').attr('opacity', 0);
+      svg.append('rect').attr('class', 'ov').attr('fill', 'transparent');
+    }
+    svg.attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+    const x0 = opts.x0 || WR.X0, x1 = opts.x1 || WR.X1;
+    const x = d3.scaleLinear().domain([x0, x1]).range([M.l, W - M.r]);
+    let ymax = opts.share ? 100 : 0;
+    if (!opts.share) opts.series.forEach((s) => { for (let i = 0; i < s.vals.length; i++) { const yr = s.y0 + i; if (yr >= x0 && yr <= x1 && s.vals[i] > ymax) ymax = s.vals[i]; } });
+    if (opts.refs) opts.refs.forEach((r) => { if (r.v > ymax) ymax = r.v * 1.1; });
+    if (!(ymax > 0)) ymax = 1;
+    const y = d3.scaleLinear().domain([0, opts.share ? 100 : ymax * 1.06]).nice(phone ? 4 : 5).range([H - M.b, M.t]);
+    el._x = x; el._y = y; el._M = M; el._W = W; el._H = H;
+    const T = svg.transition().duration(WR.DUR);
+    svg.select('defs rect').attr('x', M.l - 2).attr('y', 0).attr('height', H).attr('width', opts.clip != null ? Math.max(0, x(opts.clip) - M.l + 2) : W);
+    // no-data shading
+    const nd = [];
+    (opts.nodata || []).forEach((r) => nd.push(r));
+    svg.select('.g-nd').selectAll('rect').data(nd).join('rect').attr('class', 'nodata').attr('x', (d) => x(d[0] - 0.5)).attr('width', (d) => Math.max(0, x(d[1] + 0.5) - x(d[0] - 0.5))).attr('y', M.t).attr('height', H - M.b - M.t);
+    // grid + axes
+    const yt = y.ticks(phone ? 4 : 5);
+    svg.select('.g-grid').selectAll('line').data(yt).join('line').attr('class', 'grid').attr('x1', M.l).attr('x2', W - M.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d));
+    const fmtY = opts.share ? (d) => d + '%' : (d) => d3.format('~s')(d);
+    const ga = svg.select('.g-axis');
+    ga.selectAll('text.yl').data(yt).join('text').attr('class', 'yl').attr('x', M.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(fmtY);
+    const step = W < 420 ? 50 : W < 760 ? 40 : 20;
+    const xt = d3.range(Math.ceil(x0 / step) * step, x1 + 1, step);
+    ga.selectAll('text.xl').data(xt).join('text').attr('class', 'xl').attr('x', (d) => x(d)).attr('y', H - M.b + 17).attr('text-anchor', 'middle').text((d) => d);
+    ga.selectAll('line.base').data([0]).join('line').attr('class', 'axis base').attr('x1', M.l).attr('x2', W - M.r).attr('y1', y(0)).attr('y2', y(0));
+    ga.selectAll('text.unit').data([opts.unit || 'per million words']).join('text').attr('class', 'unit').attr('x', M.l - 6).attr('y', 12).attr('text-anchor', 'start').text((d) => d);
+    // band (guess)
+    svg.select('.g-band').selectAll('rect').data(opts.band ? [opts.band] : []).join('rect').attr('fill', 'rgba(29,26,43,.13)').attr('y', M.t).attr('height', H - M.b - M.t)
+      .attr('x', (d) => x(d.a - 0.5)).attr('width', (d) => Math.max(2, x(d.b + 0.5) - x(d.a - 0.5)));
+    svg.select('.g-band').selectAll('text').data(opts.band ? [opts.band] : []).join('text').attr('class', 'note').attr('y', M.t + 12)
+      .attr('x', (d) => Math.min(x((d.a + d.b) / 2), W - M.r - 4)).attr('text-anchor', 'middle').text((d) => d.label);
+    // reference lines
+    const rg = svg.select('.g-refs').selectAll('g').data(opts.refs || []).join((e) => { const g = e.append('g'); g.append('line').attr('class', 'ref'); g.append('text').attr('class', 'note'); return g; });
+    rg.select('line').attr('x1', M.l).attr('x2', W - M.r).attr('y1', (d) => y(d.v)).attr('y2', (d) => y(d.v));
+    rg.select('text').attr('x', M.l + 4).attr('y', (d) => y(d.v) - 5).text((d) => d.label);
+    // birth year
+    const by = opts.born != null && opts.born >= x0 && opts.born <= x1 ? [opts.born] : [];
+    const yg = svg.select('.g-you').selectAll('g').data(by).join((e) => { const g = e.append('g'); g.append('line').attr('class', 'you'); g.append('text').attr('class', 'youtx'); return g; });
+    yg.select('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', M.t - 4).attr('y2', H - M.b);
+    yg.select('text').attr('x', (d) => x(d)).attr('y', M.t - 9).attr('text-anchor', (d) => (x(d) > W - M.r - 40 ? 'end' : x(d) < M.l + 40 ? 'start' : 'middle')).text((d) => 'You · ' + d);
+    // lines
+    const pts = (s) => Array.from(s.vals, (v, i) => [s.y0 + i, v]).filter((p) => p[0] >= x0 && p[0] <= x1);
+    const line = d3.line().defined((p) => !isNaN(p[1]) && p[1] != null).x((p) => x(p[0])).y((p) => y(p[1])).curve(d3.curveMonotoneX);
+    svg.select('.g-lines').selectAll('path').data(opts.series, (s) => s.key).join(
+      (e) => e.append('path').attr('class', 'line').attr('stroke', (s) => s.color).attr('d', (s) => line(pts(s))).attr('opacity', 0).call((p) => p.transition(T).attr('opacity', 1)),
+      (u) => u.call((p) => p.transition(T).attr('d', (s) => line(pts(s))).attr('stroke', (s) => s.color).attr('opacity', 1)),
+      (x_) => x_.remove());
+    // end labels
+    const lab = opts.series.map((s) => { const p = pts(s).filter((q) => !isNaN(q[1])); const last = p[p.length - 1]; return last ? { key: s.key, text: s.label, x: x(last[0]) + 6, y: y(last[1]) + 4, color: s.color } : null; }).filter(Boolean);
+    lab.sort((a, b) => a.y - b.y); for (let i = 1; i < lab.length; i++) if (lab[i].y - lab[i - 1].y < 15) lab[i].y = lab[i - 1].y + 15;
+    svg.select('.g-labels').selectAll('text').data(opts.clip != null ? [] : lab, (d) => d.key).join('text').attr('class', 'lbl').attr('x', (d) => d.x).attr('y', (d) => d.y).attr('dir', 'auto').text((d) => (d.text.length > 14 ? d.text.slice(0, 13) + '…' : d.text));
+    // marks (e.g. crossing point)
+    const mk = svg.select('.g-marks').selectAll('g').data(opts.marks || []).join((e) => { const g = e.append('g'); g.append('circle'); g.append('text').attr('class', 'lbl'); return g; });
+    mk.select('circle').attr('r', 5.5).attr('fill', (d) => d.color || 'var(--wr-ink)').attr('stroke', 'var(--wr-panel)').attr('stroke-width', 2).attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.y));
+    mk.select('text').attr('x', (d) => x(d.x) + (d.anchor === 'end' ? -9 : 9)).attr('y', (d) => y(d.y) + (d.dy || -9)).attr('text-anchor', (d) => d.anchor || 'start').text((d) => d.label);
+    // hover + keyboard
+    const tip = WR.tip(el), cur = svg.select('.cursor');
+    const dots = svg.select('.g-hover').selectAll('circle').data(opts.series, (s) => s.key).join('circle').attr('r', 4.5).attr('fill', (s) => s.color).attr('stroke', 'var(--wr-panel)').attr('stroke-width', 2).attr('opacity', 0);
+    const showYear = (yr) => {
+      yr = Math.max(x0, Math.min(x1, Math.round(yr))); el._cur = yr;
+      const rows = opts.series.map((s) => ({ s, v: s.vals[yr - s.y0] })).filter((r) => r.v != null);
+      cur.attr('x1', x(yr)).attr('x2', x(yr)).attr('y1', M.t).attr('y2', H - M.b).attr('opacity', 1);
+      dots.attr('cx', x(yr)).attr('cy', (s) => { const v = s.vals[yr - s.y0]; return v == null || isNaN(v) ? -99 : y(v); }).attr('opacity', (s) => { const v = s.vals[yr - s.y0]; return v == null || isNaN(v) ? 0 : 1; });
+      const html = '<div class="t">' + yr + (opts.born === yr ? ' · your year' : '') + '</div>' + (rows.length ? rows.map((r) => '<div><i style="background:' + r.s.color + '"></i><span dir="auto">' + WR.esc(r.s.label) + '</span>: <b>' + (isNaN(r.v) ? 'no data' : opts.share ? Math.round(r.v) + '%' : WR.pm(r.v)) + '</b></div>').join('') : '') + (opts.tipNote ? '<div class="m">' + opts.tipNote(yr) + '</div>' : '');
+      tip.show(html, x(yr), Math.min(...rows.map((r) => (isNaN(r.v) ? H : y(r.v))), H - 40));
+    };
+    const hide = () => { cur.attr('opacity', 0); dots.attr('opacity', 0); tip.hide(); el._cur = null; };
+    svg.select('.ov').attr('x', M.l).attr('y', M.t).attr('width', W - M.l - M.r).attr('height', H - M.t - M.b)
+      .on('pointermove', (ev) => { const [px] = d3.pointer(ev); showYear(x.invert(px)); })
+      .on('pointerdown', (ev) => { const [px] = d3.pointer(ev); showYear(x.invert(px)); })
+      .on('pointerleave', (ev) => { if (ev.pointerType === 'mouse') hide(); });
+    if (!el._kb) {
+      el._kb = true;
+      el.addEventListener('keydown', (ev) => {
+        if (!el._showYear) return;
+        const k = ev.key; if (!['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Escape'].includes(k)) return;
+        ev.preventDefault();
+        if (k === 'Escape') { el._hide(); return; }
+        const c = el._cur != null ? el._cur : (opts.born || x1);
+        el._showYear(k === 'Home' ? el._x.domain()[0] : k === 'End' ? el._x.domain()[1] : c + (k === 'ArrowLeft' ? -1 : 1) * (ev.shiftKey ? 10 : 1));
+      });
+      el.addEventListener('blur', () => el._hide && el._hide());
+    }
+    el._showYear = showYear; el._hide = hide;
+    return { x, y, svg, W, H, M };
+  };
+
+  // ---------- sparkline ----------
+  WR.spark = (vals, y0, a, b, opts = {}) => {
+    const w = opts.w || 120, h = opts.h || 30, pad = 2;
+    let mx = 0; for (let yr = a; yr <= b; yr++) { const v = vals[yr - y0]; if (v > mx) mx = v; }
+    if (!(mx > 0)) mx = 1;
+    const sx = (yr) => pad + ((yr - a) / (b - a)) * (w - 2 * pad), sy = (v) => h - pad - (v / mx) * (h - 2 * pad);
+    let d = '', pen = false;
+    for (let yr = a; yr <= b; yr++) { const v = vals[yr - y0]; if (v == null || isNaN(v)) { pen = false; continue; } d += (pen ? 'L' : 'M') + sx(yr).toFixed(1) + ',' + sy(v).toFixed(1); pen = true; }
+    const bands = (opts.bands || []).map((bd) => `<rect x="${sx(Math.max(a, bd[0])).toFixed(1)}" y="0" width="${Math.max(1.5, sx(Math.min(b, bd[1])) - sx(Math.max(a, bd[0]))).toFixed(1)}" height="${h}" fill="${bd[2] || 'rgba(107,47,160,.12)'}"/>`).join('');
+    const mark = opts.mark != null ? `<line x1="${sx(opts.mark).toFixed(1)}" x2="${sx(opts.mark).toFixed(1)}" y1="0" y2="${h}" stroke="var(--wr-you)" stroke-width="1.5" stroke-dasharray="2 2"/>` : '';
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${bands}${mark}<path d="${d}" fill="none" stroke="${opts.color || 'var(--wr-s1)'}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
+  };
+}
+</script>
+<script>
+{
+  const WR = window.WR, S = WR.S, LD = WR.LD, DEF = WR.DEF;
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const q = WR.q, pm = WR.pm, esc = WR.esc, ws = WR.wspan;
+  const nodata = (L, x0 = L.y0, x1 = L.y1) => { const r = []; if (L.y0 > x0) r.push([x0, L.y0 - 1]); if (L.y1 < x1) r.push([L.y1 + 1, x1]); L.gaps.forEach((g) => r.push([g, g])); return r; };
+  const latin = (L) => /^(eng|ger|fre|spa|ita)$/.test(L.id);
+  const skipShort = (L, w) => latin(L) && w.length <= 2;
+  const clampBorn = (L, lo, hi) => Math.max(lo, Math.min(hi, S.born));
+
+  // ================= bar =================
+  const sel = $('#wr-lang');
+  sel.innerHTML = WR.LIDS.map((id) => '<option value="' + id + '">' + WR.LM[id].name + '</option>').join('');
+  sel.value = S.lang;
+  const status = $('#wr-status');
+  WR.switchLang = (id) => {
+    if (id === S.lang) return;
+    status.textContent = 'Loading the ' + WR.lname(id) + ' words…';
+    WR.load(id).then((L) => {
+      const from = S.lang;
+      const tr = (w, def) => { const t = WR.translate(w, from, id); return t && L.idx.has(t) ? t : def; };
+      S.word = tr(S.word, DEF[id].word);
+      const pa = tr(S.a, null), pb = tr(S.b, null);
+      const p0 = DEF[id].pairs.find((p) => L.idx.has(p[0]) && L.idx.has(p[1])) || [L.words[0], L.words[1]];
+      if (pa && pb && pa !== pb) { S.a = pa; S.b = pb; } else { S.a = p0[0]; S.b = p0[1]; }
+      if (!L.idx.has(S.word)) S.word = L.words[0];
+      S.lang = id; sel.value = id; status.textContent = '';
+      WR.render('lang');
+    }).catch(() => { status.textContent = 'Could not load the ' + WR.lname(id) + ' words. Check your connection and try again.'; sel.value = S.lang; });
+  };
+  sel.addEventListener('change', () => WR.switchLang(sel.value));
+  const bornIn = $('#wr-born');
+  const setBorn = (v) => { v = Math.round(+v); if (!isFinite(v)) return; v = Math.max(1800, Math.min(2019, v)); bornIn.value = v; if (v !== S.born) WR.set('born', v); };
+  bornIn.addEventListener('change', () => setBorn(bornIn.value));
+  bornIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); setBorn(bornIn.value); } });
+  $('#wr-born-dn').addEventListener('click', () => setBorn(S.born - 1));
+  $('#wr-born-up').addEventListener('click', () => setBorn(S.born + 1));
+  const sm = $('#wr-smooth'), smo = $('#wr-smooth-out');
+  const smText = (h) => (h === 0 ? 'none' : h + (h === 1 ? ' year' : ' years'));
+  sm.addEventListener('input', () => { smo.textContent = smText(+sm.value); WR.set('smooth', +sm.value); });
+  $('#wr-ocr').addEventListener('change', (e) => WR.set('ocr', e.target.checked));
+  const more = $('#wr-more');
+  more.addEventListener('click', () => { const o = !$('#wr-bar').classList.contains('open'); $('#wr-bar').classList.toggle('open', o); more.setAttribute('aria-expanded', String(o)); });
+
+  // ================= search helpers =================
+  const lev = (a, b, max) => {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+      if (best > max) return max + 1; prev = cur;
+    }
+    return prev[b.length];
+  };
+  const prefix = (L, qq, k = 8) => { const out = []; if (!qq) return out; for (const w of L.words) { if (w.startsWith(qq) && w !== qq) { out.push(w); if (out.length >= k) break; } } return out; };
+  const closest = (L, qq, k = 6) => {
+    const p = prefix(L, qq.slice(0, Math.max(1, qq.length - 1)), k);
+    const near = []; for (const w of L.words) { const d = lev(qq, w, 2); if (d <= 2) near.push([d, w]); }
+    near.sort((a, b) => a[0] - b[0]);
+    return Array.from(new Set(near.map((n) => n[1]).concat(p))).slice(0, k);
+  };
+  // returns {ok:true,w} or {ok:false, html}
+  const lookup = (raw) => {
+    const L = WR.L(), w = WR.norm(raw);
+    if (!w) return { ok: false, html: 'Type a word first.' };
+    if (/\s/.test(w)) return { ok: false, html: 'This story counts single words only. Try one word at a time.' };
+    if (L.idx.has(w)) return { ok: true, w };
+    let html = 'We don’t track ' + ws(w) + ' in ' + L.name + '. This story keeps only the ' + WR.comma(L.words.length) + ' most printed ' + L.name + ' words (plus a few hand-picked ones), so rarer words, most names and all phrases are not here.';
+    const other = WR.LIDS.filter((id) => id !== L.id && LD[id] && LD[id].idx.has(w));
+    if (other.length) html += ' It is in our <b>' + WR.lname(other[0]) + '</b> list: <button type="button" class="dw-btn ghost" data-golang="' + other[0] + '" data-goword="' + esc(w) + '">Switch to ' + WR.lname(other[0]) + '</button>';
+    const c = closest(L, w);
+    html += c.length ? '<div class="sugg"><span class="dw-note" style="margin:0;align-self:center">Closest we have:</span>' + c.map((x) => '<button type="button" data-pick="' + esc(x) + '" dir="auto">' + esc(x) + '</button>').join('') + '</div>' : ' Try one of the suggestions below.';
+    return { ok: false, html };
+  };
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-golang]');
+    if (g) { const w = g.dataset.goword, id = g.dataset.golang; WR.switchLang(id); const wait = () => { if (S.lang === id) { if (LD[id].idx.has(w)) WR.set('word', w); } else setTimeout(wait, 60); }; wait(); }
+  });
+
+  // ================= text that depends on language / year =================
+  WR.on(() => {
+    const L = WR.L();
+    WR.setK('lang_name', esc(L.name)); WR.setK('n_lang', WR.comma(L.words.length));
+    WR.setK('born', S.born); WR.setK('born_prev', S.born - 1); WR.setK('born_next', S.born + 1);
+    $$('#w5-langs [data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
+  });
+
+  // ================= dek, about, KPIs, facts =================
+  const ENG = LD.eng;
+  const meanRatio = (a, b, y0, y1) => { const A = WR.mean(a, y0 - ENG.y0, y1 - ENG.y0), B = WR.mean(b, y0 - ENG.y0, y1 - ENG.y0); return A / B; };
+  {
+    const she = ENG.byWord('she'), he = ENG.byWord('he');
+    const a = Math.round(100 * meanRatio(she, he, 1800, 1899)), b = Math.round(100 * she[ENG.n - 1] / he[ENG.n - 1]);
+    WR.setK('dek_a', a); WR.setK('g_a', a); WR.setK('dek_y', ENG.y1); WR.setK('dek_b', b);
+    const tok = WR.META.langs.reduce((s, l) => s + l.tokens, 0), nn = WR.META.langs.reduce((s, l) => s + l.n, 0);
+    WR.setK('ab_tok', WR.big(tok)); WR.setK('ab_n', WR.comma(nn));
+    const the = ENG.byWord('the');
+    WR.setK('f_perm', '“the”, the most printed English word, came to ' + WR.comma(Math.round(the[ENG.n - 1])) + ' per million words in ' + ENG.y1 + ': ' + (the[ENG.n - 1] / 1e4).toFixed(1) + '% of everything printed.');
+    const heb = WR.LM.heb;
+    WR.setK('f_corpus', 'English alone: ' + WR.big(WR.LM.eng.tokens) + ' words from 1800 to 2019. The smallest corpus here, Hebrew, has ' + WR.big(heb.tokens) + '.');
+    let cov = 0; ENG.all(); for (let i = 0; i < ENG.words.length; i++) cov += ENG.cache[i][ENG.n - 1];
+    WR.setK('f_vocab', 'The ' + WR.comma(ENG.words.length) + ' English words we track make up ' + Math.round(cov / 1e4) + '% of all words printed in English in ' + ENG.y1 + ' (punctuation and numbers count as words in Google’s totals).');
+    const chi = WR.LM.chi_sim, ct = (yr) => chi.tot[yr - 1800] / 10;
+    WR.setK('f_gaps', 'Chinese books dated 1968 hold just ' + ct(1968).toFixed(1) + ' million words in the corpus; those dated 1988 hold ' + Math.round(ct(1988)) + ' million.');
+  }
+  // Fact figures checked against Google's full-precision counts (see the data README).
+  WR.setK('f_odd', 'КПСС, the name the Soviet Communist Party took in 1952, appears in Russian books dated 1917 about 49 times per million words: books with the wrong year. German “seyn”, an early-1800s spelling, is printed more in books dated 1968 (83 per million) than in 1918 (18).');
+  WR.setK('f_longs', 'German “fich”, a misread “ſich”, averages 237 per million words in books dated 1800–1849 and is still at 264 in 1918. By 2019 it is down to 0.05.');
+  WR.setK('f_spell', 'Crossings in the data: “teil” overtook “theil” in 1902, Russian “как” overtook “какъ” in 1918, and French “était” led “étoit” every year from 1811. German “dass” led “daß” from 1865 to 1902, lost the lead after the 1901 reform and took it back in 2003.');
+
+  // stats per language for chapter 5 / KPIs
+  const stats = (L) => {
+    if (L.st) return L.st;
+    L.all();
+    const n = L.n, late = new Float32Array(L.words.length), pk = new Float32Array(L.words.length), pkA = new Int16Array(L.words.length), lo = new Float32Array(L.words.length), loA = new Int16Array(L.words.length);
+    for (let i = 0; i < L.words.length; i++) {
+      const v = L.cache[i]; late[i] = WR.mean(v, n - 10, n - 1);
+      let best = -1, ba = 0, low = Infinity, la = 0;
+      for (let a = 0; a + 9 <= n - 21; a++) { if (WR.count(v, a, a + 9) < 6) continue; const m = WR.mean(v, a, a + 9); if (m > best) { best = m; ba = a; } if (m < low) { low = m; la = a; } }
+      pk[i] = best; pkA[i] = ba; lo[i] = low; loA[i] = la;
+    }
+    L.st = { late, pk, pkA, lo, loA }; return L.st;
+  };
+  // ranking for chapter 5 and the KPIs
+  WR.change = (L, mode, dir, born) => {
+    const st = stats(L), n = L.n, floor = L.cut * 0.15, res = [];
+    let a, b, msg = '';
+    if (mode === '1950') { a = Math.max(1950, L.y0); b = a + 9; }
+    if (mode === 'born') {
+      const hi = L.y1 - 12, lo = L.y0 + 2, yb = Math.max(lo, Math.min(hi, born));
+      if (yb !== born) msg = (born > hi ? 'Your birth year is too close to the end of the ' + L.name + ' data (' + L.y1 + ') to compare; using ' + yb + ' instead.' : 'The ' + L.name + ' data starts in ' + L.y0 + '; using ' + yb + ' instead of your birth year.');
+      a = yb - 2; b = yb + 2;
+    }
+    for (let i = 0; i < L.words.length; i++) {
+      const w = L.words[i]; if (skipShort(L, w)) continue;
+      let ref, ra, rb;
+      if (mode === 'peak') { if (dir === 'fell') { ref = st.pk[i]; ra = L.y0 + st.pkA[i]; } else { ref = st.lo[i]; ra = L.y0 + st.loA[i]; } rb = ra + 9; }
+      else { ref = WR.mean(L.cache[i], a - L.y0, b - L.y0); ra = a; rb = b; }
+      const late = st.late[i];
+      if (!(ref >= 0) || !(late >= 0)) continue;
+      if (dir === 'fell') { if (ref < floor || late >= ref) continue; res.push({ i, w, ref, late, r: late / ref, ra, rb }); }
+      else { if (late < floor || late <= ref) continue; res.push({ i, w, ref, late, r: late / Math.max(ref, 0.1), ra, rb }); }
+    }
+    res.sort((p, q2) => (dir === 'fell' ? p.r - q2.r : q2.r - p.r));
+    return { res, msg, a, b };
+  };
+  const fmtFall = (r) => { const p = (1 - r) * 100; return (p >= 99 ? p.toFixed(1) : Math.round(p)) + '%'; };
+  const fmtRise = (r) => '×' + (r >= 100 ? WR.comma(Math.round(r)) : r >= 10 ? Math.round(r) : r.toFixed(1));
+  const pickTop = (L, res, k) => { const out = []; let hidden = 0; for (const r of res) { if (S.ocr && WR.flagOCR(L, r.i)) { hidden++; continue; } out.push(r); if (out.length >= k) break; } return { out, hidden }; };
+
+  WR.on(() => {
+    const L = WR.L(), m = WR.LM[L.id];
+    WR.setK('k_tok_l', 'Words in ' + esc(L.name) + ' books, ' + L.y0 + '–' + L.y1);
+    WR.setK('k_tok', WR.big(m.tokens));
+    const bi = S.born - 1800;
+    WR.setK('k_tok_s', S.born >= L.y0 && S.born <= L.y1 && !L.gaps.has(S.born) ? WR.big(m.tot[bi] * 1e5) + ' of them dated ' + S.born + ', your year' : 'Your year, ' + S.born + ', is outside the ' + esc(L.name) + ' years shown');
+    WR.setK('k_n', WR.comma(L.words.length));
+    const up = WR.change(L, 'born', 'rose', S.born), dn = WR.change(L, 'born', 'fell', S.born);
+    const u = pickTop(L, up.res, 1).out[0], d = pickTop(L, dn.res, 1).out[0];
+    const yb = up.a + 2;
+    WR.setK('k_up_l', 'Rose most since ' + (yb === S.born ? 'you were born' : yb));
+    WR.setK('k_dn_l', 'Fell most since ' + (yb === S.born ? 'you were born' : yb));
+    WR.setK('k_up', u ? ws(u.w) : '—'); WR.setK('k_dn', d ? ws(d.w) : '—');
+    WR.setK('k_up_s', u ? fmtRise(u.r) + ': ' + (u.ref < 0.1 ? 'under 0.1' : pm(u.ref)) + ' → ' + pm(u.late) + ' per million words' : '');
+    WR.setK('k_dn_s', d ? '−' + fmtFall(d.r) + ': ' + pm(d.ref) + ' → ' + pm(d.late) + ' per million words' : '');
+  });
+
+  // ================= Chapter 1 =================
+  const f1 = $('#w1-fig'), q1 = $('#w1-q'), msg1 = $('#w1-msg'), sug1 = $('#w1-sugg'), playB = $('#w1-play');
+  let timer = null;
+  const stopPlay = () => { if (timer) { timer.stop(); timer = null; } playB.textContent = '▶ Play'; playB.setAttribute('aria-label', 'Play: draw the line year by year'); };
+  const chips1 = () => {
+    const L = WR.L();
+    $('#w1-chips').innerHTML = '<span class="lab">Try</span>' + DEF[L.id].chips.filter((w) => L.idx.has(w)).map((w) => '<button type="button" class="dw-chip" data-w1="' + esc(w) + '" aria-pressed="' + (w === S.word) + '" dir="auto">' + esc(w) + '</button>').join('');
+  };
+  $('#w1-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-w1]'); if (b) { msg1.hidden = true; q1.value = b.dataset.w1; sug1.innerHTML = ''; WR.set('word', b.dataset.w1); } });
+  const go1 = () => { const r = lookup(q1.value); sug1.innerHTML = ''; if (r.ok) { msg1.hidden = true; WR.set('word', r.w); } else { msg1.innerHTML = r.html; msg1.hidden = false; } };
+  $('#w1-form').addEventListener('submit', (e) => { e.preventDefault(); go1(); });
+  q1.addEventListener('input', () => { const L = WR.L(), p = prefix(L, WR.norm(q1.value)); sug1.innerHTML = p.map((w) => '<button type="button" data-pick1="' + esc(w) + '" dir="auto">' + esc(w) + '</button>').join(''); });
+  sug1.addEventListener('click', (e) => { const b = e.target.closest('[data-pick1]'); if (b) { q1.value = b.dataset.pick1; go1(); } });
+  msg1.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) { q1.value = b.dataset.pick; go1(); } });
+  const series1 = () => { const L = WR.L(); const v = L.byWord(S.word) || L.byWord(DEF[L.id].word); return { L, raw: v, sm: WR.smooth(v, S.smooth) }; };
+  const draw1 = (clip) => {
+    const { L, raw, sm: s } = series1();
+    return WR.lineChart(f1, { series: [{ key: 'w', label: S.word, color: 'var(--wr-s1)', vals: s, y0: L.y0 }], born: S.born, x0: L.y0, x1: L.y1, nodata: nodata(L), clip,
+      tipNote: (yr) => { const v = raw[yr - L.y0]; return isNaN(v) ? 'Too few books this year' : (S.smooth ? 'That year alone: ' + pm(v) + '. ' : '') + WR.every(S.smooth ? s[yr - L.y0] : v); } });
+  };
+  WR.on((what) => {
+    if (what !== 'play') stopPlay();
+    const L = WR.L();
+    if (!L.idx.has(S.word)) S.word = DEF[L.id].word;
+    if (document.activeElement !== q1) q1.value = S.word;
+    chips1();
+    draw1();
+    const { raw, sm: s } = series1();
+    let pi = -1, li = -1, mi = -1;
+    for (let i = 0; i < s.length; i++) { if (isNaN(s[i])) continue; if (pi < 0 || s[i] > s[pi]) pi = i; if (mi < 0 || s[i] < s[mi]) mi = i; li = i; }
+    const py = L.y0 + pi, ly = L.y0 + li, pv = s[pi], lv = s[li];
+    let h;
+    if (py >= ly - 2) h = q(S.word) + ' has never been printed more often than in ' + ly + ': ' + pm(lv) + ' times per million words';
+    else h = q(S.word) + ' peaked in ' + py + ' at ' + pm(pv) + ' per million words; by ' + ly + ' it was ' + Math.round((1 - lv / pv) * 100) + '% below that';
+    WR.setK('h1', '<span dir="auto">' + esc(h) + '</span>');
+    WR.setK('s1_smooth', S.smooth ? 'each year averaged with ' + S.smooth + (S.smooth === 1 ? ' year' : ' years') + ' either side (<b>Smoothing</b> in the bar)' : 'year by year with no smoothing');
+    const bv = S.born >= L.y0 && S.born <= L.y1 ? s[S.born - L.y0] : NaN;
+    let t = (isNaN(bv) ? 'Your birth year, ' + S.born + ', is outside the ' + L.name + ' years shown (' + L.y0 + '–' + L.y1 + ', without years that have too few books). ' : 'In ' + S.born + ', the year you were born, ' + ws(S.word) + ' appeared <b>' + pm(bv) + '</b> times per million words, ' + WR.every(bv) + '. ');
+    t += 'Its low point was ' + (L.y0 + mi) + ' (' + pm(s[mi]) + ' per million)' + (s[mi] > 0 ? '; at its peak it was printed <b>' + (pv / s[mi] >= 100 ? WR.comma(Math.round(pv / s[mi])) : (pv / s[mi]).toFixed(1)) + ' times</b> as often.' : '.');
+    WR.setK('t1', t);
+    WR.setK('try1', L.id === 'eng' ? 'tap <b>war</b> and set Smoothing to <b>0</b>: the two world wars become sharp peaks. Then type <b>telephone</b> or <b>internet</b> and press <b>Play</b>.' : 'tap a suggestion, set Smoothing to <b>0</b> to see the raw years, then press <b>Play</b>.');
+    f1.setAttribute('aria-label', 'Line chart of ' + q(S.word) + ' in ' + L.name + ' books, ' + L.y0 + '–' + L.y1 + ': ' + h);
+  });
+  playB.addEventListener('click', () => {
+    if (timer) { stopPlay(); WR.render('play'); return; }
+    const L = WR.L(), s = series1().sm;
+    if (WR.RM) { WR.render('play'); return; }
+    const r = draw1(L.y0);
+    playB.textContent = '❚❚ Pause'; playB.setAttribute('aria-label', 'Pause');
+    const clipR = r.svg.select('defs rect'), g = r.svg.select('.g-marks');
+    const dot = g.append('circle').attr('class', 'ph').attr('r', 6).attr('fill', 'var(--wr-s1)').attr('stroke', 'var(--wr-panel)').attr('stroke-width', 2);
+    const tx = g.append('text').attr('class', 'lbl ph');
+    const dur = 7000, span = L.y1 - L.y0;
+    timer = d3.timer((el) => {
+      const p = Math.min(1, el / dur), yr = L.y0 + p * span, yi = Math.floor(yr);
+      clipR.attr('width', Math.max(0, r.x(yr) - r.M.l + 2));
+      let k = yi - L.y0; while (k > 0 && isNaN(s[k])) k--;
+      const v = s[k];
+      if (!isNaN(v)) { dot.attr('cx', r.x(L.y0 + k)).attr('cy', r.y(v)); tx.attr('x', Math.min(r.x(L.y0 + k) + 9, r.W - 100)).attr('y', r.y(v) - 10).text(yi + ' · ' + pm(v)); }
+      if (p >= 1) { stopPlay(); g.selectAll('.ph').remove(); WR.render('play'); }
+    });
+  });
+
+  // ================= Chapter 2 =================
+  const f2 = $('#w2-fig'), rng = $('#w2-range'), out2 = $('#w2-out');
+  const sum = (ws_) => { const vs = ws_.map((w) => ENG.byWord(w)); const o = new Float32Array(ENG.n); for (let i = 0; i < ENG.n; i++) o[i] = vs.reduce((s, v) => s + v[i], 0); return o; };
+  const RAT = {};
+  [['she', ['she'], ['he']], ['all', ['she', 'her', 'hers', 'herself'], ['he', 'him', 'his', 'himself']]].forEach(([k, f, m]) => {
+    const F = sum(f), Mm = sum(m), r = new Float32Array(ENG.n); for (let i = 0; i < ENG.n; i++) r[i] = (100 * F[i]) / Mm[i];
+    let ans = null; for (let i = ENG.n - 1; i >= 0; i--) { if (r[i] >= 50) ans = ENG.y0 + i; else break; }
+    RAT[k] = { r, ans };
+  });
+  const decLabel = (d) => d + 's';
+  rng.addEventListener('input', () => { S.guess = +rng.value; out2.textContent = decLabel(S.guess); rng.setAttribute('aria-valuetext', decLabel(S.guess)); if (S.revealed) { S.revealed = false; $('#w2-again').hidden = true; $('#w2-reveal').hidden = false; $('#w2-forms').hidden = true; } WR.render('guess'); });
+  $('#w2-reveal').addEventListener('click', () => { S.revealed = true; $('#w2-reveal').hidden = true; $('#w2-again').hidden = false; $('#w2-forms').hidden = false; WR.render('reveal'); });
+  $('#w2-again').addEventListener('click', () => { S.revealed = false; S.form2 = 'she'; $$('.w2-form').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.form === 'she'))); $('#w2-again').hidden = true; $('#w2-reveal').hidden = false; $('#w2-forms').hidden = true; $('#w2-res').textContent = 'Your guess is drawn as a grey band. Press Reveal to draw the real line.'; WR.render('guess'); rng.focus(); });
+  $$('.w2-form').forEach((b) => b.addEventListener('click', () => { $$('.w2-form').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); WR.set('form2', b.dataset.form); }));
+  WR.on((what) => {
+    const R = RAT[S.form2], s = WR.smooth(R.r, S.smooth), ans = R.ans, ansDec = ans ? Math.floor(ans / 10) * 10 : null;
+    const band = { a: S.guess, b: S.guess + 9, label: 'Your guess: ' + decLabel(S.guess) };
+    const a1800 = S.form2 === 'she' ? Math.round(100 * meanRatio(ENG.byWord('she'), ENG.byWord('he'), 1800, 1899)) : Math.round(WR.mean(R.r, 0, 99));
+    if (!S.revealed) {
+      WR.lineChart(f2, { series: [{ key: 'r', label: 'she per 100 he', color: 'var(--wr-truth)', vals: s, y0: ENG.y0 }], clip: 1809, x0: ENG.y0, x1: ENG.y1, refs: [{ v: 50, label: '50 = half as often as “he”' }], band, unit: '“she” per 100 “he”',
+        marks: [{ x: 1805, y: a1800, label: 'about ' + a1800 + ' in the 1800s', color: 'var(--wr-truth)' }], tipNote: () => 'Press Reveal to see the line' });
+      WR.setK('t2', 'Reveal your guess to see the answer.');
+      WR.setK('try2', 'Reveal first.');
+      return;
+    }
+    const r = WR.lineChart(f2, { series: [{ key: 'r', label: S.form2 === 'she' ? 'she per 100 he' : 'all forms', color: 'var(--wr-truth)', vals: s, y0: ENG.y0 }], clip: what === 'reveal' ? 1800 : null, x0: ENG.y0, x1: ENG.y1,
+      refs: [{ v: 50, label: '50 = half as often as “he”' }], band, unit: '“she” per 100 “he”', born: S.born,
+      marks: ans ? [{ x: ans, y: R.r[ans - ENG.y0], label: 'from ' + ans + ' on', anchor: 'end', dy: -10, color: 'var(--wr-truth)' }] : [],
+      tipNote: (yr) => 'That year alone: ' + Math.round(R.r[yr - ENG.y0]) + ' per 100' });
+    if (what === 'reveal') { r.svg.select('defs rect').transition().duration(WR.RM ? 0 : 1800).ease(d3.easeCubicInOut).attr('width', r.W).on('end', () => WR.render('revealed')); }
+    const off = ansDec == null ? null : (S.guess - ansDec) / 10;
+    const lastV = Math.round(R.r[ENG.n - 1]);
+    const who = S.form2 === 'she' ? '“she”' : '“she, her, hers, herself”';
+    let res = ans ? 'It happened in the <b>' + decLabel(ansDec) + '</b>: from <b>' + ans + '</b> on, ' + who + ' never fell below 50 for every 100 ' + (S.form2 === 'she' ? '“he”' : 'male forms') + ' (' + lastV + ' by ' + ENG.y1 + '). ' : 'Not by ' + ENG.y1 + ': ' + who + ' reached ' + lastV + ' per 100 in ' + ENG.y1 + '. ';
+    res += off == null ? '' : off === 0 ? 'You guessed the ' + decLabel(S.guess) + ': <b>spot on</b>.' : 'You guessed the ' + decLabel(S.guess) + ': <b>' + Math.abs(off) + (Math.abs(off) === 1 ? ' decade' : ' decades') + (off < 0 ? ' too early' : ' too late') + '</b>.';
+    $('#w2-res').innerHTML = res;
+    const v = (y0, y1) => Math.round(WR.mean(R.r, y0 - ENG.y0, y1 - ENG.y0));
+    let lo = Infinity, hi = -Infinity; for (let yr = 1860; yr <= 1969; yr++) { const x = WR.mean(R.r, yr - ENG.y0 - 4, yr - ENG.y0 + 5); lo = Math.min(lo, x); hi = Math.max(hi, x); }
+    WR.setK('t2', 'From the 1860s to the 1960s, ' + who + ' stayed between about ' + Math.round(lo) + ' and ' + Math.round(hi) + ' per 100 (ten-year averages). Then it climbed: ' + v(1970, 1979) + ' in the 1970s, ' + v(1990, 1999) + ' in the 1990s, ' + lastV + ' in ' + ENG.y1 + '. That says who books were written about, and how, not how many women there were.');
+    const A = RAT.she.ans, B = RAT.all.ans;
+    WR.setK('try2', A && B ? (A === B ? 'The answer does not move: both stay above 50 from ' + A + ', though the lines differ before that.' : 'The answer moves by ' + Math.abs(A - B) + ' years (' + A + ' against ' + B + ').') : 'With all forms it never stays above 50 by ' + ENG.y1 + '.');
+    f2.setAttribute('aria-label', 'Line chart: ' + who + ' per 100 male forms in English books. ' + (ans ? 'Stays above 50 from ' + ans + '.' : ''));
+  });
+
+  // ================= Chapter 3 =================
+  const g3 = $('#w3-grid');
+  $('#w3-chips').innerHTML = WR.CONCEPTS.map((c) => '<button type="button" class="dw-chip" data-c="' + c.id + '" aria-pressed="' + (c.id === S.concept) + '">' + c.label + '</button>').join('');
+  $('#w3-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { $$('#w3-chips [data-c]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); WR.set('concept', b.dataset.c); } });
+  $$('.w3-scale').forEach((b) => b.addEventListener('click', () => { $$('.w3-scale').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); WR.set('scale3', b.dataset.scale); }));
+  g3.innerHTML = WR.LIDS.map((id) => '<div data-l="' + id + '"><h4><span>' + WR.LM[id].name.replace(' (simplified)', '') + '</span><small dir="auto"></small></h4><div class="fig" style="position:relative"></div><p class="pk"></p></div>').join('');
+  const peakOf = (v, y0, lo = -Infinity, hi = Infinity) => { let pi = -1; for (let i = 0; i < v.length; i++) { const yr = y0 + i; if (yr < lo || yr > hi || isNaN(v[i])) continue; if (pi < 0 || v[i] > v[pi]) pi = i; } return pi < 0 ? null : { yr: y0 + pi, v: v[pi] }; };
+  WR.on(() => {
+    const c = WR.CONCEPTS.find((k) => k.id === S.concept);
+    const h = Math.max(1, S.smooth);
+    const SM = {}; let gmax = 0;
+    WR.LIDS.forEach((id) => { if (c.ser[id]) { SM[id] = WR.smooth(c.ser[id], S.smooth); SM[id].forEach((v) => { if (v > gmax) gmax = v; }); } });
+    const peaks = {};
+    WR.LIDS.forEach((id) => {
+      const m = WR.LM[id], box = g3.querySelector('[data-l="' + id + '"]'), fig = box.querySelector('.fig');
+      box.classList.toggle('me', id === S.lang);
+      box.querySelector('small').textContent = c.words[id];
+      const v = SM[id]; if (!v) { fig.innerHTML = '<p class="dw-note">No data</p>'; return; }
+      const W = Math.max(130, fig.clientWidth || 200), H = W < 200 ? 96 : 112, M = { l: 4, r: 4, t: 8, b: 16 };
+      const x = d3.scaleLinear().domain([1800, 2019]).range([M.l, W - M.r]);
+      let ymax = 0; v.forEach((u) => { if (u > ymax) ymax = u; });
+      const y = d3.scaleLinear().domain([0, (S.scale3 === 'same' ? gmax : ymax) * 1.08 || 1]).range([H - M.b, M.t]);
+      let svg = d3.select(fig).select('svg');
+      if (svg.empty()) { svg = d3.select(fig).append('svg').attr('class', 'dw-svg'); ['nd', 'ax', 'you', 'ln', 'pk', 'hv'].forEach((k) => svg.append('g').attr('class', k)); svg.select('.hv').append('line').attr('class', 'cursor').attr('opacity', 0); svg.select('.hv').append('circle').attr('r', 3.5).attr('fill', 'var(--wr-s1)').attr('opacity', 0); svg.append('rect').attr('class', 'ov').attr('fill', 'transparent'); }
+      svg.attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+      const nd = nodata({ y0: m.y0, y1: m.y1, gaps: new Set(m.gaps) }, 1800, 2019);
+      svg.select('.nd').selectAll('rect').data(nd).join('rect').attr('class', 'nodata').attr('x', (d) => x(d[0] - 0.5)).attr('width', (d) => Math.max(1, x(d[1] + 0.5) - x(d[0] - 0.5))).attr('y', M.t).attr('height', H - M.b - M.t);
+      svg.select('.ax').selectAll('line').data([0]).join('line').attr('class', 'axis').attr('x1', M.l).attr('x2', W - M.r).attr('y1', y(0)).attr('y2', y(0));
+      svg.select('.ax').selectAll('text').data([1800, 1900, 2000]).join('text').attr('x', (d) => x(d)).attr('y', H - 3).attr('text-anchor', (d) => (d === 1800 ? 'start' : d === 2000 ? 'middle' : 'middle')).text((d) => d);
+      const by = S.born >= 1800 && S.born <= 2019 ? [S.born] : [];
+      svg.select('.you').selectAll('line').data(by).join('line').attr('class', 'you').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', M.t).attr('y2', H - M.b);
+      const line = d3.line().defined((p) => !isNaN(p[1])).x((p) => x(p[0])).y((p) => y(p[1])).curve(d3.curveMonotoneX);
+      const pts = Array.from(v, (u, i) => [m.y0 + i, u]);
+      svg.select('.ln').selectAll('path').data([pts]).join((e) => e.append('path').attr('class', 'line').attr('stroke', 'var(--wr-s1)').attr('d', line), (u) => u.call((p) => p.transition().duration(WR.DUR).attr('d', line)));
+      const pk = peakOf(v, m.y0); peaks[id] = pk;
+      svg.select('.pk').selectAll('circle').data(pk ? [pk] : []).join('circle').attr('r', 4).attr('fill', 'var(--wr-s2)').attr('stroke', 'var(--wr-panel)').attr('stroke-width', 1.5).attr('cx', (d) => x(d.yr)).attr('cy', (d) => y(d.v));
+      box.querySelector('.pk').innerHTML = pk ? 'Peak <b>' + pk.yr + '</b>: ' + pm(pk.v) + ' per million' : '';
+      const tip = WR.tip(fig), cur = svg.select('.cursor'), dot = svg.select('.hv circle');
+      svg.select('.ov').attr('x', M.l).attr('y', 0).attr('width', W - M.l - M.r).attr('height', H)
+        .on('pointermove pointerdown', (ev) => { const yr = Math.round(x.invert(d3.pointer(ev)[0])); const k = yr - m.y0, u = v[k]; cur.attr('x1', x(yr)).attr('x2', x(yr)).attr('y1', M.t).attr('y2', H - M.b).attr('opacity', 1); dot.attr('cx', x(yr)).attr('cy', u >= 0 ? y(u) : -9).attr('opacity', u >= 0 ? 1 : 0); tip.show('<div class="t">' + yr + '</div><span dir="auto">' + esc(c.words[id]) + '</span>: <b>' + (u >= 0 ? pm(u) + ' per million' : 'no data') + '</b>', x(yr), 20); })
+        .on('pointerleave', () => { cur.attr('opacity', 0); dot.attr('opacity', 0); tip.hide(); });
+    });
+    // headline
+    let h3;
+    const ok = WR.LIDS.filter((id) => peaks[id]);
+    if (c.id === 'war') {
+      const elig = ok.filter((id) => WR.LM[id].y0 <= 1914);
+      const ww = elig.filter((id) => { const p = peaks[id].yr; return (p >= 1914 && p <= 1918) || (p >= 1939 && p <= 1945); });
+      h3 = '“War” peaked during a world war in ' + ww.length + ' of the ' + elig.length + ' languages with books from back then';
+    } else {
+      const now = ok.filter((id) => peaks[id].yr >= WR.LM[id].y1 - 4);
+      if (now.length >= 4) h3 = c.label + ' is printed more now than ever before in ' + now.length + ' of ' + ok.length + ' languages';
+      else { const s2 = ok.slice().sort((a, b) => peaks[a].yr - peaks[b].yr); const f = s2[0], l = s2[s2.length - 1]; h3 = c.label + ' peaked first in ' + WR.LM[f].name.replace(' (simplified)', '') + ' (' + peaks[f].yr + ') and last in ' + WR.LM[l].name.replace(' (simplified)', '') + ' (' + peaks[l].yr + ')'; }
+    }
+    WR.setK('h3', esc(h3));
+    WR.setK('n3', (c.note ? esc(c.note) + ' ' : '') + 'Hebrew counts only the bare word: forms with a prefix such as ה (“the”) are separate words in this corpus (<button type="button" class="cc-t" data-term="hebrew" aria-haspopup="dialog" aria-expanded="false">why</button>).');
+    WR.setK('t3', 'Peak years' + (S.smooth ? ' (smoothed)' : '') + ': ' + ok.map((id) => WR.LM[id].short + ' ' + peaks[id].yr).join(' · ') + '. ' + (c.id === 'war' ? 'Both world wars show up almost everywhere, but which one was bigger in print depends on the language.' : 'When the peaks line up, the idea travelled together; when they don’t, each language’s own history shows through.'));
+    g3.setAttribute('aria-label', 'Eight small line charts for ' + c.label + ': ' + ok.map((id) => WR.LM[id].name + ' peaks in ' + peaks[id].yr).join(', '));
+  });
+
+  // ================= Chapter 4 =================
+  const list4 = $('#w4-list');
+  WR.birth = (L, Y) => {
+    L.all();
+    const k = Y - L.y0, floor = L.cut * 0.1, out = [];
+    for (let i = 0; i < L.words.length; i++) {
+      const w = L.words[i]; if (skipShort(L, w)) continue;
+      const v = L.cache[i], c = v[k]; if (!(c >= floor)) continue;
+      let s = 0, n = 0; for (const j of [[k - 15, k - 6], [k + 6, k + 15]]) for (let t = Math.max(0, j[0]); t <= Math.min(L.n - 1, j[1]); t++) if (!isNaN(v[t])) { s += v[t]; n++; }
+      if (n < 6) continue; const base = s / n; if (!(base > 0)) continue;
+      out.push({ i, w, r: c / base, c, base });
+    }
+    out.sort((a, b) => b.r - a.r);
+    return out;
+  };
+  $('#w4-prev').addEventListener('click', () => setBorn(S.born - 1));
+  $('#w4-next').addEventListener('click', () => setBorn(S.born + 1));
+  list4.addEventListener('click', (e) => { const b = e.target.closest('[data-w4]'); if (b) { msg1.hidden = true; WR.set('word', b.dataset.w4); } });
+  WR.on(() => {
+    const L = WR.L(), lo = L.y0 + 6, hi = L.y1 - 1;
+    let Y = S.born, note = '';
+    if (Y < lo || Y > hi || L.gaps.has(Y)) { Y = Math.max(lo, Math.min(hi, Y)); while (L.gaps.has(Y)) Y++; note = 'Your year, ' + S.born + ', is outside the ' + L.name + ' years we can compare, so this shows ' + Y + '.'; }
+    const m4 = $('#w4-msg'); m4.hidden = !note; m4.textContent = note;
+    const all = WR.birth(L, Y), { out: top, hidden } = pickTop(L, all, 10);
+    const mx = top.length ? top[0].r : 1;
+    list4.innerHTML = top.map((r, j) => {
+      const v = L.cache[r.i];
+      return '<li><button type="button" class="wr-row4" data-w4="' + esc(r.w) + '" aria-pressed="' + (r.w === S.word) + '" aria-label="' + esc(r.w) + ': ' + r.r.toFixed(1) + ' times as often as usual. Show in Chapter 1"><span class="rk">' + (j + 1) + '</span><span class="wd" dir="auto">' + esc(r.w) + WR.badge(L, r.i) + '</span><span class="br"><i style="width:' + (Math.max(0.04, (r.r - 1) / (mx - 1 || 1)) * 70).toFixed(1) + '%"></i><b style="left:calc(' + (Math.max(0.04, (r.r - 1) / (mx - 1 || 1)) * 70).toFixed(1) + '% + 6px)">×' + r.r.toFixed(1) + '</b></span>' + WR.spark(v, L.y0, Math.max(L.y0, Y - 30), Math.min(L.y1, Y + 30), { mark: Y, w: 120, h: 30 }) + '</button></li>';
+    }).join('');
+    if (top.length) {
+      const t0 = top[0];
+      WR.setK('h4', '<span dir="auto">' + esc('In ' + Y + ', ' + q(t0.w) + ' was printed ' + t0.r.toFixed(1) + ' times as often as in the years around it') + '</span>');
+      const peakHere = top.filter((r) => { const v = L.cache[r.i]; let pi = 0; for (let t = 0; t < v.length; t++) if (v[t] > v[pi]) pi = t; return L.y0 + pi === Y; }).length;
+      WR.setK('t4', 'The top three in ' + Y + ': ' + top.slice(0, 3).map((r) => ws(r.w) + ' (×' + r.r.toFixed(1) + ')').join(', ') + '. ' + (peakHere ? peakHere + ' of these ten words ' + (peakHere === 1 ? 'was' : 'were') + ' never printed more than in ' + Y + '.' : 'None of these ten peaked exactly in ' + Y + ': they stand out against the years around it.') + ' Over-represented means unusual for that moment, not common: most of these are still rare words.');
+    } else { WR.setK('h4', 'No word stands out in ' + Y); WR.setK('t4', '—'); }
+    let n4 = hidden ? hidden + ' likely scanning error' + (hidden === 1 ? ' is' : 's are') + ' hidden (switch off “Hide likely scanning errors” in the bar’s options to see ' + (hidden === 1 ? 'it' : 'them') + '). ' : '';
+    if (Y >= 1966 && Y <= 1972 && L.id !== 'chi_sim' && L.id !== 'heb') n4 += 'Around the late 1960s, old spellings and 19th-century words jump in several languages at once, most likely reprints of older books and scans with the wrong year (<button type="button" class="cc-t" data-term="odd" aria-haspopup="dialog" aria-expanded="false">why odd words show up</button>). ';
+    if (Y > L.y1 - 15) n4 += 'Near the end of the data there are fewer years after ' + Y + ' to compare with. ';
+    if (L.id === 'heb') n4 += 'Older Hebrew books are mostly religious texts, so biblical words swing with the mix of books. ';
+    WR.setK('n4', n4 || 'Two-letter abbreviations are left out of this list.');
+  });
+
+  // ================= Chapter 5 =================
+  const g5 = $('#w5-grid');
+  $('#w5-langs').innerHTML = WR.LIDS.map((id) => '<button type="button" class="dw-chip" data-lang="' + id + '" aria-pressed="' + (id === S.lang) + '">' + WR.LM[id].name.replace(' (simplified)', '') + '</button>').join('');
+  $('#w5-langs').addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) WR.switchLang(b.dataset.lang); });
+  $$('.w5-mode').forEach((b) => b.addEventListener('click', () => { $$('.w5-mode').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); WR.set('mode5', b.dataset.mode); }));
+  $$('.w5-dir').forEach((b) => b.addEventListener('click', () => { $$('.w5-dir').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); WR.set('dir5', b.dataset.dir); }));
+  WR.on(() => {
+    const L = WR.L(), ch = WR.change(L, S.mode5, S.dir5, S.born), { out: top, hidden } = pickTop(L, ch.res, 12);
+    const m5 = $('#w5-msg'); m5.hidden = !(S.mode5 === 'born' && ch.msg); m5.textContent = ch.msg;
+    const refTxt = S.mode5 === 'peak' ? (S.dir5 === 'fell' ? 'its best ten years before ' + (L.y1 - 19) : 'its lowest ten years before ' + (L.y1 - 19)) : S.mode5 === '1950' ? (ch.a === 1950 ? 'the 1950s' : ch.a + '–' + ch.b) : 'the five years around ' + (ch.a + 2);
+    WR.setK('s5_ref', refTxt);
+    const lateA = L.y1 - 9;
+    g5.innerHTML = top.map((r, j) => {
+      const v = L.cache[r.i];
+      const big = S.dir5 === 'fell' ? '−' + fmtFall(r.r) : fmtRise(r.r);
+      return '<div class="wr-c5" role="listitem"><span class="rk">#' + (j + 1) + '</span><div class="w" dir="auto">' + esc(r.w) + '</div>' + WR.badge(L, r.i) + '<div class="p">' + big + '</div><div class="s">' + (r.ref < 0.1 ? 'under 0.1' : pm(r.ref)) + ' → ' + pm(r.late) + ' per million</div>' + WR.spark(v, L.y0, L.y0, L.y1, { w: 200, h: 46, bands: [[r.ra, r.rb], [lateA, L.y1, 'rgba(210,84,26,.14)']], color: S.dir5 === 'fell' ? 'var(--wr-s1)' : 'var(--wr-s3)' }) + '</div>';
+    }).join('');
+    const refShort = S.mode5 === 'peak' ? (S.dir5 === 'fell' ? 'in its best decade' : 'in its lowest decade') : S.mode5 === '1950' ? (ch.a === 1950 ? 'in the 1950s' : 'in ' + ch.a + '–' + ch.b) : 'around ' + (ch.a + 2);
+    if (top.length) {
+      const t = top[0];
+      WR.setK('h5', '<span dir="auto">' + esc(S.dir5 === 'fell' ? q(t.w) + ' is printed ' + fmtFall(t.r) + ' less than ' + refShort + ': the biggest fall among the ' + WR.comma(L.words.length) + ' ' + L.name + ' words we track' : q(t.w) + ' is printed ' + fmtRise(t.r).slice(1) + ' times as often as ' + refShort + ': the biggest rise among the ' + WR.comma(L.words.length) + ' ' + L.name + ' words we track') + '</span>');
+      const flagged = top.filter((r) => WR.flagOCR(L, r.i) || WR.oldSpell(L, r.w)).length;
+      WR.setK('t5', (S.dir5 === 'fell' ? 'Words fall out of print when the world moves on, when spelling changes, or when the mix of books changes. ' : 'Words rise with new things, new ideas and new kinds of books. ') + (flagged ? flagged + ' of these twelve ' + (flagged === 1 ? 'is' : 'are') + ' marked as an old spelling or a likely scanning error. ' : '') + 'The numbers compare shares of print, so a fall can also mean that other words took up more room.');
+    } else { WR.setK('h5', 'No word changed enough to show'); WR.setK('t5', '—'); }
+    WR.setK('n5', (hidden ? hidden + ' likely scanning error' + (hidden === 1 ? ' is' : 's are') + ' hidden (see the bar’s options). ' : '') + 'Only words printed at least ' + pm(L.cut * 0.15) + ' times per million in the busier period are ranked' + (latin(L) ? '; two-letter abbreviations are left out' : '') + '.');
+  });
+
+  // ================= Chapter 6 =================
+  const f6 = $('#w6-fig'), ia = $('#w6-a'), ib = $('#w6-b'), msg6 = $('#w6-msg'), sug6 = $('#w6-sugg');
+  let focus6 = ia;
+  const pairs6 = () => { const L = WR.L(); $('#w6-pairs').innerHTML = '<span class="lab">Try</span>' + DEF[L.id].pairs.filter((p) => L.idx.has(p[0]) && L.idx.has(p[1])).map((p) => '<button type="button" class="dw-chip" data-pa="' + esc(p[0]) + '" data-pb="' + esc(p[1]) + '" aria-pressed="' + (p[0] === S.a && p[1] === S.b) + '"><span dir="auto">' + esc(p[0]) + '</span> vs <span dir="auto">' + esc(p[1]) + '</span></button>').join(''); };
+  $('#w6-pairs').addEventListener('click', (e) => { const b = e.target.closest('[data-pa]'); if (b) { msg6.hidden = true; sug6.innerHTML = ''; S.a = b.dataset.pa; S.b = b.dataset.pb; ia.value = S.a; ib.value = S.b; WR.render('pair'); } });
+  const go6 = () => {
+    const ra = lookup(ia.value), rb = lookup(ib.value); sug6.innerHTML = '';
+    if (ra.ok && rb.ok) { msg6.hidden = true; S.a = ra.w; S.b = rb.w; WR.render('pair'); return; }
+    msg6.innerHTML = (ra.ok ? '' : '<b>First word:</b> ' + ra.html) + (ra.ok || rb.ok ? '' : '<br>') + (rb.ok ? '' : '<b>Second word:</b> ' + rb.html) + '<div class="dw-note">The chart still shows the last pair that worked.</div>';
+    msg6.hidden = false;
+  };
+  $('#w6-form').addEventListener('submit', (e) => { e.preventDefault(); go6(); });
+  [ia, ib].forEach((inp) => { inp.addEventListener('focus', () => { focus6 = inp; }); inp.addEventListener('input', () => { focus6 = inp; const p = prefix(WR.L(), WR.norm(inp.value)); sug6.innerHTML = p.map((w) => '<button type="button" data-pick6="' + esc(w) + '" dir="auto">' + esc(w) + '</button>').join(''); }); });
+  sug6.addEventListener('click', (e) => { const b = e.target.closest('[data-pick6]'); if (b) { focus6.value = b.dataset.pick6; sug6.innerHTML = ''; go6(); } });
+  msg6.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) { const inA = b.closest('div') && msg6.innerHTML.indexOf('First word') >= 0 && !lookup(ia.value).ok; (inA ? ia : ib).value = b.dataset.pick; go6(); } });
+  $('#w6-swap').addEventListener('click', () => { const t = ia.value; ia.value = ib.value; ib.value = t; go6(); });
+  $$('.w6-view').forEach((b) => b.addEventListener('click', () => { $$('.w6-view').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); WR.set('view6', b.dataset.view); }));
+  $('#w6-csv').addEventListener('click', () => {
+    const L = WR.L(), A = L.byWord(S.a), B = L.byWord(S.b);
+    const rows = ['# Source: Google Books Ngram Viewer data, version 3 (20200217), ' + L.name + ' 1-grams; CC BY 3.0. Frequency per million words, case variants added together, stored in 2% steps. Charts & Chapters, Words That Rose and Fell.', 'year,' + S.a + ',' + S.b];
+    for (let i = 0; i < L.n; i++) rows.push((L.y0 + i) + ',' + (isNaN(A[i]) ? '' : +A[i].toPrecision(4)) + ',' + (isNaN(B[i]) ? '' : +B[i].toPrecision(4)));
+    const blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'words-' + L.id + '-' + S.a + '-vs-' + S.b + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  WR.on(() => {
+    const L = WR.L();
+    if (!L.idx.has(S.a) || !L.idx.has(S.b)) { const p = DEF[L.id].pairs.find((x) => L.idx.has(x[0]) && L.idx.has(x[1])); S.a = p[0]; S.b = p[1]; }
+    if (document.activeElement !== ia) ia.value = S.a; if (document.activeElement !== ib) ib.value = S.b;
+    pairs6();
+    const A = WR.smooth(L.byWord(S.a), S.smooth), B = WR.smooth(L.byWord(S.b), S.smooth);
+    let series;
+    if (S.view6 === 'share') { const sh = new Float32Array(L.n); for (let i = 0; i < L.n; i++) sh[i] = A[i] + B[i] > 0 ? (100 * A[i]) / (A[i] + B[i]) : NaN; series = [{ key: 'share', label: S.a + ' share', color: 'var(--wr-s1)', vals: sh, y0: L.y0 }]; }
+    else series = [{ key: 'a', label: S.a, color: 'var(--wr-s1)', vals: A, y0: L.y0 }, { key: 'b', label: S.b, color: 'var(--wr-s2)', vals: B, y0: L.y0 }];
+    WR.lineChart(f6, { series, born: S.born, x0: L.y0, x1: L.y1, nodata: nodata(L), share: S.view6 === 'share', unit: S.view6 === 'share' ? q(S.a) + ' as a share of both' : 'per million words', refs: S.view6 === 'share' ? [{ v: 50, label: 'equal' }] : null,
+      tipNote: S.view6 === 'share' ? (yr) => { const a = A[yr - L.y0], b = B[yr - L.y0]; return isNaN(a) ? '' : q(S.a) + ' ' + pm(a) + ', ' + q(S.b) + ' ' + pm(b) + ' per million'; } : null });
+    $('#w6-legend').innerHTML = S.view6 === 'share' ? '<span><i style="background:var(--wr-s1)"></i><span dir="auto">' + esc(q(S.a)) + '</span>&nbsp;as a share of both words</span><span><i class="dash"></i>50% = equal</span>' : '<span><i style="background:var(--wr-s1)"></i><span dir="auto">' + esc(S.a) + '</span></span><span><i style="background:var(--wr-s2)"></i><span dir="auto">' + esc(S.b) + '</span></span>';
+    // who led when
+    const RA = L.byWord(S.a), RB = L.byWord(S.b);
+    let runs = [], last = 0;
+    // years within 2% of each other count as level: stored values are rounded to 2% steps
+    for (let i = 0; i < L.n; i++) { if (isNaN(RA[i]) || isNaN(RB[i])) continue; const q2 = RA[i] / RB[i]; const s = q2 > 1.02 ? 1 : q2 < 1 / 1.02 ? -1 : 0; if (!s) continue; if (s !== last) { runs.push({ s, start: L.y0 + i }); last = s; } }
+    const lead = runs.length ? runs[runs.length - 1] : null;
+    const LW = lead && lead.s > 0 ? S.a : S.b, OW = lead && lead.s > 0 ? S.b : S.a;
+    let h6;
+    if (!lead) h6 = q(S.a) + ' and ' + q(S.b) + ' are printed equally often';
+    else {
+      let ties = 0; for (let yr = lead.start; yr <= L.y1; yr++) { const i = yr - L.y0; if (isNaN(RA[i]) || isNaN(RB[i])) continue; const q2 = RA[i] / RB[i]; if (q2 <= 1.02 && q2 >= 1 / 1.02) ties++; }
+      const tail = ties ? ', apart from ' + ties + (ties === 1 ? ' year' : ' years') + ' when the two were level' : '';
+      h6 = runs.length === 1 ? q(LW) + ' has been printed more than ' + q(OW) + ' in every year from ' + L.y0 + ' to ' + L.y1 + tail : q(LW) + ' has been printed more than ' + q(OW) + ' every year since ' + lead.start + tail;
+    }
+    WR.setK('h6', '<span dir="auto">' + esc(h6) + '</span>');
+    const av = RA[L.n - 1], bv = RB[L.n - 1], rr = av > bv ? av / bv : bv / av;
+    $('#w6-res').innerHTML = 'In ' + L.y1 + ': ' + ws(S.a) + ' <b>' + pm(av) + '</b>, ' + ws(S.b) + ' <b>' + pm(bv) + '</b> per million words' + (isFinite(rr) ? ' (' + ws(av > bv ? S.a : S.b) + ' ' + (rr < 1.05 ? 'about level' : rr.toFixed(1) + ' times as often') + ')' : '') + '. ' + (runs.length > 1 ? 'Year by year (without smoothing), the lead changed hands ' + (runs.length - 1) + (runs.length === 2 ? ' time' : ' times') + '; years when the two were within 2% of each other count as level.' : '');
+    WR.setK('t6', runs.length > 1 ? 'Before ' + lead.start + ', ' + ws(OW) + ' led ' + (runs.length > 2 ? 'at times' : 'throughout') + '. Lines that cross tell a story of replacement; parallel lines often just reflect the mix of books.' : 'One word led all the way. Try the Share view to see whether the gap is closing.');
+    const TRY = { eng: 'compare <b>horse</b> and <b>car</b>, then <b>letter</b> and <b>email</b>, and switch to <b>Share</b>.', ger: 'compare <b>daß</b> and <b>dass</b>: the 1996 spelling reform in one picture. Then <b>theil</b> and <b>teil</b> for the 1901 reform.', fre: 'compare <b>étoit</b> and <b>était</b>: printers had switched by 1811, a generation before the Académie’s 1835 dictionary made it official.', rus: 'compare <b>какъ</b> and <b>как</b>: the 1917–18 spelling reform.', heb: 'compare the two spellings of woman, <b>אשה</b> and <b>אישה</b>.' };
+    WR.setK('try6', TRY[L.id] || 'compare <b>' + esc(DEF[L.id].pairs[0][0]) + '</b> and <b>' + esc(DEF[L.id].pairs[0][1]) + '</b>, then switch to <b>Share</b>.');
+    f6.setAttribute('aria-label', 'Line chart comparing ' + q(S.a) + ' and ' + q(S.b) + ' in ' + L.name + ' books: ' + h6);
+  });
+
+  // ================= resize =================
+  let rq = null, lastW = innerWidth;
+  addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) < 4) return; lastW = innerWidth; cancelAnimationFrame(rq); rq = requestAnimationFrame(() => WR.render('resize')); });
+
+  WR.render('init');
+}
+</script>
+<script>
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      // Frames that grow to fit the page cannot pin a fixed panel to the screen: anchor it near the word instead.
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>
+

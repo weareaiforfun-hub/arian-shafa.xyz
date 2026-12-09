@@ -1,0 +1,1295 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* =====================================================================
+   THEME — every colour and font used by this story lives in this block.
+   Restyle the story by editing these custom properties only.
+   ===================================================================== */
+#dash-root{--dash-gutter:0}
+.dw.fl{
+  --fl-paper:#F3EFE4;        /* page background (chart paper) */
+  --fl-panel:#FFFDF8;        /* cards and chart surfaces */
+  --fl-ink:#10243A;          /* main text (deep navy) */
+  --fl-muted:#4D5B6A;        /* secondary text */
+  --fl-line:#D8D0BF;         /* borders */
+  --fl-grid:#EAE3D3;         /* chart gridlines */
+  --fl-axis:#8A8273;         /* axis rules and reference lines */
+  --fl-acc:#B93C0E;          /* accent: buttons, links, your selection (signal orange) */
+  --fl-on-acc:#FFFFFF;
+  --fl-acc-soft:rgba(185,60,14,.10);
+  --fl-bar-bg:#10243A;       /* sticky control bar */
+  --fl-bar-ink:#F3EFE4;
+  --fl-bar-hi:#FFB86B;       /* highlight on the dark bar */
+  --fl-bar-field:#1D3550;
+  /* maps (a dark sea so tracked fishing glows) */
+  --fl-sea:#0C1D2E; --fl-land:#2C3D4F; --fl-land-edge:#4A5F75; --fl-sphere-edge:#3A4F66;
+  --fl-heat-1:#4A2C0E; --fl-heat-2:#8C4A12; --fl-heat-3:#D7801F; --fl-heat-4:#F6B94A; --fl-heat-5:#FFF0C2;
+  --fl-zone:#8FD3FF;         /* your country's 200-nm zone on the dark maps */
+  --fl-zone-fill:rgba(143,211,255,.16);
+  --fl-eu:#C9B8FF;           /* EU waters outline (chapter 4) */
+  --fl-trail:#56769A;        /* context squares: trawlers in other months, fishing outside a zone */
+  /* where a fleet fishes: home waters, other countries' waters, high seas (validated trio) */
+  --fl-own:#00b894; --fl-for:#f47230; --fl-hs:#257de0;
+  /* flags off a coast: home fleet, then foreign flags in fixed order, then other (validated order) */
+  --fl-c0:#00b894; --fl-c1:#257de0; --fl-c2:#f47230; --fl-c3:#6a4ce2; --fl-c4:#f2a600; --fl-c5:#ee7fac; --fl-c6:#008a17; --fl-c-oth:#B9B3A6; --fl-c-unk:#7E8A96;
+  /* bars */
+  --fl-barfill:#5A7590; --fl-barfill-you:#B93C0E; --fl-barfill-ans:#10243A;
+  --fl-font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --fl-font-display:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --fl-radius:12px;
+  /* map the shared drawer / runtime tokens onto this theme */
+  --color-fg:var(--fl-ink); --color-fg-muted:var(--fl-muted); --color-bg:var(--fl-paper); --color-panel:var(--fl-panel); --color-border-line:var(--fl-line);
+  --cds-chart-grid:var(--fl-grid); --cds-text-secondary:var(--fl-muted); --cds-surface-popover:var(--fl-panel); --cds-border:var(--fl-line);
+  --font-anthropic-sans:var(--fl-font); --font-anthropic-serif:var(--fl-font-display);
+  --cc-scrim:rgba(16,36,58,.36); --cc-acc:var(--fl-acc); --cc-hl:var(--fl-acc-soft); --cc-dot:var(--fl-acc); --cc-edge:var(--fl-ink);
+  background:var(--fl-paper);color:var(--fl-ink);color-scheme:light;font-family:var(--fl-font);
+  padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box
+}
+/* ===================== end of THEME ===================== */
+
+.dw{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative}
+.dw>*{min-width:0}
+.dw *{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--fl-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--fl-ink);font-weight:700}
+.dw-title{font-family:var(--fl-font-display);font-weight:700;font-size:clamp(36px,6vw,70px);line-height:1;letter-spacing:-.015em;margin:8px 0 12px}
+.dw-dek{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:66ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums}
+.fl-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.fl-emblem{width:min(200px,28vw);height:auto;display:block}
+@media(max-width:640px){.fl-hero{grid-template-columns:minmax(0,1fr)}.fl-emblem{display:none}}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.dw-about>div{background:var(--fl-panel);border:1px solid var(--fl-line);border-radius:var(--fl-radius);padding:14px 18px}
+.dw-about h3{font-size:13px;font-weight:700;margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase;color:var(--fl-muted)}
+.dw-about p{margin:0;font-size:15px;line-height:1.55}
+.fl-caveat{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 16px;border-radius:var(--fl-radius);background:var(--fl-acc-soft);border:1px solid var(--fl-acc);font-size:15px;line-height:1.5}
+.fl-caveat svg{flex:none;margin-top:2px}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:14px}
+.dw-steps>span{color:var(--fl-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--fl-line);background:var(--fl-panel);border-radius:999px;color:var(--fl-ink);text-decoration:none;font-weight:600}
+.dw-steps a:hover{border-color:var(--fl-ink)}
+.dw-steps a i{font-style:normal;font-weight:800;color:var(--fl-acc);font-variant-numeric:tabular-nums}
+.dw-steps a:focus-visible{outline:2px solid var(--fl-acc);outline-offset:2px}
+
+/* sticky control bar */
+.fl-bar{position:sticky;top:0;z-index:30;background:var(--fl-bar-bg);color:var(--fl-bar-ink);border-radius:14px;padding:8px 12px;box-shadow:0 8px 22px rgba(16,36,58,.25);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.fl-bar label{display:inline-flex;align-items:center;gap:8px;font-size:13px;min-width:0}
+.fl-bar .lab{font-size:12px;opacity:.8;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.fl-year{flex:1 1 260px}
+.fl-year input{flex:1;min-width:60px;accent-color:var(--fl-bar-hi);min-height:40px}
+.fl-year output{font:700 22px/1 var(--fl-font-display);min-width:2.4em;font-variant-numeric:tabular-nums}
+.fl-bar select{font:inherit;font-size:14px;min-height:40px;border-radius:10px;border:1px solid rgba(243,239,228,.35);background:var(--fl-bar-field);color:var(--fl-bar-ink);padding:0 8px;max-width:220px;min-width:0}
+.fl-play{font:inherit;font-weight:700;font-size:14px;min-height:40px;min-width:84px;padding:0 14px;border-radius:999px;border:0;background:var(--fl-bar-hi);color:var(--fl-ink);cursor:pointer}
+.fl-bar button:focus-visible,.fl-bar select:focus-visible,.fl-bar input:focus-visible{outline:2px solid var(--fl-bar-hi);outline-offset:2px}
+@media(max-width:640px){
+  .fl-bar{padding:6px 8px;border-radius:12px;flex-wrap:nowrap;gap:6px}
+  .fl-bar .lab{display:none}
+  .fl-year{flex:1 1 auto;gap:4px}
+  .fl-year input{min-width:40px}
+  .fl-year output{font-size:18px;min-width:2.1em}
+  .fl-play{min-width:44px;padding:0 12px}
+  .fl-play .pt{display:none}
+  .fl-bar select{max-width:118px;font-size:13px;padding:0 4px}
+}
+
+/* KPI cards */
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+@media(max-width:640px){.dw-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dw-kpis .dw-card{padding:12px}.dw-kpi-v{font-size:23px}.dw-kpi-s{font-size:12px}.dw-kpis .dw-card:last-child{grid-column:1/-1}}
+.dw-card,.dw-about,.dw [id]{scroll-margin-top:90px}
+.dw-card{background:var(--fl-panel);border:1px solid var(--fl-line);border-radius:var(--fl-radius);padding:18px clamp(14px,2.4vw,24px);min-width:0}
+.dw-kpi-l{font-size:12px;color:var(--fl-muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.dw-kpi-v{font:700 clamp(26px,3vw,34px)/1.08 var(--fl-font-display);margin:6px 0 4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dw-kpi-s{font-size:13px;color:var(--fl-muted)}
+.dw-kpis .you{border-color:var(--fl-acc);box-shadow:inset 4px 0 0 var(--fl-acc)}
+
+/* chapters */
+.dw-step{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fl-acc);margin:0 0 6px}
+.dw-h2{font:700 clamp(22px,2.5vw,30px)/1.18 var(--fl-font-display);margin:0 0 8px;letter-spacing:-.005em}
+.dw-h3{font-size:17px;font-weight:700;margin:20px 0 4px}
+.dw-sub{color:var(--fl-muted);margin:0 0 14px;max-width:76ch;font-size:15.5px}
+.dw-take{margin:16px 0 0;font-size:15px;line-height:1.55;max-width:80ch}
+.dw-take b{font-weight:700}
+.dw-try{margin:12px 0 0;font-size:14.5px;background:var(--fl-acc-soft);border-radius:10px;padding:9px 12px;max-width:80ch}
+.dw-try b{color:var(--fl-acc)}
+.dw-fig{position:relative;width:100%;min-height:200px}
+.dw-svg{display:block;overflow:visible;touch-action:pan-y}
+.dw-svg text{font-size:12px;fill:var(--fl-muted);font-family:var(--fl-font)}
+.dw-svg .grid{stroke:var(--fl-grid);stroke-width:1}
+.dw-svg .axis{stroke:var(--fl-axis);stroke-width:1}
+.dw-svg .ref{stroke:var(--fl-axis);stroke-dasharray:3 3}
+.dw-svg .now{stroke:var(--fl-ink);stroke-width:1.5}
+.dw-svg .lbl{fill:var(--fl-ink);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--fl-panel);stroke-width:4px;stroke-linejoin:round}
+.dw-svg .note{fill:var(--fl-muted);font-size:11.5px;paint-order:stroke;stroke:var(--fl-panel);stroke-width:4px}
+.dw-tip{position:absolute;pointer-events:none;background:var(--fl-panel);border:1px solid var(--fl-line);box-shadow:0 8px 24px rgba(16,36,58,.2);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;z-index:5;max-width:min(290px,86vw);color:var(--fl-ink)}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-tip .t{font-weight:700;font-size:13.5px;margin-bottom:2px}
+.dw-tip .m{color:var(--fl-muted)}
+.dw-tip .r{display:flex;justify-content:space-between;gap:12px}
+.dw-tip .r i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.dw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px 28px}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.dw-chips .lab{font-size:12px;color:var(--fl-muted);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--fl-line);background:var(--fl-panel);color:var(--fl-ink);cursor:pointer}
+.dw-chip small{color:var(--fl-muted);font-variant-numeric:tabular-nums}
+.dw-chip:hover{border-color:var(--fl-ink)}
+.dw-chip[aria-pressed=true]{background:var(--fl-ink);color:var(--fl-panel);border-color:var(--fl-ink);font-weight:600}
+.dw-chip[aria-pressed=true] small{color:inherit;opacity:.8}
+.dw-btn{background:var(--fl-acc);color:var(--fl-on-acc);border-color:var(--fl-acc);font-weight:700;border-radius:10px}
+.dw-btn.ghost{background:var(--fl-panel);color:var(--fl-ink);border-color:var(--fl-ink)}
+.dw-btn[disabled]{opacity:.45;cursor:default}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw-in:focus-visible,.dw select:focus-visible,.dw input[type=range]:focus-visible,.fl-th button:focus-visible{outline:2px solid var(--fl-acc);outline-offset:2px}
+.dw-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--fl-line);border-radius:10px;background:var(--fl-panel);color:var(--fl-ink);width:14em;max-width:100%}
+.dw-form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:12px}
+.dw-form label{display:grid;gap:4px;font-size:12px;color:var(--fl-muted);min-width:0;max-width:100%;flex:0 1 auto}
+.dw-form select.dw-in{width:auto;max-width:min(100%,22em)}
+@media(max-width:640px){.dw-form label{flex:1 1 100%}.dw-form select.dw-in,.dw-form input.dw-in{width:100%;max-width:100%}}
+.dw-seg{display:inline-flex;border:1px solid var(--fl-line);border-radius:999px;overflow:hidden;background:var(--fl-panel)}
+.dw-seg button{font:inherit;font-size:13.5px;min-height:40px;padding:0 13px;border:0;background:transparent;color:var(--fl-ink);cursor:pointer}
+.dw-seg button[aria-pressed=true]{background:var(--fl-ink);color:var(--fl-panel);font-weight:700}
+.dw-seg button:focus-visible{outline:2px solid var(--fl-acc);outline-offset:-2px}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--fl-muted);margin:0 0 8px}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-legend b{color:var(--fl-ink);font-variant-numeric:tabular-nums}
+.fl-sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.dw-result{font-size:16px;min-height:3em;margin:8px 0}
+.dw-result b{font-variant-numeric:tabular-nums}
+.dw-note{font-size:13px;color:var(--fl-muted);margin:8px 0 0;max-width:80ch}
+.dw-muted{color:var(--fl-muted)}
+.fl-warn{font-size:13.5px;margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--fl-acc);background:var(--fl-acc-soft);border-radius:0 8px 8px 0;max-width:80ch}
+
+/* maps */
+.fl-map{position:relative;width:100%;border-radius:10px;overflow:hidden;background:var(--fl-panel);touch-action:pan-y}
+.fl-map canvas{display:block;width:100%;cursor:crosshair}
+.fl-mapcap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;margin:8px 0 0;font-size:12.5px;color:var(--fl-muted)}
+.fl-ramp{display:inline-flex;align-items:center;gap:8px}
+.fl-ramp i{display:block;width:150px;flex:0 1 150px;min-width:48px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--fl-heat-1),var(--fl-heat-2),var(--fl-heat-3),var(--fl-heat-4),var(--fl-heat-5))}
+.fl-ramp span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl-ramp{max-width:100%}
+.fl-key{display:inline-flex;align-items:center;gap:6px}
+.fl-key svg{flex:none}
+.fl-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#E8EEF4;font-size:15px}
+
+/* HTML bar rows */
+.fl-bars{display:grid;gap:6px}
+.fl-brow{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px}
+.fl-brow .l{font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.fl-brow .l small{display:block;font-weight:400;color:var(--fl-muted);font-size:12px}
+.fl-brow.you .l{color:var(--fl-acc)}
+.fl-track{position:relative;height:26px}
+.fl-track .bar{position:absolute;left:0;top:4px;height:18px;border-radius:0 4px 4px 0;background:var(--fl-barfill);transition:width .5s ease}
+.fl-brow.you .bar{background:var(--fl-barfill-you)}
+.fl-brow.ans .bar{background:var(--fl-barfill-ans)}
+.fl-brow.unk .bar{background:repeating-linear-gradient(135deg,var(--fl-c-unk) 0 4px,#C9CFD5 4px 7px)}
+.fl-track .v{position:absolute;top:4px;line-height:18px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;transition:left .5s ease}
+@media(max-width:560px){.fl-brow{grid-template-columns:1fr;gap:0}.fl-brow .l small{display:inline;margin-left:6px}}
+@media (prefers-reduced-motion:reduce){.fl-track .bar,.fl-track .v{transition:none}}
+.fl-stack1{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 4px}
+.fl-stack1 i{display:block;height:100%;transition:flex-grow .45s ease;min-width:0}
+.fl-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.fl-trio>div{border:1px solid var(--fl-line);border-radius:10px;padding:8px 10px;background:var(--fl-paper);border-top:5px solid var(--c)}
+.fl-trio .k{font-size:12px;color:var(--fl-muted)}
+.fl-trio .v{font:700 24px/1.1 var(--fl-font-display);font-variant-numeric:tabular-nums}
+@media(max-width:480px){.fl-trio .v{font-size:20px}.fl-trio .k{font-size:11.5px}}
+
+/* guess */
+.fl-guessrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0}
+.fl-guessrow input[type=range]{flex:1 1 200px;accent-color:var(--fl-acc);min-height:40px}
+.fl-guessrow output{font:700 26px/1 var(--fl-font-display);min-width:3.2em;font-variant-numeric:tabular-nums}
+.fl-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px;margin:4px 0 10px}
+.fl-picks .dw-chip{border-radius:10px;text-align:left;padding:6px 12px;min-height:48px}
+.fl-range{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 10px;font-size:14px}
+.fl-range input[type=range]{flex:1 1 180px;accent-color:var(--fl-acc);min-height:40px}
+.fl-range output{font-weight:700;min-width:3em;font-variant-numeric:tabular-nums}
+
+/* lookup + table */
+.fl-results{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.fl-results button{font:inherit;font-size:13.5px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--fl-line);background:var(--fl-panel);cursor:pointer;color:var(--fl-ink)}
+.fl-results button[aria-pressed=true]{border-color:var(--fl-ink);background:var(--fl-acc-soft)}
+.fl-results button small{color:var(--fl-muted)}
+.fl-card h3{font:700 24px/1.15 var(--fl-font-display);margin:0 0 2px}
+.fl-card .meta{color:var(--fl-muted);margin:0 0 10px;font-size:14px}
+.fl-card h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fl-muted);margin:14px 0 6px}
+.fl-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 22px;margin:0}
+.fl-dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--fl-grid);padding:7px 0;font-size:14px}
+.fl-dl dt{color:var(--fl-muted)}
+.fl-dl dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.fl-tablewrap{overflow-x:auto;border:1px solid var(--fl-line);border-radius:10px;max-width:100%}
+.fl-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.fl-table th{text-align:right;font-weight:600;color:var(--fl-muted);font-size:12px;padding:0;border-bottom:1px solid var(--fl-line);background:var(--fl-paper);position:sticky;top:0}
+.fl-table th:first-child,.fl-table td:first-child{text-align:left}
+.fl-th button{font:inherit;color:inherit;background:none;border:0;padding:8px;min-height:40px;width:100%;text-align:inherit;cursor:pointer;white-space:nowrap}
+.fl-th button[aria-pressed=true]{color:var(--fl-ink);font-weight:800}
+.fl-table td{padding:7px 8px;border-bottom:1px solid var(--fl-grid);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl-table tr.you td{background:var(--fl-acc-soft);font-weight:700}
+.fl-table td.nm{font-weight:600;white-space:normal}
+@media(max-width:640px){.fl-table .hide-sm{display:none}.fl-table{min-width:0}}
+.dw-foot{font-size:13px;color:var(--fl-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:80ch}
+.fl-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<style>
+/* Explain drawer (same pattern as the other stories): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:700 30px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:26px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<div class="dw fl">
+  <header id="top" class="fl-hero">
+    <div>
+      <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 12 · Fishing fleets seen from space, 2012–2024</p>
+      <h1 class="dw-title">The Fleet Beyond the Horizon</h1>
+      <p class="dw-dek">In <b data-k="dek_y">—</b>, satellites listening to ships’ radios counted <b data-k="dek_tot">—</b> of <button type="button" class="cc-t" data-term="apparent" aria-haspopup="dialog" aria-expanded="false">apparent fishing</button>. Vessels flagged to <b data-k="dek_top">—</b> logged <b data-k="dek_share">—</b> of them, and another <b data-k="dek_xcn">—</b> came from boats with no valid flag that fish mostly in Chinese waters. The Netherlands flies its flag on <b data-k="dek_n100">—</b> trawlers of 100 metres or more; the longest is <b data-k="dek_len">—</b>. Where do the world’s fleets fish, and whose waters are they in?</p>
+    </div>
+    <svg class="fl-emblem" viewBox="0 0 200 150" aria-hidden="true"><rect x="0" y="0" width="200" height="150" rx="14" fill="var(--fl-sea)"/><g fill="none" stroke="var(--fl-sphere-edge)" stroke-width="1"><path d="M0 50 H200 M0 100 H200 M66 0 V150 M133 0 V150"/></g><path d="M0 118 C30 104 52 122 80 112 C100 105 118 120 140 116 L140 150 L0 150 Z" fill="var(--fl-land)"/><g fill="var(--fl-heat-3)"><circle cx="46" cy="70" r="3"/><circle cx="60" cy="62" r="2.5"/><circle cx="72" cy="80" r="2"/><circle cx="150" cy="40" r="3"/><circle cx="162" cy="52" r="2"/><circle cx="118" cy="66" r="2"/></g><g fill="var(--fl-heat-5)"><circle cx="54" cy="74" r="4"/><circle cx="156" cy="46" r="4"/></g><path d="M20 30 Q100 -6 180 30" fill="none" stroke="var(--fl-zone)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="100" cy="12" r="5" fill="var(--fl-bar-hi)"/></svg>
+  </header>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What’s counted</h3><p>Every hour a fishing vessel spent fishing, as worked out from its <button type="button" class="cc-t" data-term="ais" aria-haspopup="dialog" aria-expanded="false">AIS</button> radio track, worldwide from 2012 to 2024, grouped by the vessel’s <button type="button" class="cc-t" data-term="flag" aria-haspopup="dialog" aria-expanded="false">flag</button> and gear. That is <b data-k="ab_ves">—</b> vessels with any fishing in <b data-k="ab_y">—</b>.</p></div>
+    <div><h3>What’s left out</h3><p>Boats without AIS, which means most small-scale fishing, and any time a radio was off or out of reach. Coverage grows every year, so <button type="button" class="cc-t" data-term="years" aria-haspopup="dialog" aria-expanded="false">years are not like for like</button>. No individual vessel is shown: every chart is a fleet total.</p></div>
+    <div><h3>Where it comes from</h3><p><button type="button" class="cc-t" data-term="gfw" aria-haspopup="dialog" aria-expanded="false">Global Fishing Watch</button> publishes the data for <b>non-commercial use only</b> (CC BY-NC 4.0). Charts &amp; Chapters is non-commercial, so this one story may use it. Coastlines are from Natural Earth.</p></div>
+    <div><h3>The 200-mile zones</h3><p>Official sea boundaries could not be downloaded, so each country’s <button type="button" class="cc-t" data-term="zone" aria-haspopup="dialog" aria-expanded="false">200-nautical-mile zone</button> here is an approximation drawn from the nearest coast. Beyond it lie the <button type="button" class="cc-t" data-term="highseas" aria-haspopup="dialog" aria-expanded="false">high seas</button>.</p></div>
+  </section>
+
+  <p class="fl-caveat" role="note"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="var(--fl-acc)" stroke-width="2"/><path d="M9 4.5v6M9 12.5v1.2" stroke="var(--fl-acc)" stroke-width="2" stroke-linecap="round"/></svg><span><b>Read every number as “seen by satellites”.</b> This is <i>apparent</i> fishing worked out from AIS tracks. Small boats and fleets that rarely use AIS are under-counted, so the data shows tracked, mostly industrial fishing, not all of it.</span></p>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#reach"><i>1</i>Half the ocean</a><a href="#guess"><i>2</i>Guess the fleet</a><a href="#far"><i>3</i>Far from home</a><a href="#trawl"><i>4</i>Supertrawlers</a><a href="#coast"><i>5</i>Off your coast</a><a href="#explore"><i>6</i>Look up a country</a></nav>
+
+  <div class="fl-bar" id="fl-bar" role="region" aria-label="Story controls: these choices apply to every chapter">
+    <label class="fl-year"><span class="lab">Year</span><input type="range" id="fl-year" min="2012" max="2024" step="1" value="2024" aria-label="Year shown in every chapter"><output id="fl-year-out" for="fl-year">2024</output></label>
+    <button type="button" class="fl-play" id="fl-play" aria-label="Play through the years 2012 to 2024">▶<span class="pt"> Play</span></button>
+    <label class="fl-you"><span class="lab">Your country</span><select id="fl-country" aria-label="Your country: its fleet and its coast are followed in every chapter"></select></label>
+  </div>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card"><div class="dw-kpi-l">Fishing hours seen, <span data-k="k_y">—</span></div><div class="dw-kpi-v" data-k="k_tot">—</div><div class="dw-kpi-s" data-k="k_tot_s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Ocean area with fishing</div><div class="dw-kpi-v" data-k="k_ocean">—</div><div class="dw-kpi-s">of the ocean’s area had at least one hour of apparent fishing (½° squares)</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Biggest flag</div><div class="dw-kpi-v" data-k="k_top">—</div><div class="dw-kpi-s" data-k="k_top_s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">On the <button type="button" class="cc-t" data-term="highseas" aria-haspopup="dialog" aria-expanded="false">high seas</button></div><div class="dw-kpi-v" data-k="k_hs">—</div><div class="dw-kpi-s">of fishing hours were more than 200 nautical miles from any coast</div></div>
+    <div class="dw-card you"><div class="dw-kpi-l" data-k="k_you_l">Your country</div><div class="dw-kpi-v" data-k="k_you">—</div><div class="dw-kpi-s" data-k="k_you_s">—</div></div>
+  </div>
+
+  <section class="dw-card" id="reach">
+    <p class="dw-step">Chapter 1 · Half the ocean</p>
+    <h2 class="dw-h2" data-k="h1">—</h2>
+    <p class="dw-sub">Each square is 1° by 1° (about 110 km across at the equator). The brighter it glows, the more hours of apparent fishing satellites saw there in the chosen year; the colour scale is logarithmic, so each step is ten times more. The dashed blue line is the approximate <button type="button" class="cc-t" data-term="zone" aria-haspopup="dialog" aria-expanded="false">200-mile zone</button> of the country you picked. Hover or tap a square for its numbers.</p>
+    <div class="dw-chips" id="fl-gears" role="group" aria-label="Gear type shown on the map"></div>
+    <div class="dw-chips" role="group" aria-label="Map region" id="fl-regions">
+      <span class="lab">Zoom</span>
+      <button type="button" class="dw-chip" data-region="world" aria-pressed="true">World</button>
+      <button type="button" class="dw-chip" data-region="euaf" aria-pressed="false">Europe &amp; Africa</button>
+      <button type="button" class="dw-chip" data-region="asia" aria-pressed="false">Asia &amp; Pacific</button>
+      <button type="button" class="dw-chip" data-region="amer" aria-pressed="false">Americas</button>
+    </div>
+    <div class="fl-map" id="fl-map1" role="img" aria-label="World map of apparent fishing hours on a one-degree grid"></div>
+    <div class="fl-mapcap"><span class="fl-ramp"><span>1 h</span><i></i><span>10,000+ h per square</span></span><span class="fl-key"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5FA8D3" stroke-width="2" stroke-dasharray="4 3"/></svg><span data-k="m1_key">Your country’s 200-mile zone</span></span></div>
+    <p class="dw-try"><b>Try this:</b> tap <b>Squid jiggers</b>: almost all the light moves out to the high seas, off Argentina, Peru and in the north-west Pacific. Then press <b>Play</b> in the bar at the top and watch the map fill in as more vessels are tracked.</p>
+    <p class="dw-take" data-k="t1">—</p>
+  </section>
+
+  <section class="dw-card" id="guess">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2">Guess first: which flag fishes the most?</h2>
+    <p class="dw-sub">A vessel’s <button type="button" class="cc-t" data-term="flag" aria-haspopup="dialog" aria-expanded="false">flag</button> is the country it is registered in. Pick the flag you think logged the most fishing hours in <b data-k="g_y">—</b>, guess its share of all hours, then press Reveal.</p>
+    <div class="fl-picks" role="group" aria-label="Pick a flag" id="fl-picks"></div>
+    <div class="fl-guessrow" id="fl-guessrow">
+      <label for="fl-guess">Its share of all fishing hours</label>
+      <input type="range" id="fl-guess" min="1" max="80" step="1" value="25" aria-label="Guessed share of all fishing hours, in percent">
+      <output id="fl-guess-out" for="fl-guess">25%</output>
+      <button type="button" class="dw-btn" id="fl-reveal" disabled>Reveal</button>
+    </div>
+    <p class="dw-result" id="fl-guess-res" aria-live="polite">Pick a flag first.</p>
+    <div class="dw-chips" role="group" aria-label="Measure">
+      <span class="dw-seg" role="group" aria-label="Rank flags by"><button type="button" data-pv="0" aria-pressed="true">Total hours</button><button type="button" data-pv="1" aria-pressed="false">Hours per vessel</button></span>
+    </div>
+    <div class="fl-bars" id="fl-rank" aria-live="polite"></div>
+    <p class="dw-note" id="fl-rank-note">—</p>
+    <p class="dw-try"><b>Try this:</b> after the reveal, switch to <b>Hours per vessel</b>. The giant fleets drop down the list: an average tracked vessel from a smaller fleet often fishes far more hours a year.</p>
+    <p class="dw-take" data-k="t2">—</p>
+  </section>
+
+  <section class="dw-card" id="far">
+    <p class="dw-step">Chapter 3 · Far from home</p>
+    <h2 class="dw-h2" data-k="h3">—</h2>
+    <p class="dw-sub">Where a fleet’s fishing hours were: in its own country’s 200-mile zone (including overseas territories), in other countries’ zones, or on the <button type="button" class="cc-t" data-term="highseas" aria-haspopup="dialog" aria-expanded="false">high seas</button> beyond. The zones are <button type="button" class="cc-t" data-term="zone" aria-haspopup="dialog" aria-expanded="false">approximate</button>. The chart covers 2012–2024; the dark line marks the year in the control bar.</p>
+    <form class="dw-form" id="fl-far-form" onsubmit="return false">
+      <div class="dw-chips" role="group" aria-label="Quick picks" id="fl-far-chips" style="margin:0"></div>
+      <label>Any flag<select class="dw-in" id="fl-far-sel" aria-label="Flag to show"></select></label>
+      <span class="dw-seg" role="group" aria-label="Show as"><button type="button" data-u3="share" aria-pressed="true">Share</button><button type="button" data-u3="hours" aria-pressed="false">Hours</button></span>
+    </form>
+    <div class="fl-trio" id="fl-trio"></div>
+    <div class="dw-fig" id="fl-far-chart" role="img" aria-label="Share of the chosen fleet's fishing hours in its own waters, other countries' waters and the high seas, 2012 to 2024"></div>
+    <div class="dw-two" style="margin-top:14px">
+      <div>
+        <h3 class="dw-h3" data-k="far_maph">Where it fished</h3>
+        <div class="fl-map" id="fl-map3" role="img" aria-label="Map of the chosen fleet's fishing hours in 2024"></div>
+        <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m3_lo">—</span><i></i><span data-k="m3_hi">—</span></span><span class="fl-key"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5FA8D3" stroke-width="2" stroke-dasharray="4 3"/></svg>Its own 200-mile zones</span></div>
+      </div>
+      <div>
+        <h3 class="dw-h3" data-k="far_listh">Other countries’ waters it fished most</h3>
+        <div class="fl-bars" id="fl-far-list"></div>
+        <div id="fl-far-warn"></div>
+      </div>
+    </div>
+    <p class="dw-try"><b>Try this:</b> compare <b>Taiwan</b> with <b>Netherlands</b>. Then press <b>Play</b>: watch how the shares hold steady or shift as the years go by.</p>
+    <p class="dw-take" data-k="t3">—</p>
+  </section>
+
+  <section class="dw-card" id="trawl">
+    <p class="dw-step">Chapter 4 · The supertrawler trail</p>
+    <h2 class="dw-h2" data-k="h4">—</h2>
+    <p class="dw-sub">Europe’s biggest fishing ships are pelagic <button type="button" class="cc-t" data-term="supertrawler" aria-haspopup="dialog" aria-expanded="false">freezer trawlers</button> that follow shoals of herring, mackerel and sardine. The map follows each group <b>as a fleet</b>, month by month through 2024: bright squares are where the group fished that month, blue-grey squares where it fished in other months. The lilac line marks EU members’ approximate 200-mile zones. No individual vessel is shown.</p>
+    <div id="fl-trawl-ctrl">
+      <div class="dw-chips" role="group" aria-label="Which fleet" id="fl-tgroups"></div>
+      <div class="fl-range"><label for="fl-month">Month</label><input type="range" id="fl-month" min="1" max="12" step="1" value="1" aria-label="Month of 2024"><output id="fl-month-out" for="fl-month">January</output><button type="button" class="dw-btn ghost" id="fl-mplay" aria-label="Play through the months of 2024">▶ Play months</button></div>
+    </div>
+    <div class="fl-map" id="fl-map4" role="img" aria-label="Map of where the chosen trawler fleet fished in the chosen month of 2024"></div>
+    <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m4_lo">—</span><i></i><span data-k="m4_hi">—</span></span><span class="fl-key"><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" fill="#56769A"/></svg>Fished in other months</span><span class="fl-key"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#C9B8FF" stroke-width="2" stroke-dasharray="4 3"/></svg>EU waters</span></div>
+    <div class="dw-two" style="margin-top:14px">
+      <div>
+        <h3 class="dw-h3">Fishing hours, month by month in 2024</h3>
+        <div class="dw-fig" id="fl-tmonths" style="min-height:170px" role="img" aria-label="Monthly fishing hours of the chosen trawler fleet in 2024"></div>
+      </div>
+      <div>
+        <h3 class="dw-h3">Whose waters, 2024</h3>
+        <div class="fl-bars" id="fl-tzones"></div>
+      </div>
+    </div>
+    <h3 class="dw-h3">The same fleet, 2012–2024</h3>
+    <div class="dw-fig" id="fl-tyears" style="min-height:160px" role="img" aria-label="Yearly fishing hours of the chosen trawler fleet, 2012 to 2024"></div>
+    <p class="dw-try"><b>Try this:</b> pick <b>Netherlands, 80 m+</b> and press <b>Play months</b>: the fleet works the waters west of Britain and Ireland, then shifts down to West Africa.</p>
+    <p class="dw-take" data-k="t4">—</p>
+  </section>
+
+  <section class="dw-card" id="coast">
+    <p class="dw-step">Chapter 5 · Who fishes off your coast</p>
+    <h2 class="dw-h2" data-k="h5">—</h2>
+    <p class="dw-sub">All apparent fishing within 200 nautical miles of the chosen coast, by the flag of the vessels, 2012–2024. The home fleet is drawn first in green; the biggest foreign flags follow. The dark line marks the year in the control bar. Totals rise over time mainly because more vessels are tracked.</p>
+    <form class="dw-form" id="fl-coast-form" onsubmit="return false">
+      <div class="dw-chips" role="group" aria-label="Quick picks" id="fl-coast-chips" style="margin:0"></div>
+      <label>Any coast<select class="dw-in" id="fl-coast-sel" aria-label="Coast to show"></select></label>
+      <span class="dw-seg" role="group" aria-label="Show as"><button type="button" data-u5="hours" aria-pressed="true">Hours</button><button type="button" data-u5="share" aria-pressed="false">Share</button></span>
+    </form>
+    <div class="dw-legend" id="fl-coast-legend"></div>
+    <div class="dw-fig" id="fl-coast-chart" role="img" aria-label="Fishing hours off the chosen coast by flag, 2012 to 2024"></div>
+    <div id="fl-coast-warn"></div>
+    <h3 class="dw-h3" data-k="coast_maph">—</h3>
+    <div class="fl-map" id="fl-map5" role="img" aria-label="Map of the chosen coast's approximate 200-mile zone and the fishing seen in it"></div>
+    <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m5_lo">—</span><i></i><span data-k="m5_hi">—</span></span><span class="fl-key"><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" fill="#56769A"/></svg>Fishing outside the zone</span><span class="fl-key"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5FA8D3" stroke-width="2" stroke-dasharray="4 3"/></svg>Approximate 200-mile zone</span></div>
+    <p class="dw-try"><b>Try this:</b> pick <b>Mauritania</b>, then <b>Falkland Islands</b>. Off both, most of the fishing is by distant-water fleets, not the home flag.</p>
+    <p class="dw-take" data-k="t5">—</p>
+  </section>
+
+  <section class="dw-card" id="explore">
+    <p class="dw-step">Chapter 6 · Your turn</p>
+    <h2 class="dw-h2">Look up any country: its fleet and its coast</h2>
+    <p class="dw-sub">Search by name or three-letter code. The card shows the country’s fleet (where its vessels fished, with which gear) and its coast (who fished there) in the year chosen in the control bar. Below, every flag in the data, sortable.</p>
+    <form class="dw-form" id="fl-lookup-form" role="search" onsubmit="return false">
+      <label>Country<input class="dw-in" id="fl-q" type="search" value="" placeholder="e.g. Spain, Peru, KOR" autocomplete="off" spellcheck="false" style="width:16em"></label>
+    </form>
+    <div class="fl-results" id="fl-results" role="group" aria-label="Matching countries"></div>
+    <div class="fl-card" id="fl-card" aria-live="polite"></div>
+    <h3 class="dw-h3" data-k="tab_h">Every flag</h3>
+    <div class="dw-chips" role="group" aria-label="Gear shown in the hours column" id="fl-tgear"></div>
+    <div class="fl-tablewrap"><table class="fl-table" id="fl-table"><thead></thead><tbody></tbody></table></div>
+    <div class="dw-chips" style="margin-top:10px"><button type="button" class="dw-btn ghost" id="fl-more">Show all flags</button><button type="button" class="dw-btn ghost" id="fl-csv">Download this table (CSV)</button></div>
+    <p class="dw-note">“Unknown flag” rows are vessels whose radio identity number gives no valid country; they have no home waters, so for them “Other countries” means any country’s zone. Vessels counted are those with any apparent fishing that year. Hours per vessel is a rough measure: a vessel tracked for part of the year counts as one.</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Global Fishing Watch’s fleet-monthly files (0.1° squares, 2012–2024, apparent fishing hours by flag and gear type) were read one year at a time and summed to 1° squares for the maps and to countries for the charts. Sixteen gear classes are grouped into six: trawlers; drifting longlines; purse seines and other seines; squid jiggers; set gear (set gillnets, set longlines, pots and traps, and fixed gear not narrowed down); and other or unclassified (pole and line, trollers, dredges and vessels the model could not classify). Map colours are stored rounded on a logarithmic scale, so the hours shown for a map square are within about 10%; the charts and tables use exact sums. The 200-nautical-mile zones are an approximation: every 0.1° square within 370.4 km of a Natural Earth 1:10m coastline is given to the country or territory with the nearest coastline (a few far-off parts, such as French overseas departments, Hawaii, Alaska, the Azores, Madeira, the Canary Islands, Galápagos, Svalbard and Jan Mayen, count as zones of their own), Antarctica is left out, and the rest counts as high seas. Vessel counts and the trawler groups use the fishing-vessels file: a vessel counts for a year if it logged any apparent fishing. The trawler groups are vessels classed as trawlers, by flag in 2024 and by Global Fishing Watch’s best-estimate length; their monthly maps come from the 2024 vessel-daily file, summed over each whole group. The share of ocean area is the area of ½° squares (mostly sea, using Natural Earth land) with at least one hour of apparent fishing, divided by the area of all such squares. The data-prep scripts are in the site’s repository under chartsandchapters-data/fleet.</p>
+  </details>
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-ais">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="ais" hidden><h2 id="cc-h-ais">AIS</h2><p class="cc-txt">The Automatic Identification System: a radio on board that broadcasts a ship’s identity, position, speed and course every few seconds to minutes, so ships can avoid each other. Coastal stations and satellites pick the signals up. Large vessels are required to carry it; many small fishing boats are not, and crews can switch it off.</p><p class="cc-fact">Global Fishing Watch tracks over 190,000 fishing radio identities; up to about 96,000 are active in a year.</p><p class="cc-src">Source: <a href="https://doi.org/10.5281/zenodo.14982712" target="_blank" rel="noopener">Global Fishing Watch, Apparent Fishing Effort v3.0 (README)</a></p></section>
+      <section class="cc-term" data-k="apparent" hidden><h2 id="cc-h-apparent">Apparent fishing</h2><p class="cc-txt">Nobody watches the nets. A neural network looks at each vessel’s AIS track (mainly its speed and turns) and decides, position by position, whether it looks like fishing. The time between positions is counted as fishing hours. That is why it is called apparent fishing: it is a well-tested estimate of behaviour, not a record of catch.</p><p class="cc-fact">Slow transits, such as boats queuing near ports or passing through canals, can be mistaken for fishing; squid jiggers are detected with a separate rule.</p><p class="cc-src">Source: <a href="https://doi.org/10.5281/zenodo.14982712" target="_blank" rel="noopener">Global Fishing Watch, README and known issues</a>; <a href="https://doi.org/10.1126/science.aao5646" target="_blank" rel="noopener">Kroodsma et al. (2018), Science</a></p></section>
+      <section class="cc-term" data-k="hours" hidden><h2 id="cc-h-hours">Fishing hours</h2><p class="cc-txt">The unit of every chart in this story: hours a vessel spent fishing. Ten vessels fishing for ten hours count as 100 hours. Hours measure effort, not catch: an hour of a 140-metre trawler and an hour of a 15-metre longliner count the same.</p><p class="cc-fact">Satellites saw <span data-k="term_tot">—</span> hours of apparent fishing in the latest year.</p><p class="cc-src">Source: computed from Global Fishing Watch fleet-monthly files</p></section>
+      <section class="cc-term" data-k="flag" hidden><h2 id="cc-h-flag">Flag state</h2><p class="cc-txt">The country a vessel is registered in. It decides which country’s rules the vessel follows on the high seas. The owner may live elsewhere: some countries register foreign-owned vessels (“flags of convenience”), and a vessel can change flag. Global Fishing Watch takes the flag from registries or from the first three digits of the vessel’s radio identity number (its MMSI).</p><p class="cc-fact">Vessels with an invalid number are listed as unknown; if they spend most of their time in one country’s waters, Global Fishing Watch notes which (for example “unknown, mostly in Chinese waters”).</p><p class="cc-src">Source: <a href="https://doi.org/10.5281/zenodo.14982712" target="_blank" rel="noopener">Global Fishing Watch, README-fishing-vessels-v3</a></p></section>
+      <section class="cc-term" data-k="zone" hidden><h2 id="cc-h-zone">200-mile zone (approximate)</h2><p class="cc-txt">Under the UN Convention on the Law of the Sea, a coastal country controls the fish within 200 nautical miles (370 km) of its coast: its exclusive economic zone, or EEZ. Where two coasts are closer than 400 miles, a boundary is agreed, often a line halfway between. The official boundaries (Marine Regions) could not be downloaded for this build, so this story draws its own: every 0.1° square within 200 nautical miles of a coastline goes to the country with the nearest coast.</p><p class="cc-fact">This gets the broad picture right but misses negotiated and disputed lines, joint fishing zones (for example between China, South Korea and Japan) and seas where countries have not claimed a full zone, such as parts of the Mediterranean.</p><p class="cc-src">Coastlines: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth 1:10m</a> (public domain)</p></section>
+      <section class="cc-term" data-k="highseas" hidden><h2 id="cc-h-highseas">High seas</h2><p class="cc-txt">The ocean beyond every country’s 200-mile zone: about two-thirds of the ocean’s area. No single country controls the fish there. Regional fisheries organisations set some rules, and each vessel answers to its flag state. In this story, high seas means more than 200 nautical miles from any coast (Antarctic waters included).</p><p class="cc-fact">In the approximation used here, <span data-k="term_hsarea">—</span> of the sea’s area lies beyond 200 nautical miles.</p><p class="cc-src">Computed from the approximate zones on this page</p></section>
+      <section class="cc-term" data-k="gear" hidden><h2 id="cc-h-gear">Gear types</h2><p class="cc-txt"><b>Trawlers</b> tow a net along the seabed or through mid-water. <b>Drifting longlines</b> trail tens of kilometres of baited hooks, mostly for tuna and swordfish. <b>Purse seines</b> circle a shoal with a net and close it like a purse. <b>Squid jiggers</b> fish at night with bright lights and jigging lines. <b>Set gear</b> means nets, lines and pots anchored in place.</p><p class="cc-fact">Gear is assigned per vessel by a model and by registries; vessels it could not classify are counted under “other or unclassified”.</p><p class="cc-src">Source: <a href="https://doi.org/10.5281/zenodo.14982712" target="_blank" rel="noopener">Global Fishing Watch, README-fleet-v3</a></p></section>
+      <section class="cc-term" data-k="years" hidden><h2 id="cc-h-years">Why years are not like for like</h2><p class="cc-txt">Each year more fishing vessels carry AIS, and more satellites and receivers pick it up. In 2022 Global Fishing Watch started using AIS messages relayed by passing ships, which sharply raised the hours it could see in crowded seas such as the South and East China Seas. So when a total rises, most of the rise is better tracking. Compare places and fleets within a year; read trends with care.</p><p class="cc-fact">Hours seen grew from <span data-k="term_t12">—</span> in 2012 to <span data-k="term_t24">—</span> in 2024. Figures for 2024 are provisional.</p><p class="cc-src">Source: <a href="https://doi.org/10.5281/zenodo.14982712" target="_blank" rel="noopener">Global Fishing Watch, README-known-issues-v3</a></p></section>
+      <section class="cc-term" data-k="gfw" hidden><h2 id="cc-h-gfw">Global Fishing Watch and its licence</h2><p class="cc-txt">An independent non-profit, founded by Oceana, SkyTruth and Google, that publishes maps and data of human activity at sea. Its fishing-effort data is free for non-commercial use under the Creative Commons BY-NC 4.0 licence: you may share and adapt it with credit, but not for commercial purposes.</p><p class="cc-fact">Charts &amp; Chapters is non-commercial. The files behind this story keep the same non-commercial licence.</p><p class="cc-src">Source: <a href="https://doi.org/10.5281/zenodo.14982712" target="_blank" rel="noopener">Zenodo record 14982712</a>; <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></p></section>
+      <section class="cc-term" data-k="unknown" hidden><h2 id="cc-h-unknown">Unknown and wrong flags</h2><p class="cc-txt">Some vessels broadcast a radio number that gives no valid country. Others broadcast a number belonging to the wrong country. Global Fishing Watch warns that vessels in Chinese waters often do one or the other, so “nearly every flag state will appear to have some fishing activity around China”, which is most likely Chinese vessels with a wrong code.</p><p class="cc-fact">Unknown flags mostly found in Chinese waters logged <span data-k="term_xcn">—</span> of all hours in the latest year.</p><p class="cc-src">Source: <a href="https://doi.org/10.5281/zenodo.14982712" target="_blank" rel="noopener">Global Fishing Watch, README-known-issues-v3</a></p></section>
+      <section class="cc-term" data-k="supertrawler" hidden><h2 id="cc-h-supertrawler">Freezer trawlers (“supertrawlers”)</h2><p class="cc-txt">Very large trawlers that tow huge mid-water nets for shoaling fish and process and freeze the catch on board, so they can stay at sea for weeks. “Supertrawler” is a popular name, not an official class. Here the groups are simply vessels Global Fishing Watch classes as trawlers, by flag and length.</p><p class="cc-fact">The Netherlands flags <span data-k="term_nld">—</span> trawlers in the data; <span data-k="term_n100">—</span> of them are 100 metres or longer.</p><p class="cc-src">Source: computed from <a href="https://doi.org/10.5281/zenodo.14982712" target="_blank" rel="noopener">Global Fishing Watch, fishing-vessels-v3</a> (2024)</p></section>
+      <section class="cc-term" data-k="pervessel" hidden><h2 id="cc-h-pervessel">Hours per vessel</h2><p class="cc-txt">A flag’s fishing hours divided by the number of its vessels with any apparent fishing that year. It hints at how hard an average tracked vessel works, but a vessel tracked for only part of the year still counts as one, and small boats are under-represented. Only flags with at least 50 vessels are ranked.</p><p class="cc-fact">A year has 8,760 hours.</p><p class="cc-src">Computed from Global Fishing Watch fleet and vessel files</p></section>
+      <section class="cc-term" data-k="yellowsea" hidden><h2 id="cc-h-yellowsea">Shared seas around China, Korea and Japan</h2><p class="cc-txt">In the Yellow Sea and the East China Sea the countries’ claims overlap and the sea boundaries are not settled. China, South Korea and Japan have agreed joint or provisional fishing zones where each other’s vessels may fish. The nearest-coast approximation splits these waters along a midline, so part of what it counts as “another country’s waters” is shared water.</p><p class="cc-fact">Read the foreign share of these three fleets as an upper estimate.</p><p class="cc-src">Context for the approximation used on this page</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="ais">AIS</button><button type="button" class="cc-chip" data-term="apparent">Apparent fishing</button><button type="button" class="cc-chip" data-term="hours">Fishing hours</button><button type="button" class="cc-chip" data-term="flag">Flag state</button><button type="button" class="cc-chip" data-term="zone">200-mile zone</button><button type="button" class="cc-chip" data-term="highseas">High seas</button><button type="button" class="cc-chip" data-term="gear">Gear types</button><button type="button" class="cc-chip" data-term="years">Years not like for like</button><button type="button" class="cc-chip" data-term="unknown">Unknown flags</button><button type="button" class="cc-chip" data-term="supertrawler">Freezer trawlers</button><button type="button" class="cc-chip" data-term="pervessel">Hours per vessel</button><button type="button" class="cc-chip" data-term="yellowsea">Shared seas</button><button type="button" class="cc-chip" data-term="gfw">Global Fishing Watch</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+  // ---------- Core: data, state, formatting and the shared render loop ----------
+  const FL = window.FL = {};
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  FL.RM = RM; FL.DUR = RM ? 0 : 500;
+  const META = FL.META = dash.data('meta').data;
+  const Y0 = 2012, YN = 2024, YEARS = d3.range(Y0, YN + 1);
+  FL.Y0 = Y0; FL.YN = YN; FL.YEARS = YEARS;
+  const NAMES = META.names;
+  const nm = FL.nm = (c) => NAMES[c] || c;
+  const THE = /^(Netherlands|United States|United Kingdom|Philippines|United Arab Emirates|Czech Republic|Dominican Republic|Central African Republic|Bahamas|Gambia|Maldives|Comoros|Seychelles|Solomon Islands|Marshall Islands|Cayman Islands|Faroe Islands|Falkland Islands|Turks and Caicos Islands|British Virgin Islands|US Virgin Islands|Cook Islands|Northern Mariana Islands|Canary Islands \(Spain\)|Azores \(Portugal\)|Caribbean Netherlands|Russian Federation|Republic of Korea|Galápagos \(Ecuador\)|US Minor Outlying Islands|Cocos \(Keeling\) Islands|Spratly Islands \(disputed\)|Federated States of Micronesia|French Southern Lands|Heard and McDonald Islands|South Georgia and the South Sandwich Islands|British Indian Ocean Territory)$/;
+  FL.the = (n) => (THE.test(n) ? 'the ' + n : n);
+  FL.The = (n) => { const s = FL.the(n); return s.charAt(0).toUpperCase() + s.slice(1); };
+  FL.poss = (s) => s + (/s$/.test(s) ? '’' : '’s');
+  const esc = FL.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  FL.GEARS = ['trawl', 'longline', 'seine', 'squid', 'fixed', 'other'];
+  FL.GEARN = { all: 'All gear', trawl: 'Trawlers', longline: 'Drifting longlines', seine: 'Purse seines', squid: 'Squid jiggers', fixed: 'Set gear', other: 'Other or unclassified' };
+  FL.GEARL = { trawl: 'trawlers', longline: 'drifting longliners', seine: 'purse seiners', squid: 'squid jiggers', fixed: 'set-gear vessels', other: 'other or unclassified vessels' };
+  FL.MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  FL.UNKNOWN = new Set(['XCN', 'UNK', 'OTH']);
+
+  // ----- flags -----
+  const F = FL.F = {};
+  dash.data('flags').data.forEach((r) => {
+    const c = r.f; if (!F[c]) F[c] = YEARS.map(() => null);
+    const g = {}; FL.GEARS.forEach((k) => { g[k] = +r['g_' + k] || 0; });
+    F[c][+r.y - Y0] = { tot: +r.tot, own: +r.own, fo: +r.for, hs: +r.hs, ves: +r.ves, g };
+  });
+  FL.fv = (c, y) => (F[c] ? F[c][y - Y0] : null);
+  FL.TOT = YEARS.map((y) => +META.total[y]);
+  FL.tot = (y) => FL.TOT[y - Y0];
+  FL.realFlags = Object.keys(F).filter((c) => !FL.UNKNOWN.has(c));
+  FL.vesTot = (y) => Object.keys(F).reduce((s, c) => s + ((FL.fv(c, y) || {}).ves || 0), 0);
+
+  // ----- zones (approximate 200-nm zones) -----
+  const Z = FL.Z = new Map();
+  dash.data('zones').data.forEach((r) => {
+    const z = { i: +r.i, code: r.code, own: r.own || '', main: r.main || '', disp: +r.disp, area: +r.area, t: YEARS.map((y) => +r['t' + String(y).slice(2)] || 0) };
+    Z.set(z.i, z);
+  });
+  FL.zoneByCode = new Map([...Z.values()].map((z) => [z.code, z]));
+  FL.zname = (i) => { if (i < 0) return 'the high seas'; const z = Z.get(i); if (!z) return '—'; return NAMES['Z_' + z.code] || nm(z.code); };
+  FL.isOwn = (f, i) => { if (i < 0 || FL.UNKNOWN.has(f)) return false; const z = Z.get(i); return !!z && (z.own === f || z.main === f); };
+  FL.ownZones = (f) => [...Z.values()].filter((z) => z.i >= 0 && FL.isOwn(f, z.i)).map((z) => z.i);
+  FL.mainZone = (c) => { const z = FL.zoneByCode.get(c); return z && z.i >= 0 ? z.i : null; };
+  FL.EU = new Set(['AUT', 'BEL', 'BGR', 'HRV', 'CYP', 'CZE', 'DNK', 'EST', 'FIN', 'FRA', 'DEU', 'GRC', 'HUN', 'IRL', 'ITA', 'LVA', 'LTU', 'LUX', 'MLT', 'NLD', 'POL', 'PRT', 'ROU', 'SVK', 'SVN', 'ESP', 'SWE']);
+  FL.euZones = [...Z.values()].filter((z) => z.i >= 0 && FL.EU.has(z.own)).map((z) => z.i);
+
+  // ----- flag × zone pairs -----
+  FL.PZ = new Map(); FL.PF = new Map();
+  dash.data('pairs').data.forEach((r) => {
+    const p = { z: +r.z, f: r.f, h: YEARS.map((y) => +(r['h' + String(y).slice(2)] || 0)) };
+    if (!FL.PZ.has(p.z)) FL.PZ.set(p.z, []); FL.PZ.get(p.z).push(p);
+    if (!FL.PF.has(p.f)) FL.PF.set(p.f, []); FL.PF.get(p.f).push(p);
+  });
+
+  // ----- countries for "your country": flags in the data plus every coastal country -----
+  const cset = new Set(FL.realFlags);
+  Z.forEach((z) => { if (z.i >= 0 && !z.disp && z.code === z.own) cset.add(z.code); });
+  FL.countries = [...cset].filter((c) => NAMES[c]).sort((a, b) => nm(a).localeCompare(nm(b)));
+
+  // ----- formatting -----
+  const comma = FL.comma = d3.format(',');
+  FL.fmtH = (h) => {
+    if (!(h > 0)) return '0';
+    if (h >= 1e6) return (h / 1e6).toFixed(h >= 1e8 ? 0 : 1).replace(/\.0$/, '') + ' million';
+    if (h >= 1e4) return d3.format(',.3r')(h);
+    return comma(Math.round(h));
+  };
+  FL.hrs = (h) => FL.fmtH(h) + (Math.round(h) === 1 ? ' hour' : ' hours');
+  FL.short = (h) => {
+    if (!(h > 0)) return '0';
+    if (h >= 1e6) return (h / 1e6).toFixed(h >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (h >= 1e3) return (h / 1e3).toFixed(h >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'k';
+    return String(Math.round(h));
+  };
+  FL.pct = (v) => (v > 0 && v < 0.05 ? '<0.1%' : d3.format('.1f')(v) + '%');
+  FL.pct0 = (v) => (v > 0 && v < 0.5 ? '<1%' : Math.round(v) + '%');
+  FL.ord = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+
+  // ----- state + pub/sub -----
+  const S = FL.S = { year: YN, country: 'NLD', gear1: 'all', region1: 'world', pick2: null, guess2: 25, revealed2: false, pv2: false,
+    f3: 'NLD', u3: 'share', g4: 'eu80', m4: 1, z5: FL.mainZone('NLD'), u5: 'hours', q6: '', sel6: 'NLD', sort6: 'tot', gear6: 'all', all6: false };
+  const charts = [], texts = [];
+  let deferT = null;
+  const run = (c) => { c.dirty = false; try { c.render(c.el); } catch (e) { console.error('[fleet] ' + (c.el.id || 'chart') + ': ' + e.message, e); } };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    const c = charts.find((x) => x.el === e.target); if (!c) return; c.vis = e.isIntersecting; if (c.vis && c.dirty) run(c);
+  }), { rootMargin: '400px 0px' }) : null;
+  FL.chart = (el, render) => { if (!el) return null; const c = { el, render, dirty: true, vis: !io }; charts.push(c); if (io) io.observe(el); run(c); return c; };
+  FL.text = (fn) => { texts.push(fn); try { fn(); } catch (e) { console.error('[fleet] text: ' + e.message, e); } };
+  FL.refresh = (only) => {
+    texts.forEach((f) => { try { f(); } catch (e) { console.error('[fleet] text: ' + e.message, e); } });
+    charts.forEach((c) => { if (only && !only.includes(c.el.id)) return; c.dirty = true; if (c.vis) run(c); });
+    clearTimeout(deferT);
+    if (!FL.playing) deferT = setTimeout(() => charts.forEach((c) => { if (c.dirty) run(c); }), 600);
+  };
+  FL.set = (patch, only) => { Object.assign(S, patch); FL.refresh(only); };
+  FL.put = (key, html) => document.querySelectorAll('[data-k="' + key + '"]').forEach((el) => { el.innerHTML = html; });
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => { clearTimeout(FL._rz); FL._rz = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth; FL.refresh(); }, 180); });
+
+  // ----- shared chart helpers -----
+  FL.tip = (el) => { let t = el.querySelector(':scope > .dw-tip'); if (!t) { t = document.createElement('div'); t.className = 'dw-tip'; t.hidden = true; el.appendChild(t); } return t; };
+  FL.showTip = (el, tip, html, x, y) => {
+    tip.innerHTML = html; tip.hidden = false;
+    const W = el.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let lx = x + 14; if (lx + tw > W) lx = Math.max(0, x - tw - 14);
+    let ly = y - th - 10; if (ly < 0) ly = Math.min(y + 14, Math.max(0, el.clientHeight - th));
+    tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+  };
+  FL.chips = (root, sel, attr, val) => root.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === String(val))));
+  // flag series helpers
+  FL.share = (part, whole) => (whole > 0 ? (100 * part) / whole : 0);
+  FL.rank = (y, key) => FL.realFlags.map((c) => ({ c, v: key(FL.fv(c, y)) })).filter((d) => d.v > 0).sort((a, b) => b.v - a.v);
+  FL.topFlag = (y) => FL.rank(y, (d) => (d ? d.tot : 0))[0];
+}
+</script>
+<script>
+{
+  // ---------- Map engine: decode the packed grids and draw them on canvas ----------
+  const FL = window.FL, S = FL.S;
+  const MP = dash.data('map').data;
+  const AI = new Int16Array(128).fill(-1);
+  { let i = 0; for (let c = 35; c < 127; c++) { if (c === 92) continue; AI[c] = i++; } }
+  const varints = FL.varints = (s) => { const out = []; let n = 0, mul = 1; for (let k = 0; k < s.length; k++) { const d = AI[s.charCodeAt(k)]; if (d >= 45) { n += (d - 45) * mul; mul *= 45; } else { n += d * mul; out.push(n); n = 0; mul = 1; } } return out; };
+  const decIdx = FL.decIdx = (s) => { let prev = -1; return varints(s).map((d) => (prev = prev + 1 + d)); };
+  const decBits = (s) => { const out = []; for (let k = 0; k < s.length; k++) { const d = AI[s.charCodeAt(k)]; for (let b = 0; b < 6; b++) if ((d >> b) & 1) out.push(k * 6 + b); } return out; };
+  const decVal = FL.decVal = (s) => { const out = new Float32Array(s.length); for (let k = 0; k < s.length; k++) out[k] = Math.pow(10, MP.lo + AI[s.charCodeAt(k)] * MP.step); return out; };
+  const C = FL.C = Int32Array.from(decIdx(MP.cells));
+  const N = C.length;
+  const POS = FL.POS = new Int32Array(64800).fill(-1); C.forEach((id, k) => { POS[id] = k; });
+  const cache = new Map();
+  FL.layer = (y, g) => {
+    const key = y + g; if (cache.has(key)) return cache.get(key);
+    let arr;
+    if (g === 'all') { arr = new Float32Array(N); FL.GEARS.forEach((gg) => { const a = FL.layer(y, gg); for (let k = 0; k < N; k++) arr[k] += a[k]; }); }
+    else {
+      const [mode, s, vs] = MP.layers[y][g]; const idx = mode === 'b' ? decBits(s) : decIdx(s); const v = decVal(vs);
+      arr = new Float32Array(N); idx.forEach((k, j) => { arr[k] = v[j]; });
+    }
+    cache.set(key, arr); return arr;
+  };
+  // 1-degree zone raster: 0 = beyond 200 nm, i+1 = zone i, LAND = land-only square
+  const ZR = FL.ZR = new Int16Array(64800);
+  { const v = varints(MP.zr); let p = 0; for (let k = 0; k < v.length; k += 2) { const val = v[k], n = v[k + 1] + 1; ZR.fill(val, p, p + n); p += n; } }
+  FL.LAND = MP.land;
+  const zcells = new Map();
+  FL.zoneCells = (zv) => { if (!zcells.has(zv)) { const a = []; for (let id = 0; id < 64800; id++) if (ZR[id] === zv) a.push(id); zcells.set(zv, a); } return zcells.get(zv); };
+  FL.cellZone = (id) => { const v = ZR[id]; return v === FL.LAND ? null : v - 1; };
+  FL.cellName = (id) => { const r = Math.floor(id / 360), c = id % 360, la = r - 90, lo = c - 180;
+    const lat = la >= 0 ? la + '–' + (la + 1) + '°N' : (-la - 1) + '–' + (-la) + '°S';
+    const lon = lo >= 0 ? lo + '–' + (lo + 1) + '°E' : (-lo - 1) + '–' + (-lo) + '°W';
+    return lat + ', ' + lon; };
+  // rings are stored flat; make each one wind the way d3-geo expects (a ring covering more than half the globe is reversed)
+  const LANDGJ = { type: 'MultiPolygon', coordinates: dash.data('land').data.map((r) => { const ring = []; for (let k = 0; k < r.length; k += 2) ring.push([r[k], r[k + 1]]);
+    if (ring.length && (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1])) ring.push(ring[0].slice());
+    if (d3.geoArea({ type: 'Polygon', coordinates: [ring] }) > 2 * Math.PI) ring.reverse();
+    return [ring]; }) };
+
+  // heat colours, read from the THEME block
+  const css = getComputedStyle(document.querySelector('.dw.fl'));
+  const cv = (n) => css.getPropertyValue(n).trim();
+  FL.cv = cv;
+  const heat = d3.interpolateRgbBasis([cv('--fl-heat-1'), cv('--fl-heat-2'), cv('--fl-heat-3'), cv('--fl-heat-4'), cv('--fl-heat-5')]);
+  const NB = 28; FL.BUCKETS = d3.range(NB).map((i) => heat(i / (NB - 1)));
+  FL.COL = { sea: cv('--fl-sea'), land: cv('--fl-land'), landEdge: cv('--fl-land-edge'), sphere: cv('--fl-sphere-edge'), zone: cv('--fl-zone'), zoneFill: cv('--fl-zone-fill'), eu: cv('--fl-eu'), trail: cv('--fl-trail'), panel: cv('--fl-panel') };
+
+  // views: rotation centre + bounding box (lon0, lat0, lon1, lat1)
+  FL.VIEWS = { world: { c: 0, b: [-180, -62, 180, 84] }, euaf: { c: 5, b: [-42, -38, 55, 78] }, asia: { c: 140, b: [62, -50, 215, 62] }, amer: { c: -95, b: [-172, -58, -25, 76] } };
+  FL.view = (spec, W, maxH) => {
+    const p = d3.geoEqualEarth().rotate([-spec.c, 0]);
+    const [x0, y0, x1, y1] = spec.b, pts = [];
+    for (let x = x0; x <= x1 + 1e-9; x += 2.5) pts.push([x, y0], [x, y1]);
+    for (let y = y0; y <= y1 + 1e-9; y += 2.5) pts.push([x0, y], [x1, y]);
+    const obj = { type: 'MultiPoint', coordinates: pts };
+    p.fitWidth(W, obj);
+    const b = d3.geoPath(p).bounds(obj);
+    let H = Math.ceil(b[1][1] - b[0][1]);
+    if (H > maxH) { p.fitExtent([[0, 0], [W, maxH]], obj); H = maxH; }
+    // vertex grid for fast cell drawing
+    const V = new Float32Array(181 * 361 * 2);
+    for (let r = 0; r <= 180; r++) for (let c = 0; c <= 360; c++) {
+      const q = p([c - 180, r - 90]) || [NaN, NaN]; const k = (r * 361 + c) * 2; V[k] = q[0]; V[k + 1] = q[1];
+    }
+    return { p, W, H, V, key: spec.c + '|' + spec.b.join(',') + '|' + W + '|' + maxH };
+  };
+  // fit a view around a set of cells (handles the date line by rotating to the circular mean)
+  FL.fitCells = (ids, minLon = 26, minLat = 16) => {
+    if (!ids.length) return FL.VIEWS.world;
+    let sx = 0, sy = 0; ids.forEach((id) => { const lo = ((id % 360) - 179.5) * Math.PI / 180; sx += Math.cos(lo); sy += Math.sin(lo); });
+    const c0 = Math.atan2(sy, sx) * 180 / Math.PI;
+    let lo0 = 999, lo1 = -999, la0 = 999, la1 = -999;
+    ids.forEach((id) => { let lo = (id % 360) - 180 - c0; lo = ((lo + 540) % 360) - 180; const la = Math.floor(id / 360) - 90; lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo + 1); la0 = Math.min(la0, la); la1 = Math.max(la1, la + 1); });
+    if (lo1 - lo0 > 250) return FL.VIEWS.world;
+    const padx = Math.max((minLon - (lo1 - lo0)) / 2, 3), pady = Math.max((minLat - (la1 - la0)) / 2, 2);
+    return { c: c0, b: [c0 + lo0 - padx, Math.max(-85, la0 - pady), c0 + lo1 + padx, Math.min(88, la1 + pady)] };
+  };
+
+  // draw: layers = [{type:'cells', ids, vals, lo, hi} | {type:'fill', ids, color} | {type:'outline', zv:Set, color, dash}]
+  FL.drawMap = (el, spec, layers, opts = {}) => {
+    const W = Math.max(200, el.clientWidth), maxH = opts.maxH || Math.round(W * 0.62);
+    let st = el._st;
+    if (!st || st.key !== spec.c + '|' + spec.b.join(',') + '|' + W + '|' + maxH) { st = el._st = FL.view(spec, W, maxH); }
+    let canvas = el.querySelector('canvas');
+    if (!canvas) { canvas = document.createElement('canvas'); el.prepend(canvas); FL.mapHover(el); }
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(st.H * dpr); canvas.style.height = st.H + 'px';
+    const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, st.H);
+    const path = d3.geoPath(st.p, ctx);
+    ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = FL.COL.sea; ctx.fill();
+    const V = st.V, half = W * 0.5;
+    const quad = (id) => {
+      const r = Math.floor(id / 360), c = id % 360;
+      const a = (r * 361 + c) * 2, b = a + 2, d = ((r + 1) * 361 + c) * 2, e = d + 2;
+      const x1 = V[a], x2 = V[b], x3 = V[e], x4 = V[d];
+      if (!(x1 === x1) || Math.abs(x1 - x2) > half || Math.abs(x4 - x3) > half || Math.abs(x1 - x4) > half) return;
+      ctx.moveTo(x1, V[a + 1]); ctx.lineTo(x2, V[b + 1]); ctx.lineTo(x3, V[e + 1]); ctx.lineTo(x4, V[d + 1]); ctx.closePath();
+    };
+    layers.forEach((L) => {
+      if (L.type === 'fill') { ctx.beginPath(); L.ids.forEach(quad); ctx.fillStyle = L.color; ctx.fill(); }
+      if (L.type === 'cells') {
+        const lo = L.lo, span = L.hi - L.lo, buckets = d3.range(FL.BUCKETS.length).map(() => []);
+        for (let k = 0; k < L.ids.length; k++) { const v = L.vals[k]; if (!(v > 0)) continue; let t = (Math.log10(v) - lo) / span; t = t < 0 ? 0 : t > 1 ? 1 : t; buckets[Math.round(t * (FL.BUCKETS.length - 1))].push(L.ids[k]); }
+        buckets.forEach((ids, i) => { if (!ids.length) return; ctx.beginPath(); ids.forEach(quad); ctx.fillStyle = FL.BUCKETS[i]; ctx.fill(); ctx.strokeStyle = FL.BUCKETS[i]; ctx.lineWidth = 0.6; ctx.stroke(); });
+      }
+    });
+    ctx.beginPath(); path(LANDGJ); ctx.fillStyle = FL.COL.land; ctx.fill(); ctx.lineWidth = 0.6; ctx.strokeStyle = FL.COL.landEdge; ctx.stroke();
+    layers.forEach((L) => {
+      if (L.type !== 'outline' || !L.zv.size) return;
+      ctx.beginPath();
+      L.zv.forEach((zv) => FL.zoneCells(zv).forEach((id) => {
+        const r = Math.floor(id / 360), c = id % 360;
+        const nb = [[r + 1, c, 'n'], [r - 1, c, 's'], [r, (c + 1) % 360, 'e'], [r, (c + 359) % 360, 'w']];
+        nb.forEach(([rr, cc, sd]) => {
+          if (rr < 0 || rr > 179) return; const v = ZR[rr * 360 + cc]; if (L.zv.has(v) || v === FL.LAND) return;
+          let p1, p2;
+          if (sd === 'n') { p1 = ((r + 1) * 361 + c) * 2; p2 = p1 + 2; } else if (sd === 's') { p1 = (r * 361 + c) * 2; p2 = p1 + 2; }
+          else if (sd === 'e') { p1 = (r * 361 + c + 1) * 2; p2 = ((r + 1) * 361 + c + 1) * 2; } else { p1 = (r * 361 + c) * 2; p2 = ((r + 1) * 361 + c) * 2; }
+          if (!(V[p1] === V[p1]) || Math.abs(V[p1] - V[p2]) > half) return;
+          ctx.moveTo(V[p1], V[p1 + 1]); ctx.lineTo(V[p2], V[p2 + 1]);
+        });
+      }));
+      ctx.lineWidth = (L.width || 1.6) + 2.2; ctx.strokeStyle = FL.COL.sea; ctx.stroke();
+      ctx.setLineDash(L.dash || [4, 3]); ctx.lineWidth = L.width || 1.6; ctx.strokeStyle = L.color; ctx.stroke(); ctx.setLineDash([]);
+    });
+    ctx.beginPath(); path({ type: 'Sphere' }); ctx.lineWidth = 1; ctx.strokeStyle = FL.COL.sphere; ctx.stroke();
+    el._tipFn = opts.tip || null;
+    let msg = el.querySelector('.fl-empty');
+    if (opts.empty) { if (!msg) { msg = document.createElement('div'); msg.className = 'fl-empty'; el.appendChild(msg); } msg.textContent = opts.empty; msg.hidden = false; }
+    else if (msg) msg.hidden = true;
+    el.dataset.drawn = (el.dataset.drawn | 0) + 1;
+  };
+  FL.mapHover = (el) => {
+    const tip = FL.tip(el);
+    const at = (ev) => {
+      const st = el._st; if (!st || !el._tipFn) return;
+      const rc = el.getBoundingClientRect(), x = ev.clientX - rc.left, y = ev.clientY - rc.top;
+      const ll = st.p.invert([x, y]);
+      if (!ll || !isFinite(ll[0]) || !isFinite(ll[1]) || Math.abs(ll[1]) > 90) { tip.hidden = true; return; }
+      const back = st.p(ll); if (!back || Math.hypot(back[0] - x, back[1] - y) > 2) { tip.hidden = true; return; }
+      let lo = ((ll[0] + 540) % 360) - 180; const id = Math.min(179, Math.floor(ll[1] + 90)) * 360 + Math.min(359, Math.floor(lo + 180));
+      const html = el._tipFn(id); if (!html) { tip.hidden = true; return; }
+      FL.showTip(el, tip, html, x, y);
+    };
+    el.addEventListener('pointermove', at);
+    el.addEventListener('pointerdown', at);
+    el.addEventListener('pointerleave', () => { tip.hidden = true; });
+  };
+  FL.rampLabels = (lo, hi) => [FL.fmtH(Math.pow(10, lo)) + ' h', FL.fmtH(Math.pow(10, hi)) + '+ h per square'];
+}
+</script>
+<script>
+{
+  // ---------- Sticky bar, KPIs and the dek ----------
+  const FL = window.FL, S = FL.S;
+  const yr = document.getElementById('fl-year'), yo = document.getElementById('fl-year-out'), play = document.getElementById('fl-play'), csel = document.getElementById('fl-country');
+  csel.innerHTML = FL.countries.map((c) => '<option value="' + c + '"' + (c === S.country ? ' selected' : '') + '>' + FL.esc(FL.nm(c)) + '</option>').join('');
+  FL.setCountry = (c) => {
+    const patch = { country: c, sel6: c };
+    if (FL.F[c] && FL.realFlags.includes(c)) patch.f3 = c;
+    const z = FL.mainZone(c); if (z !== null) patch.z5 = z;
+    csel.value = c; FL.set(patch);
+  };
+  csel.addEventListener('change', () => FL.setCountry(csel.value));
+  yr.addEventListener('input', () => { stop(); FL.set({ year: +yr.value }); });
+  FL.text(() => { yr.value = S.year; yo.textContent = S.year; });
+  let timer = null;
+  const stop = () => { if (!timer) return; clearInterval(timer); timer = null; FL.playing = false; play.innerHTML = '▶<span class="pt"> Play</span>'; play.setAttribute('aria-label', 'Play through the years 2012 to 2024'); FL.refresh(); };
+  FL.stopPlay = stop;
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    FL.playing = true; play.innerHTML = '❚❚<span class="pt"> Pause</span>'; play.setAttribute('aria-label', 'Pause');
+    if (S.year >= FL.YN) FL.set({ year: FL.Y0 });
+    timer = setInterval(() => { if (S.year >= FL.YN) { stop(); return; } FL.set({ year: S.year + 1 }); }, FL.RM ? 1400 : 1000);
+  });
+
+  // dek: always the latest year
+  const YN = FL.YN, top = FL.topFlag(YN), T = FL.tot(YN), x = FL.fv('XCN', YN), TR = dash.data('trawl').data;
+  FL.put('dek_y', YN); FL.put('dek_tot', FL.hrs(T)); FL.put('dek_top', FL.esc(FL.nm(top.c))); FL.put('dek_share', FL.pct(FL.share(top.v, T)));
+  FL.put('dek_xcn', FL.pct(FL.share(x ? x.tot : 0, T))); FL.put('dek_n100', TR.nld.n100 === 4 ? 'four' : TR.nld.n100); FL.put('dek_len', TR.nld.maxlen + ' metres');
+  FL.put('term_tot', FL.fmtH(T)); FL.put('term_t12', FL.hrs(FL.tot(FL.Y0))); FL.put('term_t24', FL.hrs(T)); FL.put('term_xcn', FL.pct(FL.share(x ? x.tot : 0, T)));
+  FL.put('term_nld', TR.nld.trawlers); FL.put('term_n100', TR.nld.n100);
+  const hsz = FL.Z.get(-1); const seaArea = [...FL.Z.values()].reduce((s, z) => s + z.area, 0);
+  FL.put('term_hsarea', FL.pct0(FL.share(hsz.area, seaArea)));
+
+  FL.text(() => {
+    const y = S.year, T = FL.tot(y), top = FL.topFlag(y), x = FL.fv('XCN', y);
+    FL.put('k_y', y); FL.put('k_tot', FL.fmtH(T)); FL.put('k_tot_s', 'hours of apparent fishing, by ' + FL.comma(FL.vesTot(y)) + ' tracked vessels');
+    FL.put('ab_ves', FL.comma(FL.vesTot(y))); FL.put('ab_y', y);
+    FL.put('k_ocean', FL.pct(+FL.META.ocean05[y]));
+    FL.put('k_top', FL.esc(FL.nm(top.c)) + ' ' + FL.pct(FL.share(top.v, T)));
+    FL.put('k_top_s', 'of hours were by ' + FL.esc(FL.nm(top.c)) + '-flagged vessels' + (x && x.tot ? ', plus ' + FL.pct(FL.share(x.tot, T)) + ' with no valid flag, mostly in Chinese waters' : ''));
+    FL.put('k_hs', FL.pct(FL.share(+FL.META.hs[y], T)));
+    const c = S.country, d = FL.fv(c, y);
+    FL.put('k_you_l', 'Your country: ' + FL.esc(FL.nm(c)));
+    if (d && d.tot > 0) {
+      const rk = FL.rank(y, (v) => (v ? v.tot : 0)), i = rk.findIndex((r) => r.c === c);
+      FL.put('k_you', FL.fmtH(d.tot) + ' h');
+      FL.put('k_you_s', FL.ord(i + 1) + ' of ' + rk.length + ' flags · ' + FL.pct0(FL.share(d.own, d.tot)) + ' of its hours in its own waters, ' + FL.pct0(FL.share(d.hs, d.tot)) + ' on the high seas');
+    } else {
+      FL.put('k_you', '—');
+      FL.put('k_you_s', 'No apparent fishing by vessels flagged to ' + FL.esc(FL.the(FL.nm(c))) + ' was seen in ' + y + '.');
+    }
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 1: the reach map ----------
+  const FL = window.FL, S = FL.S;
+  const gearsEl = document.getElementById('fl-gears'), map = document.getElementById('fl-map1');
+  const GK = ['all'].concat(FL.GEARS);
+  const LO = 0, HI = 4; // 1 h to 10,000 h per square
+  FL.text(() => {
+    const y = S.year, T = FL.tot(y), G = FL.META.gear[y];
+    gearsEl.innerHTML = '<span class="lab">Gear</span>' + GK.map((g) => '<button type="button" class="dw-chip" data-gear="' + g + '" aria-pressed="' + (S.gear1 === g) + '">' + FL.GEARN[g] + (g === 'all' ? '' : ' <small>' + FL.pct0(FL.share(G[g], T)) + '</small>') + '</button>').join('');
+    const pct = +FL.META.ocean05[y];
+    FL.put('h1', 'In ' + y + ', satellites saw fishing vessels at work across ' + FL.pct(pct) + ' of the ocean');
+    const own = S.country, z = FL.mainZone(own);
+    FL.put('m1_key', z === null ? FL.esc(FL.The(FL.nm(own))) + ' has no sea coast' : 'Approximate 200-mile zone of ' + FL.esc(FL.the(FL.nm(own))));
+    const hsg = FL.META.hsg[y], gt = FL.META.gear[y];
+    const p12 = +FL.META.ocean05[FL.Y0], p24 = +FL.META.ocean05[FL.YN];
+    FL.put('t1', '<b>What it shows:</b> industrial fishing is not only a coastal business. ' + (S.gear1 === 'all'
+      ? 'Trawlers logged ' + FL.pct0(FL.share(gt.trawl, T)) + ' of all hours in ' + y + ' but almost all of it within 200 miles of a coast (' + FL.pct(FL.share(hsg.trawl, gt.trawl)) + ' beyond); drifting longliners logged ' + FL.pct0(FL.share(gt.longline, T)) + ' and spent ' + FL.pct0(FL.share(hsg.longline, gt.longline)) + ' of their hours on the high seas.'
+      : FL.GEARN[S.gear1] + ' logged ' + FL.pct(FL.share(gt[S.gear1], T)) + ' of all hours in ' + y + ', and ' + FL.pct0(FL.share(hsg[S.gear1], gt[S.gear1])) + ' of their hours were more than 200 nautical miles from any coast.')
+      + ' The same method saw fishing across ' + FL.pct(p12) + ' of the ocean in ' + FL.Y0 + ' and ' + FL.pct(p24) + ' in ' + FL.YN + ': most of that rise is <button type="button" class="cc-t" data-term="years" aria-haspopup="dialog" aria-expanded="false">better tracking</button>, not fishing spreading that fast. Small boats without AIS, common along the coasts of Africa and South and Southeast Asia, barely show up at all.');
+  });
+  gearsEl.addEventListener('click', (e) => { const b = e.target.closest('[data-gear]'); if (b) FL.set({ gear1: b.dataset.gear }, ['fl-map1']); });
+  const regions = document.getElementById('fl-regions');
+  regions.addEventListener('click', (e) => { const b = e.target.closest('[data-region]'); if (!b) return; FL.chips(regions, '[data-region]', 'region', b.dataset.region); FL.set({ region1: b.dataset.region }, ['fl-map1']); });
+  FL.chart(map, (el) => {
+    const y = S.year, vals = FL.layer(y, S.gear1), z = FL.mainZone(S.country);
+    const layers = [];
+    if (z !== null) layers.push({ type: 'fill', ids: FL.zoneCells(z + 1), color: FL.COL.zoneFill });
+    layers.push({ type: 'cells', ids: FL.C, vals, lo: LO, hi: HI });
+    if (z !== null) layers.push({ type: 'outline', zv: new Set([z + 1]), color: FL.COL.zone });
+    const W = el.clientWidth;
+    FL.drawMap(el, FL.VIEWS[S.region1], layers, { maxH: W < 560 ? Math.round(W * 0.75) : Math.round(W * 0.56), tip: (id) => {
+      const k = FL.POS[id], zi = FL.cellZone(id);
+      const where = zi === null ? 'Land square' : zi < 0 ? 'High seas (beyond 200 nautical miles)' : 'Within 200 nm of ' + FL.esc(FL.the(FL.zname(zi))) + ' (approx.)';
+      let h = '<div class="t">' + FL.cellName(id) + '</div><div class="m">' + where + '</div>';
+      const tot = k >= 0 ? FL.layer(y, 'all')[k] : 0;
+      if (!(tot > 0)) return h + '<div>No apparent fishing seen in ' + y + '</div>';
+      h += '<div><b>≈ ' + FL.hrs(tot) + '</b> of apparent fishing in ' + y + '</div>';
+      const parts = FL.GEARS.map((g) => ({ g, v: FL.layer(y, g)[k] })).filter((d) => d.v > 0).sort((a, b) => b.v - a.v).slice(0, 3);
+      h += '<div class="m">' + parts.map((d) => FL.GEARN[d.g] + ' ≈ ' + FL.fmtH(d.v)).join(' · ') + '</div>';
+      return h;
+    } });
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 2: guess the biggest flag ----------
+  const FL = window.FL, S = FL.S;
+  const PICKS = ['ESP', 'JPN', 'RUS', 'CHN', 'VNM', 'USA'];
+  const picks = document.getElementById('fl-picks'), g = document.getElementById('fl-guess'), go = document.getElementById('fl-guess-out'), rev = document.getElementById('fl-reveal');
+  const res = document.getElementById('fl-guess-res'), rank = document.getElementById('fl-rank'), note = document.getElementById('fl-rank-note');
+  picks.innerHTML = PICKS.map((c) => '<button type="button" class="dw-chip" data-pick="' + c + '" aria-pressed="false">' + FL.esc(FL.nm(c)) + '</button>').join('');
+  picks.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (!b) return; S.pick2 = b.dataset.pick; FL.chips(picks, '[data-pick]', 'pick', S.pick2); rev.disabled = false; if (!S.revealed2) res.textContent = 'Now guess its share and press Reveal.'; else FL.refresh(['fl-rank']); });
+  g.addEventListener('input', () => { S.guess2 = +g.value; go.textContent = g.value + '%'; });
+  rev.addEventListener('click', () => { if (!S.pick2) return; S.revealed2 = true; FL.refresh(['fl-rank']); });
+  document.querySelectorAll('[data-pv]').forEach((b) => b.addEventListener('click', () => { S.pv2 = b.dataset.pv === '1'; document.querySelectorAll('[data-pv]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); FL.refresh(['fl-rank']); }));
+  const result = () => {
+    if (!S.revealed2) return;
+    const y = S.year, T = FL.tot(y), top = FL.topFlag(y), sh = FL.share(top.v, T), pk = FL.fv(S.pick2, y);
+    const right = S.pick2 === top.c, diff = S.guess2 - sh;
+    let t = (right ? '<b>Right.</b> ' : '<b>Not quite.</b> ') + FL.esc(FL.nm(top.c)) + '-flagged vessels logged <b>' + FL.pct(sh) + '</b> of all ' + FL.hrs(T) + ' in ' + y + '. ';
+    if (!right) t += 'Your pick, ' + FL.esc(FL.the(FL.nm(S.pick2))) + ', logged ' + FL.pct(FL.share(pk ? pk.tot : 0, T)) + '. ';
+    t += 'Your share guess of ' + S.guess2 + '% was ' + (Math.abs(diff) < 2 ? 'spot on' : Math.abs(diff).toFixed(1) + ' points too ' + (diff > 0 ? 'high' : 'low')) + '.';
+    res.innerHTML = t;
+  };
+  FL.text(() => { FL.put('g_y', S.year); result(); });
+  FL.chart(rank, (el) => {
+    const y = S.year, T = FL.tot(y);
+    if (!S.revealed2) { el.innerHTML = '<p class="dw-muted" style="margin:0">The ranking appears here after you reveal.</p>'; note.textContent = ''; FL.put('t2', '<b>What it shows:</b> reveal your guess to see the ranking.'); return; }
+    let rows, max, fmt, top = FL.topFlag(y);
+    if (!S.pv2) {
+      const rk = FL.rank(y, (d) => (d ? d.tot : 0));
+      rows = rk.slice(0, 12).map((r) => r.c);
+      const x = FL.fv('XCN', y);
+      if (x && x.tot > 0) { const at = rows.findIndex((c) => FL.fv(c, y).tot < x.tot); if (at >= 0) rows.splice(at, 0, 'XCN'); }
+      [S.country, S.pick2].forEach((c) => { if (c && !rows.includes(c) && FL.fv(c, y) && FL.fv(c, y).tot > 0) rows.push(c); });
+      const val = (c) => FL.fv(c, y).tot; max = d3.max(rows, val);
+      fmt = (c) => FL.pct(FL.share(val(c), T)) + ' · ' + FL.short(val(c)) + ' h';
+      el.innerHTML = rows.map((c) => row(c, val(c) / max, fmt(c), rk.findIndex((r) => r.c === c))).join('');
+      note.innerHTML = 'Share of all apparent fishing hours in ' + y + '. The striped bar is <button type="button" class="cc-t" data-term="unknown" aria-haspopup="dialog" aria-expanded="false">vessels with no valid flag</button> that fish mostly in Chinese waters. Fleets of small boats without AIS are under-counted, so this ranks tracked fishing, not all fishing.';
+    } else {
+      const pv = (d) => (d && d.ves >= 50 ? d.tot / d.ves : 0);
+      const rk = FL.rank(y, pv);
+      rows = rk.slice(0, 12).map((r) => r.c);
+      [S.country, S.pick2, top.c].forEach((c) => { if (c && !rows.includes(c) && pv(FL.fv(c, y)) > 0) rows.push(c); });
+      const val = (c) => pv(FL.fv(c, y)); max = d3.max(rows, val);
+      el.innerHTML = rows.map((c) => row(c, val(c) / max, FL.comma(Math.round(val(c))) + ' h per vessel', rk.findIndex((r) => r.c === c), FL.comma(FL.fv(c, y).ves) + ' vessels')).join('');
+      note.innerHTML = '<button type="button" class="cc-t" data-term="pervessel" aria-haspopup="dialog" aria-expanded="false">Hours per vessel</button> in ' + y + ', for flags with at least 50 vessels seen fishing. ' + FL.esc(FL.nm(top.c)) + ' ranks ' + FL.ord(rk.findIndex((r) => r.c === top.c) + 1) + ' of ' + rk.length + ' on this measure.';
+    }
+    requestAnimationFrame(() => el.querySelectorAll('.bar').forEach((b) => { b.style.width = b.dataset.w + '%'; }));
+    el.querySelectorAll('.v').forEach((v) => { v.style.left = 'calc(' + v.dataset.w + '% + 6px)'; });
+    const x = FL.fv('XCN', y), t2 = FL.share(top.v, T);
+    FL.put('t2', '<b>What it shows:</b> one flag dominates the fishing that satellites can see: ' + FL.esc(FL.nm(top.c)) + ' logged ' + FL.pct(t2) + ' of all hours in ' + y + (x && x.tot ? ', ' + FL.pct(FL.share(top.v + x.tot, T)) + ' if the unknown flags in Chinese waters are counted with it' : '') + '. ' + (() => { const vr = FL.rank(y, (v) => (v ? v.ves : 0)); return vr[0].c === top.c ? FL.The(FL.esc(FL.nm(top.c))) + ' also has by far the most tracked fishing vessels: ' + FL.comma(vr[0].v) + ' in ' + y + ', against ' + FL.comma(vr[1].v) + ' for ' + FL.esc(FL.the(FL.nm(vr[1].c))) + '. ' : ''; })() + (y >= 2022 ? 'Part of the jump since 2021 is better reception in Chinese waters, not more Chinese fishing.' : 'Totals before 2022 miss much of the fishing in crowded Asian seas, where reception was poorer.'));
+    function row(c, frac, label, i, sub) {
+      const cls = c === 'XCN' ? 'unk' : c === S.country ? 'you' : c === top.c ? 'ans' : '';
+      const w = Math.max(0.5, frac * 72);
+      const l = c === 'XCN' ? 'Unknown flag <small>mostly in Chinese waters</small>' : FL.esc(FL.nm(c)) + (c === S.country ? ' <small>your country</small>' : c === S.pick2 ? ' <small>your pick</small>' : (i >= 12 ? ' <small>' + FL.ord(i + 1) + '</small>' : '')) + (sub ? ' <small>' + sub + '</small>' : '');
+      return '<div class="fl-brow ' + cls + '"><div class="l">' + l + '</div><div class="fl-track"><i class="bar" data-w="' + w.toFixed(2) + '" style="width:' + (FL.RM ? w.toFixed(2) : 0) + '%"></i><span class="v" data-w="' + w.toFixed(2) + '">' + label + '</span></div></div>';
+    }
+  });
+}
+</script>
+<script>
+{
+  // ---------- Shared stacked-area chart (chapters 3 and 5) ----------
+  const FL = window.FL, S = FL.S;
+  FL.stackChart = (el, cfg) => {
+    const W = el.clientWidth, H = W < 520 ? 220 : 270, m = { l: 50, r: 14, t: 14, b: 26 };
+    const keys = cfg.series.map((s) => s.key), yrs = FL.YEARS;
+    const rows = yrs.map((y, i) => { const o = { year: y }; let t = 0; cfg.series.forEach((s) => { t += s.vals[i]; }); cfg.series.forEach((s) => { o[s.key] = cfg.share ? (t > 0 ? (100 * s.vals[i]) / t : 0) : s.vals[i]; }); o._t = t; return o; });
+    const x = d3.scaleLinear([FL.Y0, FL.YN], [m.l, W - m.r]);
+    const ymax = cfg.share ? 100 : d3.max(rows, (r) => d3.sum(keys, (k) => r[k])) || 1;
+    const yS = d3.scaleLinear([0, ymax], [H - m.b, m.t]).nice();
+    const st = d3.stack().keys(keys)(rows);
+    let svg = d3.select(el).select('svg.dw-svg');
+    if (svg.empty()) {
+      svg = d3.select(el).append('svg').attr('class', 'dw-svg');
+      svg.append('g').attr('class', 'gy'); svg.append('g').attr('class', 'gx'); svg.append('g').attr('class', 'areas'); svg.append('g').attr('class', 'marks'); svg.append('g').attr('class', 'hov');
+      svg.append('rect').attr('class', 'hit').attr('fill', 'transparent');
+    }
+    svg.attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H);
+    const fmtY = cfg.share ? (v) => v + '%' : (v) => FL.short(v);
+    const gy = svg.select('.gy').selectAll('g').data(yS.ticks(4), (d) => d).join((en) => { const g = en.append('g'); g.append('line').attr('class', 'grid'); g.append('text').attr('text-anchor', 'end').attr('dy', '0.32em'); return g; });
+    gy.attr('transform', (d) => 'translate(0,' + yS(d) + ')'); gy.select('line').attr('x1', m.l).attr('x2', W - m.r); gy.select('text').attr('x', m.l - 6).text(fmtY);
+    const xt = W < 480 ? [2012, 2016, 2020, 2024] : [2012, 2014, 2016, 2018, 2020, 2022, 2024];
+    const gx = svg.select('.gx').selectAll('text').data(xt, (d) => d).join('text').attr('text-anchor', 'middle');
+    gx.attr('x', (d) => x(d)).attr('y', H - 6).text((d) => d);
+    const area = d3.area().x((d) => x(d.data.year)).y0((d) => yS(d[0])).y1((d) => yS(d[1])).curve(d3.curveMonotoneX);
+    const col = new Map(cfg.series.map((s) => [s.key, s.color]));
+    const sig = keys.join('|');
+    const ag = svg.select('.areas');
+    if (ag.attr('data-sig') !== sig) { ag.selectAll('path').remove(); ag.attr('data-sig', sig); }
+    ag.selectAll('path').data(st, (d) => d.key).join((en) => en.append('path').attr('d', area))
+      .attr('fill', (d) => col.get(d.key)).attr('stroke', 'var(--fl-panel)').attr('stroke-width', 1)
+      .transition().duration(FL.playing ? 0 : FL.DUR).attr('d', area);
+    const mk = svg.select('.marks'); mk.selectAll('*').remove();
+    if (!cfg.share) { mk.append('line').attr('class', 'ref').attr('x1', x(2022)).attr('x2', x(2022)).attr('y1', m.t).attr('y2', H - m.b); mk.append('text').attr('class', 'note').attr('x', x(2022) - 4).attr('y', m.t + 10).attr('text-anchor', 'end').text(W < 480 ? 'more AIS seen →' : 'more AIS received from 2022 →'); }
+    mk.append('line').attr('class', 'now').attr('x1', x(S.year)).attr('x2', x(S.year)).attr('y1', m.t - 4).attr('y2', H - m.b);
+    mk.append('text').attr('class', 'lbl').attr('x', x(S.year) + (S.year > 2021 ? -4 : 4)).attr('y', m.t + (cfg.share ? 10 : 24)).attr('text-anchor', S.year > 2021 ? 'end' : 'start').text(S.year);
+    mk.append('line').attr('class', 'axis').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    const hov = svg.select('.hov'); const tip = FL.tip(el);
+    svg.select('.hit').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b)
+      .on('pointermove pointerdown', (ev) => {
+        const [px] = d3.pointer(ev, svg.node()); const y = Math.round(x.invert(px)); const r = rows[y - FL.Y0]; if (!r) return;
+        hov.selectAll('*').remove(); hov.append('line').attr('class', 'ref').attr('x1', x(y)).attr('x2', x(y)).attr('y1', m.t).attr('y2', H - m.b);
+        const lines = cfg.series.slice().reverse().map((s) => '<div class="r"><span><i style="background:' + s.color + '"></i>' + FL.esc(s.name) + '</span><b>' + (cfg.share ? FL.pct(r[s.key]) : FL.fmtH(r[s.key])) + '</b></div>').join('');
+        const [cx, cy] = d3.pointer(ev, el);
+        FL.showTip(el, tip, '<div class="t">' + y + '</div>' + lines + '<div class="m">Total ' + FL.hrs(r._t) + '</div>', cx, cy);
+      })
+      .on('pointerleave', () => { hov.selectAll('*').remove(); tip.hidden = true; });
+  };
+}
+</script>
+<script>
+{
+  // ---------- Chapter 3: far from home ----------
+  const FL = window.FL, S = FL.S;
+  const QUICK = ['CHN', 'TWN', 'ESP', 'KOR', 'JPN', 'RUS'];
+  const chipsEl = document.getElementById('fl-far-chips'), sel = document.getElementById('fl-far-sel'), trio = document.getElementById('fl-trio');
+  const listEl = document.getElementById('fl-far-list'), warnEl = document.getElementById('fl-far-warn');
+  const flags = FL.realFlags.filter((c) => d3.max(FL.F[c], (d) => (d ? d.tot : 0)) >= 2000).sort((a, b) => FL.nm(a).localeCompare(FL.nm(b)));
+  sel.innerHTML = flags.map((c) => '<option value="' + c + '">' + FL.esc(FL.nm(c)) + '</option>').join('');
+  chipsEl.addEventListener('click', (e) => { const b = e.target.closest('[data-f3]'); if (b) FL.set({ f3: b.dataset.f3 }); });
+  sel.addEventListener('change', () => FL.set({ f3: sel.value }));
+  document.querySelectorAll('[data-u3]').forEach((b) => b.addEventListener('click', () => { FL.chips(document, '[data-u3]', 'u3', b.dataset.u3); FL.set({ u3: b.dataset.u3 }, ['fl-far-chart']); }));
+  const COLS = { own: FL.cv('--fl-own'), fo: FL.cv('--fl-for'), hs: FL.cv('--fl-hs') };
+  const foreignTop = (f, y) => (FL.PF.get(f) || []).filter((p) => p.z >= 0 && !FL.isOwn(f, p.z)).map((p) => ({ z: p.z, v: p.h[y - FL.Y0] })).filter((d) => d.v > 0).sort((a, b) => b.v - a.v);
+  FL.text(() => {
+    const f = S.f3, y = S.year, d = FL.fv(f, y) || { tot: 0, own: 0, fo: 0, hs: 0 };
+    const quick = QUICK.concat(QUICK.includes(S.country) || !flags.includes(S.country) ? [] : [S.country]);
+    chipsEl.innerHTML = quick.map((c) => '<button type="button" class="dw-chip" data-f3="' + c + '" aria-pressed="' + (c === f) + '">' + FL.esc(FL.nm(c)) + (c === S.country ? ' <small>you</small>' : '') + '</button>').join('');
+    if (flags.includes(f)) sel.value = f;
+    const n = FL.esc(FL.nm(f)), own = FL.share(d.own, d.tot), fo = FL.share(d.fo, d.tot), hs = FL.share(d.hs, d.tot);
+    trio.innerHTML = [['own', 'Its own waters', own, COLS.own], ['fo', 'Other countries’ waters', fo, COLS.fo], ['hs', 'High seas', hs, COLS.hs]].map(([k, l, v, c]) => '<div style="--c:' + c + '"><div class="k">' + l + ', ' + y + '</div><div class="v">' + (d.tot ? FL.pct0(v) : '—') + '</div></div>').join('');
+    let h;
+    if (!d.tot) h = 'No apparent fishing by ' + n + '-flagged vessels was seen in ' + y;
+    else if (hs >= 25) h = FL.poss(FL.The(n)) + ' fleet fishes far from home: ' + FL.pct0(hs) + ' of its hours in ' + y + ' were on the high seas';
+    else if (fo >= 25) h = FL.pct0(fo) + ' of ' + FL.poss(FL.the(n)) + ' fishing hours in ' + y + ' were in other countries’ waters';
+    else h = FL.poss(FL.The(n)) + ' fleet fishes mostly at home: ' + FL.pct0(own) + ' of its hours in ' + y + ' were in its own waters';
+    FL.put('h3', h);
+    FL.put('far_maph', 'Where ' + FL.esc(FL.poss(FL.the(FL.nm(f)))) + ' vessels fished, 2024');
+    FL.put('far_listh', 'Other countries’ waters it fished most, ' + y);
+    const top = foreignTop(f, y).slice(0, 7);
+    if (!top.length) listEl.innerHTML = '<p class="dw-muted" style="margin:0">No fishing in other countries’ waters was seen in ' + y + '.</p>';
+    else { const mx = top[0].v; listEl.innerHTML = top.map((t) => '<div class="fl-brow"><div class="l">' + FL.esc(FL.zname(t.z)) + '</div><div class="fl-track"><i class="bar" style="width:' + (Math.max(0.5, (t.v / mx) * 66)).toFixed(1) + '%;background:var(--fl-for)"></i><span class="v" style="left:calc(' + (Math.max(0.5, (t.v / mx) * 66)).toFixed(1) + '% + 6px)">' + FL.pct(FL.share(t.v, d.tot)) + '</span></div></div>').join(''); }
+    const chinaZ = FL.mainZone('CHN');
+    let w = '';
+    if (['CHN', 'KOR', 'JPN', 'TWN', 'PRK'].includes(f)) w = '<p class="fl-warn">Part of this fleet’s “other countries’ waters” lies in the Yellow and East China Seas, where boundaries are unsettled and joint fishing zones exist. <button type="button" class="cc-t" data-term="yellowsea" aria-haspopup="dialog" aria-expanded="false">Why that matters</button></p>';
+    else if (top.some((t) => t.z === chinaZ)) w = '<p class="fl-warn">Hours in Chinese waters may be <button type="button" class="cc-t" data-term="unknown" aria-haspopup="dialog" aria-expanded="false">Chinese vessels broadcasting a wrong flag code</button>, a known problem in this data.</p>';
+    warnEl.innerHTML = w;
+    const hs24 = (c) => { const v = FL.fv(c, y); return v && v.tot ? FL.share(v.hs, v.tot) : 0; };
+    const big = FL.rank(y, (v) => (v ? v.tot : 0)).slice(0, 20).map((r) => r.c).sort((a, b) => hs24(b) - hs24(a));
+    FL.put('t3', '<b>What it shows:</b> most fleets fish close to home, but a few distant-water fleets work far away. Among the 20 biggest flags in ' + y + ', ' + FL.esc(FL.nm(big[0])) + ' (' + FL.pct0(hs24(big[0])) + ') and ' + FL.esc(FL.nm(big[1])) + ' (' + FL.pct0(hs24(big[1])) + ') spent the largest shares of their hours on the high seas; the world average was ' + FL.pct(FL.share(+FL.META.hs[y], FL.tot(y))) + '. Shares are steadier over time than the totals, but they still shift as tracking improves near some coasts faster than others.');
+  });
+  FL.chart(document.getElementById('fl-far-chart'), (el) => {
+    const f = S.f3, A = FL.F[f] || FL.YEARS.map(() => null);
+    const get = (k) => A.map((d) => (d ? d[k] : 0));
+    FL.stackChart(el, { share: S.u3 === 'share', series: [{ key: 'own', name: 'Own waters', color: COLS.own, vals: get('own') }, { key: 'fo', name: 'Other countries’ waters', color: COLS.fo, vals: get('fo') }, { key: 'hs', name: 'High seas', color: COLS.hs, vals: get('hs') }] });
+  });
+  const FM = dash.data('flagmap').data, fmc = new Map();
+  const fmGet = (f) => { if (!FM.flags[f]) return null; if (!fmc.has(f)) { const [i, v] = FM.flags[f]; fmc.set(f, { ids: FL.decIdx(i), vals: FL.decVal(v) }); } return fmc.get(f); };
+  FL.chart(document.getElementById('fl-map3'), (el) => {
+    const f = S.f3, d = fmGet(f), own = new Set(FL.ownZones(f).map((i) => i + 1));
+    let lo = 0, hi = 3;
+    if (d) { const mx = d3.max(d.vals); hi = Math.max(1.5, Math.ceil(Math.log10(mx) * 2) / 2 - 0.5); lo = Math.max(-1, hi - 3.5); }
+    const [a, b] = FL.rampLabels(lo, hi); FL.put('m3_lo', a); FL.put('m3_hi', b);
+    const ownIds = []; own.forEach((zv) => FL.zoneCells(zv).forEach((id) => ownIds.push(id)));
+    const W = el.clientWidth;
+    const lut = d ? new Map(d.ids.map((id, k) => [id, d.vals[k]])) : new Map();
+    FL.drawMap(el, FL.VIEWS.world, [{ type: 'fill', ids: ownIds, color: FL.COL.zoneFill }].concat(d ? [{ type: 'cells', ids: d.ids, vals: d.vals, lo, hi }] : []).concat([{ type: 'outline', zv: own, color: FL.COL.zone, width: 1.3 }]),
+      { maxH: Math.round(W * 0.6), empty: d ? '' : 'The map covers the 40 biggest fleets of 2024. Pick one of them to see where it fished.', tip: (id) => {
+        const v = lut.get(id), zi = FL.cellZone(id);
+        const where = zi === null ? 'Land square' : zi < 0 ? 'High seas' : FL.esc(FL.zname(zi)) + (FL.isOwn(f, zi) ? ' (own waters)' : '');
+        return '<div class="t">' + FL.cellName(id) + '</div><div class="m">' + where + '</div><div>' + (v ? '≈ <b>' + FL.hrs(v) + '</b> by ' + FL.esc(FL.nm(f)) + '-flagged vessels, 2024' : 'None by this fleet in 2024') + '</div>';
+      } });
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 4: the supertrawler trail ----------
+  const FL = window.FL, S = FL.S;
+  const T = dash.data('trawl').data;
+  const GL = { eu80: 'EU flags, 80 m+', nld80: 'Netherlands, 80 m+', all100: 'All flags, 100 m+' };
+  const gEl = document.getElementById('fl-tgroups'), mEl = document.getElementById('fl-month'), mo = document.getElementById('fl-month-out'), mplay = document.getElementById('fl-mplay');
+  gEl.innerHTML = Object.keys(GL).map((g) => '<button type="button" class="dw-chip" data-g4="' + g + '" aria-pressed="' + (S.g4 === g) + '">' + GL[g] + ' <small>' + T.groups[g].n + ' vessels</small></button>').join('');
+  gEl.addEventListener('click', (e) => { const b = e.target.closest('[data-g4]'); if (!b) return; FL.chips(gEl, '[data-g4]', 'g4', b.dataset.g4); FL.set({ g4: b.dataset.g4 }); });
+  mEl.addEventListener('input', () => { stopM(); FL.set({ m4: +mEl.value }, ['fl-map4', 'fl-tmonths']); });
+  let mt = null;
+  const stopM = () => { if (!mt) return; clearInterval(mt); mt = null; mplay.textContent = '▶ Play months'; mplay.setAttribute('aria-label', 'Play through the months of 2024'); };
+  mplay.addEventListener('click', () => {
+    if (mt) { stopM(); return; }
+    mplay.textContent = '❚❚ Pause'; mplay.setAttribute('aria-label', 'Pause the months');
+    if (S.m4 >= 12) FL.set({ m4: 1 }, ['fl-map4', 'fl-tmonths']);
+    mt = setInterval(() => { if (S.m4 >= 12) { stopM(); return; } FL.set({ m4: S.m4 + 1 }, ['fl-map4', 'fl-tmonths']); }, FL.RM ? 1600 : 1100);
+  });
+  const dec = new Map();
+  const month = (g, m) => { const k = g + m; if (!dec.has(k)) { const [i, v, t] = T.groups[g].months[m - 1]; dec.set(k, { ids: FL.decIdx(i), vals: FL.decVal(v), t }); } return dec.get(k); };
+  const foot = new Map();
+  const footprint = (g) => { if (!foot.has(g)) { const s = new Set(); for (let m = 1; m <= 12; m++) month(g, m).ids.forEach((id) => s.add(id)); foot.set(g, [...s]); } return foot.get(g); };
+  const zl = (z) => (z < 0 ? 'High seas' : FL.zname(z));
+  FL.text(() => {
+    mEl.value = S.m4; mo.textContent = FL.MONTHS[S.m4 - 1];
+    const G = T.groups[S.g4], eu = FL.share(G.eu, G.tot), z0 = G.zones[0];
+    const top = G.zones.slice(0, 6);
+    const zEl = document.getElementById('fl-tzones'), mx = top[0][1];
+    zEl.innerHTML = top.map(([z, h]) => '<div class="fl-brow"><div class="l">' + FL.esc(zl(z)) + (z >= 0 && FL.EU.has((FL.Z.get(z) || {}).own) ? ' <small>EU</small>' : '') + '</div><div class="fl-track"><i class="bar" style="width:' + Math.max(0.5, (h / mx) * 66).toFixed(1) + '%"></i><span class="v" style="left:calc(' + Math.max(0.5, (h / mx) * 66).toFixed(1) + '% + 6px)">' + FL.pct0(FL.share(h, G.tot)) + '</span></div></div>').join('') +
+      '<div class="fl-brow you"><div class="l">All EU members’ waters</div><div class="fl-track"><i class="bar" style="width:' + Math.max(0.5, (G.eu / mx) * 66).toFixed(1) + '%"></i><span class="v" style="left:calc(' + Math.max(0.5, (G.eu / mx) * 66).toFixed(1) + '% + 6px)">' + FL.pct0(eu) + '</span></div></div>';
+    let h;
+    if (S.g4 === 'all100') { const r = G.flags[0]; h = r[1] + ' of the world’s ' + G.n + ' trawlers of 100 m or more fly ' + FL.esc(FL.poss(FL.the(FL.nm(r[0])))) + ' flag; ' + FL.pct0(FL.share(z0[1], G.tot)) + ' of the group’s 2024 hours were in ' + FL.esc(zl(z0[0]) === 'High seas' ? 'the high seas' : FL.the(zl(z0[0]))) + (z0[0] >= 0 ? '’s waters' : ''); }
+    else h = (S.g4 === 'nld80' ? 'The Netherlands’ ' + G.n + ' biggest trawlers' : 'The EU’s ' + G.n + ' biggest trawlers') + ' fished only ' + FL.pct0(eu) + ' of their 2024 hours in EU waters';
+    FL.put('h4', h);
+    const yrs = G.years, last = yrs[yrs.length - 1];
+    const af = G.zones.filter(([z]) => z >= 0 && ['MRT', 'SAH', 'MAR', 'SEN', 'GMB', 'GNB', 'GIN', 'SLE', 'LBR', 'NAM', 'AGO', 'CNR'].includes(FL.Z.get(z).code)).reduce((s, [, v]) => s + v, 0);
+    const uk = G.zones.filter(([z]) => z >= 0 && FL.Z.get(z).code === 'GBR').reduce((s, [, v]) => s + v, 0);
+    FL.put('t4', '<b>What it shows:</b> the ' + G.n + ' vessels in this group (median length ' + G.medlen + ' m) logged ' + FL.hrs(G.tot) + ' of fishing in 2024. ' + FL.pct0(FL.share(uk, G.tot)) + ' were in UK waters, which EU vessels may fish under the post-Brexit trade agreement, and ' + FL.pct0(FL.share(af, G.tot)) + ' off West and North-West Africa' + (S.g4 === 'all100' ? '' : ', mainly off Mauritania and Western Sahara') + '. These are group totals, so they say where the fleet worked, not what any one ship did. Fishing hours, not catch: the vessel-daily file gives no tonnes.');
+  });
+  FL.chart(document.getElementById('fl-map4'), (el) => {
+    const g = S.g4, d = month(g, S.m4), fp = footprint(g);
+    let mx = 0; for (let m = 1; m <= 12; m++) mx = Math.max(mx, d3.max(month(g, m).vals) || 0);
+    const hi = Math.max(1, Math.ceil(Math.log10(mx) * 2) / 2 - 0.5), lo = Math.max(-1, hi - 3);
+    const [a, b] = FL.rampLabels(lo, hi); FL.put('m4_lo', a); FL.put('m4_hi', b);
+    if (!el._spec || el._specG !== g) { el._spec = FL.fitCells(fp, 40, 26); el._specG = g; }
+    const lut = new Map(d.ids.map((id, k) => [id, d.vals[k]]));
+    const W = el.clientWidth;
+    FL.drawMap(el, el._spec, [{ type: 'fill', ids: fp, color: FL.COL.trail }, { type: 'cells', ids: d.ids, vals: d.vals, lo, hi }, { type: 'outline', zv: new Set(FL.euZones.map((i) => i + 1)), color: FL.COL.eu, width: 1.2 }],
+      { maxH: W < 560 ? Math.round(W * 1.05) : Math.round(W * 0.6), tip: (id) => {
+        const v = lut.get(id), zi = FL.cellZone(id);
+        const where = zi === null ? 'Land square' : zi < 0 ? 'High seas' : 'Within 200 nm of ' + FL.esc(FL.the(FL.zname(zi)));
+        return '<div class="t">' + FL.cellName(id) + '</div><div class="m">' + where + '</div><div>' + (v ? '≈ <b>' + FL.hrs(v) + '</b> by the whole group in ' + FL.MONTHS[S.m4 - 1] + ' 2024' : 'None by this group in ' + FL.MONTHS[S.m4 - 1]) + '</div>';
+      } });
+  });
+  FL.chart(document.getElementById('fl-tmonths'), (el) => {
+    const g = S.g4, vals = d3.range(1, 13).map((m) => month(g, m).t);
+    const W = el.clientWidth, H = 170, m = { l: 44, r: 8, t: 10, b: 22 };
+    const x = d3.scaleBand(d3.range(1, 13), [m.l, W - m.r]).padding(0.18), y = d3.scaleLinear([0, d3.max(vals)], [H - m.b, m.t]).nice();
+    let svg = d3.select(el).select('svg');
+    if (svg.empty()) { svg = d3.select(el).append('svg').attr('class', 'dw-svg'); svg.append('g').attr('class', 'gy'); svg.append('g').attr('class', 'bars'); svg.append('g').attr('class', 'gx'); }
+    svg.attr('width', W).attr('height', H);
+    const gy = svg.select('.gy').selectAll('g').data(y.ticks(3), (d) => d).join((en) => { const gg = en.append('g'); gg.append('line').attr('class', 'grid'); gg.append('text').attr('text-anchor', 'end').attr('dy', '0.32em'); return gg; });
+    gy.attr('transform', (d) => 'translate(0,' + y(d) + ')'); gy.select('line').attr('x1', m.l).attr('x2', W - m.r); gy.select('text').attr('x', m.l - 6).text((d) => FL.short(d));
+    const bars = vals.map((v, i) => ({ i, v }));
+    svg.select('.bars').selectAll('rect').data(bars).join('rect').attr('x', (d) => x(d.i + 1)).attr('width', x.bandwidth()).attr('rx', 3)
+      .attr('fill', (d) => (d.i + 1 === S.m4 ? 'var(--fl-acc)' : 'var(--fl-barfill)')).style('cursor', 'pointer')
+      .on('click', (ev, d) => { FL.set({ m4: d.i + 1 }, ['fl-map4', 'fl-tmonths']); })
+      .transition().duration(FL.DUR).attr('y', (d) => y(d.v)).attr('height', (d) => H - m.b - y(d.v));
+    svg.select('.gx').selectAll('text').data(d3.range(1, 13)).join('text').attr('text-anchor', 'middle').attr('x', (d) => x(d) + x.bandwidth() / 2).attr('y', H - 6).text((d) => FL.MONTHS[d - 1].slice(0, W < 420 ? 1 : 3));
+    const tip = FL.tip(el);
+    svg.select('.bars').selectAll('rect').on('pointermove', (ev, d) => { const i = d.i, [cx, cy] = d3.pointer(ev, el); FL.showTip(el, tip, '<div class="t">' + FL.MONTHS[i] + ' 2024</div><div><b>' + FL.hrs(d.v) + '</b> of fishing by the group</div>', cx, cy); }).on('pointerleave', () => { tip.hidden = true; });
+  });
+  FL.chart(document.getElementById('fl-tyears'), (el) => {
+    const G = T.groups[S.g4], rows = G.years.map(([y, v, h]) => ({ y, v, h }));
+    const W = el.clientWidth, H = 160, m = { l: 44, r: 14, t: 12, b: 22 };
+    const x = d3.scaleLinear([FL.Y0, FL.YN], [m.l, W - m.r]), y = d3.scaleLinear([0, d3.max(rows, (r) => r.h)], [H - m.b, m.t]).nice();
+    let svg = d3.select(el).select('svg');
+    if (svg.empty()) { svg = d3.select(el).append('svg').attr('class', 'dw-svg'); svg.append('g').attr('class', 'gy'); svg.append('path').attr('class', 'ln'); svg.append('g').attr('class', 'pts'); svg.append('g').attr('class', 'gx'); svg.append('g').attr('class', 'mk'); }
+    svg.attr('width', W).attr('height', H);
+    const gy = svg.select('.gy').selectAll('g').data(y.ticks(3), (d) => d).join((en) => { const gg = en.append('g'); gg.append('line').attr('class', 'grid'); gg.append('text').attr('text-anchor', 'end').attr('dy', '0.32em'); return gg; });
+    gy.attr('transform', (d) => 'translate(0,' + y(d) + ')'); gy.select('line').attr('x1', m.l).attr('x2', W - m.r); gy.select('text').attr('x', m.l - 6).text((d) => FL.short(d));
+    const line = d3.line().x((r) => x(r.y)).y((r) => y(r.h));
+    svg.select('.ln').attr('fill', 'none').attr('stroke', 'var(--fl-ink)').attr('stroke-width', 2).transition().duration(FL.DUR).attr('d', line(rows));
+    const tip = FL.tip(el);
+    svg.select('.pts').selectAll('circle').data(rows).join('circle').attr('r', (r) => (r.y === S.year ? 6 : 4)).attr('fill', (r) => (r.y === S.year ? 'var(--fl-acc)' : 'var(--fl-ink)')).attr('stroke', 'var(--fl-panel)').attr('stroke-width', 2)
+      .on('pointermove pointerdown', (ev, r) => { const [cx, cy] = d3.pointer(ev, el); FL.showTip(el, tip, '<div class="t">' + r.y + '</div><div><b>' + FL.hrs(r.h) + '</b> of fishing</div><div class="m">' + r.v + ' vessels in the group</div>', cx, cy); }).on('pointerleave', () => { tip.hidden = true; })
+      .transition().duration(FL.DUR).attr('cx', (r) => x(r.y)).attr('cy', (r) => y(r.h));
+    svg.select('.gx').selectAll('text').data(W < 480 ? [2012, 2016, 2020, 2024] : [2012, 2014, 2016, 2018, 2020, 2022, 2024]).join('text').attr('text-anchor', 'middle').attr('x', (d) => x(d)).attr('y', H - 6).text((d) => d);
+    const r = rows.find((q) => q.y === S.year), mk = svg.select('.mk'); mk.selectAll('*').remove();
+    if (r) mk.append('text').attr('class', 'lbl').attr('x', x(r.y) + (r.y > 2020 ? -8 : 8)).attr('y', y(r.h) - 10).attr('text-anchor', r.y > 2020 ? 'end' : 'start').text(r.y + ': ' + FL.short(r.h) + ' h, ' + r.v + ' vessels');
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 5: who fishes off your coast ----------
+  const FL = window.FL, S = FL.S;
+  const QUICK = ['MRT', 'FLK', 'ARG', 'KIR'];
+  const chipsEl = document.getElementById('fl-coast-chips'), sel = document.getElementById('fl-coast-sel'), legend = document.getElementById('fl-coast-legend'), warnEl = document.getElementById('fl-coast-warn');
+  const zones = [...FL.Z.values()].filter((z) => z.i >= 0 && d3.sum(z.t) >= 500).sort((a, b) => FL.zname(a.i).localeCompare(FL.zname(b.i)));
+  sel.innerHTML = zones.map((z) => '<option value="' + z.i + '">' + FL.esc(FL.zname(z.i)) + '</option>').join('');
+  chipsEl.addEventListener('click', (e) => { const b = e.target.closest('[data-z5]'); if (b) FL.set({ z5: +b.dataset.z5 }); });
+  sel.addEventListener('change', () => FL.set({ z5: +sel.value }));
+  document.querySelectorAll('[data-u5]').forEach((b) => b.addEventListener('click', () => { FL.chips(document, '[data-u5]', 'u5', b.dataset.u5); FL.set({ u5: b.dataset.u5 }, ['fl-coast-chart']); }));
+  const PAL = ['--fl-c1', '--fl-c2', '--fl-c3', '--fl-c4', '--fl-c5', '--fl-c6'].map(FL.cv);
+  // series for a zone: home fleet, up to 6 foreign flags (fixed by 2012–2024 total), unknown flags, everything else
+  FL.coastSeries = (zi) => {
+    const z = FL.Z.get(zi); if (!z) return null;
+    const pairs = FL.PZ.get(zi) || [];
+    const home = FL.YEARS.map(() => 0), unk = FL.YEARS.map(() => 0), homeFlags = new Set();
+    const foreign = [];
+    pairs.forEach((p) => {
+      if (FL.isOwn(p.f, zi)) { homeFlags.add(p.f); p.h.forEach((v, i) => { home[i] += v; }); }
+      else if (p.f === 'XCN' || p.f === 'UNK') p.h.forEach((v, i) => { unk[i] += v; });
+      else foreign.push({ f: p.f, h: p.h, s: d3.sum(p.h) });
+    });
+    foreign.sort((a, b) => b.s - a.s);
+    const shown = foreign.slice(0, 6);
+    const listed = FL.YEARS.map((y, i) => home[i] + unk[i] + d3.sum(shown, (s) => s.h[i]));
+    const other = FL.YEARS.map((y, i) => Math.max(0, z.t[i] - listed[i]));
+    const hn = [...homeFlags].map(FL.nm);
+    const homeName = hn.length ? hn.join(' & ') + ' (home)' : FL.nm(z.own || z.code) + ' (home)';
+    const series = [{ key: 'home', name: homeName, color: FL.cv('--fl-c0'), vals: home, kind: 'home' }]
+      .concat(shown.map((s, i) => ({ key: s.f, name: FL.nm(s.f), color: PAL[i], vals: s.h, kind: 'for' })))
+      .concat([{ key: 'oth', name: 'Other flags', color: FL.cv('--fl-c-oth'), vals: other, kind: 'for' }, { key: 'unk', name: 'Unknown flag', color: FL.cv('--fl-c-unk'), vals: unk, kind: 'unk' }]);
+    return { z, series: series.filter((s) => d3.sum(s.vals) > 0 || s.kind === 'home') };
+  };
+  FL.text(() => {
+    const zi = S.z5, cs = FL.coastSeries(zi); if (!cs) return;
+    const y = S.year, i = y - FL.Y0, tot = cs.z.t[i];
+    const quick = QUICK.map((c) => FL.mainZone(c)).filter((v) => v !== null);
+    const mz = FL.mainZone(S.country);
+    if (mz !== null && !quick.includes(mz)) quick.unshift(mz);
+    chipsEl.innerHTML = quick.map((q) => '<button type="button" class="dw-chip" data-z5="' + q + '" aria-pressed="' + (q === zi) + '">' + FL.esc(FL.zname(q)) + (q === mz ? ' <small>your coast</small>' : '') + '</button>').join('');
+    if ([...sel.options].some((o) => +o.value === zi)) sel.value = zi;
+    const name = FL.zname(zi), home = cs.series[0].vals[i], unk = (cs.series.find((s) => s.key === 'unk') || { vals: [] }).vals[i] || 0;
+    const fo = tot - home - unk, foP = FL.share(fo, tot), homeP = FL.share(home, tot);
+    const fs = cs.series.filter((s) => s.kind === 'for' && s.key !== 'oth').map((s) => ({ s, v: s.vals[i] })).sort((a, b) => b.v - a.v);
+    let h;
+    if (!tot) h = 'No apparent fishing was seen within 200 nautical miles of ' + FL.esc(FL.the(name)) + ' in ' + y;
+    else if (foP >= 50) h = 'Off ' + FL.esc(FL.the(name)) + ', ' + FL.pct0(foP) + ' of the fishing hours seen in ' + y + ' were by foreign-flagged vessels' + (fs[0] && fs[0].v > 0 ? ', led by ' + FL.esc(FL.the(fs[0].s.name)) : '');
+    else h = 'Off ' + FL.esc(FL.the(name)) + ', the home fleet logged ' + FL.pct0(homeP) + ' of the fishing hours seen in ' + y + (fs[0] && fs[0].v > 0 ? '; the biggest foreign flag was ' + FL.esc(FL.the(fs[0].s.name)) : '');
+    FL.put('h5', h);
+    legend.innerHTML = cs.series.map((s) => '<span><i class="fl-sw" style="background:' + s.color + '"></i>' + FL.esc(s.name) + ' <b>' + (tot ? FL.pct0(FL.share(s.vals[i], tot)) : '—') + '</b></span>').join('');
+    FL.put('coast_maph', 'Fishing within the approximate 200-mile zone of ' + FL.esc(FL.the(name)) + ', ' + y);
+    let w = '';
+    const code = cs.z.code;
+    if (['CHN', 'KOR', 'JPN', 'TWN', 'PRK'].includes(code)) w += '<p class="fl-warn">Boundaries in the Yellow and East China Seas are unsettled and include joint fishing zones, so the split between home and foreign flags here is rough. <button type="button" class="cc-t" data-term="yellowsea" aria-haspopup="dialog" aria-expanded="false">More</button></p>';
+    if (code === 'CHN') w += '<p class="fl-warn">Many vessels in Chinese waters broadcast a wrong or invalid flag code, so “foreign” and “unknown” flags here are probably mostly Chinese boats. <button type="button" class="cc-t" data-term="unknown" aria-haspopup="dialog" aria-expanded="false">Why</button></p>';
+    if (cs.z.disp) w += '<p class="fl-warn">Sovereignty over this area is disputed; it is shown as its own zone only because Natural Earth does.</p>';
+    if (['ITA', 'GRC', 'HRV', 'ALB', 'MNE', 'LBY', 'TUN', 'MLT', 'SVN', 'BIH', 'TUR', 'CYP', 'LBN', 'SYR', 'ISR', 'EGY', 'DZA', 'MAR', 'ESP', 'FRA', 'MCO'].includes(code)) w += '<p class="fl-warn">In the Mediterranean, not every country has claimed a full 200-mile zone, so some of these waters are legally high seas.</p>';
+    warnEl.innerHTML = w;
+    FL.put('t5', '<b>What it shows:</b> ' + (tot ? 'within about 200 nautical miles of ' + FL.esc(FL.the(name)) + ', satellites saw ' + FL.hrs(tot) + ' of apparent fishing in ' + y + ': ' + FL.pct0(homeP) + ' by the home fleet, ' + FL.pct0(foP) + ' by foreign flags' + (unk ? ' and ' + FL.pct0(FL.share(unk, tot)) + ' by vessels with no valid flag' : '') + '. Foreign fishing in a country’s zone is usually legal, under licences or access agreements; the data cannot tell licensed from illegal fishing. Coastal small-scale fleets are mostly missing, so the home share is an underestimate where they are large.' : 'none of the tracked fishing fell within this zone in ' + y + '.'));
+  });
+  FL.chart(document.getElementById('fl-coast-chart'), (el) => {
+    const cs = FL.coastSeries(S.z5); if (!cs) return;
+    FL.stackChart(el, { share: S.u5 === 'share', series: cs.series });
+  });
+  FL.chart(document.getElementById('fl-map5'), (el) => {
+    const zi = S.z5, zv = zi + 1, ids = FL.zoneCells(zv);
+    if (!el._spec || el._specZ !== zi) { el._spec = FL.fitCells(ids, 20, 12); el._specZ = zi; }
+    const vals = FL.layer(S.year, 'all'), W = el.clientWidth;
+    // inside the zone: heat ramp scaled to this zone; outside: one muted colour for context
+    const inIds = [], inVals = [], inSet = new Set(ids), outIds = [];
+    ids.forEach((id) => { const k = FL.POS[id]; if (k >= 0 && vals[k] > 0) { inIds.push(id); inVals.push(vals[k]); } });
+    for (let k = 0; k < FL.C.length; k++) if (vals[k] > 0 && !inSet.has(FL.C[k])) outIds.push(FL.C[k]);
+    const mx = d3.max(inVals) || 10, hi = Math.max(1.5, Math.ceil(Math.log10(mx) * 2) / 2 - 0.5), lo = Math.max(-1, hi - 3.5);
+    const [ra, rb] = FL.rampLabels(lo, hi); FL.put('m5_lo', ra); FL.put('m5_hi', rb);
+    FL.drawMap(el, el._spec, [{ type: 'fill', ids, color: FL.COL.zoneFill }, { type: 'fill', ids: outIds, color: FL.COL.trail }, { type: 'cells', ids: inIds, vals: inVals, lo, hi }, { type: 'outline', zv: new Set([zv]), color: FL.COL.zone }],
+      { maxH: W < 560 ? Math.round(W * 0.95) : Math.round(W * 0.5), tip: (id) => {
+        const k = FL.POS[id], v = k >= 0 ? vals[k] : 0, z = FL.cellZone(id);
+        const where = z === null ? 'Land square' : z < 0 ? 'High seas' : 'Within 200 nm of ' + FL.esc(FL.the(FL.zname(z)));
+        return '<div class="t">' + FL.cellName(id) + '</div><div class="m">' + where + '</div><div>' + (v > 0 ? '≈ <b>' + FL.hrs(v) + '</b> by all flags, ' + S.year : 'No apparent fishing seen in ' + S.year) + '</div>';
+      } });
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 6: look up a country + every-flag table ----------
+  const FL = window.FL, S = FL.S;
+  const q = document.getElementById('fl-q'), resEl = document.getElementById('fl-results'), card = document.getElementById('fl-card');
+  const table = document.getElementById('fl-table'), more = document.getElementById('fl-more'), csvB = document.getElementById('fl-csv'), tg = document.getElementById('fl-tgear');
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const POOL = FL.countries.map((c) => ({ c, n: norm(FL.nm(c)) }));
+  const search = (s) => { const t = norm(s); if (!t) return []; return POOL.filter((p) => p.n.includes(t) || p.c.toLowerCase() === t).sort((a, b) => (a.n.startsWith(t) ? 0 : 1) - (b.n.startsWith(t) ? 0 : 1) || a.n.localeCompare(b.n)).slice(0, 8); };
+  q.addEventListener('input', () => { S.q6 = q.value; const r = search(q.value); if (r.length === 1 || (r[0] && (r[0].n === norm(q.value) || r[0].c.toLowerCase() === norm(q.value)))) S.sel6 = r[0].c; FL.refresh(['fl-table']); });
+  resEl.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { S.sel6 = b.dataset.c; FL.refresh(['fl-table']); } });
+  tg.innerHTML = '<span class="lab">Hours column</span>' + ['all'].concat(FL.GEARS).map((g) => '<button type="button" class="dw-chip" data-g6="' + g + '" aria-pressed="' + (g === 'all') + '">' + FL.GEARN[g] + '</button>').join('');
+  tg.addEventListener('click', (e) => { const b = e.target.closest('[data-g6]'); if (!b) return; FL.chips(tg, '[data-g6]', 'g6', b.dataset.g6); FL.set({ gear6: b.dataset.g6, sort6: 'tot' }, ['fl-table']); });
+  more.addEventListener('click', () => { FL.set({ all6: !S.all6 }, ['fl-table']); });
+  const bar3 = (d) => d && d.tot ? '<div class="fl-stack1" role="img" aria-label="Own waters ' + FL.pct0(FL.share(d.own, d.tot)) + ', other countries ' + FL.pct0(FL.share(d.fo, d.tot)) + ', high seas ' + FL.pct0(FL.share(d.hs, d.tot)) + '"><i style="flex-grow:' + d.own + ';background:var(--fl-own)"></i><i style="flex-grow:' + d.fo + ';background:var(--fl-for)"></i><i style="flex-grow:' + d.hs + ';background:var(--fl-hs)"></i></div><div class="dw-legend"><span><i class="fl-sw" style="background:var(--fl-own)"></i>Own waters <b>' + FL.pct0(FL.share(d.own, d.tot)) + '</b></span><span><i class="fl-sw" style="background:var(--fl-for)"></i>Other countries <b>' + FL.pct0(FL.share(d.fo, d.tot)) + '</b></span><span><i class="fl-sw" style="background:var(--fl-hs)"></i>High seas <b>' + FL.pct0(FL.share(d.hs, d.tot)) + '</b></span></div>' : '';
+  FL.text(() => {
+    const r = search(S.q6), y = S.year;
+    if (S.q6.trim() && !r.length) { resEl.innerHTML = '<p class="dw-muted" style="margin:0">No country matches “' + FL.esc(S.q6.trim()) + '”. Try a name such as <b>Spain</b> or a code such as <b>ESP</b>.</p>'; }
+    else resEl.innerHTML = r.map((p) => '<button type="button" data-c="' + p.c + '" aria-pressed="' + (p.c === S.sel6) + '">' + FL.esc(FL.nm(p.c)) + ' <small>' + p.c + '</small></button>').join('');
+    const c = S.sel6, d = FL.fv(c, y), zi = FL.mainZone(c);
+    if (!c) { card.innerHTML = ''; return; }
+    let h = '<h3>' + FL.esc(FL.nm(c)) + '</h3><p class="meta">' + y + ' · ' + c + (c === S.country ? ' · your country' : '') + '</p><div class="dw-two"><div><h4>Its fleet</h4>';
+    if (d && d.tot) {
+      const rk = FL.rank(y, (v) => (v ? v.tot : 0)), i = rk.findIndex((x) => x.c === c);
+      h += '<dl class="fl-dl"><div><dt>Fishing hours seen</dt><dd>' + FL.fmtH(d.tot) + '</dd></div><div><dt>Rank among flags</dt><dd>' + FL.ord(i + 1) + ' of ' + rk.length + '</dd></div><div><dt>Share of world hours</dt><dd>' + FL.pct(FL.share(d.tot, FL.tot(y))) + '</dd></div><div><dt>Vessels seen fishing</dt><dd>' + FL.comma(d.ves) + '</dd></div><div><dt>Hours per vessel</dt><dd>' + (d.ves ? FL.comma(Math.round(d.tot / d.ves)) : '—') + '</dd></div><div><dt>Main gear</dt><dd>' + FL.GEARN[FL.GEARS.slice().sort((a, b) => d.g[b] - d.g[a])[0]] + '</dd></div></dl>' + bar3(d);
+      const places = (FL.PF.get(c) || []).map((p) => ({ z: p.z, v: p.h[y - FL.Y0] })).filter((p) => p.v > 0).sort((a, b) => b.v - a.v).slice(0, 5);
+      h += '<h4>Where it fished most</h4><dl class="fl-dl">' + places.map((p) => '<div><dt>' + FL.esc(p.z < 0 ? 'High seas' : FL.zname(p.z)) + '</dt><dd>' + FL.pct0(FL.share(p.v, d.tot)) + '</dd></div>').join('') + '</dl>';
+    } else h += '<p class="dw-muted">No apparent fishing by vessels flagged to ' + FL.esc(FL.the(FL.nm(c))) + ' was seen in ' + y + '.</p>';
+    h += '</div><div><h4>Its coast</h4>';
+    if (zi !== null) {
+      const cs = FL.coastSeries(zi), i = y - FL.Y0, tot = cs.z.t[i];
+      if (tot > 0) {
+        const fl = cs.series.filter((s) => s.key !== 'oth').map((s) => ({ n: s.name, v: s.vals[i] })).filter((s) => s.v > 0).sort((a, b) => b.v - a.v).slice(0, 5);
+        h += '<dl class="fl-dl"><div><dt>Fishing hours within 200 nm</dt><dd>' + FL.fmtH(tot) + '</dd></div><div><dt>By the home fleet</dt><dd>' + FL.pct0(FL.share(cs.series[0].vals[i], tot)) + '</dd></div><div><dt>Sea area of the zone</dt><dd>' + FL.comma(cs.z.area * 1000) + ' km²</dd></div></dl><h4>Who fished there</h4><dl class="fl-dl">' + fl.map((s) => '<div><dt>' + FL.esc(s.n) + '</dt><dd>' + FL.pct0(FL.share(s.v, tot)) + '</dd></div>').join('') + '</dl>';
+      } else h += '<p class="dw-muted">No apparent fishing was seen within 200 nautical miles of ' + FL.esc(FL.the(FL.nm(c))) + ' in ' + y + '.</p>';
+    } else h += '<p class="dw-muted">' + FL.esc(FL.The(FL.nm(c))) + ' has no sea coast in this data.</p>';
+    card.innerHTML = h + '</div></div>';
+  });
+  const COLS = [['nm', 'Flag'], ['tot', 'Hours'], ['sh', 'Share of world'], ['ves', 'Vessels'], ['pv', 'Hours per vessel'], ['own', 'Own waters'], ['fo', 'Other countries'], ['hs', 'High seas']];
+  let rowsNow = [];
+  table.querySelector('thead').addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (b) FL.set({ sort6: b.dataset.sort }, ['fl-table']); });
+  FL.chart(table, () => {
+    const y = S.year, g = S.gear6, T = g === 'all' ? FL.tot(y) : +FL.META.gear[y][g];
+    const all = Object.keys(FL.F).filter((c) => c !== 'OTH').map((c) => { const d = FL.fv(c, y); if (!d || !d.tot) return null; const h = g === 'all' ? d.tot : d.g[g];
+      return { c, nm: c === 'XCN' ? 'Unknown flag, mostly in Chinese waters' : c === 'UNK' ? 'Other unknown flags' : FL.nm(c), tot: h, sh: FL.share(h, T), ves: d.ves, pv: d.ves ? d.tot / d.ves : 0, own: FL.UNKNOWN.has(c) ? null : FL.share(d.own, d.tot), fo: FL.share(d.fo, d.tot), hs: FL.share(d.hs, d.tot) }; })
+      .filter((r) => r && r.tot > 0);
+    const k = S.sort6;
+    all.sort((a, b) => (k === 'nm' ? a.nm.localeCompare(b.nm) : (b[k] ?? -1) - (a[k] ?? -1)));
+    const t = norm(S.q6), filtered = t ? all.filter((r) => norm(r.nm).includes(t) || r.c.toLowerCase() === t) : all;
+    rowsNow = filtered;
+    const shown = S.all6 || t ? filtered : filtered.slice(0, 25);
+    if (S.country && !shown.some((r) => r.c === S.country)) { const me = filtered.find((r) => r.c === S.country); if (me) shown.push(me); }
+    table.querySelector('thead').innerHTML = '<tr>' + COLS.map(([key, l], i) => '<th class="fl-th' + (i >= 3 ? ' hide-sm' : '') + '" aria-sort="' + (k === key ? (key === 'nm' ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-sort="' + key + '" aria-pressed="' + (k === key) + '">' + (key === 'tot' && g !== 'all' ? FL.GEARN[g] + ' hours' : l) + (k === key ? (key === 'nm' ? ' ↑' : ' ↓') : '') + '</button></th>').join('') + '</tr>';
+    const body = table.querySelector('tbody');
+    body.innerHTML = shown.length ? shown.map((r) => '<tr' + (r.c === S.country ? ' class="you"' : '') + '><td class="nm">' + FL.esc(r.nm) + '</td><td>' + FL.fmtH(r.tot) + '</td><td>' + FL.pct(r.sh) + '</td><td class="hide-sm">' + FL.comma(r.ves) + '</td><td class="hide-sm">' + FL.comma(Math.round(r.pv)) + '</td><td class="hide-sm">' + (r.own === null ? '—' : FL.pct0(r.own)) + '</td><td class="hide-sm">' + FL.pct0(r.fo) + '</td><td class="hide-sm">' + FL.pct0(r.hs) + '</td></tr>').join('')
+      : '<tr><td colspan="8" class="nm">No flag matches “' + FL.esc(S.q6.trim()) + '” in ' + y + '.</td></tr>';
+    FL.put('tab_h', 'Every flag, ' + y + ' · ' + all.length + ' flags' + (t ? ' · ' + filtered.length + ' matching' : ''));
+    more.textContent = S.all6 ? 'Show the top 25' : 'Show all ' + all.length + ' flags';
+    more.hidden = !!t;
+  });
+  csvB.addEventListener('click', () => {
+    const y = S.year, g = S.gear6;
+    const head = ['flag_code', 'flag', 'year', g === 'all' ? 'fishing_hours' : 'fishing_hours_' + g, 'share_of_world_pct', 'vessels', 'hours_per_vessel', 'own_waters_pct', 'other_countries_pct', 'high_seas_pct'];
+    const lines = [head.join(',')].concat(rowsNow.map((r) => [r.c, '"' + r.nm.replace(/"/g, '""') + '"', y, Math.round(r.tot), r.sh.toFixed(2), r.ves, Math.round(r.pv), r.own === null ? '' : r.own.toFixed(1), r.fo.toFixed(1), r.hs.toFixed(1)].join(',')));
+    const note = '# Source: Global Fishing Watch, Apparent Fishing Effort v3.0 (CC BY-NC 4.0, non-commercial use only); 200-nm zones approximated from Natural Earth coastlines. Charts & Chapters.';
+    const blob = new Blob([note + '\n' + lines.join('\n') + '\n'], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'fleet-flags-' + y + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+}
+</script>
+<script>
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>

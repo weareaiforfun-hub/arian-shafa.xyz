@@ -1,0 +1,70 @@
+i,id,city,cc,country,upd,names,linked,f,fx,m,mx,nb,x,multi,unk,notp,dw,dm,site
+0,brussels,Brussels,BE,Belgium,2026-11-02,5641,3514,190,0,1980,1,0,0,9,12,1322,3.57,3.88,https://equalstreetnames.brussels/
+1,fremantle,Fremantle,AU,Australia,2026-11-03,557,83,7,0,52,0,0,0,0,0,24,,,https://fremantle.equalstreetnames.org/
+2,vienna,Vienna,AT,Austria,2026-12-02,7478,943,141,0,571,0,0,0,4,0,227,4.37,3.27,https://vienna.equalstreetnames.eu/
+3,minsk,Minsk,BY,Belarus,2026-12-02,1481,519,20,0,434,0,0,0,0,1,64,4.79,5.15,https://minsk.equalstreetnames.org/
+4,antwerpen,Antwerp,BE,Belgium,2026-11-02,3552,985,68,0,519,0,0,0,1,1,396,2.72,2.61,https://antwerpen.equalstreetnames.be/
+5,braine-lalleud,Braine-l'Alleud,BE,Belgium,2026-12-02,758,137,11,0,86,0,0,0,0,1,39,,,https://braine-lalleud.equalstreetnames.be/
+6,brugge,Bruges,BE,Belgium,2026-11-03,1593,477,41,0,190,0,0,0,1,0,245,2.4,1.96,https://brugge.equalstreetnames.be/
+7,gent,Ghent,BE,Belgium,2026-12-01,3145,983,144,1,535,0,0,0,0,1,302,3.33,2.59,https://gent.equalstreetnames.be/
+8,halle,Halle (Belgium),BE,Belgium,2026-11-03,567,54,8,0,22,0,0,0,0,0,24,,,https://halle.equalstreetnames.be/
+9,leuven,Leuven,BE,Belgium,2026-08-01,1194,147,17,0,94,0,0,0,0,0,36,1.1,0.91,https://leuven.equalstreetnames.be
+10,liege,Liège,BE,Belgium,2026-12-01,1939,120,12,0,80,0,0,0,0,0,28,,,https://liege.equalstreetnames.be/
+11,mons,Mons,BE,Belgium,2026-12-01,1237,919,36,0,278,0,0,0,3,1,601,1.83,3.24,https://mons.equalstreetnames.be/
+12,namur,Namur,BE,Belgium,2026-11-01,1843,22,2,0,13,0,0,0,0,0,7,,,https://namur.equalstreetnames.be/
+13,nivelles,Nivelles,BE,Belgium,2026-12-02,487,22,4,0,18,0,0,0,0,0,0,,,https://nivelles.equalstreetnames.be/
+14,rixensart,Rixensart,BE,Belgium,2026-11-01,423,91,23,0,62,0,0,0,0,0,6,,,https://rixensart.equalstreetnames.be/
+15,roeselare,Roeselare,BE,Belgium,2026-10-01,767,70,5,0,30,0,0,0,0,0,35,,,https://roeselare.equalstreetnames.be/
+16,copenhagen,Copenhagen,DK,Denmark,2026-11-02,2774,2091,88,0,502,0,0,0,0,0,1501,3.05,2.77,https://copenhagen.equalstreetnames.eu/
+17,narva,Narva,EE,Estonia,2026-12-03,404,48,1,0,12,0,0,0,0,0,35,,,https://narva.equalstreetnames.eu/
+18,tallinn,Tallinn,EE,Estonia,2026-12-03,1817,70,2,0,45,0,0,0,0,0,23,,,https://tallinn.equalstreetnames.eu/
+19,tartu,Tartu,EE,Estonia,2026-11-03,568,39,1,0,36,0,0,0,0,0,2,,,https://tartu.equalstreetnames.eu/
+20,bayonne,Bayonne,FR,France,2026-11-02,758,283,33,0,162,0,0,0,0,0,88,1.32,1.04,https://bayonne.equalstreetnames.eu/
+21,crest,Crest,FR,France,2026-11-02,346,147,11,0,128,0,0,0,1,0,7,0.73,0.64,https://crest.equalstreetnames.eu/
+22,nantes,Nantes,FR,France,2026-12-02,3351,1626,148,0,897,0,1,0,1,7,572,2.92,2.21,https://nantes.equalstreetnames.eu/
+23,paris,Paris,FR,France,2026-11-02,7195,5391,335,1,2976,0,1,0,28,11,2039,3.81,3.58,https://paris.equalstreetnames.eu/
+24,pau,Pau,FR,France,2026-12-02,932,11,3,0,4,0,0,0,0,0,4,,,https:/pau.equalstreetnames.eu/
+25,saint-brieuc,Saint-Brieuc,FR,France,2026-11-02,880,109,6,0,61,0,0,0,1,0,41,,,https://saint-brieuc.equalstreetnames.eu/
+26,berlin,Berlin,DE,Germany,2026-12-03,11135,9570,379,1,2967,0,0,0,7,62,6154,7.6,7.91,https://equalstreetnames-berlin.openstreetmap.de/
+27,brandenburg-an-der-havel,Brandenburg an der Havel,DE,Germany,2026-11-02,634,134,12,0,116,0,0,0,2,0,4,2.18,1.75,https://brandenburg-an-der-havel.equalstreetnames.eu/
+28,dresden,Dresden,DE,Germany,2026-10-02,3450,1758,112,1,875,0,0,0,8,3,759,3.72,4.2,https://dresden.equalstreetnames.eu/
+29,frankfurt-am-main,Frankfurt am Main,DE,Germany,2026-11-03,3571,1035,91,0,738,0,0,0,2,0,204,4.05,3.6,https://frankfurt.equalstreetnames.eu/
+30,freiburg-im-breisgau,Freiburg im Breisgau,DE,Germany,2026-12-03,1623,754,89,0,308,0,0,0,1,0,356,2.49,2.23,https://freiburg-im-breisgau.equalstreetnames.eu/
+31,freising,Freising,DE,Germany,2026-12-03,479,206,10,0,130,0,0,0,0,2,64,1.81,1.12,https://freising.equalstreetnames.eu/
+32,fuerth,Fürth,DE,Germany,2026-08-02,837,295,25,0,223,0,0,0,16,0,31,1.51,1.9,https://fuerth.equalstreetnames.eu/
+33,halle-saale,Halle (Saale),DE,Germany,2026-11-02,1686,607,22,0,419,0,0,0,1,1,164,3.2,2.66,https://halle-saale.equalstreetnames.eu/
+34,hannover,Hannover,DE,Germany,2026-11-03,3785,2949,199,0,1122,0,0,0,1,11,1616,4.83,3.64,https://hannover.equalstreetnames.eu/
+35,kaiserslautern,Kaiserslautern,DE,Germany,2026-11-03,989,198,14,0,171,0,0,0,0,0,13,1.43,1.41,https://kaiserslautern.equalstreetnames.eu/
+36,leipzig,Leipzig,DE,Germany,2026-11-02,3291,1168,81,0,894,0,0,0,4,1,188,4.14,3.96,https://leipzig.equalstreetnames.eu/
+37,mainz,Mainz,DE,Germany,2026-10-02,1556,574,49,0,430,0,0,0,1,1,93,2.23,2.12,https://mainz.equalstreetnames.eu/
+38,munich,Munich,DE,Germany,2026-01-02,6515,1234,115,0,685,0,0,0,0,6,428,3.06,4.02,https://munich.equalstreetnames.eu/
+39,oldenburg,Oldenburg,DE,Germany,2026-12-03,1578,71,8,0,63,0,0,0,0,0,0,,,https://oldenburg.equalstreetnames.eu/
+40,rastede,Rastede,DE,Germany,2026-11-02,535,94,9,0,76,0,0,0,0,0,9,,,https://rastede.equalstreetnames.eu/
+41,wiesbaden,Wiesbaden,DE,Germany,2026-12-03,2037,886,48,0,519,0,0,0,0,2,317,1.84,2.42,https://wiesbaden.equalstreetnames.eu/
+42,athens,Athens,GR,Greece,2026-11-02,3200,18,0,0,14,0,0,0,0,0,4,,,https://athens.equalstreetnames.eu/
+43,budapest,Budapest,HU,Hungary,2026-10-03,7334,952,53,0,513,0,0,0,1,3,382,2.93,3.1,https://budapest.equalstreetnames.eu/
+44,bolzano,Bolzano,IT,Italy,2026-11-02,500,189,25,0,101,0,0,0,0,0,63,1.72,1.57,https://bolzano.equalstreetnames.eu/
+45,luxembourg,Luxembourg,LU,Luxembourg,2026-11-01,888,557,49,0,374,0,0,0,4,1,129,2.0,1.89,https://luxembourg.equalstreetnames.eu/
+46,tivat,Tivat,ME,Montenegro,2026-11-02,179,7,0,0,7,0,0,0,0,0,0,,,https://tivat.equalstreetnames.eu/
+47,assen,Assen,NL,Netherlands,2026-10-01,1030,634,26,0,175,0,0,0,0,0,433,1.87,1.05,https://assen.equalstreetnames.eu/
+48,groningen,Groningen,NL,Netherlands,2026-12-02,1828,1082,50,0,372,0,0,0,0,1,659,2.18,2.18,https://groningen.equalstreetnames.eu/
+49,leiden,Leiden,NL,Netherlands,2026-11-01,1960,298,80,0,158,0,0,0,0,1,59,1.82,1.52,https://leiden.equalstreetnames.eu/
+50,sanpablo,San Pablo,PH,Philippines,2026-12-03,351,161,8,0,26,0,0,0,0,2,125,,,https://sanpablo.equalstreetnames.org/
+51,chorzow,Chorzów,PL,Poland,2026-12-03,420,297,13,0,135,1,0,0,0,0,148,1.91,1.7,https://chorzow.equalstreetnames.eu/
+52,warsaw,Warsaw,PL,Poland,2026-11-02,5884,2170,101,0,937,1,0,0,5,5,1121,5.78,5.98,https://warsaw.equalstreetnames.eu/
+53,wroclaw,Wrocław,PL,Poland,2026-11-03,2501,695,29,0,383,1,0,0,3,3,276,4.35,2.95,https://wroclaw.equalstreetnames.eu/
+54,lisbon,Lisbon,PT,Portugal,2026-11-02,4292,924,71,0,627,0,0,0,1,0,225,2.84,2.77,https://lisbon.equalstreetnames.eu/
+55,porto,Porto,PT,Portugal,2026-11-02,2189,197,14,1,123,0,0,0,0,3,56,1.83,1.68,https://porto.equalstreetnames.eu/
+56,bucharest,Bucharest,RO,Romania,2026-10-02,5019,8,1,0,5,0,0,0,0,0,2,,,https://bucharest.equalstreetnames.eu/
+57,belgrade,Belgrade,RS,Serbia,2026-10-02,4362,2759,193,0,1586,0,0,0,0,3,977,5.88,5.08,https://naziviulica.openstreetmap.rs/
+58,capetown,Cape Town,ZA,South Africa,2026-12-03,23629,168,7,0,41,0,0,0,0,0,120,,,https://cape-town.equalstreetnames.org/
+59,bilbao,Bilbao,ES,Spain,2026-10-02,1154,233,15,0,112,0,0,0,0,1,105,1.23,0.8,https://bilbao.equalstreetnames.eu/
+60,madrid,Madrid,ES,Spain,2026-10-02,9497,1509,82,0,493,0,0,0,0,8,926,3.91,3.16,https://madrid.equalstreetnames.eu/
+61,basel,Basel,CH,Switzerland,2026-12-03,1051,541,9,0,108,0,0,0,0,0,424,,,https://basel.equalstreetnames.eu/
+62,bern,Bern,CH,Switzerland,2026-12-03,913,222,31,0,141,0,0,0,1,0,49,2.1,1.82,https://bern.equalstreetnames.eu/
+63,lausanne,Lausanne,CH,Switzerland,2026-10-02,715,218,14,0,91,0,0,0,0,0,113,0.87,0.84,https://lausanne.equalstreetnames.eu/
+64,stgallen,St. Gallen,CH,Switzerland,2026-10-02,999,210,19,0,175,0,0,0,5,0,11,1.94,1.54,https://stgallen.equalstreetnames.eu/
+65,zurich,Zurich,CH,Switzerland,2026-10-02,2677,658,60,0,440,0,0,0,0,0,158,2.43,2.35,https://zurich.equalstreetnames.eu/
+66,bangkok,Bangkok,TH,Thailand,2026-12-02,20683,649,43,0,196,0,0,0,0,3,407,2.66,3.05,https://bangkok.equalstreetnames.org/
+67,chester-le-street,Chester-le-Street,GB,United Kingdom,2026-12-03,329,133,1,0,11,0,0,0,0,0,121,,,https://chester-le-street.equalstreetnames.org/
+68,sanfrancisco,San Francisco,US,United States,2026-10-02,2383,161,12,0,133,0,0,0,0,0,16,3.35,3.39,https://sanfrancisco.equalstreetnames.org/

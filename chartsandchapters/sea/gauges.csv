@@ -1,0 +1,1017 @@
+id,name,country,lat,lon,vlm17,vlm50,vlm83
+1,Brest,France,48.38,-4.49,-22,-14,-7
+2,Swinoujscie,Poland,53.92,14.23,-36,-28,-19
+3,Sheerness,United Kingdom,51.45,0.74,25,33,42
+5,Holyhead,United Kingdom,53.31,-4.62,-10,4,18
+7,Cuxhaven 2,Germany,53.87,8.72,57,66,74
+8,Wismar 2,Germany,53.9,11.46,-3,6,14
+9,Maassluis,Netherlands,51.92,4.25,18,27,35
+10,San Francisco,United States,37.81,-122.47,14,23,32
+11,Warnemunde 2,Germany,54.17,12.1,-23,-15,-7
+12,New York,United States,40.7,-74.01,135,143,152
+13,Travemunde,Germany,53.96,10.87,14,22,30
+14,Helsinki,Finland,60.15,24.96,-363,-356,-350
+15,Liverpool Georges and Princes Piers,United Kingdom,53.4,-3.0,-22,-12,-3
+16,Lyokki,Finland,60.85,21.18,-632,-627,-622
+17,Lypyrtti,Finland,60.6,21.23,-589,-584,-580
+18,Jungfrusund,Finland,59.95,22.37,-440,-435,-431
+20,Vlissingen,Netherlands,51.44,3.6,-4,5,13
+21,Aberdeen II,United Kingdom,57.15,-2.08,-75,-65,-55
+22,Hoek van Holland,Netherlands,51.98,4.12,72,80,88
+23,Den Helder,Netherlands,52.96,4.75,-1,8,16
+24,Delfzijl,Netherlands,53.33,6.93,23,31,40
+25,Harlingen,Netherlands,53.18,5.41,-5,3,11
+26,Liepaja,Latvia,56.53,20.98,-79,-62,-44
+27,Uto,Finland,59.78,21.37,-453,-447,-442
+28,Russaro,Finland,59.77,22.95,-391,-386,-380
+29,Soderskar,Finland,60.12,25.42,-338,-331,-323
+30,Ronnskar,Finland,63.07,20.8,-860,-854,-848
+31,Nedre Sodertalje,Sweden,59.2,17.62,-475,-468,-462
+32,IJmuiden,Netherlands,52.46,4.55,10,18,26
+33,Oscarsborg,Norway,59.68,10.6,-377,-370,-362
+34,Trondheim,Norway,63.43,10.43,-336,-325,-314
+37,Daugavgriva,Latvia,57.05,24.03,-86,-65,-43
+39,Venezia,Italy,45.42,12.33,71,86,100
+41,Poti,Georgia,42.17,41.68,467,483,498
+42,Sevastopol,Russia,44.62,33.53,-43,-16,10
+43,Mumbai,India,18.92,72.83,-75,-52,-29
+44,Aden,Yemen,12.79,44.97,-40,-14,11
+45,Kabelvag,Norway,68.21,14.48,-302,-286,-270
+47,Stavanger,Norway,58.97,5.73,-111,-97,-83
+48,Kidderpore,India,22.53,88.33,-543,-467,-392
+51,Batumi,Georgia,41.63,41.7,30,47,63
+52,Cascais,Portugal,38.68,-9.42,-14,6,25
+57,Vaasa,Finland,63.08,21.57,-852,-846,-839
+58,Bergen,Norway,60.4,5.32,-128,-114,-100
+59,Genova,Italy,44.4,8.9,-36,-18,0
+61,Marseille,France,43.28,5.35,-28,-11,5
+62,Oslo,Norway,59.91,10.73,-407,-399,-391
+63,Kobbaklintar,Åland,60.03,19.88,-552,-547,-543
+64,Gdansk/nowy Port,Poland,54.4,18.68,22,40,58
+65,Sydney,Australia,-33.85,151.23,-70,-61,-52
+68,Landsort,Sweden,58.74,17.87,-409,-403,-396
+69,Olands Norra Udde,Sweden,57.37,17.1,-244,-237,-229
+70,Kungsholmsfort,Sweden,56.11,15.59,-136,-126,-116
+71,Hanko,Finland,59.82,22.98,-397,-392,-388
+72,Ystad,Sweden,55.42,13.82,-87,-80,-72
+73,Varberg,Sweden,57.1,12.22,-199,-193,-186
+76,Aarhus,Denmark,56.15,10.22,-78,-68,-59
+77,Gronskar,Sweden,59.28,19.03,-468,-462,-455
+78,Stockholm,Sweden,59.32,18.08,-488,-483,-477
+79,Oulu,Finland,65.04,25.42,-766,-756,-746
+80,Esbjerg,Denmark,55.46,8.44,-21,-11,-2
+81,Fredericia,Denmark,55.56,9.75,-38,-28,-19
+82,Kobenhavn,Denmark,55.7,12.6,-85,-76,-67
+83,Vyborg,Russia,60.7,28.73,-210,-184,-159
+84,Lemstrom,Åland,60.1,20.02,-558,-554,-549
+86,Ykspihlaja,Finland,63.83,23.03,-865,-858,-851
+87,Venezia,Italy,45.42,12.35,69,85,100
+88,Ratan,Sweden,63.99,20.89,-893,-885,-878
+89,Hirtshals,Denmark,57.6,9.96,-160,-150,-140
+90,Bjorn,Sweden,60.63,17.97,-675,-669,-662
+91,Frederikshavn,Denmark,57.44,10.55,-140,-130,-120
+94,Tonoura,Japan,34.9,132.07,-94,-75,-56
+95,North Shields,United Kingdom,55.01,-1.44,11,21,31
+96,Halifax,Canada,44.67,-63.58,140,153,166
+97,Backevik,Sweden,58.37,11.25,-290,-284,-279
+98,Slipshavn,Denmark,55.29,10.83,-45,-36,-27
+99,Nedre Gavle,Sweden,60.68,17.17,-675,-667,-659
+104,Cagliari,Italy,39.2,9.17,-46,6,57
+105,Napoli,Italy,40.84,14.26,-73,-35,2
+106,Civitavecchia,Italy,42.05,11.82,-119,-64,-9
+107,Palermo,Italy,38.13,13.33,-117,-60,-3
+108,Porto Maurizio,Italy,43.87,8.02,-99,-46,8
+111,Fremantle,Australia,-32.06,115.74,4,21,37
+112,Fernandina Beach,United States,30.67,-81.47,65,75,85
+113,Korsor,Denmark,55.33,11.14,-62,-53,-44
+118,Klaipeda,Lithuania,55.7,21.13,4,14,24
+119,Hornbaek,Denmark,56.09,12.46,-103,-94,-85
+120,Gedser,Denmark,54.57,11.93,-32,-23,-14
+122,Draghallan,Sweden,62.37,17.53,-802,-794,-786
+127,Seattle,United States,47.6,-122.34,36,48,59
+129,Napoli,Italy,40.87,14.27,-73,-35,2
+130,Aburatsubo,Japan,35.16,139.62,166,188,210
+131,Ayukawa,Japan,38.3,141.51,597,633,668
+132,Wajima,Japan,37.41,136.9,-176,-154,-132
+133,Hosojima,Japan,32.43,131.67,-166,-144,-123
+134,Kushimoto,Japan,33.48,135.77,146,179,211
+135,Philadelphia,United States,39.93,-75.14,132,142,151
+138,Pointe-Au-Pere,Canada,48.52,-68.47,-194,-180,-167
+139,Hanasaki,Japan,43.28,145.58,587,676,765
+140,Stromstad,Sweden,58.95,11.18,-329,-323,-317
+142,Skuru,Finland,60.1,23.55,-418,-412,-407
+145,Manila,Philippines,14.58,120.97,497,522,548
+146,Hel,Poland,54.6,18.8,4,22,39
+148,Baltimore,United States,39.27,-76.58,149,159,169
+150,Auckland II,New Zealand,-36.84,174.77,-27,-10,6
+154,Trieste,Italy,45.65,13.76,-26,-11,3
+155,Honolulu,United States,21.31,-157.87,-6,10,27
+157,Buenos Aires,Argentina,-34.6,-58.37,-11,3,17
+158,San Diego,United States,32.71,-117.17,38,49,60
+159,Oshoro I,Japan,43.22,140.87,-139,-74,-9
+161,Galveston II,United States,29.31,-94.79,465,477,489
+162,Lagos,Portugal,37.1,-8.67,-21,4,29
+163,Balboa,Panama,8.97,-79.57,-22,-9,5
+164,Kotka,Finland,60.45,26.95,-297,-289,-281
+165,Tofino,Canada,49.15,-125.92,-268,-256,-245
+166,Victoria,Canada,48.42,-123.37,-100,-89,-78
+167,Prince Rupert,Canada,54.32,-130.33,-57,-43,-29
+168,Venezia,Italy,45.43,12.33,74,88,103
+169,Cristobal,Panama,9.35,-79.92,-15,14,44
+172,Mantyluoto,Finland,61.59,21.46,-728,-722,-716
+174,Ko Lak,Thailand,11.8,99.82,-104,-60,-16
+175,Vancouver,Canada,49.28,-123.12,-113,-101,-89
+176,Harrington Hbr,Canada,50.5,-59.48,-229,-198,-166
+179,Smogen,Sweden,58.35,11.22,-288,-282,-277
+180,Atlantic City,United States,39.35,-74.42,219,229,239
+183,Portland,United States,43.66,-70.25,15,27,39
+188,Key West,United States,24.55,-81.81,68,85,101
+189,Port Hedland,Australia,-20.32,118.57,-47,-4,39
+190,Dunbar,United Kingdom,56.01,-2.52,-88,-69,-51
+193,Point Atkinson,Canada,49.33,-123.25,-77,-66,-54
+194,Pietarsaari,Finland,63.71,22.69,-868,-862,-855
+195,Saint John,Canada,45.27,-66.07,54,65,76
+196,Sydney,Australia,-33.85,151.23,-70,-61,-52
+202,Newlyn,United Kingdom,50.1,-5.54,4,16,28
+203,Furuogrund,Sweden,64.92,21.23,-896,-887,-878
+204,Karachi,Pakistan,24.81,66.97,0,32,64
+205,Chennai,India,13.1,80.3,-130,-87,-45
+208,Alicante,Spain,38.34,-0.48,-124,-90,-56
+209,Cadiz II,Spain,36.53,-6.31,41,58,74
+210,Rangoon,Myanmar,16.77,96.17,82,169,256
+213,Bluff,New Zealand,-46.6,168.35,-28,6,40
+214,Felixstowe,United Kingdom,51.96,1.35,-11,8,26
+215,Tuapse,Russia,44.1,39.07,10,30,51
+216,Port Pirie,Australia,-33.18,138.01,-82,-56,-30
+217,Auckland-Waitemata Harbour,New Zealand,-36.84,174.77,-27,-10,6
+219,Belfast 2,United Kingdom,54.6,-5.92,-153,-135,-117
+221,Wellington Harbour,New Zealand,-41.28,174.78,33,57,81
+223,Quequen,Argentina,-38.58,-58.7,-69,-43,-16
+224,Lewes,United States,38.78,-75.12,180,192,204
+225,Ketchikan,United States,55.33,-131.62,-206,-189,-172
+226,Sappi,Finland,61.48,21.33,-720,-714,-709
+227,Sur Sari,Russia,60.08,26.98,-195,-165,-136
+229,Kemi,Finland,65.67,24.52,-801,-792,-783
+230,Port Lincoln,Australia,-34.72,135.87,-39,-1,37
+231,Heligman,Åland,60.2,19.3,-595,-590,-585
+234,Charleston I,United States,32.78,-79.92,144,157,170
+235,Boston,United States,42.35,-71.05,92,104,115
+236,West-Terschelling,Netherlands,53.36,5.22,-30,-19,-8
+237,Primorsk,Russia,60.35,28.62,-183,-156,-128
+238,Tvarminne,Finland,59.85,23.25,-393,-388,-382
+239,Turku,Finland,60.43,22.1,-523,-518,-512
+240,Raahe,Finland,64.67,24.41,-837,-828,-820
+245,Los Angeles,United States,33.72,-118.27,-78,-66,-55
+246,Pensacola,United States,30.4,-87.21,59,77,95
+247,Port Lyttelton,New Zealand,-43.61,172.72,21,42,63
+248,Johor Bahru,Malaysia,1.46,103.79,-167,-46,76
+249,Foglo,Åland,60.03,20.38,-533,-528,-524
+253,Port Said,Egypt,31.25,32.3,-55,10,76
+255,Dover,United Kingdom,51.11,1.32,8,24,39
+256,La Jolla,United States,32.87,-117.26,19,31,43
+258,Ponta Delgada,Portugal,37.74,-25.67,-50,13,77
+259,Lyttelton II,New Zealand,-43.61,172.72,21,42,63
+260,Jolo,Philippines,6.07,121.0,-108,-60,-12
+265,Astoria,United States,46.21,-123.77,-190,-178,-166
+266,Seward,United States,60.12,-149.43,-343,-304,-265
+267,Newcastle III,Australia,-32.92,151.8,-30,-19,-8
+269,Macau,Macau,22.2,113.55,-152,-87,-23
+270,Daytona Beach,United States,29.23,-81.0,15,41,67
+271,Mommark,Denmark,54.93,10.07,-34,-16,1
+284,Durban,South Africa,-29.87,31.05,-117,-60,-3
+285,Kaskinen,Finland,62.34,21.21,-813,-807,-800
+286,Immingham,United Kingdom,53.63,-0.19,-16,2,20
+288,Seavey Island,United States,43.08,-70.74,-11,6,22
+289,Pionersky,Russia,54.95,20.22,13,29,46
+299,Sewells Point,United States,36.95,-76.33,259,271,283
+300,Hilo,United States,19.73,-155.06,94,121,147
+302,Tregde,Norway,58.01,7.55,-134,-122,-109
+303,Santa Cruz de Tenerife I,Spain,28.48,-16.24,3,33,64
+310,Yamba,Australia,-29.43,153.36,-37,-7,24
+311,Annapolis,United States,38.98,-76.48,177,189,201
+312,Narvik,Norway,68.43,17.43,-385,-371,-358
+313,Heimsjo,Norway,63.43,9.1,-281,-271,-261
+314,Stornoway,United Kingdom,58.21,-6.39,-103,-77,-51
+315,Hamina,Finland,60.56,27.18,-300,-291,-282
+316,Mayport,United States,30.39,-81.43,74,87,101
+317,Bourgas,Bulgaria,42.48,27.48,-13,20,53
+318,Varna,Bulgaria,43.18,27.92,-55,-22,11
+320,Newcastle I,Australia,-32.92,151.8,-30,-19,-8
+330,Klagshamn,Sweden,55.52,12.89,-85,-79,-72
+331,Takoradi,Ghana,4.88,-1.75,8,58,108
+332,Eastport,United States,44.9,-66.98,45,58,71
+333,North Point,Hong Kong,22.3,114.2,-197,-99,-1
+334,Southend,United Kingdom,51.51,0.72,-30,-17,-4
+335,Tilbury,United Kingdom,51.47,0.37,-15,4,22
+336,Tower Pier,United Kingdom,51.5,0.08,-10,5,19
+350,Portsmouth,United Kingdom,50.8,-1.11,-32,-15,1
+351,Newport,United States,41.51,-71.33,108,121,133
+352,Split - Gradska Luka,Croatia,43.51,16.44,-63,-39,-15
+353,Bakar,Croatia,45.3,14.53,-45,-21,3
+359,Mera,Japan,34.92,139.82,181,204,227
+360,Washington Dc,United States,38.87,-77.02,151,163,175
+361,Aberdeen I,United Kingdom,57.14,-2.08,-74,-64,-54
+362,Willets Point,United States,40.79,-73.78,107,119,131
+363,Miami Beach,United States,25.77,-80.13,78,101,124
+366,Sandy Hook,United States,40.47,-74.01,215,226,237
+367,Woods Hole,United States,41.52,-70.67,120,133,146
+368,St. Georges,Bermuda,32.37,-64.7,44,65,85
+369,Garden Reach,India,22.55,88.3,349,391,434
+373,Thessaloniki,Greece,40.63,22.93,93,134,175
+374,Piraievs,Greece,37.94,23.63,-202,-162,-121
+375,Kavalla,Greece,40.93,24.41,-600,-552,-504
+376,Rauma,Finland,61.13,21.43,-665,-659,-654
+377,Santa Monica,United States,34.01,-118.5,-35,-23,-11
+378,Crescent City,United States,41.74,-124.18,-243,-230,-217
+379,Constantza,Romania,44.17,28.67,-53,-19,15
+384,Friday Harbor,United States,48.55,-123.01,-74,-62,-50
+385,Neah Bay,United States,48.37,-124.61,-343,-331,-319
+386,Thevenard,Australia,-32.15,133.64,-109,-54,1
+392,Port Aux Basques,Canada,47.57,-59.13,101,124,146
+393,St. John's,Canada,47.57,-52.72,3,28,52
+394,Cebu,Philippines,10.3,123.92,-63,-30,2
+395,Fort Pulaski,United States,32.03,-80.9,148,162,175
+396,Wilmington,United States,34.23,-77.95,83,99,114
+397,Sassnitz,Germany,54.51,13.64,-76,-64,-51
+398,Kjolsdal,Norway,61.92,5.63,-122,-112,-102
+399,Portsmouth,United States,36.82,-76.29,237,253,268
+401,Nevlunghavn,Norway,58.97,9.88,-269,-261,-254
+405,Juneau,United States,58.3,-134.41,-1433,-1412,-1391
+407,Uchiura,Japan,35.02,138.89,-192,-167,-142
+408,Khios,Greece,38.37,26.14,87,133,179
+409,Posidhonia,Greece,37.95,22.96,-106,-65,-23
+410,Preveza,Greece,38.96,20.76,-27,10,46
+411,Kalamai,Greece,37.02,22.12,36,84,131
+412,Solomon's Island,United States,38.32,-76.45,198,211,224
+413,Oostende,Belgium,51.23,2.92,8,21,34
+414,Visakhapatnam,India,17.68,83.28,-134,-86,-39
+417,Saugor/sagar,India,21.65,88.05,-491,-421,-351
+418,Guantanamo Bay,Guantanamo Bay Naval Base,19.91,-75.15,-20,42,103
+420,Bhaunagar I,India,21.8,72.3,131,263,395
+425,Andenes,Norway,69.33,16.13,-227,-211,-194
+426,Sitka,United States,57.05,-135.34,-400,-379,-358
+427,Charlottetown,Canada,46.23,-63.12,152,165,178
+428,Cedar Key II,United States,29.14,-83.03,37,58,79
+429,New London,United States,41.36,-72.09,106,119,132
+430,Providence,United States,41.81,-71.4,73,86,100
+431,Montevideo,Uruguay,-34.9,-56.25,-63,-42,-21
+432,Dublin,Ireland,53.35,-6.22,-37,-22,-6
+433,Colonia,Uruguay,-34.48,-57.85,-22,-7,9
+434,Punta del Este,Uruguay,-34.97,-54.95,-67,-44,-21
+435,Douglas,Isle of Man,54.15,-4.47,-104,-86,-67
+437,Alameda,United States,37.77,-122.3,-82,-70,-58
+438,Cochin,India,9.97,76.27,-38,11,61
+440,Eugene Island,United States,29.37,-91.39,761,803,844
+444,Fort Phrachula Chomklao,Thailand,13.55,100.58,1067,1112,1156
+445,Yakutat,United States,59.55,-139.73,-959,-935,-911
+446,Ko Taphao Noi,Thailand,7.83,98.43,-18,27,72
+447,Churchill,Canada,58.77,-94.18,-1106,-1021,-937
+448,Port Adelaide,Australia,-34.78,138.48,12,33,54
+449,Ko Sichang,Thailand,13.15,100.82,-88,-31,26
+453,Le Havre,France,49.48,0.11,-1,15,32
+454,St. Malo,France,48.64,-2.03,-47,-26,-5
+455,Calais,France,50.97,1.87,-18,-3,13
+456,Buenaventura,Colombia,3.9,-77.1,-107,-52,3
+457,St. Nazaire,France,47.27,-2.2,-47,-28,-10
+458,Matarani,Peru,-17.0,-72.12,-166,-114,-62
+460,Hachinohe I,Japan,40.53,141.53,-19,37,93
+462,Richmond,United States,37.57,-77.45,123,149,175
+463,Miyako I,Japan,39.63,141.97,98,174,250
+464,Puntarenas,Costa Rica,9.97,-84.83,-19,34,87
+466,La Rochelle-La Pallice,France,46.16,-1.22,-45,-26,-6
+467,Cherbourg,France,49.65,-1.64,-45,-26,-6
+468,Dunkerque,France,51.05,2.37,-8,7,21
+469,St Jean de Luz,France,43.4,-1.68,-57,-32,-8
+470,Zeebrugge,Belgium,51.35,3.2,26,42,57
+471,Boulogne,France,50.73,1.58,13,30,48
+474,Dieppe,France,49.93,1.08,95,111,128
+475,Talara,Peru,-4.62,-81.28,-114,-61,-8
+477,Port Louis,Mauritius,-20.15,57.5,-86,-60,-33
+483,Vigo,Spain,42.24,-8.73,15,39,63
+484,La Coruna I,Spain,43.37,-8.4,33,53,73
+485,Santander I,Spain,43.46,-3.79,21,45,69
+486,Maloy,Norway,61.93,5.11,-90,-78,-66
+487,Adak  Sweeper Cove,United States,51.86,-176.63,-310,-281,-253
+488,Tarifa,Spain,36.01,-5.6,-80,-53,-27
+489,Nieuwpoort,Belgium,51.15,2.73,19,33,48
+490,Algeciras,Spain,36.12,-5.43,-138,-113,-88
+491,Massacre Bay,United States,52.83,173.2,-171,-24,124
+495,Skagway,United States,59.45,-135.33,-1869,-1845,-1821
+496,Malaga,Spain,36.71,-4.42,-103,-78,-53
+497,Port Isabel,United States,26.06,-97.22,198,215,231
+498,Ceuta,Spain,35.89,-5.32,-128,-101,-73
+499,Valparaiso,Chile,-33.03,-71.63,-230,-199,-167
+500,Wellington II,New Zealand,-41.28,174.78,33,57,81
+501,Puerto Madryn,Argentina,-42.77,-65.03,-23,23,69
+503,Alexandria,Egypt,31.22,29.92,16,56,96
+508,Port San Luis,United States,35.18,-120.76,-90,-76,-62
+509,Alesund,Norway,62.47,6.15,-148,-137,-126
+510,Antofagasta 2,Chile,-23.65,-70.4,-218,-195,-172
+511,Antofagasta,Chile,-23.65,-70.42,-218,-195,-172
+513,Kwajalein,Marshall Islands,8.73,167.74,-26,15,56
+518,Kushiro,Japan,42.98,144.37,605,636,666
+519,Montauk,United States,41.05,-71.96,148,162,175
+520,St. Petersburg,United States,27.76,-82.63,94,112,130
+521,Kahului Harbor,United States,20.89,-156.48,42,63,84
+522,Legaspi,Philippines,13.15,123.75,130,165,201
+523,Midway Island,United States Minor Outlying Islands,28.21,-177.36,-47,-6,36
+524,Vardo,Norway,70.37,31.1,-109,-77,-45
+525,Bar Harbor,United States,44.39,-68.2,64,79,94
+526,Grand Isle,United States,29.26,-89.96,666,687,708
+527,Port Alberni,Canada,49.23,-124.82,-255,-230,-205
+528,Chuuk,Micronesia,7.45,151.85,-68,-12,44
+531,Evenskjaer,Norway,68.58,16.55,-331,-321,-311
+537,Davao,Philippines,7.08,125.63,-35,7,48
+538,Rockport,United States,28.02,-97.05,387,409,431
+539,Pago Pago,American Samoa,-14.28,-170.69,100,138,175
+540,Apra Harbor,Guam,13.44,144.65,-52,-12,27
+541,Barentsburg,Norway,78.07,14.25,-483,-463,-442
+542,Imbituba,Brazil,-28.23,-48.65,-38,22,81
+543,Diamond Harbour,India,22.2,88.17,78,129,181
+544,La Libertad II,Ecuador,-2.2,-80.92,-119,-84,-48
+545,Keelung II,Taiwan,25.13,121.73,-132,-37,58
+546,Yuzhno Kurilsk,Russia,44.02,145.87,-11,86,182
+547,Barentsburg II,Norway,78.07,14.25,-483,-463,-442
+549,Camp Cove,Australia,-33.83,151.28,-68,-59,-50
+552,Puerto Limon,Costa Rica,10.0,-83.03,-100,-11,78
+554,Alert Bay,Canada,50.58,-126.95,-332,-300,-268
+555,La Libertad,Ecuador,-2.2,-80.92,-119,-84,-48
+556,Recife,Brazil,-8.05,-34.87,-110,-48,15
+557,Puerto Cortes,Honduras,15.83,-87.95,251,345,438
+558,La Union,El Salvador,13.33,-87.82,-49,4,57
+562,Bodo,Norway,67.29,14.39,-379,-362,-345
+563,Gibara,Cuba,21.11,-76.12,-50,-4,42
+564,Mackay,Australia,-21.1,149.23,-15,15,45
+565,Las Palmas C,Spain,28.15,-15.41,-5,43,90
+566,Cordova,United States,60.56,-145.75,244,281,318
+567,Kodiak Island,United States,57.73,-152.51,-950,-887,-825
+568,Santa Cruz de la Palma B,Spain,28.67,-17.77,-113,-42,30
+569,Tiksi,Russia,71.58,128.92,64,95,126
+571,Talcahuano,Chile,-36.68,-73.1,-130,-97,-64
+572,Cartagena,Colombia,10.4,-75.55,133,180,228
+575,Kanton Island,Kiribati,-2.8,-171.72,-77,-44,-11
+578,Salvador,Brazil,-12.97,-38.52,-74,-11,51
+580,Belem,Brazil,-1.45,-48.5,-113,-49,14
+581,Naos Island,Panama,8.92,-79.55,-22,-9,5
+593,Arrecife,Spain,28.97,-13.53,-96,-60,-24
+595,Wake Island,United States Minor Outlying Islands,19.29,166.62,-25,19,63
+596,Kandla,India,23.02,70.22,-63,-4,55
+597,Gloucester Point,United States,37.25,-76.5,214,232,249
+598,Johnston Island,United States Minor Outlying Islands,16.74,-169.53,-78,-34,10
+599,Amderma,Russia,69.75,61.7,67,93,119
+600,Ust Kara,Russia,69.25,64.52,10,46,81
+601,Fedorova,Russia,77.72,104.3,61,88,116
+602,Sannikova,Russia,74.67,138.9,3,32,62
+603,Shalaurova,Russia,73.18,143.23,-79,-44,-8
+604,Ambarchik,Russia,69.62,162.3,-25,18,61
+605,Rau-Chua,Russia,69.5,166.58,-40,-5,30
+606,Pevek,Russia,69.7,170.25,-17,15,47
+607,Vankarem,Russia,67.83,-175.83,66,104,141
+608,Vrangelia,Russia,70.98,-178.48,40,89,139
+609,Malye Karmakuly,Russia,72.37,52.7,-105,-53,-2
+610,Ust Olenek,Russia,73.0,119.87,65,102,138
+611,Dikson,Russia,73.5,80.4,-58,-20,19
+612,Sterlegova,Russia,75.42,88.9,-88,-51,-15
+613,Netten,Russia,66.97,-171.93,47,88,130
+614,Qinhuangdao,China,39.9,119.6,-160,-76,8
+615,Pravdy,Russia,76.27,94.77,-75,-37,1
+616,Mys Shmidta,Russia,68.9,-179.37,33,76,119
+617,Ratmanova,Russia,65.85,-169.13,4,55,106
+618,Arica,Chile,-18.47,-70.33,-200,-159,-117
+619,Caldera,Chile,-27.07,-70.83,-10,38,86
+620,Malyi Taimyr,Russia,78.08,106.82,95,128,161
+621,Koluchin,Russia,67.48,-174.65,68,104,141
+622,Ugorskii Shar,Russia,69.82,60.75,70,97,124
+627,Toba,Japan,34.47,136.85,1660,1734,1807
+634,Iraklion,Greece,35.35,25.15,85,148,212
+635,Onahama,Japan,36.94,140.89,-293,-263,-233
+636,Kiptopeke Beach,United States,37.16,-75.99,184,199,213
+637,Townsville I,Australia,-19.25,146.83,-22,7,35
+638,Reykjavik,Iceland,64.15,-21.94,-34,6,45
+639,Tumaco,Colombia,1.83,-78.73,-129,-70,-12
+640,Dunai,Russia,73.93,124.5,76,113,150
+641,Kotelnyi,Russia,76.0,137.87,95,131,167
+642,Kigiliah,Russia,73.33,139.87,-51,-23,6
+643,Kolobrzeg,Poland,54.18,15.55,-53,-35,-18
+644,Ustka,Poland,54.58,16.87,-33,-14,4
+645,Wladyslawowo,Poland,54.8,18.42,1,19,37
+646,Andreia,Russia,76.8,110.75,27,67,108
+647,Zhelania II,Russia,76.95,68.55,-244,-200,-155
+648,Geiberga,Russia,77.6,101.52,23,52,82
+649,Muostah,Russia,71.55,130.03,66,96,126
+650,Chetyrehstolbovoi,Russia,70.63,162.48,-40,5,50
+651,Bolvanskii Nos,Russia,70.45,59.08,35,72,109
+652,Preobrazhenia,Russia,74.67,112.93,-120,-83,-45
+653,Popova,Russia,73.33,70.05,-32,10,53
+655,Russkii,Russia,77.17,96.43,-50,-16,18
+656,Solnechnaia,Russia,78.2,103.27,74,101,127
+657,Sviatoi Nos,Russia,72.83,140.73,-61,-28,5
+658,Zemlia Bunge,Russia,74.88,142.12,-9,26,61
+661,Izuhara,Japan,34.2,129.3,-112,-41,31
+662,Providenia,Russia,64.42,-173.23,43,104,164
+663,Maizuru I,Japan,35.48,135.4,-204,-146,-88
+664,Tacloban,Philippines,11.25,125.0,-45,-11,23
+665,Enewetok,Marshall Islands,11.37,162.35,-66,-7,53
+667,Marii Pronchishevoi,Russia,75.53,113.43,-57,-17,23
+668,Puerto Armuelles,Panama,8.27,-82.87,-29,0,29
+669,Tokuyama I,Japan,34.03,131.8,29,108,187
+679,Ominato,Japan,41.25,141.15,-9,26,61
+680,Tromso,Norway,69.65,18.96,-245,-228,-211
+681,Harstad,Norway,68.8,16.55,-304,-294,-283
+682,Kristiansund,Norway,63.11,7.73,-231,-219,-208
+683,Burnie,Australia,-41.05,145.91,-85,-42,1
+684,Murmansk,Russia,68.97,33.05,-108,-86,-64
+685,Split Rt Marjana,Croatia,43.51,16.39,-63,-39,-15
+686,Acapulco,Mexico,16.83,-99.92,423,466,510
+687,Murmansk II,Russia,68.97,33.05,-108,-86,-64
+688,Fulford Harbour,Canada,48.77,-123.45,-129,-106,-83
+689,Salina Cruz,Mexico,16.17,-95.2,63,111,160
+690,Progreso,Mexico,21.3,-89.67,138,200,261
+692,Coatzacoalcos,Mexico,18.15,-94.42,-28,32,93
+693,Guaymas,Mexico,27.92,-110.9,134,175,216
+695,La Paz,Mexico,24.17,-110.35,16,67,119
+696,Mangalore,India,12.85,74.83,-251,-121,10
+701,Kainan,Japan,34.14,135.19,-357,-328,-298
+703,Hanstholm,Denmark,57.12,8.6,-71,-53,-36
+704,Vise,Russia,79.5,76.98,-241,-197,-153
+707,Uedinenia,Russia,77.5,82.2,-181,-142,-102
+708,Billinga,Russia,69.88,175.77,0,43,86
+710,Russkaia Gavan II,Russia,76.18,62.58,-252,-212,-171
+711,Russkaya Gavan,Russia,76.2,62.58,-253,-213,-172
+712,Mazatlan,Mexico,23.2,-106.42,29,86,144
+721,Asamushi,Japan,40.9,140.86,-132,-101,-70
+722,Yokosuka,Japan,35.29,139.65,233,261,290
+723,Dalian,China,38.87,121.68,-57,-14,29
+724,Sembawang,Malaysia,1.47,103.83,-256,-197,-137
+725,Freeport,United States,28.95,-95.31,575,597,619
+726,Cananeia,Brazil,-25.02,-47.93,79,124,168
+727,Xiamen,China,24.45,118.07,-76,-2,72
+728,Izvestia Tsik,Russia,75.95,82.95,-137,-103,-68
+729,Golomianyi,Russia,79.55,90.62,-91,-48,-6
+730,Aion,Russia,69.93,167.98,-33,-2,29
+731,Yantai,China,37.53,121.38,-191,-102,-13
+732,Morzhovaia,Russia,71.42,67.58,-40,4,48
+734,Isachenko,Russia,77.15,89.2,-105,-68,-32
+735,Buorhaia,Russia,71.95,132.77,56,95,134
+736,Kosystyi,Russia,73.65,109.73,-235,-188,-141
+737,Manzanillo,Mexico,19.05,-104.33,167,221,275
+738,Krasnoflotskie,Russia,78.6,98.83,18,51,84
+752,Nezugaseki,Japan,38.56,139.55,165,196,227
+753,Kashiwazaki,Japan,37.36,138.51,-119,-89,-60
+754,Lowestoft,United Kingdom,52.47,1.75,25,41,56
+755,Millport,United Kingdom,55.75,-4.91,-153,-134,-115
+756,Nawiliwili Bay,United States,21.95,-159.35,-38,-9,21
+757,Unalaska,United States,53.88,-166.54,-562,-527,-492
+758,Hammerfest,Norway,70.66,23.68,-138,-117,-96
+759,Magueyes Island,Puerto Rico,17.97,-67.05,-21,13,47
+760,Dubrovnik,Croatia,42.66,18.06,-36,-2,32
+761,Rovinj,Croatia,45.08,13.63,-74,-43,-12
+762,Rodbyhavn,Denmark,54.66,11.35,-38,-24,-9
+763,La Coruna II,Spain,43.36,-8.4,33,53,73
+764,La Paloma,Uruguay,-34.65,-54.15,-66,-38,-10
+765,Birkenhead,United Kingdom,53.4,-3.02,-27,-14,-1
+766,Newport Bay,United States,33.6,-117.88,-10,16,42
+767,Tadibe-Iaha,Russia,70.37,72.57,-174,-133,-92
+768,Alvarado,Mexico,18.77,-95.77,-79,-10,60
+772,Monbetu I,Japan,44.35,143.37,-187,-160,-132
+775,Sandwich Marina,United States,41.77,-70.5,98,118,138
+776,Buzzards Bay,United States,41.74,-70.62,95,114,133
+786,Reedy Point,United States,39.56,-75.57,133,153,173
+787,Nelson,New Zealand,-41.26,173.27,16,46,75
+788,Monaco,Monaco,43.73,7.42,-107,-78,-49
+789,Kiel-Holtenau,Germany,54.37,10.16,-26,-11,3
+790,Terpiai-Tumsa,Russia,73.55,118.67,32,66,100
+791,Leixoes,Portugal,41.18,-8.7,-78,-41,-4
+792,Valkarkai,Russia,70.08,170.93,-14,21,56
+795,Ensenada,Mexico,31.85,-116.63,-48,-17,14
+796,Ciudad del Carmen,Mexico,18.63,-91.85,97,164,231
+808,Shimizu-Minato,Japan,35.01,138.52,358,387,415
+809,Komatsushima,Japan,34.01,134.59,-24,8,39
+810,Misumi,Japan,32.62,130.45,38,70,102
+811,Sakai,Japan,35.55,133.24,-7,24,55
+812,Uno,Japan,34.49,133.95,229,259,290
+813,Hakodate I,Japan,41.78,140.72,-281,-246,-211
+814,Aburatsu,Japan,31.58,131.41,-36,-5,26
+815,Tosa Shimizu,Japan,32.78,132.96,-50,-21,8
+816,Wakayama,Japan,34.22,135.15,-262,-231,-200
+817,Tan-Nowa,Japan,34.34,135.18,-50,-19,12
+818,Lord Howe Island,Australia,-31.52,159.07,-68,-7,55
+819,Mar del Plata,Argentina,-38.03,-57.52,-62,-42,-22
+820,Port Elizabeth,South Africa,-33.95,25.63,-102,-46,11
+821,Norfolk Island,Norfolk Island,-29.06,167.95,-55,9,72
+822,Brisbane,Australia,-27.37,153.17,-74,-46,-17
+823,Mokuoloe Island,United States,21.43,-157.79,-8,9,25
+824,Petropavlovsk-Kamchatsky,Russia,52.98,158.65,60,124,187
+825,Gladstone,Australia,-23.85,151.31,-21,10,42
+826,Simons Bay,South Africa,-34.19,18.44,-45,-3,39
+827,Nagaevo,Russia,59.55,150.72,-160,-96,-32
+828,Galveston I,United States,29.29,-94.79,471,482,493
+829,Queen Charlotte City,Canada,53.25,-132.07,-119,-98,-77
+830,Lerwick,United Kingdom,60.15,-1.14,-123,-98,-73
+831,Port Kembla,Australia,-34.47,150.91,-91,-77,-63
+832,Palermo,Argentina,-34.57,-58.4,-10,4,18
+833,Eden,Australia,-37.07,149.91,-117,-70,-24
+834,Bunbury,Australia,-33.32,115.66,-38,-11,15
+835,Karumba,Australia,-17.5,140.83,-43,15,73
+836,Port Nolloth,South Africa,-29.26,16.87,-72,-26,20
+837,Newcastle V,Australia,-32.92,151.79,-30,-19,-8
+838,Hobart,Australia,-42.88,147.34,-77,-31,15
+839,Torshavn,Faroe Islands,62.02,-6.77,40,91,143
+841,Hondau,Vietnam,20.67,106.8,-74,-8,58
+842,Port Renfrew,Canada,48.55,-124.42,-41,-8,25
+843,Santa Cruz das Flores,Portugal,39.45,-31.12,-364,-307,-250
+845,Shimonoseki I,Japan,33.97,130.95,-139,-90,-42
+846,Kobe,Japan,34.68,135.18,214,261,308
+847,Takamatsu,Japan,34.35,134.05,29,76,123
+848,Port Jefferson,United States,40.95,-73.08,130,150,170
+852,Noumea-Chaleix,New Caledonia,-22.3,166.43,-97,-35,26
+856,New Rochelle,United States,40.89,-73.78,98,115,132
+857,Mar del Plata,Argentina,-38.03,-57.53,-62,-42,-22
+859,Belyi Nos,Russia,69.6,60.22,72,104,135
+860,Nagoya,Japan,35.08,136.88,-34,37,108
+910,Mossel Bay,South Africa,-34.18,22.14,-51,-8,36
+911,Luderitz,Namibia,-26.64,15.15,-38,11,61
+912,Mozi,Japan,33.95,130.97,-31,5,41
+913,Argentine Islands,Antarctica,-65.25,-64.26,-127,-92,-57
+914,Walvis Bay,Namibia,-22.95,14.5,-115,-64,-12
+916,Malin Head,Ireland,55.37,-7.33,-176,-154,-132
+917,Sopochnaia Karga,Russia,71.87,82.7,-70,-28,13
+918,Tuxpan,Mexico,21.0,-97.33,92,158,224
+919,Padre Island,United States,26.07,-97.15,206,223,241
+933,Zhapo,China,21.58,111.82,-41,19,79
+934,Kanmen,China,28.08,121.28,-25,36,98
+935,Darwin,Australia,-12.47,130.85,-59,1,61
+936,Heysham,United Kingdom,54.03,-2.92,-55,-38,-21
+937,Zhohova,Russia,76.15,152.83,-47,15,78
+950,Knysna,South Africa,-34.05,23.05,-33,11,55
+952,Sibaura,Japan,35.63,139.75,-11,25,60
+953,Cairns,Australia,-16.92,145.78,-37,-5,27
+954,Mokpo,South Korea,34.78,126.38,72,132,192
+955,Busan,South Korea,35.1,129.04,-69,-8,54
+956,Incheon,South Korea,37.45,126.59,-133,-72,-12
+957,Albany,Australia,-35.03,117.89,-61,-12,36
+958,Sete,France,43.4,3.7,-45,19,83
+960,Alicante,Spain,38.34,-0.48,-124,-90,-56
+970,Chinhae,South Korea,35.15,128.65,-111,35,181
+979,Lusi,China,32.13,121.62,151,224,298
+980,Toulon,France,43.11,5.91,-89,-50,-12
+981,Gibraltar,Spain,36.15,-5.36,-167,-139,-110
+982,Devonport,United Kingdom,50.37,-4.19,-19,-2,16
+983,Cocos Island,Australian Indian Ocean Territories,-12.12,96.89,-33,28,90
+984,Bella Bella,Canada,52.17,-128.13,-191,-173,-155
+985,Cadiz III,Spain,36.54,-6.29,46,64,81
+996,Port Taranaki,New Zealand,-39.06,174.03,-21,10,42
+997,Ulsan,South Korea,35.5,129.39,-143,-80,-16
+998,Timaru Harbour,New Zealand,-44.39,171.26,-1,27,54
+1000,Tuktoyaktuk,Canada,69.42,-132.97,31,66,102
+1001,San Juan,Puerto Rico,18.46,-66.11,-8,26,60
+1002,Tribeni,India,22.98,88.4,1426,1506,1586
+1003,Honngu,Vietnam,18.8,105.77,-750,-676,-603
+1006,Peschanyi,Russia,79.43,102.48,81,124,168
+1007,Wonsan,North Korea,39.17,127.45,-101,11,123
+1009,Koper,Slovenia,45.55,13.72,-44,-12,19
+1011,Acajutla,El Salvador,13.57,-89.83,-23,26,74
+1012,Krenkelia,Russia,80.62,58.05,-331,-269,-206
+1013,Rincon Island,United States,34.35,-119.44,67,99,131
+1018,Nase II,Japan,28.38,129.5,102,218,335
+1019,Sagyllah-Ary,Russia,73.15,128.88,72,111,151
+1020,Ciudad Madero,Mexico,22.25,-97.8,124,205,286
+1026,Onisaki,Japan,34.9,136.82,-324,-292,-260
+1027,Oshoro II,Japan,43.21,140.86,-111,-75,-39
+1028,Hirosima,Japan,34.35,132.46,158,191,224
+1030,Funchal,Portugal,32.64,-16.91,-83,-13,56
+1031,Geraldton,Australia,-28.78,114.6,-20,32,85
+1032,Ilha Fiscal,Brazil,-22.9,-43.17,-52,-7,38
+1033,Stony Point,Australia,-38.37,145.22,-92,-45,3
+1034,Tai Po Kau,Hong Kong,22.44,114.18,8,72,136
+1036,Amrum,Germany,54.62,8.38,2,17,33
+1037,Borkum,Germany,53.56,6.75,10,26,41
+1038,Port Mansfield,United States,26.55,-97.42,146,175,203
+1049,Tema,Ghana,5.62,0.0,-84,-10,65
+1060,Miyake Sima,Japan,34.07,139.48,485,518,551
+1061,Kozu Sima,Japan,34.21,139.13,-2143,-2096,-2048
+1062,Matsuyama II,Japan,33.86,132.71,-242,-210,-178
+1064,Minami Izu,Japan,34.62,138.88,26,66,107
+1065,Whangarei Harbour,New Zealand,-35.76,174.35,-47,-18,11
+1066,Jeju,South Korea,33.53,126.54,158,222,287
+1067,Anchorage,United States,61.24,-149.89,-269,-229,-189
+1068,Bridgeport,United States,41.17,-73.18,94,109,125
+1069,Victor Harbour,Australia,-35.56,138.64,37,63,88
+1070,Seldovia,United States,59.44,-151.72,-1025,-984,-944
+1071,Port Hardy,Canada,50.72,-127.48,-229,-211,-193
+1072,Tuticorin,India,8.75,78.2,-204,-119,-33
+1074,Rosyth,United Kingdom,56.02,-3.45,-111,-92,-73
+1075,Bar,Montenegro,42.08,19.08,-17,47,110
+1078,Pointe St. Gildas,France,47.13,-2.25,-52,-31,-10
+1080,Santo Tomas de Castilla,Guatemala,15.7,-88.62,161,294,428
+1089,Maisaka,Japan,34.68,137.61,-292,-259,-226
+1090,Uragami,Japan,33.56,135.9,45,80,115
+1091,Okada,Japan,34.79,139.39,-285,-254,-222
+1093,Awa Sima,Japan,38.47,139.25,166,202,239
+1094,Hakata,Japan,33.62,130.41,-61,-27,8
+1095,Saigo,Japan,36.2,133.33,-66,-29,7
+1096,Nisinoomote,Japan,30.73,130.99,-25,12,50
+1097,Odomari,Japan,31.02,130.69,-85,-48,-12
+1098,Sumoto,Japan,34.34,134.91,60,93,126
+1099,Osaka,Japan,34.66,135.43,252,285,318
+1100,Nagasaki,Japan,32.73,129.87,-27,8,42
+1101,Fukue,Japan,32.7,128.85,-130,-91,-53
+1102,Oura,Japan,32.98,130.22,-43,-9,25
+1103,Wakkanai,Japan,45.41,141.69,63,114,165
+1104,Abashiri,Japan,44.02,144.29,-32,6,43
+1105,Nakano Sima,Japan,29.84,129.85,12,71,131
+1106,Fort Myers,United States,26.65,-81.87,57,80,103
+1107,Naples,United States,26.13,-81.81,47,70,93
+1108,Mukho,South Korea,37.55,129.12,-172,-106,-40
+1109,Wick,United Kingdom,58.44,-3.09,-120,-100,-80
+1111,Nantucket Island,United States,41.28,-70.1,146,164,183
+1112,Ullapool,United Kingdom,57.9,-5.16,-125,-102,-79
+1113,Helgeroa,Norway,59.0,9.86,-270,-262,-255
+1114,Esperance,Australia,-33.87,121.9,-59,0,59
+1115,Carnarvon,Australia,-24.9,113.65,-43,7,56
+1116,Wyndham,Australia,-15.45,128.1,-49,10,68
+1118,Devonport,Australia,-41.18,146.36,-85,-43,-1
+1121,Pictou,Canada,45.68,-62.7,151,176,201
+1128,Antipaiuta,Russia,69.08,76.85,-220,-161,-101
+1146,Owase,Japan,34.08,136.21,-272,-238,-203
+1147,Sasebo II,Japan,33.16,129.72,-73,-36,1
+1148,Tajiri,Japan,35.59,134.32,51,86,120
+1149,Miyako II,Japan,39.64,141.98,25,64,102
+1150,Shirahama,Japan,33.68,135.38,-202,-167,-132
+1151,Naha,Japan,26.21,127.67,-33,14,62
+1152,Patricia Bay,Canada,48.65,-123.45,-141,-121,-100
+1153,Cape May,United States,38.97,-74.96,198,214,229
+1154,Bundaberg,Australia,-24.77,152.38,-45,-12,21
+1155,Yeosu,South Korea,34.75,127.77,-144,-78,-12
+1156,Dauphin Island,United States,30.25,-88.08,144,168,192
+1157,Weipa,Australia,-12.67,141.87,-108,-62,-16
+1158,Yarmouth,Canada,43.83,-66.13,168,188,208
+1159,Broome,Australia,-18.0,122.22,-48,11,71
+1160,Milner Bay,Australia,-13.86,136.42,-58,3,63
+1161,Paradip,India,20.27,86.7,-125,-48,30
+1162,Siboney,Cuba,23.1,-82.47,82,112,142
+1164,Rabaul,Papua New Guinea,-4.2,152.18,-115,-55,5
+1190,Mikuni,Japan,36.25,136.15,127,162,196
+1191,Katsuura,Japan,35.13,140.25,-58,-25,8
+1193,Apalachicola,United States,29.73,-84.98,16,43,69
+1194,Muroran,Japan,42.35,140.95,-78,-30,17
+1195,Cape Town,South Africa,-33.91,18.43,-120,-73,-26
+1196,South Beach,United States,44.62,-124.04,-36,-18,0
+1197,Fynshav,Denmark,54.99,9.99,-34,-18,-2
+1199,Ste-Anne-Des-Monts,Canada,49.13,-66.48,-133,-106,-80
+1200,Se-Laha,Russia,70.15,72.57,-181,-139,-96
+1209,Kure IV,Japan,34.24,132.55,53,88,123
+1210,Tokuyama II,Japan,34.04,131.8,9,43,77
+1211,Spikarna,Sweden,62.36,17.53,-802,-794,-786
+1212,Uwajima II,Japan,33.23,132.55,-245,-211,-177
+1213,Riviere-Au-Renard,Canada,49.0,-64.38,-29,-4,21
+1214,Ilfracombe,United Kingdom,51.21,-4.11,-5,15,35
+1215,Portpatrick,United Kingdom,54.84,-5.12,-130,-112,-94
+1216,Spring Bay,Australia,-42.55,147.93,-78,-33,12
+1217,Majuro-B,Marshall Islands,7.1,171.37,16,55,95
+1218,Baie Comeau,Canada,49.23,-68.13,-254,-227,-200
+1232,Soudhas,Greece,35.49,24.08,-114,-69,-24
+1233,Leros,Greece,37.13,26.85,-115,-71,-27
+1234,Siros,Greece,37.44,24.95,-353,-312,-270
+1236,Goteborg - Torshamnen,Sweden,57.68,11.79,-252,-246,-241
+1237,Khalkis North,Greece,38.47,23.59,-194,-164,-135
+1238,Alexandroupolis,Greece,40.84,25.88,-56,-14,28
+1239,Levkas,Greece,38.83,20.71,109,145,182
+1240,Katakolon,Greece,37.64,21.32,-42,0,42
+1241,Rorvik,Norway,64.86,11.23,-320,-300,-280
+1242,Bamfield,Canada,48.85,-125.13,-203,-184,-166
+1243,Rhodos,Greece,36.44,28.24,-109,-54,1
+1245,New  Westminster,Canada,49.2,-122.92,-206,-188,-170
+1246,Hay Point,Australia,-21.28,149.3,-16,16,48
+1247,Port Tudy,France,47.64,-3.45,-41,-22,-3
+1248,Sultan Shoal,Singapore,1.23,103.65,-105,-28,50
+1249,Mormugao,India,15.42,73.8,-113,-31,50
+1250,Patrai,Greece,38.42,21.73,756,807,857
+1252,Malakal-B,Palau,7.33,134.47,-52,2,56
+1253,Rikitea,French Polynesia,-23.12,-134.97,-61,-8,46
+1255,Steveston,Canada,49.12,-123.18,-76,-43,-10
+1263,Omaezaki II,Japan,34.61,138.22,552,588,624
+1264,Oga,Japan,39.94,139.71,-261,-221,-182
+1265,Akune,Japan,32.02,130.19,-144,-106,-69
+1266,Hachinohe II,Japan,40.53,141.53,-19,37,93
+1267,Honningsvag,Norway,70.98,25.97,-111,-87,-64
+1268,Booby Island,Australia,-10.6,141.91,-268,-237,-205
+1269,Charleston II,United States,43.34,-124.32,-109,-89,-69
+1270,Haldia,India,22.03,88.1,28,107,187
+1271,Ushuaia II,Argentina,-54.82,-68.22,-221,-167,-113
+1272,Easter Island-E,Chile,-27.15,-109.47,-120,-66,-11
+1274,Callao 2,Peru,-12.05,-77.15,-148,-99,-49
+1275,Jurong,Singapore,1.3,103.72,-261,-133,-5
+1293,Oita II,Japan,33.27,131.69,-115,-79,-43
+1294,Le Conquet,France,48.36,-4.78,-21,-3,16
+1295,Cambridge II,United States,38.57,-76.07,174,191,207
+1296,Urakawa II,Japan,42.17,142.77,-467,-407,-346
+1297,Cabo de San Antonio,Cuba,21.9,-84.9,154,194,233
+1299,North Sydney,Canada,46.22,-60.25,175,199,222
+1300,Ince Point,Australia,-10.51,142.31,-276,-245,-214
+1301,Concarneau,France,47.87,-3.91,-41,-21,-1
+1306,Hagi,Japan,34.43,131.42,-92,-6,81
+1318,Kariya,Japan,33.47,129.85,-107,-66,-26
+1320,Kure I,Japan,33.33,133.24,-425,-388,-350
+1321,Argentia,Canada,47.3,-53.98,7,34,62
+1322,Sept-Iles,Canada,50.2,-66.4,-278,-251,-223
+1323,Campbell River,Canada,50.02,-125.23,-352,-333,-315
+1324,Pohang,South Korea,36.05,129.38,124,203,282
+1325,Port Townsend,United States,48.11,-122.76,-30,-11,7
+1328,Cape Lambert,Australia,-20.59,117.19,-38,-2,34
+1329,Kanton Island-B,Kiribati,-2.82,-171.72,-77,-44,-11
+1343,Ito II,Japan,34.9,139.13,-1536,-1499,-1462
+1344,Ogi,Japan,37.81,138.28,-188,-148,-109
+1345,Soma,Japan,37.83,140.96,346,396,447
+1346,Kamaisi II,Japan,39.27,141.89,676,729,781
+1347,Roscoff,France,48.72,-3.97,-46,-28,-9
+1349,Lower Escuminac,Canada,47.08,-64.88,98,121,144
+1350,Nikiski,United States,60.68,-151.4,-1204,-1145,-1085
+1351,Raffles Light House,Singapore,1.17,103.75,-180,-97,-13
+1352,Monterey,United States,36.6,-121.89,-47,-27,-6
+1353,Valdez,United States,61.12,-146.36,-477,-433,-389
+1354,Toke Point,United States,46.71,-123.97,-168,-145,-122
+1355,Cabo San Lucas,Mexico,22.88,-109.9,-59,-7,46
+1356,Kaohsiung II,Taiwan,22.53,120.32,-215,-59,97
+1364,Ofunato II,Japan,39.02,141.75,308,359,410
+1365,Sokcho,South Korea,38.21,128.59,-115,-36,43
+1366,Tsim Bei Tsui,Hong Kong,22.49,114.01,-192,-108,-25
+1367,Whyalla III,Australia,-33.01,137.59,-95,-68,-42
+1368,Goods Island,Australia,-10.56,142.15,-273,-242,-212
+1369,Gangra,India,21.95,88.02,-78,28,135
+1370,Pohnpei-B,Micronesia,6.98,158.23,10,53,96
+1371,Christmas Island II,Kiribati,1.98,-157.48,-66,-10,46
+1372,French Frigate Shoals,United States,23.87,-166.28,-76,-16,43
+1373,Honiara II,Solomon Islands,-9.43,159.95,-96,-49,-3
+1386,Kuchinotsu,Japan,32.61,130.2,-43,-3,38
+1387,Maizuru II,Japan,35.48,135.39,110,148,187
+1388,Okinawa,Japan,26.18,127.82,-102,-48,7
+1389,Toyama,Japan,36.76,137.22,40,80,119
+1390,Murotomisaki,Japan,33.27,134.16,450,490,531
+1391,Chichijima,Japan,27.08,142.18,21,84,146
+1393,Charlotte Amalie,United States Virgin Islands,18.34,-64.92,-25,13,52
+1394,Point Reyes,United States,37.99,-122.98,4,24,44
+1395,Okha,India,22.47,69.08,-112,-8,97
+1397,Papeete-B,French Polynesia,-17.53,-149.57,-58,-1,56
+1399,Bykov Mys,Russia,72.0,129.12,74,104,133
+1403,Tanggu,China,39.0,117.72,-154,-8,139
+1404,Shijiusuo,China,35.38,119.55,-245,-100,45
+1405,Lianyungang,China,34.75,119.45,-114,32,178
+1406,Shanwei,China,22.75,115.35,-149,-5,139
+1408,Beihai,China,21.48,109.08,-186,-41,104
+1420,Wallaroo II,Australia,-33.93,137.62,-51,-28,-6
+1421,Ny-Alesund,Norway,78.93,11.94,-423,-400,-377
+1422,North Sound,Cayman Islands,19.3,-81.32,8,67,127
+1423,Mangalore,India,12.92,74.8,-140,-42,56
+1426,South Sound,Cayman Islands,19.27,-81.38,10,69,129
+1428,Haikou,China,20.02,110.28,-41,106,254
+1437,Tago,Japan,34.81,138.76,209,252,295
+1438,Yaizu,Japan,34.87,138.33,249,292,335
+1440,Kaminato II,Japan,33.13,139.8,-67,-13,40
+1441,Khalkis South,Greece,38.46,23.59,-196,-166,-137
+1442,Hanasaki II,Japan,43.28,145.57,807,861,915
+1444,Springmaid Pier,United States,33.66,-78.92,77,100,123
+1445,Gadeokdo,South Korea,35.02,128.81,-66,16,99
+1446,Tongyeong,South Korea,34.83,128.43,-157,-74,8
+1447,Lime Tree Bay,United States Virgin Islands,17.69,-64.75,-44,-2,40
+1448,Koserow,Germany,54.06,14.0,-52,-33,-15
+1449,Quinhon,Vietnam,13.77,109.25,-257,-154,-51
+1450,Penrhyn,Cook Islands,-9.02,-158.07,-68,-11,45
+1451,Hiron Point,Bangladesh,21.78,89.47,-23,119,261
+1452,Funafuti,Tuvalu,-8.53,179.22,-14,31,76
+1454,Khepupara,Bangladesh,21.83,89.83,392,531,671
+1455,Almeria,Spain,36.83,-2.48,-149,-78,-7
+1456,Sines,Portugal,37.95,-8.88,12,60,108
+1468,Nice,France,43.7,7.29,-91,-56,-21
+1469,Port Vendres,France,42.52,3.11,-54,0,54
+1470,Monbetu II,Japan,44.35,143.37,-187,-160,-132
+1471,Port Douglas 2,Australia,-16.48,145.47,-48,-11,25
+1473,Kapingamarangi,Micronesia,1.1,154.78,-69,-11,46
+1474,Saipan,Northern Mariana Islands,15.23,145.75,-86,-39,8
+1475,Danang,Vietnam,16.1,108.22,-56,48,151
+1476,Cox's Bazaar,Bangladesh,21.45,91.83,-212,-70,71
+1488,Nagoya II,Japan,35.09,136.88,-379,-336,-294
+1489,Heuksando,South Korea,34.68,125.44,-254,-168,-82
+1490,Ulleung,South Korea,37.49,130.91,-61,28,118
+1491,Tobermory,United Kingdom,56.62,-6.06,-158,-135,-112
+1492,Cape Ferguson,Australia,-19.28,147.06,-21,7,34
+1493,Mooloolaba 2,Australia,-26.68,153.13,-78,-47,-15
+1495,Vungtau,Vietnam,10.33,107.07,-96,12,121
+1496,Charchanga,Bangladesh,22.22,91.05,-5,135,275
+1501,Pointe des Galets,France,-20.93,55.29,-85,-26,34
+1505,Whitby,United Kingdom,54.49,-0.61,59,79,99
+1506,Port Stanvac,Australia,-35.11,138.47,26,48,69
+1513,Laohutan,China,38.87,121.68,-57,-14,29
+1522,Nase III,Japan,28.5,129.5,-95,-34,26
+1523,Maizuru III,Japan,35.45,135.32,49,115,181
+1524,Cutler II,United States,44.64,-67.3,47,70,93
+1526,Leith II,United Kingdom,55.99,-3.18,-106,-86,-67
+1527,Gunsan,South Korea,35.98,126.56,-125,-35,55
+1544,Choshi-Gyoko,Japan,35.74,140.86,-25,25,74
+1545,Tokyo III,Japan,35.65,139.77,-223,-178,-133
+1546,Geomundo,South Korea,34.03,127.31,9,102,194
+1547,Portland,Australia,-38.34,141.61,-38,13,65
+1548,Newhaven,United Kingdom,50.78,0.06,-9,10,28
+1549,King Bay,Australia,-20.62,116.75,-37,0,37
+1550,Port Giles,Australia,-35.02,137.77,12,34,56
+1551,Roompot Buiten,Netherlands,51.62,3.68,10,28,45
+1567,Kochi III,Japan,33.5,133.57,-180,-131,-82
+1568,Wando,South Korea,34.32,126.76,-176,-82,13
+1569,Shute Harbour 2,Australia,-20.28,148.78,-19,11,42
+1571,Puerto Armuelles B,Panama,8.27,-82.87,-29,0,29
+1585,Hamada II,Japan,34.9,132.07,-94,-75,-56
+1586,Izuhara II,Japan,34.2,129.29,-105,-52,1
+1587,Tappi,Japan,41.24,140.38,-170,-117,-64
+1588,Chujado,South Korea,33.96,126.3,-137,-40,57
+1589,Tanjung Gelang,Malaysia,3.98,103.43,-157,-55,47
+1590,Tauranga,New Zealand,-37.64,176.18,-15,15,45
+1591,Pelabuhan Kelang,Malaysia,3.05,101.36,-220,-102,17
+1592,Cendering,Malaysia,5.26,103.19,-156,-40,77
+1593,Tanjung Keling,Malaysia,2.21,102.15,-246,-142,-39
+1594,Lumut,Malaysia,4.24,100.61,-239,-133,-27
+1595,Pulau Pinang,Malaysia,5.42,100.35,-191,-83,26
+1596,Yosioka,Japan,41.45,140.25,-174,-88,-3
+1597,Rimouski,Canada,48.48,-68.52,-195,-180,-166
+1600,Zanzibar,Tanzania,-6.15,39.18,-91,-26,40
+1603,Puerto Soberania,Antarctica,-62.48,-59.63,-72,-36,0
+1627,Seogwipo,South Korea,33.24,126.56,-35,65,165
+1628,Wido,South Korea,35.62,126.3,-328,-228,-128
+1629,Mourilyan Harbour,Australia,-17.58,146.08,-27,3,32
+1630,Lucinda,Australia,-18.52,146.38,-22,7,35
+1631,Onslow,Australia,-21.65,115.13,-36,6,47
+1632,Cromer,United Kingdom,52.93,1.3,32,53,74
+1633,Cherry Point,United States,48.86,-122.76,-209,-183,-158
+1634,Sand Point,United States,55.34,-160.5,-113,-46,21
+1635,Chesapeake Bay Br. Tun.,United States,36.97,-76.11,230,248,266
+1636,Duck Pier Outside,United States,36.18,-75.75,196,218,241
+1637,Bergen Point,United States,40.64,-74.14,147,162,178
+1638,Clearwater Beach,United States,27.98,-82.83,91,111,131
+1639,N. Spit,United States,40.77,-124.22,210,238,265
+1640,Port Orford,United States,42.74,-124.5,-141,-113,-86
+1641,Panama City,United States,30.15,-85.67,9,39,69
+1643,Port Chalmers,New Zealand,-45.81,170.62,-14,19,52
+1644,Juan Fernandez-C,Chile,-33.64,-78.83,-118,-58,2
+1645,Baltra-B,Ecuador,-0.43,-90.28,-85,-26,34
+1671,Ishigaki II,Japan,24.33,124.16,-77,8,92
+1672,Rodrigues Is,Mauritius,-19.67,63.42,-29,40,109
+1673,Port Louis II,Mauritius,-20.15,57.5,-86,-60,-33
+1674,Quarry Bay,Hong Kong,22.29,114.21,-138,-32,73
+1675,Boryeong,South Korea,36.41,126.49,-1,101,203
+1676,Pulau Langkawi,Malaysia,6.43,99.76,-207,-99,9
+1677,Kukup,Malaysia,1.33,103.44,-104,3,109
+1678,Pulau Tioman,Malaysia,2.81,104.14,-182,-66,51
+1679,Mentes/izmir,Turkey,38.43,26.72,0,66,133
+1681,Antalya II,Turkey,36.83,30.62,12,83,153
+1696,Lake Worth Pier,United States,26.61,-80.03,62,87,113
+1699,Anheung,South Korea,36.67,126.13,-211,-101,9
+1700,Milford Haven,United Kingdom,51.71,-5.05,27,48,70
+1701,Vaca Key,United States,24.71,-81.11,61,99,136
+1702,Tanjung Sedili,Malaysia,1.93,104.11,-230,-121,-11
+1703,Geting,Malaysia,6.23,102.11,-223,-107,8
+1704,Gold Coast Seaway 2,Australia,-27.95,153.42,-65,-38,-11
+1706,Sucuraj,Croatia,43.13,17.2,-69,3,74
+1707,Gan II,Maldives,-0.68,73.15,-86,-15,55
+1708,Surigao,Philippines,9.78,125.5,-66,-29,7
+1711,San Jose,Philippines,12.33,121.08,210,253,295
+1730,Nan Sha,Wake Island,9.55,112.88,-150,1,151
+1731,Fishguard II,United Kingdom,52.01,-4.98,17,38,59
+1733,Kota Kinabalu,Malaysia,5.98,116.07,-76,-30,15
+1734,Tawau,Malaysia,4.23,117.88,-102,-57,-12
+1735,Marsaxlokk,Malta,35.82,14.53,-119,-48,24
+1745,XI Sha,China,16.83,112.33,32,153,274
+1746,Tanjong Pagar,Singapore,1.27,103.85,-166,-54,58
+1747,Les Sables D Olonne,France,46.5,-1.79,-45,-23,-1
+1748,Trondheim 2,Norway,63.44,10.39,-334,-323,-312
+1749,Turtle Head,Australia,-10.52,142.21,-274,-244,-214
+1750,Napier,New Zealand,-39.48,176.92,6,47,87
+1751,San Felix,Chile,-26.29,-80.11,-110,-48,13
+1753,Male-B,Maldives,4.18,73.53,-63,10,82
+1758,Hinkley Point,United Kingdom,51.21,-3.13,-19,1,21
+1759,Viker,Norway,59.04,10.95,-325,-320,-316
+1760,Rosslyn Bay,Australia,-23.16,150.79,-14,19,52
+1761,Hillarys,Australia,-31.83,115.74,9,27,44
+1762,Exmouth,Australia,-21.95,114.14,-34,12,58
+1764,L'Estartit,Spain,42.05,3.21,-88,-28,31
+1772,Islay,United Kingdom,55.63,-6.19,-165,-143,-122
+1773,Weymouth,United Kingdom,50.61,-2.45,-48,-28,-7
+1775,Kinlochbervie,United Kingdom,58.46,-5.05,-115,-91,-67
+1780,Anabar,Russia,73.22,113.5,-136,-94,-52
+1784,Pointe-A-Pitre,France,16.22,-61.53,-212,-132,-52
+1789,Takamatsu II,Japan,34.35,134.06,-67,-13,41
+1790,Kobe II,Japan,34.68,135.19,441,496,551
+1792,Ko Mattaphon,Thailand,10.45,99.25,-134,-10,113
+1793,Port Erin,Isle of Man,54.09,-4.77,-100,-81,-61
+1794,Workington,United Kingdom,54.65,-3.57,-129,-109,-90
+1795,St Helier,Jersey,49.18,-2.12,-47,-26,-5
+1796,Stanley II,Falkland Islands,-51.69,-57.82,-96,-29,37
+1797,Hadera,Israel,32.47,34.86,-57,18,93
+1799,Winter Harbour,Canada,50.52,-128.03,-232,-200,-169
+1800,Nome,United States,64.5,-165.43,-7,114,235
+1801,Boucau,France,43.53,-1.51,-60,-34,-9
+1802,Las Palmas D,Spain,28.14,-15.41,-5,43,90
+1803,Tenerife,Spain,28.48,-16.24,3,33,64
+1804,Betio,Kiribati,1.37,172.93,-46,15,77
+1805,Lautoka,Fiji,-17.6,177.44,-51,2,55
+1806,Bilbao,Spain,43.35,-3.05,-45,18,81
+1807,Santander III,Spain,43.46,-3.79,21,45,69
+1808,La Coruna III,Spain,43.36,-8.39,33,53,73
+1809,Bonanza,Spain,36.8,-6.34,1,54,107
+1810,Malaga II,Spain,36.71,-4.42,-103,-78,-53
+1811,Barcelona,Spain,41.34,2.17,23,88,154
+1812,Tejn,Denmark,55.25,14.84,-88,-66,-45
+1813,Valencia,Spain,39.44,-0.31,-35,33,101
+1816,Dakar 2,Senegal,14.68,-17.42,-109,-33,43
+1830,Shimonoseki III,Japan,33.92,130.93,-149,-61,27
+1833,Bintulu,Malaysia,3.26,113.06,-94,-34,25
+1834,Sandakan,Malaysia,5.81,118.07,-95,-54,-13
+1835,Sabine Pass North,United States,29.73,-93.87,359,399,439
+1836,Lorne,Australia,-38.55,143.99,-74,-29,16
+1838,Majuro-C,Marshall Islands,7.11,171.37,15,54,94
+1839,Funafuti B,Tuvalu,-8.5,179.2,-15,30,75
+1840,Apia B,Samoa,-13.83,-171.76,94,134,173
+1841,Port Vila B,Vanuatu,-17.76,168.31,-91,-29,32
+1842,Nuku'Alofa B,Tonga,-21.14,-175.18,-34,28,89
+1843,Rarotonga B,Cook Islands,-21.2,-159.78,-69,-7,56
+1844,Nauru-B,Nauru,-0.53,166.91,-50,12,75
+1846,Point la Rue,Seychelles,-4.67,55.53,-70,5,79
+1849,Kerguelen,French Southern and Antarctic Lands,-49.35,70.26,-68,10,87
+1854,Llandudno,United Kingdom,53.33,-3.83,-43,-24,-4
+1857,Prudhoe Bay,United States,70.4,-148.53,246,374,503
+1858,Virginia Key,United States,25.73,-80.16,77,101,125
+1859,Zadar,Croatia,44.12,15.23,-73,-7,59
+1860,Lombrum,Papua New Guinea,-2.04,147.37,-62,0,62
+1861,Honiara-B,Solomon Islands,-9.43,159.96,-96,-49,-3
+1867,Portrush,United Kingdom,55.21,-6.66,-167,-146,-125
+1871,Gijon II,Spain,43.56,-5.7,-90,-23,44
+1877,Lahat Datu,Malaysia,5.02,118.35,-98,-59,-19
+1878,Bournemouth,United Kingdom,50.71,-1.87,-37,-17,3
+1879,Labuan 2,Malaysia,5.27,115.25,-77,-29,18
+1883,Huelva,Spain,37.13,-6.83,-73,-4,65
+1887,Masirah,Oman,20.68,58.87,-133,-56,21
+1891,Tai Miu Wan,Hong Kong,22.27,114.29,-159,-18,123
+1892,Palma de Mallorca,Spain,39.55,2.64,-86,-14,57
+1894,Tuas,Singapore,1.28,103.67,-186,-28,129
+1895,West Coast,Singapore,1.3,103.77,-186,-47,93
+1896,West Tuas,Singapore,1.34,103.63,-207,-70,66
+1897,Villagarcia,Spain,42.6,-8.77,-3,61,124
+1898,Vigo II,Spain,42.24,-8.73,15,39,63
+1902,Shek Pik,Hong Kong,22.22,113.89,-271,-130,11
+1903,Corpus Christi,United States,27.58,-97.22,279,306,333
+1910,Cabo Cruz,Cuba,19.83,-77.73,-108,-37,34
+1914,Palmeira,Cape Verde,16.75,-22.98,-64,14,92
+1915,Port Bloc,France,45.57,-1.06,-45,-23,-1
+1921,Le Crouesty,France,47.54,-2.9,-47,-26,-5
+1923,Hupo,South Korea,36.68,129.45,-174,-19,136
+1925,Pohnpei C,Micronesia,6.98,158.2,10,53,96
+2021,Casilda II,Cuba,21.75,-79.99,-28,24,75
+2025,Bugrino,Russia,68.8,49.33,216,283,350
+2026,Mys Pikshueva,Russia,69.55,32.43,-99,-67,-36
+2027,Polyarniy,Russia,69.2,33.48,-73,-52,-31
+2028,Teriberka,Russia,69.2,35.12,-25,8,40
+2072,Port Alma,Australia,-23.58,150.87,-17,15,47
+2073,Urangan II,Australia,-25.3,152.92,-61,-27,7
+2074,Bowen II,Australia,-20.02,148.25,-21,9,38
+2101,Kalix,Sweden,65.7,23.1,-856,-846,-835
+2102,Skagsudde,Sweden,63.19,19.01,-838,-829,-821
+2103,Forsmark,Sweden,60.41,18.21,-644,-638,-633
+2104,Marviken,Sweden,58.55,16.84,-388,-380,-372
+2105,Visby,Sweden,57.64,18.28,-272,-262,-252
+2106,Oskarshamn,Sweden,57.27,16.48,-234,-226,-218
+2107,Simrishamn,Sweden,55.56,14.36,-94,-86,-77
+2108,Skanor,Sweden,55.42,12.83,-87,-79,-71
+2109,Barseback,Sweden,55.76,12.9,-94,-87,-81
+2110,Viken,Sweden,56.14,12.58,-113,-105,-98
+2111,Ringhals,Sweden,57.25,12.11,-214,-208,-202
+2112,Stenungsund,Sweden,58.09,11.83,-291,-285,-279
+2113,Kungsvik,Sweden,59.0,11.13,-329,-324,-318
+2123,Trident Pier,United States,28.41,-80.59,42,73,104
+2125,Arena Cove,United States,38.91,-123.71,-85,-59,-33
+2126,Santa Barbara,United States,34.41,-119.69,-122,-101,-80
+2127,Port Angeles,United States,48.12,-123.44,-168,-148,-128
+2128,Kawaihae,United States,20.04,-155.83,88,110,132
+2133,Goteborg-Ringon,Sweden,57.72,11.97,-259,-254,-248
+2183,Mombasa II,Kenya,-4.07,39.65,-70,-3,64
+2198,Lamu B,Kenya,-2.27,40.9,-110,-38,34
+2215,Bay Waveland Yacht Club II,United States,30.33,-89.33,271,304,337
+2261,Iquique II,Chile,-20.2,-70.15,-225,-180,-135
+2262,Corral II,Chile,-39.88,-73.42,-156,-103,-49
+2263,Punta Arenas II,Chile,-53.12,-70.86,-212,-157,-102
+2264,Ancud,Chile,-41.87,-73.83,-165,-106,-48
+2292,Ocean City Inlet,United States,38.33,-75.09,217,241,265
+2294,Cape Hatteras,United States,35.22,-75.64,169,198,226
+2295,Beaufort,United States,34.72,-76.67,134,156,178
+2310,Brunswick Heads,Australia,-28.54,153.55,-55,-28,0
+2311,Coffs Harbour III,Australia,-30.3,153.15,-16,15,46
+2312,Jervis Bay II,Australia,-35.12,150.71,-105,-82,-59
+2313,Port Macquarie,Australia,-31.43,152.91,-1,27,54
+2314,Tweed Heads,Australia,-28.17,153.55,-61,-34,-8
+2316,Port Stephens,Australia,-32.71,152.18,-18,-4,10
+2322,Kings Point,United States,40.81,-73.77,106,118,130
+2323,Tolchester Beach,United States,39.21,-76.25,151,172,193
+2324,Lewisetta,United States,37.99,-76.47,233,251,268
+2325,Oregon Inlet Marina,United States,35.8,-75.55,200,227,254
+2326,Mayport,United States,30.4,-81.43,74,87,101
+2329,Redwood City,United States,37.51,-122.21,5,46,86
+2330,Port Chicago,United States,38.05,-122.04,29,50,71
+2356,Suva-B,Fiji,-18.13,178.43,-46,8,61
+2358,Sydney Port Jackson,Australia,-33.83,151.26,-69,-60,-51

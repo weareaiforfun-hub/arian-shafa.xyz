@@ -1,0 +1,33 @@
+{
+ "downloaded": "2026-12-09",
+ "tables": {
+  "yth_demo_030": {
+   "label": "Estimated average age of young persons leaving the parental household",
+   "updated": "2026-04-16T23:00:00+0200"
+  },
+  "ilc_lvps08": {
+   "label": "Persons living with their parents or contributing/benefiting from the household income (population aged 18 to 34 years)",
+   "updated": "2026-10-20T23:00:00+0200"
+  },
+  "ilc_lvps09": {
+   "label": "Share of young adults aged 18-34 living with their parents by self-defined current economic status",
+   "updated": "2026-10-20T23:00:00+0200"
+  },
+  "ilc_lvho07a": {
+   "label": "Housing cost overburden rate by age, sex and poverty status",
+   "updated": "2026-12-08T23:00:00+0100"
+  },
+  "ilc_lvho05a": {
+   "label": "Overcrowding rate by age, sex and poverty status - total population",
+   "updated": "2026-12-08T23:00:00+0100"
+  },
+  "ilc_lvho08a": {
+   "label": "Median of the housing cost burden distribution by age, sex and poverty status",
+   "updated": "2026-12-08T23:00:00+0100"
+  },
+  "prc_hpi_a": {
+   "label": "House price index - annual data",
+   "updated": "2026-10-01T11:00:00+0200"
+  }
+ }
+}

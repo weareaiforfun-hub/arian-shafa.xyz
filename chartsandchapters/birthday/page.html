@@ -1,0 +1,1242 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* =====================================================================
+   THEME — every colour and font used by this story lives in this block.
+   Restyle the story by editing these custom properties only.
+   (Charts read their colours from these variables at load time.)
+   ===================================================================== */
+#dash-root{--dash-gutter:0}
+.dw.bd{
+  --bd-paper:#F6F1E9;        /* page background: warm calendar paper */
+  --bd-panel:#FFFDF9;        /* cards and chart surfaces */
+  --bd-ink:#1F2430;          /* main text, "you" frames, busiest-month dots */
+  --bd-muted:#565D6B;        /* secondary text (5.9:1 on paper) */
+  --bd-line:#DDD4C6;         /* borders */
+  --bd-grid:#ECE5D8;         /* chart gridlines */
+  --bd-axis:#9A9284;         /* axis rules and reference lines */
+  --bd-nodata:#E7E1D6;       /* "no data" squares */
+  --bd-acc:#B3261E;          /* accent: calendar red (buttons, step labels, binding) */
+  --bd-on-acc:#FFFFFF;
+  --bd-acc-soft:rgba(179,38,30,.09);
+  /* diverging scale for "busier / quieter than an average day" (validated warm/cool + neutral midpoint) */
+  --bd-cool:#2F6EB5; --bd-mid:#EEEAE3; --bd-warm:#D9541E;
+  /* chapter 3 share lines (validated pair) */
+  --bd-spring:#1F8A70; --bd-late:#D9541E;
+  /* chapter 3 latitude ramp, south (light) to north (dark), validated ordinal */
+  --bd-lat-lo:#B3A2E6; --bd-lat-hi:#3D2A7A;
+  /* chapter 6 comparison country (validated against the warm pole) */
+  --bd-cmp:#6A4CE2;
+  --bd-font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --bd-display:Rockwell,'Roboto Slab','Zilla Slab','Bitter','DejaVu Serif',Georgia,serif;
+  --bd-radius:14px;
+  /* map the shared drawer / runtime tokens onto this theme */
+  --color-fg:var(--bd-ink); --color-fg-muted:var(--bd-muted); --color-bg:var(--bd-paper); --color-panel:var(--bd-panel); --color-border-line:var(--bd-line);
+  --cds-chart-grid:var(--bd-grid); --cds-text-secondary:var(--bd-muted); --cds-surface-popover:var(--bd-panel); --cds-border:var(--bd-line);
+  --font-anthropic-sans:var(--bd-font); --font-anthropic-serif:var(--bd-display);
+  --cc-scrim:rgba(31,36,48,.34); --cc-acc:var(--bd-acc); --cc-hl:var(--bd-acc-soft); --cc-dot:var(--bd-acc); --cc-edge:var(--bd-ink);
+  background:var(--bd-paper);color:var(--bd-ink);color-scheme:light;font-family:var(--bd-font);
+  padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box
+}
+/* ===================== end of THEME ===================== */
+
+.dw{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative}
+.dw>*{min-width:0}
+.dw *{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--bd-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--bd-ink);font-weight:700}
+.dw-title{font-family:var(--bd-display);font-weight:700;font-size:clamp(38px,6.2vw,72px);line-height:1;letter-spacing:-.015em;margin:8px 0 12px}
+.dw-dek{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:62ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums}
+.bd-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.bd-page{width:min(170px,26vw);height:auto;display:block;transform:rotate(3deg)}
+.bd-page .mo{font:700 22px var(--bd-display);fill:var(--bd-on-acc);letter-spacing:.12em}
+.bd-page .dy{font:700 70px var(--bd-display);fill:var(--bd-ink)}
+.bd-page .lb{font:600 11px var(--bd-font);fill:var(--bd-muted);letter-spacing:.08em}
+@media(max-width:640px){.bd-hero{grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:start}.bd-page{width:92px}}
+.dw-about{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:600px){.dw-about{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.dw-about{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dw-about>div{background:var(--bd-panel);border:1px solid var(--bd-line);border-top:4px solid var(--bd-acc);border-radius:var(--bd-radius);padding:14px 18px}
+.dw-about h3{font-size:13px;font-weight:700;margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase;color:var(--bd-muted)}
+.dw-about p{margin:0;font-size:15px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:14px}
+.dw-steps>span{color:var(--bd-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--bd-line);background:var(--bd-panel);border-radius:999px;color:var(--bd-ink);text-decoration:none;font-weight:600}
+.dw-steps a:hover{border-color:var(--bd-ink)}
+.dw-steps a i{font-style:normal;font-weight:800;color:var(--bd-acc);font-variant-numeric:tabular-nums}
+.dw-steps a:focus-visible{outline:2px solid var(--bd-acc);outline-offset:2px}
+
+/* sticky "you" bar */
+.bd-you{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 14px;background:var(--bd-panel);border:1px solid var(--bd-line);border-top:4px solid var(--bd-acc);border-radius:var(--bd-radius);box-shadow:0 8px 20px rgba(31,36,48,.14)}
+.bd-you-t{font:700 13px var(--bd-display);letter-spacing:.14em;text-transform:uppercase;color:var(--bd-acc)}
+.bd-you-g{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--bd-muted);margin:0}
+.bd-sel{font:inherit;font-size:15px;min-height:40px;padding:0 6px;border:1px solid var(--bd-line);border-radius:10px;background:var(--bd-panel);color:var(--bd-ink);max-width:230px}
+.bd-sel:focus-visible{outline:2px solid var(--bd-acc);outline-offset:2px}
+.bd-you-s{margin:0;font-size:13.5px;color:var(--bd-muted);flex:1 1 220px;min-width:0}
+.bd-you-s b{color:var(--bd-ink);font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+  .bd-you{padding:6px 8px;gap:6px;flex-wrap:nowrap;border-radius:12px}
+  .bd-you-t,.bd-you-l,.bd-you-s{display:none}
+  .bd-you-g{gap:4px;min-width:0}
+  .bd-you-g:last-of-type{flex:1 1 auto}
+  .bd-sel{font-size:14px;padding:0 2px;max-width:none}
+  .bd-sel-c{width:100%}
+}
+
+/* KPI cards */
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+@media(max-width:640px){.dw-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dw-kpis .dw-card{padding:12px}.dw-kpi-v{font-size:24px}.dw-kpi-s{font-size:12px}}
+.dw-card,.dw-about,.dw [id]{scroll-margin-top:90px}
+.dw-card{background:var(--bd-panel);border:1px solid var(--bd-line);border-radius:var(--bd-radius);padding:18px clamp(14px,2.4vw,26px);min-width:0}
+.dw-kpi-l{font-size:12px;color:var(--bd-muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.dw-kpi-v{font:700 clamp(26px,3.2vw,36px)/1.08 var(--bd-display);margin:6px 0 4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dw-kpi-s{font-size:13px;color:var(--bd-muted)}
+
+/* chapters */
+.dw-step{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--bd-acc);margin:0 0 6px}
+.dw-h2{font:700 clamp(22px,2.6vw,30px)/1.18 var(--bd-display);margin:0 0 8px;letter-spacing:-.005em;max-width:40ch}
+.dw-h3{font:700 19px/1.25 var(--bd-display);margin:24px 0 4px}
+.dw-sub{color:var(--bd-muted);margin:0 0 14px;max-width:74ch;font-size:15.5px}
+.dw-take{margin:16px 0 0;font-size:15px;line-height:1.55;max-width:80ch}
+.dw-take b{font-weight:700}
+.dw-try{margin:12px 0 0;font-size:14.5px;background:var(--bd-acc-soft);border-radius:10px;padding:9px 12px;max-width:80ch}
+.dw-try b{color:var(--bd-acc)}
+.bd-est{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1.5px dashed currentColor;border-radius:999px;padding:1px 8px;color:var(--bd-ink)}
+.dw-fig{position:relative;width:100%;min-height:200px}
+.dw-fig.sm{min-height:160px}
+.dw-svg{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.dw-svg text{font-size:12px;fill:var(--bd-muted);font-family:var(--bd-font)}
+.dw-svg .grid{stroke:var(--bd-grid);stroke-width:1}
+.dw-svg .axis{stroke:var(--bd-axis);stroke-width:1}
+.dw-svg .ref{stroke:var(--bd-axis);stroke-dasharray:3 3}
+.dw-svg .lbl{fill:var(--bd-ink);font-size:12px;font-weight:700;paint-order:stroke;stroke:var(--bd-panel);stroke-width:4px;stroke-linejoin:round}
+.dw-svg .big{font:700 46px var(--bd-display);fill:var(--bd-grid)}
+.dw-tip{position:absolute;pointer-events:none;background:var(--bd-panel);border:1px solid var(--bd-line);box-shadow:0 8px 24px rgba(31,36,48,.18);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;z-index:5;max-width:min(280px,82vw)}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-tip .t{font-weight:700;font-size:13.5px;margin-bottom:2px}
+.dw-tip .m{color:var(--bd-muted)}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.dw-chips .lab{font-size:12px;color:var(--bd-muted);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--bd-line);background:var(--bd-panel);color:var(--bd-ink);cursor:pointer}
+.dw-chip:hover{border-color:var(--bd-ink)}
+.dw-chip[aria-pressed=true]{background:var(--bd-ink);color:var(--bd-panel);border-color:var(--bd-ink);font-weight:600}
+.dw-btn{background:var(--bd-acc);color:var(--bd-on-acc);border-color:var(--bd-acc);font-weight:700;border-radius:10px}
+.dw-btn.ghost{background:var(--bd-panel);color:var(--bd-ink);border-color:var(--bd-ink)}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw-in:focus-visible,.dw select:focus-visible,.dw input[type=range]:focus-visible,.bd-card:focus-visible,.bd-play:focus-visible,.dw-table button:focus-visible{outline:2px solid var(--bd-acc);outline-offset:2px}
+.dw-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--bd-line);border-radius:10px;background:var(--bd-panel);color:var(--bd-ink);width:14em;max-width:100%}
+.dw-form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:12px}
+.dw-form label{display:grid;gap:4px;font-size:12px;color:var(--bd-muted);min-width:0;max-width:100%;flex:0 1 auto}
+.dw-form select.dw-in{width:auto;max-width:min(100%,22em)}
+.dw-form output{font-size:16px;color:var(--bd-ink);font-weight:700;min-height:40px;display:flex;align-items:center}
+@media(max-width:640px){.dw-form label{flex:1 1 100%}.dw-form select.dw-in,.dw-form .dw-in{width:100%;max-width:100%}}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--bd-muted);margin:0 0 8px}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-legend svg{flex:none}
+.dw-result{font-size:16px;min-height:1.5em;margin:6px 0 10px;max-width:74ch}
+.dw-result b{font-variant-numeric:tabular-nums}
+.dw-note{font-size:13.5px;color:var(--bd-muted);margin:8px 0 0;max-width:80ch}
+.dw-score{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.dw-score span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--bd-line);font-variant-numeric:tabular-nums;background:var(--bd-panel)}
+.dw-score span.hit{border-color:var(--bd-ink);font-weight:700}
+.dw-scroll{overflow-x:auto;max-width:100%}
+.dw-table{width:100%;border-collapse:collapse;font-size:14px}
+.dw-table th{text-align:left;font-weight:600;color:var(--bd-muted);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--bd-line)}
+.dw-table td{padding:6px 8px;border-bottom:1px solid var(--bd-grid);vertical-align:middle;font-variant-numeric:tabular-nums}
+.dw-table tr.on td{background:var(--bd-acc-soft)}
+.dw-table button{font:inherit;font-size:14px;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--bd-line);background:var(--bd-panel);color:var(--bd-ink);cursor:pointer}
+.dw-table tr.on button{border-color:var(--bd-ink);font-weight:700}
+.bd-table{margin-top:10px;font-size:14px}
+.bd-table summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--bd-muted)}
+.bd-table .dw-scroll{max-height:320px;overflow:auto}
+.dw-foot{font-size:13px;color:var(--bd-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:80ch}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* legends */
+.bd-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:12.5px;color:var(--bd-muted);margin:0 0 8px}
+.bd-grad{display:inline-flex;align-items:center;gap:6px}
+.bd-grad i{display:block;width:120px;height:10px;border-radius:3px;background:linear-gradient(to right,var(--bd-cool),var(--bd-mid),var(--bd-warm))}
+.bd-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
+.bd-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bd-ink);box-shadow:0 0 0 2px var(--bd-panel)}
+
+/* chapter 2 month cards */
+.bd-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+@media(max-width:640px){.bd-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bd-card{font:inherit;min-height:56px;border:1px solid var(--bd-line);border-top:6px solid var(--bd-acc);border-radius:10px;background:var(--bd-panel);color:var(--bd-ink);cursor:pointer;display:grid;place-items:center;padding:4px 2px;line-height:1.1}
+.bd-card b{font:700 18px var(--bd-display)}
+.bd-card small{font-size:11px;color:var(--bd-muted)}
+.bd-card:hover{border-color:var(--bd-ink);border-top-color:var(--bd-acc)}
+.bd-card[aria-pressed=true]{background:var(--bd-ink);color:var(--bd-panel);border-color:var(--bd-ink);border-top-color:var(--bd-acc)}
+.bd-card[aria-pressed=true] small{color:var(--bd-panel)}
+.bd-card.ans{box-shadow:0 0 0 3px var(--bd-warm)}
+.bd-guessrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* chapter 3 */
+.bd-yearrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:2px 0 10px}
+.bd-yearrow label{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0;font-size:13px;color:var(--bd-muted)}
+.bd-yearrow input[type=range]{flex:1;min-width:80px;accent-color:var(--bd-acc);min-height:40px}
+.bd-yearrow output{font:700 24px var(--bd-display);color:var(--bd-ink);min-width:2.6em;font-variant-numeric:tabular-nums}
+.bd-play{font:inherit;font-weight:700;font-size:14px;min-height:40px;min-width:96px;padding:0 14px;border-radius:999px;border:0;background:var(--bd-ink);color:var(--bd-panel);cursor:pointer}
+
+/* chapter 5 */
+.bd-youcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;border:1.5px dashed var(--bd-ink);border-radius:12px;padding:12px 14px;margin:0 0 14px;background:var(--bd-paper)}
+.bd-youcard .ic{font:700 13px var(--bd-display);text-transform:uppercase;letter-spacing:.1em;color:var(--bd-acc)}
+.bd-youcard p{margin:0;font-size:15.5px}
+.bd-youcard b{font-variant-numeric:tabular-nums}
+@media(max-width:480px){.bd-youcard{grid-template-columns:1fr}}
+</style>
+<style>
+/* Explain drawer (same pattern as the other stories): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:700 30px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:26px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<div class="dw bd">
+  <header id="top" class="bd-hero">
+    <div>
+      <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 18 · Births by month and by day, Europe 1960–2025 and the US 1994–2014</p>
+      <h1 class="dw-title">The Birthday Calendar</h1>
+      <p class="dw-dek">In the 1960s, most European countries had their busiest month for births in spring. Today it falls between July and September. Count <button type="button" class="cc-t" data-term="perday" aria-haspopup="dialog" aria-expanded="false">births per day</button> and the Netherlands’ busiest month moved from <b data-k="dek_nl1">—</b> in 1965 to <b data-k="dek_nl2">—</b> in 2024. In the United States, <b data-k="dek_f13">—</b> fewer babies arrive on Friday the 13th. How common is your birthday?</p>
+    </div>
+    <svg class="bd-page" viewBox="0 0 160 176" aria-hidden="true">
+      <rect x="6" y="18" width="148" height="152" rx="12" fill="var(--bd-panel)" stroke="var(--bd-line)" stroke-width="2"/>
+      <path d="M6 30 a12 12 0 0 1 12 -12 h124 a12 12 0 0 1 12 12 v28 h-148 z" fill="var(--bd-acc)"/>
+      <rect x="36" y="8" width="8" height="22" rx="4" fill="var(--bd-ink)"/><rect x="116" y="8" width="8" height="22" rx="4" fill="var(--bd-ink)"/>
+      <text class="mo" x="80" y="47" text-anchor="middle" id="bd-hero-m">—</text>
+      <text class="dy" x="80" y="134" text-anchor="middle" id="bd-hero-d">—</text>
+      <text class="lb" x="80" y="158" text-anchor="middle">YOUR BIRTHDAY</text>
+    </svg>
+  </header>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What’s counted</h3><p>Every live birth reported to <button type="button" class="cc-t" data-term="eurostat" aria-haspopup="dialog" aria-expanded="false">Eurostat</button> by month: <b data-k="ab_cty">—</b> European countries, from 1960 where records go back that far, <b data-k="ab_births">—</b> births in all. For one country, the United States, every single day: <b data-k="ab_us">—</b> births from 1994 to 2014.</p></div>
+    <div><h3>What’s left out</h3><p>Years with a missing month, months marked as forecasts, and births whose month is unknown. Four tiny states with under 1,000 births a year. There is no day-by-day data for Europe in these sources, so the birthday ranking is American.</p></div>
+    <div><h3>What’s estimated</h3><p>“Conceived in…” moves every birth back <button type="button" class="cc-t" data-term="gestation" aria-haspopup="dialog" aria-expanded="false">38 weeks</button>. That is an estimate, labelled as one wherever it appears. Recent months marked <button type="button" class="cc-t" data-term="provisional" aria-haspopup="dialog" aria-expanded="false">provisional</button> may still be revised.</p></div>
+    <div><h3>Who publishes it</h3><p>National statistics offices report births to Eurostat, the EU’s statistics office. The US counts come from the CDC’s National Center for Health Statistics and the Social Security Administration, compiled by <button type="button" class="cc-t" data-term="ussources" aria-haspopup="dialog" aria-expanded="false">FiveThirtyEight</button>. All open data, listed at the foot of the page.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Turn the pages in six chapters:</span><a href="#seasons"><i>1</i>Baby seasons</a><a href="#guess"><i>2</i>Guess first</a><a href="#shift"><i>3</i>The spring peak faded</a><a href="#rank"><i>4</i>Your birthday’s rank</a><a href="#conceived"><i>5</i>Conceived in…</a><a href="#explore"><i>6</i>Explore</a></nav>
+
+  <div class="bd-you" id="bd-you" role="region" aria-label="You: your birthday and your country. Every chapter follows these choices.">
+    <span class="bd-you-t">You</span>
+    <div class="bd-you-g" role="group" aria-label="Your birthday"><span class="bd-you-l">Birthday</span><select class="bd-sel" id="bd-m" aria-label="Birthday month"></select><select class="bd-sel" id="bd-d" aria-label="Birthday day of the month"></select></div>
+    <label class="bd-you-g"><span class="bd-you-l">Country</span><select class="bd-sel bd-sel-c" id="bd-g" aria-label="Your country"></select></label>
+    <p class="bd-you-s" id="bd-you-s">—</p>
+  </div>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card"><div class="dw-kpi-l">Your birthday in the US</div><div class="dw-kpi-v" data-k="k_rank">—</div><div class="dw-kpi-s" data-k="k_rank_s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l" data-k="k_busy_l">Busiest month</div><div class="dw-kpi-v" data-k="k_busy">?</div><div class="dw-kpi-s" data-k="k_busy_s">Make your guess in Chapter 2 first</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Friday the 13th, US</div><div class="dw-kpi-v" data-k="k_f13">—</div><div class="dw-kpi-s" data-k="k_f13_s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Years peaking in spring</div><div class="dw-kpi-v" data-k="k_spring">—</div><div class="dw-kpi-s" data-k="k_spring_s">—</div></div>
+  </div>
+
+  <!-- ============ Chapter 1 ============ -->
+  <section class="dw-card" id="seasons">
+    <p class="dw-step">Chapter 1 · Europe’s baby seasons</p>
+    <h2 class="dw-h2" data-k="h1">—</h2>
+    <p class="dw-sub">Each square is one month of one year in <b data-k="c_name">—</b>. Its colour compares <button type="button" class="cc-t" data-term="perday" aria-haspopup="dialog" aria-expanded="false">births per day</button> in that month with the year’s average day: orange was busier, blue quieter. A dark dot marks the busiest month of each year. Grey means no data. Hover over or tap a square for the exact births.</p>
+    <div class="dw-chips" id="bd-heat-mode" role="group" aria-label="How to count births"><span class="lab">Count</span><button type="button" class="dw-chip" data-mode="day" aria-pressed="true">Births per day</button><button type="button" class="dw-chip" data-mode="raw" aria-pressed="false">Raw monthly totals</button></div>
+    <div class="bd-legend" id="bd-heat-leg"></div>
+    <div class="dw-fig" id="bd-heat" role="img" aria-label="Heatmap of births by month and year for your country"></div>
+    <details class="bd-table"><summary>Show the numbers: busiest and quietest month in each year</summary><div class="dw-scroll"><table class="dw-table"><thead><tr><th scope="col">Year</th><th scope="col">Busiest month</th><th scope="col">Quietest month</th><th scope="col">Births</th></tr></thead><tbody id="bd-heat-tb"></tbody></table></div></details>
+    <p class="dw-try"><b>Try this:</b> switch to <b>Raw monthly totals</b> and watch the dots jump to 31-day months such as March, May and July. Then pick Sweden or Italy in the bar at the top.</p>
+    <p class="dw-take" data-k="t1">—</p>
+  </section>
+
+  <!-- ============ Chapter 2 ============ -->
+  <section class="dw-card" id="guess">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2">Guess first: which month had the most births per day in <span data-k="c_name2">—</span> in <span data-k="g_year">—</span>?</h2>
+    <p class="dw-sub">Tap the month you think was busiest, then press Reveal. Months are compared <button type="button" class="cc-t" data-term="perday" aria-haspopup="dialog" aria-expanded="false">per day</button>, so a 31-day month gets no head start. Change your country in the bar at the top to play again.</p>
+    <div class="bd-cards" id="bd-cards" role="group" aria-label="Your guess: the busiest month for births"></div>
+    <div class="bd-guessrow"><button type="button" class="dw-btn" id="bd-reveal">Reveal</button><button type="button" class="dw-btn ghost" id="bd-again" hidden>Guess again</button></div>
+    <p class="dw-result" id="bd-g-res" aria-live="polite">Pick a month, then press Reveal.</p>
+    <div class="dw-fig sm" id="bd-gchart" role="img" aria-label="Births per day in each month compared with an average day, hidden until you reveal"></div>
+    <div class="dw-score" id="bd-score" aria-live="polite"></div>
+    <p class="dw-try"><b>Try this:</b> guess for a country far north, such as Sweden or Norway, then for one in the south, such as Italy or Portugal. Do they peak in the same season?</p>
+    <p class="dw-take" data-k="t2"><b>What it shows:</b> make your guess first.</p>
+  </section>
+
+  <!-- ============ Chapter 3 ============ -->
+  <section class="dw-card" id="shift">
+    <p class="dw-step">Chapter 3 · The spring peak faded</p>
+    <h2 class="dw-h2" data-k="h3">—</h2>
+    <p class="dw-sub">Each dot is a country in the chosen year, placed at its busiest month for births (per day) and at the <button type="button" class="cc-t" data-term="latitude" aria-haspopup="dialog" aria-expanded="false">latitude</button> of its capital, north at the top. Darker dots are further north. Bigger dots have a bigger <button type="button" class="cc-t" data-term="strength" aria-haspopup="dialog" aria-expanded="false">seasonal swing</button>: the gap between the busiest and the quietest month. Hollow dots are countries with fewer than 10,000 births a year, where chance moves the peak around. Your country has a black ring.</p>
+    <div class="bd-yearrow" id="bd-yearrow"><button type="button" class="bd-play" id="bd-play" aria-pressed="false">▶ Play</button><label for="bd-year"><span>Year</span><input type="range" id="bd-year" min="1960" max="2025" step="1" value="1965" aria-label="Year shown on the map of peaks"><output id="bd-year-out" for="bd-year">1965</output></label></div>
+    <div class="dw-chips" role="group" aria-label="Which countries"><span class="lab">Show</span><button type="button" class="dw-chip bd-small" data-small="1" aria-pressed="true">All countries</button><button type="button" class="dw-chip bd-small" data-small="0" aria-pressed="false">Only countries with 10,000+ births a year</button></div>
+    <div class="dw-legend" id="bd-sc-leg"></div>
+    <div class="dw-fig" id="bd-scatter" role="img" aria-label="Each country's busiest birth month against the latitude of its capital, for the chosen year"></div>
+    <p class="dw-note" id="bd-sc-note" aria-live="polite"></p>
+    <h3 class="dw-h3" data-k="h3b">Spring peaks gave way to late-summer peaks</h3>
+    <p class="dw-sub">The share of years in which the busiest month fell in spring (March–May) or late summer (July–September), for the <button type="button" class="cc-t" data-term="longrun" aria-haspopup="dialog" aria-expanded="false">13 long-run countries</button>, those with records since 1960. Each point pools five years centred on that year. The dashed line follows the year above.</p>
+    <div class="dw-fig sm" id="bd-share" role="img" aria-label="Share of years with a spring peak and with a late-summer peak, 1960 to 2025"></div>
+    <p class="dw-try"><b>Try this:</b> press <b>Play</b>. The dots slide right, from spring into late summer, around the 1980s. The dark northern dots still sit further left than the pale southern ones.</p>
+    <p class="dw-take" data-k="t3">—</p>
+  </section>
+
+  <!-- ============ Chapter 4 ============ -->
+  <section class="dw-card" id="rank">
+    <p class="dw-step">Chapter 4 · Your birthday’s rank</p>
+    <h2 class="dw-h2" data-k="h4">—</h2>
+    <p class="dw-sub">Every date of the year in the United States. Each square compares the babies born on that date with babies born on the <button type="button" class="cc-t" data-term="weekday" aria-haspopup="dialog" aria-expanded="false">same weekday</button> in the same year, averaged over 1994–2014: orange is busier, blue quieter. Your birthday has a black frame; set it in the bar at the top. Hover over or tap any square for its rank.</p>
+    <p class="dw-result" id="bd-rank-res" aria-live="polite">—</p>
+    <div class="dw-chips" id="bd-marks" role="group" aria-label="Mark days on the calendar"><span class="lab">Mark</span><button type="button" class="dw-chip" data-mark="none" aria-pressed="true">Just my birthday</button><button type="button" class="dw-chip" data-mark="13" aria-pressed="false">The 13ths</button><button type="button" class="dw-chip" data-mark="hol" aria-pressed="false">Holidays</button></div>
+    <div class="bd-legend" id="bd-cal-leg"></div>
+    <div class="dw-fig" id="bd-cal" role="img" aria-label="Calendar heatmap of US births on every date of the year"></div>
+    <p class="dw-note" id="bd-mark-note" aria-live="polite"></p>
+    <h3 class="dw-h3" data-k="h4b">Friday the 13th</h3>
+    <p class="dw-sub">Babies born on each 13th compared with the same weekday a week before (the 6th) and a week after (the 20th), grouped by the weekday the 13th fell on. <button type="button" class="cc-t" data-term="f13" aria-haspopup="dialog" aria-expanded="false">How this comparison works</button>.</p>
+    <div class="dw-fig sm" id="bd-f13" role="img" aria-label="Births on the 13th compared with the same weekday a week either side, by weekday"></div>
+    <p class="dw-try"><b>Try this:</b> tap <b>Holidays</b>: Christmas, New Year and the Fourth of July are the quietest days of the year. Then tap <b>The 13ths</b>.</p>
+    <p class="dw-take" data-k="t4">—</p>
+  </section>
+
+  <!-- ============ Chapter 5 ============ -->
+  <section class="dw-card" id="conceived">
+    <p class="dw-step">Chapter 5 · Conceived in… <span class="bd-est">Estimate</span></p>
+    <h2 class="dw-h2" data-k="h5">—</h2>
+    <p class="dw-sub">Move every birth back <button type="button" class="cc-t" data-term="gestation" aria-haspopup="dialog" aria-expanded="false">38 weeks</button> and you get a rough calendar of when babies were conceived. It is an estimate, not a measurement: real pregnancies run a few weeks shorter or longer, and premature births are mixed in.</p>
+    <div class="bd-youcard" id="bd-conc-you" aria-live="polite"></div>
+    <form class="dw-form" id="bd-conc-form" onsubmit="return false">
+      <label>Conceived in (estimate)<select class="dw-in" id="bd-cm" aria-label="Month of conception, estimated"></select></label>
+      <div class="dw-chips" role="group" aria-label="Which years" style="margin:0"><button type="button" class="dw-chip bd-cwin" data-win="early" aria-pressed="false" data-k="cw_early">Earliest ten years</button><button type="button" class="dw-chip bd-cwin" data-win="late" aria-pressed="true" data-k="cw_late">Latest ten years</button></div>
+    </form>
+    <p class="dw-result" id="bd-conc-res" aria-live="polite">—</p>
+    <div class="dw-fig sm" id="bd-conc-bars" role="img" aria-label="Estimated conceptions per day in each month, for your country"></div>
+    <h3 class="dw-h3">United States: estimated conception dates <span class="bd-est">Estimate</span></h3>
+    <p class="dw-sub">The calendar from Chapter 4, with every birth date moved back 266 days. Your estimated conception date has a black frame; the chosen month is outlined. 29 February has no estimate.</p>
+    <div class="bd-legend" id="bd-conc-leg"></div>
+    <div class="dw-fig" id="bd-conc-cal" role="img" aria-label="Calendar of estimated US conception dates"></div>
+    <p class="dw-try"><b>Try this:</b> choose <b>December</b>, then switch between the earliest and latest ten years: in many countries conceptions moved from early summer to the end of the year.</p>
+    <p class="dw-take" data-k="t5">—</p>
+  </section>
+
+  <!-- ============ Chapter 6 ============ -->
+  <section class="dw-card" id="explore">
+    <p class="dw-step">Chapter 6 · Explore</p>
+    <h2 class="dw-h2" data-k="h6">—</h2>
+    <p class="dw-sub">Compare your country with any other, decade by decade. Each line shows <button type="button" class="cc-t" data-term="perday" aria-haspopup="dialog" aria-expanded="false">births per day</button> in each month compared with an average day, averaged over the decade. Faint grey lines are your country’s other decades. Change your own country in the bar at the top.</p>
+    <form class="dw-form" id="bd-ex-form">
+      <label>Your country<output id="bd-ex-a">—</output></label>
+      <label>Compare with<select class="dw-in" id="bd-ex-b" aria-label="Country to compare with"></select></label>
+      <label>Or type a country<input class="dw-in" id="bd-ex-q" list="bd-ex-list" placeholder="e.g. Portugal" autocomplete="off" spellcheck="false" aria-label="Type a country to compare with"></label>
+      <button type="submit" class="dw-btn">Compare</button>
+      <datalist id="bd-ex-list"></datalist>
+    </form>
+    <div class="dw-chips" id="bd-dec" role="group" aria-label="Decade"><span class="lab">Decade</span></div>
+    <p class="dw-result" id="bd-ex-res" aria-live="polite">—</p>
+    <div class="dw-legend" id="bd-ex-leg"></div>
+    <div class="dw-fig" id="bd-ex-chart" role="img" aria-label="Births per day by month for two countries in the chosen decade"></div>
+    <div class="dw-scroll"><table class="dw-table" id="bd-ex-table"><caption class="vh">Busiest month and peak-to-quietest gap by decade</caption><thead><tr><th scope="col">Decade</th><th scope="col" data-k="th_a">You</th><th scope="col" data-k="th_b">Compare</th></tr></thead><tbody id="bd-ex-tb"></tbody></table></div>
+    <p class="dw-try"><b>Try this:</b> compare Sweden with Portugal in the 2010s, then go back to the 1970s.</p>
+    <p class="dw-take" data-k="t6">—</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Monthly births come from Eurostat’s table demo_fmonth (downloaded 9 December 2026, data updated 26 November 2026). For each country and year with all twelve months reported, each month’s births are divided by its number of days (February has 29 in leap years) and compared with the year’s total divided by 365 or 366. Years containing months that Eurostat marks as forecasts are dropped; provisional months are kept and labelled. Germany is Eurostat’s series including the former GDR; France joins metropolitan France (1960–1993) to France including the overseas departments (from 1994). The 13 long-run countries are those with monthly data every year from 1960 to at least 2023 and 10,000 or more births a year. US daily births are FiveThirtyEight’s compilation: the CDC/NCHS file for 1994–2003 and the SSA file for 2004–2014 (SSA counts run about 2% higher in the years both cover, which cancels out because each date is compared with the same weekday in the same year). Conception dates are birth dates moved back 266 days. Latitude is that of the capital in Natural Earth. The data-preparation script is published with the site’s source.</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-perday">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="perday" hidden><h2 id="cc-h-perday">Births per day</h2><p class="cc-txt">A month’s births divided by its number of days. Without it, 31-day months look about 3% busier than 30-day months, and February about 10% quieter, just for their length. Each month is then compared with the year’s average day: all births that year divided by 365, or 366 in a leap year. “+6%” means 6% more babies per day than that average.</p><p class="cc-fact" data-fill="perday">—</p><p class="cc-src">Calculated from <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_fmonth/default/table" target="_blank" rel="noopener">Eurostat, demo_fmonth</a></p></section>
+      <section class="cc-term" data-k="eurostat" hidden><h2 id="cc-h-eurostat">Eurostat births by month</h2><p class="cc-txt">Eurostat is the statistics office of the European Union. Its table demo_fmonth collects the number of live births in each month, as registered by each country’s statistics office, for EU members, EFTA countries and candidates. Coverage starts in 1960 for the countries with the longest records and in the 1990s or 2000s for many others.</p><p class="cc-fact" data-fill="eurostat">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_fmonth/default/table" target="_blank" rel="noopener">Eurostat, demo_fmonth</a> (CC BY 4.0)</p></section>
+      <section class="cc-term" data-k="provisional" hidden><h2 id="cc-h-provisional">Provisional and forecast</h2><p class="cc-txt">Eurostat flags some recent figures. “Provisional” numbers are a country’s first count and may still change a little; they are kept here and labelled in the tooltips. “Forecast” numbers are predictions rather than counts, so any year that contains one is left out.</p><p class="cc-fact" data-fill="provisional">—</p><p class="cc-src">Source: Eurostat status flags in <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_fmonth/default/table" target="_blank" rel="noopener">demo_fmonth</a></p></section>
+      <section class="cc-term" data-k="latitude" hidden><h2 id="cc-h-latitude">Latitude of the capital</h2><p class="cc-txt">How far north a country lies, measured at its capital city: Valletta is at about 36° north, Reykjavík at 64°. A capital is a rough stand-in for a whole country, especially a long one such as Norway or Italy.</p><p class="cc-fact">A 2014 study of birth seasonality around the world found that the timing of the yearly birth peak shifts with latitude.</p><p class="cc-src">Latitudes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Background: <a href="https://doi.org/10.1098/rspb.2013.2438" target="_blank" rel="noopener">Martinez-Bakker et al. (2014), Proc. R. Soc. B 281: 20132438</a></p></section>
+      <section class="cc-term" data-k="strength" hidden><h2 id="cc-h-strength">Seasonal swing</h2><p class="cc-txt">How strongly births follow the seasons: births per day in the busiest month minus births per day in the quietest month, as a share of the year’s average day. 20% means the busiest month had 20 more babies a day, for every 100 on an average day, than the quietest month.</p><p class="cc-fact" data-fill="strength">—</p><p class="cc-src">Calculated from Eurostat, demo_fmonth. In small countries this gap is inflated by chance: a few hundred births a month can swing by several percent.</p></section>
+      <section class="cc-term" data-k="longrun" hidden><h2 id="cc-h-longrun">The 13 long-run countries</h2><p class="cc-txt">Countries join Eurostat’s table at different times, and many in central and eastern Europe only from the 1990s. Comparing the 1960s with today using whichever countries happen to be in the data would mix up two changes. So the share chart uses only countries with monthly data every year from 1960 to at least 2023 and at least 10,000 births a year.</p><p class="cc-fact" data-fill="longrun">—</p><p class="cc-src">Calculated from Eurostat, demo_fmonth</p></section>
+      <section class="cc-term" data-k="weekday" hidden><h2 id="cc-h-weekday">Compared with the same weekday</h2><p class="cc-txt">In the US far fewer babies are born at weekends, mostly because planned births are scheduled on weekdays. A date that happened to fall on more weekends over 21 years would look rare for no real reason. So each day is compared with the average for the same weekday in the same year (a Tuesday with that year’s Tuesdays), and the 21 results are averaged.</p><p class="cc-fact" data-fill="weekday">—</p><p class="cc-src">Calculated from <a href="https://github.com/fivethirtyeight/data/tree/master/births" target="_blank" rel="noopener">FiveThirtyEight’s US births data</a> (CC BY 4.0)</p></section>
+      <section class="cc-term" data-k="planned" hidden><h2 id="cc-h-planned">Why holidays are quiet</h2><p class="cc-txt">Many births are planned: labour is induced or a caesarean is booked for a set day. Doctors and families rarely choose a holiday or a weekend, so those days get fewer babies, and the days around them a few more. Spontaneous births are spread much more evenly.</p><p class="cc-fact" data-fill="planned">—</p><p class="cc-src">Pattern from the data on this page; background in <a href="https://fivethirtyeight.com/features/some-people-are-too-superstitious-to-have-a-baby-on-friday-the-13th/" target="_blank" rel="noopener">FiveThirtyEight (2016)</a></p></section>
+      <section class="cc-term" data-k="ussources" hidden><h2 id="cc-h-ussources">The two US sources</h2><p class="cc-txt">FiveThirtyEight published two files of daily US births: one from the CDC’s National Center for Health Statistics (NCHS), based on birth certificates, for 1994–2003, and one from the Social Security Administration (SSA), based on the numbers it issues to newborns, for 2000–2014. For the four years both cover, this page uses the CDC/NCHS file, then SSA from 2004.</p><p class="cc-fact" data-fill="ussources">—</p><p class="cc-src">Source: <a href="https://github.com/fivethirtyeight/data/tree/master/births" target="_blank" rel="noopener">FiveThirtyEight, U.S. Births</a> (CC BY 4.0)</p></section>
+      <section class="cc-term" data-k="f13" hidden><h2 id="cc-h-f13">The Friday-13th comparison</h2><p class="cc-txt">Births swing with the weekday and the season, so the fair comparison for a 13th is the same weekday one week earlier (the 6th) and one week later (the 20th) in the same month. The chart shows how many fewer or more babies were born on the 13th than the average of those two days, averaged over every 13th from 1994 to 2014.</p><p class="cc-fact" data-fill="f13">—</p><p class="cc-src">Method after <a href="https://fivethirtyeight.com/features/some-people-are-too-superstitious-to-have-a-baby-on-friday-the-13th/" target="_blank" rel="noopener">FiveThirtyEight (2016)</a>; calculated from its data</p></section>
+      <section class="cc-term" data-k="gestation" hidden><h2 id="cc-h-gestation">38 weeks</h2><p class="cc-txt">Doctors count a pregnancy as 40 weeks from the first day of the last period, which is about 38 weeks (266 days) from conception. This page moves every birth back 266 days. It is only an estimate: in a study that pinned down the day of ovulation, the length of pregnancy varied by over five weeks even among babies born at term.</p><p class="cc-fact">Median time from ovulation to birth: 268 days (38 weeks and 2 days)</p><p class="cc-src">Source: <a href="https://doi.org/10.1093/humrep/det297" target="_blank" rel="noopener">Jukic et al. (2013), Human Reproduction 28(10): 2848–2855</a> (quoted figure)</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="perday">Births per day</button><button type="button" class="cc-chip" data-term="eurostat">Eurostat births by month</button><button type="button" class="cc-chip" data-term="provisional">Provisional and forecast</button><button type="button" class="cc-chip" data-term="latitude">Latitude</button><button type="button" class="cc-chip" data-term="strength">Seasonal swing</button><button type="button" class="cc-chip" data-term="longrun">13 long-run countries</button><button type="button" class="cc-chip" data-term="weekday">Same weekday</button><button type="button" class="cc-chip" data-term="planned">Why holidays are quiet</button><button type="button" class="cc-chip" data-term="ussources">The two US sources</button><button type="button" class="cc-chip" data-term="f13">Friday-13th comparison</button><button type="button" class="cc-chip" data-term="gestation">38 weeks</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+  // ---------- Core: data, state, formatting and the shared render loop ----------
+  const BD = window.BD = {};
+  const root = document.querySelector('.dw.bd');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  BD.RM = RM; BD.DUR = RM ? 0 : 450;
+  const cv = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+  BD.C = { cool: cv('--bd-cool'), mid: cv('--bd-mid'), warm: cv('--bd-warm'), ink: cv('--bd-ink'), muted: cv('--bd-muted'), panel: cv('--bd-panel'), paper: cv('--bd-paper'),
+    grid: cv('--bd-grid'), line: cv('--bd-line'), axis: cv('--bd-axis'), none: cv('--bd-nodata'), acc: cv('--bd-acc'), spring: cv('--bd-spring'), late: cv('--bd-late'),
+    latLo: cv('--bd-lat-lo'), latHi: cv('--bd-lat-hi'), cmp: cv('--bd-cmp') };
+  // diverging colour for "points above / below an average day", clamped at ±lim
+  BD.div = (lim) => { const it = d3.piecewise(d3.interpolateLab, [BD.C.cool, BD.C.mid, BD.C.warm]); return (v) => it(Math.max(0, Math.min(1, (v + lim) / (2 * lim)))); };
+
+  BD.MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  BD.MS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  BD.MI = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+  BD.WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const fmt = BD.fmt = d3.format(',');
+  BD.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  BD.minus = (s) => String(s).replace(/^-/, '−');
+  BD.pp = (ix, dig = 1) => (ix >= 100 ? '+' : '−') + Math.abs(ix - 100).toFixed(dig) + '%';
+  BD.mf = (ix, dig = 1) => (Math.abs(ix - 100) < 0.05 ? 'about as many' : Math.abs(ix - 100).toFixed(dig) + '% ' + (ix > 100 ? 'more' : 'fewer'));
+  BD.ord = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+  BD.mil = (v) => (v >= 1e9 ? (v / 1e9).toFixed(1) + ' billion' : Math.round(v / 1e6) + ' million');
+
+  // ----- Eurostat monthly births -----
+  const CT = BD.CT = dash.data('countries').data.map((r) => ({ g: r.g, name: r.name, cap: r.cap || '', lat: r.lat == null ? null : +r.lat, y0: +r.y0, y1: +r.y1, n: +r.n, avg: +r.avg, note: r.note || '' }));
+  BD.BYG = new Map(CT.map((c) => [c.g, c]));
+  const R = BD.R = new Map();
+  dash.data('eu').data.forEach((r) => {
+    let m = R.get(r.g); if (!m) R.set(r.g, (m = new Map()));
+    m.set(+r.y, { v: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((i) => +r['m' + i]), f: r.f || '' });
+  });
+  BD.leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  BD.mdays = (y, m0) => [31, BD.leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m0];
+  const ycache = new Map();
+  BD.years = (g) => { if (!ycache.has(g)) ycache.set(g, R.has(g) ? [...R.get(g).keys()].sort((a, b) => a - b) : []); return ycache.get(g); };
+  BD.row = (g, y) => (R.has(g) ? R.get(g).get(y) || null : null);
+  const icache = new Map();
+  // index per month: 100 = the year's average day ('day') or the year's average month ('raw')
+  BD.idx = (g, y, mode = 'day') => {
+    const k = g + y + mode; if (icache.has(k)) return icache.get(k);
+    const r = BD.row(g, y); if (!r) return null;
+    const tot = d3.sum(r.v); let out;
+    if (mode === 'raw') { const mean = tot / 12; out = r.v.map((v) => (v / mean) * 100); }
+    else { const days = r.v.map((_, m) => BD.mdays(y, m)), mean = tot / d3.sum(days); out = r.v.map((v, m) => (v / days[m] / mean) * 100); }
+    icache.set(k, out); return out;
+  };
+  BD.argmax = (a) => { let b = 0; a.forEach((v, i) => { if (v > a[b]) b = i; }); return b; };
+  BD.argmin = (a) => { let b = 0; a.forEach((v, i) => { if (v < a[b]) b = i; }); return b; };
+  BD.gap = (a) => d3.max(a) - d3.min(a);
+  BD.avgIdx = (g, ys, mode = 'day') => { const rows = ys.map((y) => BD.idx(g, y, mode)).filter(Boolean); if (!rows.length) return null; return d3.range(12).map((m) => d3.mean(rows, (r) => r[m])); };
+  BD.win = (g, which) => { const ys = BD.years(g); return which === 'early' ? ys.slice(0, 10) : ys.slice(-10); };
+  BD.winLabel = (ys) => (!ys.length ? '' : ys[0] % 10 === 0 && ys[ys.length - 1] === ys[0] + 9 && ys.length === 10 ? 'the ' + ys[0] + 's' : ys[0] + '–' + ys[ys.length - 1]);
+  const allY = [...R.values()].flatMap((m) => [...m.keys()]);
+  BD.MINY = d3.min(allY); BD.MAXY = d3.max(allY);
+  BD.LONG = CT.filter((c) => c.y0 === 1960 && c.y1 >= 2023 && c.avg >= 10000).map((c) => c.g);
+  const THE = /^(Netherlands|United Kingdom|Czech Republic)$/;
+  BD.aMon = (i) => (/^[AEIOU]/.test(BD.MON[i]) ? 'an ' : 'a ') + BD.MON[i];
+  BD.cn = (g) => { const c = BD.BYG.get(g); if (!c) return g; if (g === 'EU27_2020') return 'the EU'; return (THE.test(c.name) ? 'the ' : '') + c.name; };
+  BD.cnC = (g) => { const s = BD.cn(g); return s.charAt(0).toUpperCase() + s.slice(1); };
+  BD.poss = (g) => { const s = BD.cn(g); return s + (/s$/.test(s) ? '’' : '’s'); };
+  BD.small = (g) => { const c = BD.BYG.get(g); return c && c.avg < 10000; };
+
+  // ----- US daily births -----
+  BD.US = dash.data('usd').data.map((r) => ({ m: +r.m, d: +r.d, i: +r.i / 10, se: +r.se / 10, b: +r.b, n: +r.n }));
+  [...BD.US].sort((a, b) => b.i - a.i).forEach((r, k) => { r.rank = k + 1; });
+  BD.USM = new Map(BD.US.map((r) => [r.m * 100 + r.d, r]));
+  BD.us = (m, d) => BD.USM.get(m * 100 + d) || null;
+  BD.T13 = dash.data('us13').data.map((r) => ({ y: +r.y, m: +r.m, w: +r.w, b6: +r.b6, b13: +r.b13, b20: +r.b20 }));
+  BD.META = dash.data('meta').data;
+  BD.GEST = +BD.META.gestation_days || 266;
+  // non-leap reference year for shifting dates by 266 days
+  const CUMN = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  BD.doyN = (m, d) => CUMN[m - 1] + d - 1;
+  BD.fromDoyN = (k) => { k = ((k % 365) + 365) % 365; let m = 11; while (CUMN[m] > k) m--; return { m: m + 1, d: k - CUMN[m] + 1 }; };
+  BD.dname = (m, d) => BD.MON[m - 1] + ' ' + d;
+  BD.dshort = (m, d) => BD.MS[m - 1] + ' ' + d;
+  // estimated conception date for a birthday (real calendar arithmetic; Feb 29 uses a leap year)
+  BD.concOf = (m, d, shift = 0) => { const y = m === 2 && d === 29 ? 2004 : 2001; const t = new Date(Date.UTC(y, m - 1, d) - (BD.GEST + shift) * 864e5); return { m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
+  BD.HOL = [
+    { m: 1, d: 1, n: 'New Year’s Day', fed: 1 }, { m: 2, d: 14, n: 'Valentine’s Day' }, { m: 4, d: 1, n: 'April Fools’ Day' }, { m: 7, d: 4, n: 'Independence Day', fed: 1 },
+    { m: 10, d: 31, n: 'Halloween' }, { m: 11, d: 11, n: 'Veterans Day', fed: 1 }, { m: 12, d: 24, n: 'Christmas Eve' }, { m: 12, d: 25, n: 'Christmas Day', fed: 1 }, { m: 12, d: 31, n: 'New Year’s Eve' }];
+  BD.FLOAT = [{ m: 5, d0: 25, d1: 31, n: 'Memorial Day (last Monday in May)' }, { m: 9, d0: 1, d1: 7, n: 'Labor Day (first Monday in September)' }, { m: 11, d0: 22, d1: 28, n: 'Thanksgiving (fourth Thursday in November)' }];
+  BD.holName = (m, d) => { const h = BD.HOL.find((x) => x.m === m && x.d === d); return h ? h.n : ''; };
+
+  // ----- state + pub/sub -----
+  const now = new Date();
+  const S = BD.S = { m: now.getMonth() + 1, d: now.getDate(), g: BD.BYG.has('NL') ? 'NL' : CT[0].g };
+  const charts = [], texts = [];
+  const run = (c) => { try { c.render(c.el); } catch (e) { console.error('[birthday] ' + (c.el.id || 'chart') + ': ' + e.message, e); } };
+  BD.chart = (el, render) => { if (!el) return null; const c = { el, render }; charts.push(c); run(c); return c; };
+  BD.text = (fn) => { texts.push(fn); try { fn(); } catch (e) { console.error('[birthday] text: ' + e.message, e); } };
+  BD.refresh = (only) => {
+    texts.forEach((f) => { try { f(); } catch (e) { console.error('[birthday] text: ' + e.message, e); } });
+    charts.forEach((c) => { if (!only || only.includes(c.el.id)) run(c); });
+  };
+  const subs = [];
+  BD.on = (fn) => subs.push(fn);
+  BD.set = (patch) => { const old = { ...S }; Object.assign(S, patch); subs.forEach((f) => { try { f(old); } catch (e) { console.error('[birthday] sub: ' + e.message, e); } }); BD.refresh(); };
+  BD.put = (k, html) => document.querySelectorAll('[data-k="' + k + '"]').forEach((el) => { el.innerHTML = html; });
+  BD.fill = (k, html) => document.querySelectorAll('[data-fill="' + k + '"]').forEach((el) => { el.innerHTML = html; });
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => { clearTimeout(BD._rz); BD._rz = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth; BD.refresh(); }, 180); });
+
+  // ----- shared chart helpers -----
+  BD.svg = (el, W, H, label) => {
+    let s = d3.select(el).select(':scope > svg.dw-svg');
+    if (s.empty()) s = d3.select(el).insert('svg', ':first-child').attr('class', 'dw-svg').attr('role', 'presentation');
+    s.attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H);
+    if (label) el.setAttribute('aria-label', label);
+    return s;
+  };
+  BD.layer = (svg, cls) => { let g = svg.select(':scope > g.' + cls); if (g.empty()) g = svg.append('g').attr('class', cls); return g; };
+  BD.tip = (el) => { let t = el.querySelector(':scope > .dw-tip'); if (!t) { t = document.createElement('div'); t.className = 'dw-tip'; t.hidden = true; el.appendChild(t); } return t; };
+  BD.showTip = (el, html, x, y) => {
+    const tip = BD.tip(el); tip.innerHTML = html; tip.hidden = false;
+    const W = el.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let lx = x + 14; if (lx + tw > W) lx = Math.max(0, x - tw - 14);
+    let ly = y - th - 12; if (ly < 0) ly = y + 16;
+    tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+  };
+  BD.hideTip = (el) => { const t = el.querySelector(':scope > .dw-tip'); if (t) t.hidden = true; };
+  document.addEventListener('pointerdown', (e) => { document.querySelectorAll('.dw.bd .dw-fig').forEach((f) => { if (!f.contains(e.target)) BD.hideTip(f); }); });
+  BD.press = (sel, el) => document.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b === el)));
+}
+</script>
+<script>
+{
+  // ---------- The "you" bar, hero calendar page, dek, about cards, KPIs, drawer facts ----------
+  const BD = window.BD, S = BD.S;
+  const selM = document.getElementById('bd-m'), selD = document.getElementById('bd-d'), selG = document.getElementById('bd-g');
+  selM.innerHTML = BD.MS.map((m, i) => '<option value="' + (i + 1) + '">' + m + '</option>').join('');
+  const fillDays = () => {
+    const n = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][S.m - 1];
+    selD.innerHTML = d3.range(1, n + 1).map((d) => '<option value="' + d + '">' + d + '</option>').join('');
+  };
+  const cty = BD.CT.filter((c) => c.g !== 'EU27_2020'), eu = BD.CT.filter((c) => c.g === 'EU27_2020');
+  selG.innerHTML = cty.map((c) => '<option value="' + c.g + '">' + BD.esc(c.name) + '</option>').join('') + (eu.length ? '<optgroup label="All EU countries together">' + eu.map((c) => '<option value="' + c.g + '">' + BD.esc(c.name) + '</option>').join('') + '</optgroup>' : '');
+  const sync = () => { selM.value = String(S.m); fillDays(); selD.value = String(S.d); selG.value = S.g; };
+  sync(); BD.on(sync);
+  selM.addEventListener('change', () => { const m = +selM.value, n = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; BD.set({ m, d: Math.min(S.d, n) }); });
+  selD.addEventListener('change', () => BD.set({ d: +selD.value }));
+  selG.addEventListener('change', () => BD.set({ g: selG.value }));
+
+  BD.text(() => {
+    document.getElementById('bd-hero-m').textContent = BD.MS[S.m - 1].toUpperCase();
+    document.getElementById('bd-hero-d').textContent = S.d;
+    const u = BD.us(S.m, S.d), c = BD.BYG.get(S.g);
+    document.getElementById('bd-you-s').innerHTML = (u ? BD.esc(BD.dshort(S.m, S.d)) + ' ranks <b>#' + u.rank + ' of 366</b> US birthdays' : '') + ' · ' + BD.esc(c.name) + ', data ' + c.y0 + '–' + c.y1;
+  });
+
+  // ----- dek: the Netherlands hook, recomputed from the data -----
+  const nlPk = (y) => { const ix = BD.idx('NL', y, 'day'); return ix ? BD.MON[BD.argmax(ix)] : '—'; };
+  BD.put('dek_nl1', nlPk(1965)); BD.put('dek_nl2', nlPk(2024));
+  const f13 = BD.T13.filter((r) => r.w === 5).map((r) => r.b13 / ((r.b6 + r.b20) / 2));
+  const o13 = BD.T13.filter((r) => r.w !== 5).map((r) => r.b13 / ((r.b6 + r.b20) / 2));
+  BD.F13 = { fri: (d3.mean(f13) - 1) * 100, oth: (d3.mean(o13) - 1) * 100, n: f13.length, no: o13.length };
+  BD.put('dek_f13', 'about ' + Math.round(-BD.F13.fri) + '%');
+
+  // ----- about cards -----
+  const nCty = BD.CT.filter((c) => c.g !== 'EU27_2020').length;
+  let euBirths = 0; BD.R.forEach((m, g) => { if (g !== 'EU27_2020') m.forEach((r) => { euBirths += d3.sum(r.v); }); });
+  BD.put('ab_cty', String(nCty)); BD.put('ab_births', 'about ' + BD.mil(euBirths));
+  BD.put('ab_us', 'about ' + BD.mil(d3.sum(BD.US, (r) => r.b * r.n)));
+
+  // ----- spring share, long-run set -----
+  BD.shareIn = (y0, y1) => {
+    let n = 0, sp = 0, lt = 0;
+    BD.LONG.forEach((g) => { for (let y = y0; y <= y1; y++) { const ix = BD.idx(g, y); if (!ix) continue; const p = BD.argmax(ix); n++; if (p >= 2 && p <= 4) sp++; if (p >= 6 && p <= 8) lt++; } });
+    return { n, sp: n ? (sp / n) * 100 : NaN, lt: n ? (lt / n) * 100 : NaN };
+  };
+  // the ten most recent years in which all but at most one long-run country have data
+  const lateEnd = d3.max(d3.range(BD.MINY, BD.MAXY + 1).filter((y) => BD.LONG.filter((g) => BD.row(g, y)).length >= BD.LONG.length - 1));
+  BD.LATE10 = [lateEnd - 9, lateEnd];
+  const s60 = BD.shareIn(1960, 1969), sNow = BD.shareIn(BD.LATE10[0], BD.LATE10[1]);
+  BD.S60 = s60; BD.SNOW = sNow;
+  BD.put('k_spring', Math.round(s60.sp) + '% → ' + Math.round(sNow.sp) + '%');
+  BD.put('k_spring_s', 'Share of years whose busiest month was March–May: 1960s vs ' + BD.LATE10[0] + '–' + BD.LATE10[1] + ', in the 13 countries with data since 1960');
+
+  // ----- KPIs that follow the you bar -----
+  BD.put('k_f13', BD.minus(BD.F13.fri.toFixed(1)) + '%');
+  BD.put('k_f13_s', 'US births vs the Fridays a week before and after; ' + BD.F13.n + ' Friday the 13ths, 1994–2014');
+  BD.text(() => {
+    const u = BD.us(S.m, S.d);
+    BD.put('k_rank', u ? '#' + u.rank + ' <small style="font-size:.5em;font-weight:600">of 366</small>' : '—');
+    BD.put('k_rank_s', u ? BD.esc(BD.dname(S.m, S.d)) + ': ' + BD.mf(u.i) + ' babies than on an average day like it (US, 1994–2014)' : '—');
+  });
+
+  // ----- facts inside the explain drawer, from the data -----
+  const nl = BD.row('NL', 1965);
+  if (nl) BD.fill('perday', 'Netherlands, 1965: March had ' + BD.fmt(nl.v[2]) + ' births and April ' + BD.fmt(nl.v[3]) + '. Per day that is ' + BD.fmt(Math.round(nl.v[2] / 31)) + ' in March and ' + BD.fmt(Math.round(nl.v[3] / 30)) + ' in April, so April was the busier month.');
+  BD.fill('eurostat', nCty + ' countries and the EU as a whole · ' + BD.fmt([...BD.R.values()].reduce((a, m) => a + m.size, 0)) + ' complete country-years · ' + BD.MINY + '–' + BD.MAXY);
+  let prov = 0; BD.R.forEach((m) => m.forEach((r) => { if (r.f) prov++; }));
+  BD.fill('provisional', prov + ' country-years on this page contain provisional months. Years with forecast months were dropped (for example 2025 for Bulgaria, Finland, Lithuania and Malta).');
+  BD.fill('longrun', BD.LONG.map((g) => BD.BYG.get(g).name).join(', ') + '. Germany’s data ends in 2023.');
+  const lr = (y0, y1) => d3.median(BD.LONG.flatMap((g) => d3.range(y0, y1 + 1).map((y) => BD.idx(g, y)).filter(Boolean).map(BD.gap)));
+  BD.fill('strength', 'Median gap in the 13 long-run countries: ' + lr(1960, 1969).toFixed(0) + '% in the 1960s, ' + lr(BD.LATE10[0], BD.LATE10[1]).toFixed(0) + '% in ' + BD.LATE10[0] + '–' + BD.LATE10[1] + '. It shrank in the north-west and grew in the south.');
+  const dow = BD.META.us_dow || [];
+  if (dow.length === 7) BD.fill('weekday', 'An average Tuesday had ' + BD.pp(dow[1], 0) + ' babies compared with the average day of its year; Saturdays ' + BD.pp(dow[5], 0) + ' and Sundays ' + BD.pp(dow[6], 0) + ' (1994–2014).');
+  const xmas = BD.us(12, 25), ny = BD.us(1, 1), j4 = BD.us(7, 4);
+  if (xmas) BD.fill('planned', 'Christmas Day: ' + BD.mf(xmas.i, 0) + ' babies than an average day like it · New Year’s Day ' + BD.mf(ny.i, 0) + ' · Fourth of July ' + BD.mf(j4.i, 0));
+  const ov = BD.META.us_overlap || [];
+  if (ov.length) BD.fill('ussources', 'In ' + ov[0].y + '–' + ov[ov.length - 1].y + ' the SSA file counts ' + (d3.mean(ov, (o) => o.ssa / o.cdc - 1) * 100).toFixed(1) + '% more births than the CDC file (' + BD.fmt(ov[0].ssa) + ' vs ' + BD.fmt(ov[0].cdc) + ' in ' + ov[0].y + '). Because every date is compared with the same weekday in the same year, the difference cancels out.');
+  BD.fill('f13', BD.F13.n + ' Friday the 13ths: ' + BD.minus(BD.F13.fri.toFixed(1)) + '% · the other ' + BD.F13.no + ' 13ths: ' + BD.minus(BD.F13.oth.toFixed(1)) + '%');
+}
+</script>
+<script>
+{
+  // ---------- Chapter 1: month × year heatmap ----------
+  const BD = window.BD, S = BD.S;
+  const H = { mode: 'day' };
+  const LIM = 15;
+  document.querySelectorAll('#bd-heat-mode .dw-chip').forEach((b) => b.addEventListener('click', () => { H.mode = b.dataset.mode; BD.press('#bd-heat-mode .dw-chip', b); BD.refresh(['bd-heat']); }));
+  document.getElementById('bd-heat-leg').innerHTML = '<span class="bd-grad"><span>' + LIM + '% quieter</span><i></i><span>' + LIM + '% busier</span></span><span><i class="bd-dot"></i> busiest month that year</span><span><i class="bd-sw" style="background:var(--bd-nodata)"></i> no data</span>';
+
+  BD.text(() => {
+    const g = S.g, e = BD.win(g, 'early'), l = BD.win(g, 'late');
+    const ea = BD.avgIdx(g, e), la = BD.avgIdx(g, l), em = BD.argmax(ea), lm = BD.argmax(la);
+    BD.put('c_name', BD.esc(BD.cn(g))); BD.put('c_name2', BD.esc(BD.cn(g)));
+    BD.put('h1', em === lm
+      ? 'In ' + BD.esc(BD.cn(g)) + ', the busiest month for births was ' + BD.MON[em] + ' in ' + BD.winLabel(e) + ' and still is in ' + BD.winLabel(l)
+      : 'In ' + BD.esc(BD.cn(g)) + ', the busiest month for births moved from ' + BD.MON[em] + ' in ' + BD.winLabel(e) + ' to ' + BD.MON[lm] + ' in ' + BD.winLabel(l));
+    // 31-day months win raw counts more often than per-day counts
+    const ys = BD.years(g), long = (m) => [0, 2, 4, 6, 7, 9, 11].includes(m);
+    const rawLong = ys.filter((y) => long(BD.argmax(BD.idx(g, y, 'raw')))).length, dayLong = ys.filter((y) => long(BD.argmax(BD.idx(g, y, 'day')))).length;
+    const y0 = ys[0], y1 = ys[ys.length - 1];
+    const pk = (y, mode) => BD.MON[BD.argmax(BD.idx(g, y, mode))];
+    const close = (y) => { const lx = BD.idx(g, y), lo = [...lx].sort((a, b) => b - a); return lo[0] - lo[1] < 0.5 ? 'only ' + (lo[0] - lo[1]).toFixed(1) + ' points ahead of ' + BD.MON[lx.indexOf(lo[1])] : ''; };
+    const note = (y) => { const n = [close(y), pk(y, 'raw') !== pk(y, 'day') ? 'raw totals say ' + pk(y, 'raw') : ''].filter(Boolean); return n.length ? ' (' + n.join('; ') + ')' : ''; };
+    BD.put('t1', '<b>What it shows:</b> counted per day, ' + BD.esc(BD.poss(g)) + ' busiest month was ' + pk(y0, 'day') + ' in ' + y0 + note(y0) + ' and ' + pk(y1, 'day') + ' in ' + y1 + note(y1) + '. Raw totals flatter long months: a 31-day month comes out on top in ' + Math.round((rawLong / ys.length) * 100) + '% of years when you count raw totals, but in ' + Math.round((dayLong / ys.length) * 100) + '% when you count per day. Seven of the twelve months have 31 days.');
+  });
+
+  BD.chart(document.getElementById('bd-heat'), (el) => {
+    const g = S.g, mode = H.mode, ys = BD.years(g), div = BD.div(LIM);
+    const Y0 = BD.MINY, Y1 = BD.MAXY, NY = Y1 - Y0 + 1;
+    const W = Math.max(260, el.clientWidth), phone = W < 560;
+    let ml, mt, cw, ch, HH;
+    if (!phone) { ml = 36; mt = 4; cw = (W - ml - 2) / NY; ch = Math.max(14, Math.min(22, cw * 1.25)); HH = mt + 12 * ch + 22; }
+    else { ml = 40; mt = 18; cw = (W - ml - 2) / 12; ch = 6.5; HH = mt + NY * ch + 4; }
+    const gap = (phone ? cw : cw) >= 7 ? 1 : 0;
+    const xy = (y, m) => (phone ? [ml + m * cw, mt + (y - Y0) * ch] : [ml + (y - Y0) * cw, mt + m * ch]);
+    const c = BD.BYG.get(g);
+    const svg = BD.svg(el, W, HH, 'Heatmap: births per ' + (mode === 'day' ? 'day' : 'month') + ' in each month of each year in ' + c.name + ', ' + c.y0 + ' to ' + c.y1 + ', compared with the year’s average. ' + document.querySelector('[data-k="h1"]').textContent);
+    const key = (phone ? 'p' : 'd') + W;
+    if (el._key !== key) { svg.selectAll('*').remove(); el._key = key; }
+    const bg = BD.layer(svg, 'bg'), ax = BD.layer(svg, 'ax'), cells = BD.layer(svg, 'cells'), dots = BD.layer(svg, 'dots'), hl = BD.layer(svg, 'hl');
+    if (bg.select('rect').empty()) {
+      bg.append('rect').attr('x', ml).attr('y', mt).attr('width', phone ? 12 * cw : NY * cw).attr('height', phone ? NY * ch : 12 * ch).attr('fill', BD.C.none).attr('rx', 2);
+      if (!phone) {
+        const step = cw * 5 >= 34 ? 5 : 10;
+        ax.selectAll('text.yr').data(d3.range(Y0, Y1 + 1).filter((y) => y % step === 0)).join('text').attr('class', 'yr').attr('x', (y) => ml + (y - Y0 + 0.5) * cw).attr('y', HH - 6).attr('text-anchor', 'middle').text((y) => y);
+        ax.selectAll('text.mo').data(d3.range(12)).join('text').attr('class', 'mo').attr('x', ml - 6).attr('y', (m) => mt + (m + 0.5) * ch).attr('dy', '0.34em').attr('text-anchor', 'end').text((m) => (ch >= 16 ? BD.MS[m] : BD.MI[m]));
+      } else {
+        ax.selectAll('text.yr').data(d3.range(Y0, Y1 + 1).filter((y) => y % 10 === 0)).join('text').attr('class', 'yr').attr('x', ml - 6).attr('y', (y) => mt + (y - Y0 + 0.5) * ch).attr('dy', '0.34em').attr('text-anchor', 'end').text((y) => y);
+        ax.selectAll('text.mo').data(d3.range(12)).join('text').attr('class', 'mo').attr('x', (m) => ml + (m + 0.5) * cw).attr('y', mt - 6).attr('text-anchor', 'middle').text((m) => BD.MI[m]);
+      }
+    }
+    const data = [], peaks = [];
+    ys.forEach((y) => { const ix = BD.idx(g, y, mode), r = BD.row(g, y), p = BD.argmax(ix); ix.forEach((v, m) => data.push({ y, m, v, b: r.v[m], f: r.f, pk: m === p })); peaks.push({ y, m: p }); });
+    const t = svg.transition().duration(BD.DUR);
+    cells.selectAll('rect').data(data, (d) => d.y * 100 + d.m).join(
+      (en) => en.append('rect').attr('x', (d) => xy(d.y, d.m)[0]).attr('y', (d) => xy(d.y, d.m)[1]).attr('width', Math.max(1, cw - gap)).attr('height', Math.max(1, ch - gap)).attr('fill', BD.C.mid).call((s) => s.transition(t).attr('fill', (d) => div(d.v - 100))),
+      (up) => up.call((s) => s.transition(t).attr('fill', (d) => div(d.v - 100))),
+      (ex) => ex.remove());
+    const r = phone ? 2.1 : Math.max(2, Math.min(3.6, cw * 0.22));
+    dots.selectAll('circle').data(peaks, (d) => d.y).join(
+      (en) => en.append('circle').attr('r', r).attr('fill', BD.C.ink).attr('stroke', BD.C.panel).attr('stroke-width', 1).attr('cx', (d) => xy(d.y, d.m)[0] + (cw - gap) / 2).attr('cy', (d) => xy(d.y, d.m)[1] + (ch - gap) / 2),
+      (up) => up.call((s) => s.transition(t).attr('cx', (d) => xy(d.y, d.m)[0] + (cw - gap) / 2).attr('cy', (d) => xy(d.y, d.m)[1] + (ch - gap) / 2)),
+      (ex) => ex.remove()).style('pointer-events', 'none');
+    // hover / tap
+    const byKey = new Map(data.map((d) => [d.y * 100 + d.m, d]));
+    let box = hl.select('rect'); if (box.empty()) box = hl.append('rect').attr('fill', 'none').attr('stroke', BD.C.ink).attr('stroke-width', 2).style('opacity', 0).style('pointer-events', 'none');
+    const pick = (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      const y = Y0 + Math.floor(((phone ? py - mt : px - ml) / (phone ? ch : cw))), m = Math.floor((phone ? px - ml : py - mt) / (phone ? cw : ch));
+      return byKey.get(y * 100 + m) || null;
+    };
+    svg.on('pointermove pointerdown', (ev) => {
+      const d = pick(ev);
+      if (!d) { box.style('opacity', 0); BD.hideTip(el); return; }
+      const [x, y] = xy(d.y, d.m);
+      box.attr('x', x - 1).attr('y', y - 1).attr('width', cw - gap + 2).attr('height', ch - gap + 2).style('opacity', 1);
+      const days = BD.mdays(d.y, d.m);
+      BD.showTip(el, '<div class="t">' + BD.MON[d.m] + ' ' + d.y + '</div><div><b>' + BD.fmt(d.b) + '</b> births · <b>' + BD.fmt(Math.round(d.b / days)) + '</b> a day (' + days + ' days)</div><div>' + BD.mf(d.v) + (mode === 'day' ? ' per day than the year’s average day' : ' than the year’s average month') + '</div>' + (d.pk ? '<div class="m">Busiest month of ' + d.y + '</div>' : '') + (d.f === 'p' ? '<div class="m">Includes provisional figures</div>' : ''), x + cw / 2, y);
+    }).on('pointerleave', () => { box.style('opacity', 0); BD.hideTip(el); });
+    // table view
+    const tb = document.getElementById('bd-heat-tb');
+    tb.innerHTML = ys.slice().reverse().map((y) => { const ix = BD.idx(g, y, mode), a = BD.argmax(ix), b = BD.argmin(ix); return '<tr><td>' + y + (BD.row(g, y).f ? ' <span class="dw-muted">(provisional)</span>' : '') + '</td><td>' + BD.MON[a] + ' ' + BD.pp(ix[a]) + '</td><td>' + BD.MON[b] + ' ' + BD.pp(ix[b]) + '</td><td>' + BD.fmt(d3.sum(BD.row(g, y).v)) + '</td></tr>'; }).join('');
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 2: guess the busiest month ----------
+  const BD = window.BD, S = BD.S;
+  const G = BD.G = { pick: null, revealed: false, scores: {}, g: S.g };
+  const cards = document.getElementById('bd-cards');
+  cards.innerHTML = BD.MS.map((m, i) => '<button type="button" class="bd-card" data-m="' + i + '" aria-pressed="false" aria-label="' + BD.MON[i] + '"><b>' + m + '</b><small>' + [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][i] + (i === 1 ? '/29' : '') + ' days</small></button>').join('');
+  const res = document.getElementById('bd-g-res'), again = document.getElementById('bd-again'), rv = document.getElementById('bd-reveal');
+  const answer = () => { const ys = BD.years(S.g), y = ys[ys.length - 1], ix = BD.idx(S.g, y); const order = d3.range(12).sort((a, b) => ix[b] - ix[a]); return { y, ix, best: order[0], order, f: BD.row(S.g, y).f }; };
+  const paint = () => {
+    const a = answer();
+    cards.querySelectorAll('.bd-card').forEach((b) => { b.setAttribute('aria-pressed', String(+b.dataset.m === G.pick)); b.classList.toggle('ans', G.revealed && +b.dataset.m === a.best); });
+    again.hidden = !G.revealed; rv.hidden = G.revealed;
+  };
+  cards.addEventListener('click', (e) => {
+    const b = e.target.closest('.bd-card'); if (!b) return;
+    G.pick = +b.dataset.m; G.revealed = false; paint();
+    res.textContent = 'Your guess: ' + BD.MON[G.pick] + '. Press Reveal.';
+    BD.refresh(['bd-gchart']);
+  });
+  rv.addEventListener('click', () => {
+    if (G.pick === null) { res.textContent = 'Pick a month first: tap the month you think was busiest.'; return; }
+    const a = answer(); G.revealed = true;
+    G.scores[S.g] = { pick: G.pick, best: a.best, rank: a.order.indexOf(G.pick) + 1, y: a.y };
+    paint(); BD.refresh(['bd-gchart']);
+  });
+  again.addEventListener('click', () => { G.revealed = false; G.pick = null; paint(); res.textContent = 'Pick a month, then press Reveal.'; BD.refresh(['bd-gchart']); });
+  BD.on((old) => { if (old.g !== S.g) { G.revealed = false; G.pick = null; paint(); res.textContent = 'New country: pick a month, then press Reveal.'; } });
+
+  BD.text(() => {
+    const a = answer(), c = BD.BYG.get(S.g);
+    BD.put('g_year', String(a.y));
+    BD.put('k_busy_l', 'Busiest month, ' + BD.esc(c.name) + ' ' + a.y);
+    if (G.revealed) {
+      BD.put('k_busy', BD.MON[a.best]);
+      BD.put('k_busy_s', BD.mf(a.ix[a.best]) + ' births per day than the year’s average day' + (a.f ? ' (provisional)' : ''));
+      const sc = G.scores[S.g], hit = sc.rank === 1;
+      res.innerHTML = (hit ? '<b>You got it.</b> ' : '') + 'The busiest month in ' + BD.esc(BD.cn(S.g)) + ' in ' + a.y + ' was <b>' + BD.MON[a.best] + '</b>, with ' + BD.mf(a.ix[a.best]) + ' births per day than an average day.' + (hit ? '' : ' Your pick, ' + BD.MON[sc.pick] + ', ranked <b>' + BD.ord(sc.rank) + ' of 12</b> (' + BD.pp(a.ix[sc.pick]) + ').');
+      const lo = a.order[11];
+      BD.put('t2', '<b>What it shows:</b> in ' + a.y + ', ' + BD.esc(BD.poss(S.g)) + ' busiest month (' + BD.MON[a.best] + ') had ' + (a.ix[a.best] - a.ix[lo]).toFixed(0) + '% more babies a day, relative to an average day, than its quietest month (' + BD.MON[lo] + '). ' + (a.ix[a.order[0]] - a.ix[a.order[1]] < 1 ? 'The runner-up, ' + BD.MON[a.order[1]] + ', was less than one point behind, so in another year the order could easily swap.' : 'The runner-up was ' + BD.MON[a.order[1]] + '.'));
+    } else {
+      BD.put('k_busy', '?'); BD.put('k_busy_s', 'Make your guess in Chapter 2 first');
+      BD.put('t2', '<b>What it shows:</b> make your guess first.');
+    }
+    const keys = Object.keys(G.scores);
+    const sc = document.getElementById('bd-score');
+    sc.innerHTML = keys.map((g) => { const s = G.scores[g]; return '<span class="' + (s.rank === 1 ? 'hit' : '') + '">' + BD.esc(BD.BYG.get(g).name) + ': you said ' + BD.MS[s.pick] + ', it was ' + BD.MS[s.best] + (s.rank === 1 ? ' ✓' : ' (' + BD.ord(s.rank) + ')') + '</span>'; }).join('') +
+      (keys.length ? '<span class="hit">Right first time: ' + keys.filter((g) => G.scores[g].rank === 1).length + ' of ' + keys.length + '</span>' : '');
+  });
+
+  BD.chart(document.getElementById('bd-gchart'), (el) => {
+    const a = answer(), W = Math.max(260, el.clientWidth), HH = 220, m = { t: 26, r: 8, b: 24, l: 40 };
+    const svg = BD.svg(el, W, HH, G.revealed ? 'Births per day by month in ' + BD.BYG.get(S.g).name + ', ' + a.y + ': busiest ' + BD.MON[a.best] : 'Hidden until you reveal: births per day by month');
+    const lo = Math.min(92, d3.min(a.ix) - 1), hi = Math.max(108, d3.max(a.ix) + 1);
+    const x = d3.scaleBand().domain(d3.range(12)).range([m.l, W - m.r]).paddingInner(0.25).paddingOuter(0.1);
+    const y = d3.scaleLinear().domain([lo, hi]).range([HH - m.b, m.t]);
+    const ax = BD.layer(svg, 'ax'), bars = BD.layer(svg, 'bars'), lab = BD.layer(svg, 'lab');
+    ax.selectAll('*').remove();
+    y.ticks(4).forEach((v) => { ax.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); ax.append('text').attr('x', m.l - 6).attr('y', y(v)).attr('dy', '0.34em').attr('text-anchor', 'end').text(v === 100 ? 'avg' : BD.minus((v - 100) > 0 ? '+' + (v - 100) : String(v - 100)) + '%'); });
+    ax.append('line').attr('class', 'axis').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(100)).attr('y2', y(100)).attr('stroke-width', 1.5);
+    ax.selectAll('text.mo').data(d3.range(12)).join('text').attr('class', 'mo').attr('x', (i) => x(i) + x.bandwidth() / 2).attr('y', HH - 6).attr('text-anchor', 'middle').text((i) => (x.bandwidth() > 26 ? BD.MS[i] : BD.MI[i]));
+    const t = svg.transition().duration(BD.DUR);
+    const data = d3.range(12).map((i) => ({ i, v: a.ix[i] }));
+    bars.selectAll('rect').data(data, (d) => d.i).join((en) => en.append('rect').attr('rx', 3).attr('x', (d) => x(d.i)).attr('width', x.bandwidth()).attr('y', y(100)).attr('height', 0))
+      .attr('x', (d) => x(d.i)).attr('width', x.bandwidth())
+      .attr('stroke', (d) => (d.i === G.pick ? BD.C.ink : 'none')).attr('stroke-width', 2)
+      .transition(t)
+      .attr('y', (d) => (G.revealed ? y(Math.max(100, d.v)) : y(100) - 2)).attr('height', (d) => (G.revealed ? Math.abs(y(d.v) - y(100)) : 4))
+      .attr('fill', (d) => (G.revealed ? (d.v >= 100 ? BD.C.warm : BD.C.cool) : d.i === G.pick ? BD.C.ink : BD.C.line));
+    lab.selectAll('*').remove();
+    if (G.revealed) {
+      const bx = x(a.best) + x.bandwidth() / 2, by = y(a.ix[a.best]) - 8;
+      lab.append('text').attr('class', 'lbl').attr('x', Math.min(W - 40, Math.max(m.l + 30, bx))).attr('y', Math.max(12, by)).attr('text-anchor', 'middle').text('Busiest ' + BD.pp(a.ix[a.best]));
+      if (G.pick !== null && G.pick !== a.best) { const px = x(G.pick) + x.bandwidth() / 2, v = a.ix[G.pick]; lab.append('text').attr('class', 'lbl').attr('x', Math.min(W - 40, Math.max(m.l + 30, px))).attr('y', v >= 100 ? y(v) - 8 : y(v) + 16).attr('text-anchor', 'middle').text('You ' + BD.pp(v)); }
+    } else {
+      lab.append('text').attr('class', 'lbl').attr('x', (m.l + W) / 2).attr('y', m.t - 8).attr('text-anchor', 'middle').text(G.pick === null ? 'Tap a month above, then Reveal' : 'Your pick: ' + BD.MON[G.pick] + '. Press Reveal');
+    }
+    svg.on('pointermove pointerdown', (ev) => {
+      if (!G.revealed) return;
+      const [px] = d3.pointer(ev, svg.node()); const i = Math.floor((px - m.l) / ((W - m.l - m.r) / 12));
+      if (i < 0 || i > 11) { BD.hideTip(el); return; }
+      const r = BD.row(S.g, a.y);
+      BD.showTip(el, '<div class="t">' + BD.MON[i] + ' ' + a.y + '</div><div><b>' + BD.fmt(r.v[i]) + '</b> births, <b>' + BD.fmt(Math.round(r.v[i] / BD.mdays(a.y, i))) + '</b> a day</div><div>' + BD.mf(a.ix[i]) + ' per day than the average day</div><div class="m">Rank ' + (a.order.indexOf(i) + 1) + ' of 12</div>', x(i) + x.bandwidth() / 2, y(Math.max(100, a.ix[i])));
+    }).on('pointerleave', () => BD.hideTip(el));
+  });
+  paint();
+}
+</script>
+<script>
+{
+  // ---------- Chapter 3: the spring peak faded (peaks × latitude, Play) ----------
+  const BD = window.BD, S = BD.S;
+  const T = BD.T = { year: 1965, small: true, timer: null };
+  const range = document.getElementById('bd-year'), out = document.getElementById('bd-year-out'), play = document.getElementById('bd-play');
+  range.min = BD.MINY; range.max = BD.MAXY;
+  const setYear = (y) => { T.year = y; range.value = y; out.textContent = y; BD.refresh(['bd-scatter', 'bd-share']); };
+  const stop = () => { clearInterval(T.timer); T.timer = null; play.setAttribute('aria-pressed', 'false'); play.textContent = '▶ Play'; play.setAttribute('aria-label', 'Play the years'); };
+  play.setAttribute('aria-label', 'Play the years');
+  play.addEventListener('click', () => {
+    if (T.timer) { stop(); return; }
+    if (T.year >= BD.MAXY) setYear(BD.MINY);
+    play.setAttribute('aria-pressed', 'true'); play.textContent = '❚❚ Pause'; play.setAttribute('aria-label', 'Pause');
+    T.timer = setInterval(() => { if (T.year >= BD.MAXY) { stop(); return; } setYear(T.year + 1); }, BD.RM ? 700 : 340);
+  });
+  range.addEventListener('input', () => { stop(); setYear(+range.value); });
+  document.querySelectorAll('.bd-small').forEach((b) => b.addEventListener('click', () => { T.small = b.dataset.small === '1'; BD.press('.bd-small', b); BD.refresh(['bd-scatter']); }));
+  document.getElementById('bd-sc-leg').innerHTML = '<span><svg width="60" height="12" aria-hidden="true"><defs><linearGradient id="bd-latg"><stop offset="0" stop-color="var(--bd-lat-lo)"/><stop offset="1" stop-color="var(--bd-lat-hi)"/></linearGradient></defs><rect width="60" height="12" rx="3" fill="url(#bd-latg)"/></svg> south → north</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--bd-lat-hi)" stroke-width="1.5"/></svg> under 10,000 births a year</span><span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="var(--bd-lat-lo)" stroke="var(--bd-ink)" stroke-width="2.5"/></svg> your country</span>';
+
+  const hash = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 1000; return h / 1000; };
+  const lat = d3.scaleLinear().domain([35, 65]).range([BD.C.latLo, BD.C.latHi]).interpolate(d3.interpolateLab).clamp(true);
+
+  BD.text(() => {
+    const a = Math.round(BD.S60.sp), b = Math.round(BD.SNOW.sp);
+    BD.put('h3', 'The spring baby peak faded: ' + a + '% of years peaked in March–May in the 1960s, ' + b + '% in ' + BD.LATE10[0] + '–' + BD.LATE10[1]);
+    BD.put('h3b', 'Late summer took over: July–September peaks went from ' + Math.round(BD.S60.lt) + '% of years to ' + Math.round(BD.SNOW.lt) + '%');
+    // latitude: average busiest month, north vs south, recent decade, countries with 10,000+ births
+    const rec = BD.CT.filter((c) => c.lat != null && c.avg >= 10000);
+    const band = (f) => { const v = []; rec.filter(f).forEach((c) => { for (let y = BD.LATE10[0]; y <= BD.LATE10[1]; y++) { const ix = BD.idx(c.g, y); if (ix) v.push(BD.argmax(ix)); } }); return v; };
+    const north = band((c) => c.lat >= 55), south = band((c) => c.lat < 45);
+    const nm = (v) => { const t = d3.mean(v); return BD.MON[Math.round(t)]; };
+    const share = (v, lo, hi) => Math.round((v.filter((p) => p >= lo && p <= hi).length / v.length) * 100);
+    const g = S.g, e = BD.win(g, 'early'), l = BD.win(g, 'late');
+    const ge = d3.mean(e.map((y) => BD.gap(BD.idx(g, y)))), gl = d3.mean(l.map((y) => BD.gap(BD.idx(g, y))));
+    BD.put('t3', '<b>What it shows:</b> spring birthdays (summer conceptions) stopped being the norm in a single generation. Latitude still matters: in ' + BD.LATE10[0] + '–' + BD.LATE10[1] + ', countries with capitals north of 55° peaked in May–July in ' + share(north, 4, 6) + '% of years, those south of 45° in August–October in ' + share(south, 7, 9) + '%. The size of the swing did not simply fade: in ' + BD.esc(BD.cn(g)) + ' the gap between the busiest and quietest month averaged ' + ge.toFixed(0) + '% in ' + BD.winLabel(e) + ' and ' + gl.toFixed(0) + '% in ' + BD.winLabel(l) + '. Season goes with birth timing; this data cannot say why.');
+  });
+
+  BD.chart(document.getElementById('bd-scatter'), (el) => {
+    const W = Math.max(260, el.clientWidth), phone = W < 560, HH = phone ? 330 : 380, m = { t: 26, r: 10, b: 26, l: phone ? 34 : 44 };
+    const yr = T.year;
+    const pts = BD.CT.filter((c) => c.lat != null && BD.row(c.g, yr) && (T.small || c.avg >= 10000 || c.g === S.g)).map((c) => {
+      const ix = BD.idx(c.g, yr), p = BD.argmax(ix); return { g: c.g, c, p, gap: BD.gap(ix), v: ix[p], small: c.avg < 10000 };
+    });
+    const x = d3.scaleBand().domain(d3.range(12)).range([m.l, W - m.r]).paddingInner(0);
+    const y = d3.scaleLinear().domain([34, 66]).range([HH - m.b, m.t]);
+    const r = d3.scaleSqrt().domain([0, 40]).range([3, phone ? 9 : 12]).clamp(true);
+    const svg = BD.svg(el, W, HH, 'Busiest birth month and capital latitude of ' + pts.length + ' countries in ' + yr);
+    const key = W + ':' + HH; if (el._key !== key) { svg.selectAll('*').remove(); el._key = key; }
+    const bg = BD.layer(svg, 'bg'), dots = BD.layer(svg, 'dots'), lab = BD.layer(svg, 'lab');
+    if (bg.select('rect').empty()) {
+      [[2, 4, BD.C.spring, 'Spring'], [6, 8, BD.C.late, 'Late summer']].forEach(([a, b, col, t]) => {
+        bg.append('rect').attr('x', x(a)).attr('y', m.t).attr('width', x(b) + x.bandwidth() - x(a)).attr('height', HH - m.t - m.b).attr('fill', col).attr('opacity', 0.08);
+        bg.append('text').attr('x', x(a) + 4).attr('y', m.t - 8).style('fill', col).style('font-weight', 700).text(t);
+      });
+      [35, 45, 55, 65].forEach((v) => { bg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); bg.append('text').attr('x', m.l - 6).attr('y', y(v)).attr('dy', '0.34em').attr('text-anchor', 'end').text(v + '°N'); });
+      bg.selectAll('text.mo').data(d3.range(12)).join('text').attr('class', 'mo').attr('x', (i) => x(i) + x.bandwidth() / 2).attr('y', HH - 8).attr('text-anchor', 'middle').text((i) => (x.bandwidth() > 30 ? BD.MS[i] : BD.MI[i]));
+      bg.append('text').attr('class', 'big yrbig').attr('x', W - m.r - 6).attr('y', HH - m.b - 10).attr('text-anchor', 'end');
+    }
+    bg.select('.yrbig').text(yr);
+    const cx = (d) => x(d.p) + x.bandwidth() * (0.5 + (hash(d.g) - 0.5) * 0.62), cy = (d) => y(d.c.lat);
+    const t = svg.transition().duration(T.timer ? 300 : BD.DUR);
+    dots.selectAll('circle').data(pts, (d) => d.g).join(
+      (en) => en.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 0),
+      (up) => up, (ex) => ex.transition(t).attr('r', 0).remove())
+      .attr('fill', (d) => (d.small ? 'none' : lat(d.c.lat))).attr('stroke', (d) => (d.g === S.g ? BD.C.ink : d.small ? lat(d.c.lat) : BD.C.panel)).attr('stroke-width', (d) => (d.g === S.g ? 3 : d.small ? 1.6 : 1))
+      .transition(t).attr('cx', cx).attr('cy', cy).attr('r', (d) => r(d.gap));
+    dots.selectAll('circle').filter((d) => d.g === S.g).raise();
+    lab.selectAll('*').remove();
+    const me = pts.find((d) => d.g === S.g);
+    const note = document.getElementById('bd-sc-note');
+    if (me) {
+      const lx = cx(me), right = lx < W - 110;
+      lab.append('text').attr('class', 'lbl').attr('x', lx + (right ? r(me.gap) + 6 : -r(me.gap) - 6)).attr('y', cy(me) - r(me.gap) - 2).attr('text-anchor', right ? 'start' : 'end').text(me.c.name + ': ' + BD.MS[me.p]).style('opacity', 0).transition(t).style('opacity', 1);
+      note.textContent = BD.cnC(S.g) + ' in ' + yr + ': busiest month ' + BD.MON[me.p] + ' (' + BD.pp(me.v) + ' per day), gap to the quietest month ' + me.gap.toFixed(0) + '%.' + (me.small ? ' Fewer than 10,000 births a year, so chance plays a big part.' : '');
+    } else {
+      const c = BD.BYG.get(S.g);
+      note.textContent = S.g === 'EU27_2020' ? 'The EU as a whole has no single latitude, so it is not on this chart. Pick a country in the bar at the top.' : 'No monthly data for ' + BD.cn(S.g) + ' in ' + yr + ' (its data covers ' + c.y0 + '–' + c.y1 + ', with gaps).';
+    }
+    const sp = pts.filter((d) => d.p >= 2 && d.p <= 4).length, lt = pts.filter((d) => d.p >= 6 && d.p <= 8).length;
+    lab.append('text').attr('class', 'lbl').attr('x', m.l + 4).attr('y', HH - m.b - 10).text(pts.length + ' countries · ' + sp + ' spring · ' + lt + ' late summer');
+    svg.on('pointermove pointerdown', (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      let best = null, bd = 26;
+      pts.forEach((d) => { const dd = Math.hypot(cx(d) - px, cy(d) - py) - r(d.gap); if (dd < bd) { bd = dd; best = d; } });
+      if (!best) { BD.hideTip(el); return; }
+      BD.showTip(el, '<div class="t">' + BD.esc(best.c.name) + ', ' + yr + '</div><div>Busiest month: <b>' + BD.MON[best.p] + '</b> (' + BD.pp(best.v) + ' per day)</div><div>Gap to quietest month: <b>' + best.gap.toFixed(1) + '%</b></div><div class="m">Capital ' + BD.esc(best.c.cap) + ', ' + best.c.lat.toFixed(1) + '°N' + (best.small ? ' · under 10,000 births a year' : '') + (BD.row(best.g, yr).f ? ' · provisional' : '') + '</div>', cx(best), cy(best));
+    }).on('pointerleave', () => BD.hideTip(el));
+  });
+
+  // share of long-run country-years peaking in spring vs late summer (five-year pooled)
+  const SH = d3.range(BD.MINY, BD.MAXY + 1).map((yy) => ({ y: yy, ...BD.shareIn(Math.max(BD.MINY, yy - 2), Math.min(BD.MAXY, yy + 2)) })).filter((d) => d.n > 0);
+  BD.chart(document.getElementById('bd-share'), (el) => {
+    const W = Math.max(260, el.clientWidth), phone = W < 560, HH = 220, m = { t: 14, r: phone ? 82 : 160, b: 24, l: 40 };
+    const svg = BD.svg(el, W, HH);
+    const x = d3.scaleLinear().domain([BD.MINY, BD.MAXY]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, 100]).range([HH - m.b, m.t]);
+    const key = W + ''; if (el._key !== key) { svg.selectAll('*').remove(); el._key = key; }
+    const ax = BD.layer(svg, 'ax'), ln = BD.layer(svg, 'ln'), cur = BD.layer(svg, 'cur');
+    if (ax.select('line').empty()) {
+      [0, 25, 50, 75, 100].forEach((v) => { ax.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); ax.append('text').attr('x', m.l - 6).attr('y', y(v)).attr('dy', '0.34em').attr('text-anchor', 'end').text(v + '%'); });
+      d3.range(1960, BD.MAXY + 1, phone ? 20 : 10).forEach((v) => ax.append('text').attr('x', x(v)).attr('y', HH - 6).attr('text-anchor', 'middle').text(v));
+      [['sp', BD.C.spring, phone ? 'Spring' : 'Spring (Mar–May)'], ['lt', BD.C.late, phone ? 'Late summer' : 'Late summer (Jul–Sep)']].forEach(([k, col, t]) => {
+        ln.append('path').datum(SH).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round').attr('d', d3.line().x((d) => x(d.y)).y((d) => y(d[k])));
+        const last = SH[SH.length - 1];
+        ln.append('text').attr('class', 'lbl').attr('x', x(last.y) + 6).attr('y', y(last[k])).attr('dy', '0.34em').style('fill', col).text(t);
+      });
+      cur.append('line').attr('class', 'ref').attr('y1', m.t).attr('y2', HH - m.b);
+      cur.append('circle').attr('class', 'c-sp').attr('r', 4.5).attr('fill', BD.C.spring).attr('stroke', BD.C.panel).attr('stroke-width', 2);
+      cur.append('circle').attr('class', 'c-lt').attr('r', 4.5).attr('fill', BD.C.late).attr('stroke', BD.C.panel).attr('stroke-width', 2);
+    }
+    const d = SH.find((q) => q.y === T.year) || SH[0];
+    const t = svg.transition().duration(T.timer ? 300 : BD.DUR);
+    cur.select('line').transition(t).attr('x1', x(d.y)).attr('x2', x(d.y));
+    cur.select('.c-sp').transition(t).attr('cx', x(d.y)).attr('cy', y(d.sp));
+    cur.select('.c-lt').transition(t).attr('cx', x(d.y)).attr('cy', y(d.lt));
+    svg.attr('aria-label', null); el.setAttribute('aria-label', 'Share of years with a spring peak and a late-summer peak in 13 long-run countries. Around ' + d.y + ': spring ' + Math.round(d.sp) + '%, late summer ' + Math.round(d.lt) + '%.');
+    svg.on('pointermove pointerdown', (ev) => {
+      const [px] = d3.pointer(ev, svg.node()); const yy = Math.round(x.invert(px)); const q = SH.find((z) => z.y === yy);
+      if (!q) { BD.hideTip(el); return; }
+      BD.showTip(el, '<div class="t">' + Math.max(BD.MINY, q.y - 2) + '–' + Math.min(BD.MAXY, q.y + 2) + '</div><div>Spring peaks: <b>' + Math.round(q.sp) + '%</b></div><div>Late-summer peaks: <b>' + Math.round(q.lt) + '%</b></div><div class="m">' + q.n + ' country-years</div>', x(q.y), y(Math.max(q.sp, q.lt)));
+    }).on('pointerleave', () => BD.hideTip(el));
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 4: the US birthday calendar ----------
+  const BD = window.BD, S = BD.S;
+  const K4 = BD.K4 = { mark: 'none' };
+  const LIM = 12;
+  document.querySelectorAll('#bd-marks .dw-chip').forEach((b) => b.addEventListener('click', () => { K4.mark = b.dataset.mark; BD.press('#bd-marks .dw-chip', b); BD.refresh(['bd-cal']); }));
+  const legend = (id, est) => { document.getElementById(id).innerHTML = '<span class="bd-grad"><span>' + LIM + '% fewer</span><i></i><span>' + LIM + '% more</span></span><span><svg width="16" height="14" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="11" fill="none" stroke="var(--bd-ink)" stroke-width="3"/></svg> ' + (est ? 'your estimated conception date' : 'your birthday') + '</span><span><svg width="16" height="14" aria-hidden="true"><rect x="1" y="1" width="14" height="12" fill="var(--bd-mid)" stroke="var(--bd-axis)" stroke-dasharray="2 2"/></svg> ' + (est ? 'no estimate' : '29 February: 5 years only') + '</span>' + (est ? '<span><svg width="16" height="14" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="11" fill="none" stroke="var(--bd-ink)" stroke-width="1.5"/><circle cx="8" cy="7" r="2.6" fill="var(--bd-ink)"/></svg> December 25 and January 1 as conception dates</span>' : ''); };
+  legend('bd-cal-leg', false); legend('bd-conc-leg', true);
+
+  // calendar renderer shared with Chapter 5. o.val(m, d) -> {i, ...} or null
+  BD.calendar = (el, o) => {
+    const div = BD.div(LIM), W = Math.max(260, el.clientWidth), phone = W < 560;
+    let ml, mt, cw, ch, HH;
+    if (!phone) { ml = 34; mt = 18; cw = (W - ml - 2) / 31; ch = Math.max(16, Math.min(24, cw * 0.95)); HH = mt + 12 * ch + 4; }
+    else { ml = 24; mt = 18; cw = (W - ml - 2) / 12; ch = 13; HH = mt + 31 * ch + 4; }
+    const xy = (m, d) => (phone ? [ml + (m - 1) * cw, mt + (d - 1) * ch] : [ml + (d - 1) * cw, mt + (m - 1) * ch]);
+    const svg = BD.svg(el, W, HH, o.label);
+    const key = W + ''; if (el._key !== key) { svg.selectAll('*').remove(); el._key = key; }
+    const ax = BD.layer(svg, 'ax'), cells = BD.layer(svg, 'cells'), mk = BD.layer(svg, 'mk'), you = BD.layer(svg, 'you'), hl = BD.layer(svg, 'hl');
+    if (ax.select('text').empty()) {
+      if (!phone) {
+        ax.selectAll('text.mo').data(d3.range(1, 13)).join('text').attr('x', ml - 6).attr('y', (m) => mt + (m - 0.5) * ch).attr('dy', '0.34em').attr('text-anchor', 'end').text((m) => BD.MS[m - 1]);
+        ax.selectAll('text.dy').data(d3.range(1, 32).filter((d) => d === 1 || d % 5 === 0 || d === 13)).join('text').attr('x', (d) => ml + (d - 0.5) * cw).attr('y', mt - 5).attr('text-anchor', 'middle').text((d) => d);
+      } else {
+        ax.selectAll('text.mo').data(d3.range(1, 13)).join('text').attr('x', (m) => ml + (m - 0.5) * cw).attr('y', mt - 5).attr('text-anchor', 'middle').text((m) => BD.MI[m - 1]);
+        ax.selectAll('text.dy').data(d3.range(1, 32).filter((d) => d === 1 || d % 5 === 0 || d === 13)).join('text').attr('x', ml - 5).attr('y', (d) => mt + (d - 0.5) * ch).attr('dy', '0.34em').attr('text-anchor', 'end').text((d) => d);
+      }
+    }
+    const data = [];
+    for (let m = 1; m <= 12; m++) for (let d = 1; d <= [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; d++) data.push({ m, d, v: o.val(m, d) });
+    const t = svg.transition().duration(BD.DUR);
+    cells.selectAll('rect').data(data, (q) => q.m * 100 + q.d).join(
+      (en) => en.append('rect').attr('x', (q) => xy(q.m, q.d)[0]).attr('y', (q) => xy(q.m, q.d)[1]).attr('width', cw - 1).attr('height', ch - 1).attr('rx', 1.5).attr('fill', BD.C.mid))
+      .attr('stroke', (q) => (q.v && q.v.n >= 21 ? 'none' : BD.C.axis)).attr('stroke-dasharray', '2 2')
+      .transition(t).attr('fill', (q) => (q.v ? div(q.v.i - 100) : BD.C.mid));
+    // marks
+    mk.selectAll('*').remove();
+    (o.marks || []).forEach((q) => {
+      const [x, y] = xy(q.m, q.d);
+      mk.append('rect').attr('x', x - 0.5).attr('y', y - 0.5).attr('width', cw).attr('height', ch).attr('fill', 'none').attr('stroke', BD.C.ink).attr('stroke-width', 1.5);
+      if (q.dot) mk.append('circle').attr('cx', x + (cw - 1) / 2).attr('cy', y + (ch - 1) / 2).attr('r', Math.min(3, cw / 5)).attr('fill', BD.C.ink).attr('stroke', BD.C.panel).attr('stroke-width', 1);
+    });
+    (o.ranges || []).forEach((q) => {
+      const [x0, y0] = xy(q.m, q.d0), [x1, y1] = xy(q.m, q.d1);
+      mk.append('rect').attr('x', x0 - 2).attr('y', y0 - 2).attr('width', x1 - x0 + cw + 3).attr('height', y1 - y0 + ch + 3).attr('fill', 'none').attr('stroke', BD.C.ink).attr('stroke-width', 1.2).attr('stroke-dasharray', '4 3').attr('rx', 3);
+    });
+    (o.rows || []).forEach((m) => {
+      const [x0, y0] = xy(m, 1), [x1, y1] = xy(m, [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]);
+      mk.append('rect').attr('x', x0 - 2.5).attr('y', y0 - 2.5).attr('width', x1 - x0 + cw + 4).attr('height', y1 - y0 + ch + 4).attr('fill', 'none').attr('stroke', BD.C.ink).attr('stroke-width', 2).attr('rx', 3);
+    });
+    // you
+    let yb = you.select('rect'); if (yb.empty()) yb = you.append('rect').attr('fill', 'none').attr('stroke', BD.C.ink).attr('stroke-width', 3.5).attr('rx', 2);
+    if (o.you) { const [x, y] = xy(o.you.m, o.you.d); yb.style('opacity', 1).transition(t).attr('x', x - 2).attr('y', y - 2).attr('width', cw + 3).attr('height', ch + 3); } else yb.style('opacity', 0);
+    let box = hl.select('rect'); if (box.empty()) box = hl.append('rect').attr('fill', 'none').attr('stroke', BD.C.ink).attr('stroke-width', 1.5).style('opacity', 0);
+    svg.selectAll('rect').style('pointer-events', 'none');
+    svg.on('pointermove pointerdown', (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      const a = Math.floor((px - ml) / cw), b = Math.floor((py - mt) / ch);
+      const m = phone ? a + 1 : b + 1, d = phone ? b + 1 : a + 1;
+      const q = data.find((z) => z.m === m && z.d === d);
+      if (!q) { box.style('opacity', 0); BD.hideTip(el); return; }
+      const [x, y] = xy(m, d);
+      box.attr('x', x - 1).attr('y', y - 1).attr('width', cw + 1).attr('height', ch + 1).style('opacity', 1);
+      BD.showTip(el, o.tip(q), x + cw / 2, y);
+    }).on('pointerleave', () => { box.style('opacity', 0); BD.hideTip(el); });
+  };
+
+  const top = [...BD.US].sort((a, b) => a.rank - b.rank);
+  const nameDay = (r) => BD.dname(r.m, r.d) + (BD.holName(r.m, r.d) ? ' (' + BD.holName(r.m, r.d) + ')' : '');
+  BD.text(() => {
+    const a = top[0], z = top[top.length - 1];
+    BD.put('h4', BD.esc(BD.dname(a.m, a.d)) + ' is the most common US birthday, ' + BD.esc(nameDay(z)) + ' the rarest');
+    const u = BD.us(S.m, S.d);
+    document.getElementById('bd-rank-res').innerHTML = u ? 'Your birthday, <b>' + BD.esc(BD.dname(S.m, S.d)) + '</b>' + (BD.holName(S.m, S.d) ? ' (' + BD.holName(S.m, S.d) + ')' : '') + ', ranks <b>#' + u.rank + ' of 366</b>: ' + BD.mf(u.i) + ' babies than on an average day like it.' + (u.n < 21 ? ' 29 February only exists in ' + u.n + ' of the 21 years, so its rank is rougher.' : '') + (Math.abs(u.i - 100) < 2 * u.se + 1 ? ' That is within the usual year-to-year wobble, so its exact rank could shift by dozens of places.' : '') : '—';
+    const half = d3.median(BD.US, (r) => Math.abs(r.i - 100));
+    const dow = BD.META.us_dow || [100, 100, 100, 100, 100, 100, 100];
+    BD.put('t4', '<b>What it shows:</b> mid-September dates fill the top of the list; the quietest days are holidays, when few births are <button type="button" class="cc-t" data-term="planned" aria-haspopup="dialog" aria-expanded="false">planned</button>. The weekday matters even more than the date: Saturdays had ' + BD.mf(dow[5], 0) + ' births than an average day and Sundays ' + BD.mf(dow[6], 0) + ', which is why this ranking compares like with like. Half of all dates are within ±' + half.toFixed(1) + '% of an average day, so in the middle of the list a few places up or down mean little.');
+    BD.put('h4b', 'Friday the 13th: ' + BD.mf(100 + BD.F13.fri, 1) + ' births than the Fridays a week either side; other 13ths ' + BD.mf(100 + BD.F13.oth, 1));
+  });
+
+  BD.chart(document.getElementById('bd-cal'), (el) => {
+    const marks = [], ranges = [];
+    if (K4.mark === '13') for (let m = 1; m <= 12; m++) marks.push({ m, d: 13 });
+    if (K4.mark === 'hol') { BD.HOL.forEach((h) => marks.push({ m: h.m, d: h.d, dot: true })); BD.FLOAT.forEach((f) => ranges.push(f)); }
+    BD.calendar(el, {
+      label: 'US births on every date, compared with the same weekday, 1994–2014. Most common: ' + BD.dname(top[0].m, top[0].d) + '; rarest: ' + BD.dname(top[365].m, top[365].d) + '.',
+      val: (m, d) => BD.us(m, d), marks, ranges, you: { m: S.m, d: S.d },
+      tip: (q) => { const r = q.v; return '<div class="t">' + BD.esc(BD.dname(q.m, q.d)) + (BD.holName(q.m, q.d) ? ' · ' + BD.holName(q.m, q.d) : '') + '</div><div>Rank <b>#' + r.rank + '</b> of 366</div><div>' + BD.mf(r.i) + ' babies than an average day like it</div><div class="m">On average ' + BD.fmt(r.b) + ' births · ' + r.n + ' years · ± ' + r.se.toFixed(1) + ' points (standard error)</div>'; },
+    });
+    const note = document.getElementById('bd-mark-note');
+    if (K4.mark === '13') {
+      const rs = d3.range(1, 13).map((m) => ({ m, r: BD.us(m, 13).rank }));
+      const low = rs.filter((q) => q.r > 183);
+      note.innerHTML = low.length + ' of the 12 13ths rank in the bottom half of the year. The exceptions sit in busy summer months: ' + rs.filter((q) => q.r <= 183).map((q) => BD.MS[q.m - 1] + ' 13 (#' + q.r + ')').join(', ') + '. Each 13th still ranks below most of its neighbours: ' + rs.filter((q) => { const nb = [BD.us(q.m, 12), BD.us(q.m, 14)]; return nb.every((z) => z.rank < q.r); }).length + ' of 12 rank lower than both the 12th and the 14th.';
+    } else if (K4.mark === 'hol') {
+      note.innerHTML = 'Fixed-date holidays (dot): ' + BD.HOL.map((h) => { const r = BD.us(h.m, h.d); return BD.esc(h.n) + ' #' + r.rank; }).sort((a, b) => +b.split('#')[1] - +a.split('#')[1]).join(' · ') + '. Dashed boxes: the weeks in which Memorial Day, Labor Day and Thanksgiving fall; their dips are spread over seven dates.';
+    } else note.textContent = '';
+  });
+
+  BD.chart(document.getElementById('bd-f13'), (el) => {
+    const W = Math.max(260, el.clientWidth), HH = 210, m = { t: 22, r: 8, b: 26, l: 44 };
+    const by = d3.range(1, 8).map((w) => { const v = BD.T13.filter((r) => r.w === w).map((r) => (r.b13 / ((r.b6 + r.b20) / 2) - 1) * 100); return { w, v: d3.mean(v), n: v.length }; });
+    const svg = BD.svg(el, W, HH, 'Births on the 13th compared with the same weekday a week either side. Friday: ' + BD.minus(by[4].v.toFixed(1)) + '%.');
+    svg.selectAll('*').remove();
+    const x = d3.scaleBand().domain(d3.range(1, 8)).range([m.l, W - m.r]).padding(0.28);
+    const lo = Math.min(-8, d3.min(by, (d) => d.v) - 1), y = d3.scaleLinear().domain([lo, 2]).range([HH - m.b, m.t]);
+    y.ticks(4).forEach((v) => { svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); svg.append('text').attr('x', m.l - 6).attr('y', y(v)).attr('dy', '0.34em').attr('text-anchor', 'end').text(BD.minus(String(v)) + '%'); });
+    svg.append('line').attr('class', 'axis').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke-width', 1.5);
+    const wide = x.bandwidth() > 40;
+    svg.selectAll('rect.b').data(by).join('rect').attr('class', 'b').attr('x', (d) => x(d.w)).attr('width', x.bandwidth()).attr('rx', 3).attr('y', y(0)).attr('height', 0)
+      .attr('fill', (d) => (d.w === 5 ? BD.C.acc : BD.C.cool)).attr('opacity', (d) => (d.w === 5 ? 1 : 0.55))
+      .transition().duration(BD.DUR).attr('y', (d) => y(Math.max(0, d.v))).attr('height', (d) => Math.abs(y(d.v) - y(0)));
+    svg.selectAll('text.w').data(by).join('text').attr('class', 'w').attr('x', (d) => x(d.w) + x.bandwidth() / 2).attr('y', HH - 8).attr('text-anchor', 'middle').style('font-weight', (d) => (d.w === 5 ? 700 : 400)).style('fill', (d) => (d.w === 5 ? BD.C.ink : null)).text((d) => (wide ? BD.WD[d.w - 1].slice(0, 3) : BD.WD[d.w - 1][0]));
+    const f = by[4];
+    svg.append('text').attr('class', 'lbl').attr('x', x(5) + x.bandwidth() / 2).attr('y', y(f.v) + 16).attr('text-anchor', 'middle').text(BD.minus(f.v.toFixed(1)) + '%');
+    svg.on('pointermove pointerdown', (ev) => {
+      const [px] = d3.pointer(ev, svg.node()); const d = by.find((q) => px >= x(q.w) - 4 && px <= x(q.w) + x.bandwidth() + 4);
+      if (!d) { BD.hideTip(el); return; }
+      BD.showTip(el, '<div class="t">13ths that fell on a ' + BD.WD[d.w - 1] + '</div><div><b>' + BD.minus(d.v.toFixed(1)) + '%</b> births vs the ' + BD.WD[d.w - 1] + 's a week either side</div><div class="m">' + d.n + ' such 13ths, 1994–2014</div>', x(d.w) + x.bandwidth() / 2, y(Math.min(0, d.v)));
+    }).on('pointerleave', () => BD.hideTip(el));
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 5: conceived in… (an estimate: birth date minus 266 days) ----------
+  const BD = window.BD, S = BD.S;
+  const K5 = BD.K5 = { cm: null, win: 'late' };
+  const sel = document.getElementById('bd-cm');
+  sel.innerHTML = BD.MON.map((m, i) => '<option value="' + (i + 1) + '">' + m + '</option>').join('');
+  const youConc = () => BD.concOf(S.m, S.d);
+  const cm = () => K5.cm || youConc().m;
+  sel.addEventListener('change', () => { K5.cm = +sel.value; BD.refresh(['bd-conc-bars', 'bd-conc-cal']); });
+  document.querySelectorAll('.bd-cwin').forEach((b) => b.addEventListener('click', () => { K5.win = b.dataset.win; BD.press('.bd-cwin', b); BD.refresh(['bd-conc-bars']); }));
+  BD.on((old) => { if (old.m !== S.m || old.d !== S.d) K5.cm = null; });
+
+  // estimated conceptions per day by month for a country and window (uniform within each month, shifted 266 days)
+  BD.concMonths = (g, ys) => {
+    const ix = BD.avgIdx(g, ys); if (!ix) return null;
+    const rate = d3.range(365).map((k) => ix[BD.fromDoyN(k).m - 1]);
+    const out = d3.range(12).map(() => []);
+    for (let c = 0; c < 365; c++) out[BD.fromDoyN(c).m - 1].push(rate[(c + BD.GEST) % 365]);
+    const mm = out.map((v) => d3.mean(v)), avg = d3.mean(d3.range(365).map((c) => rate[(c + BD.GEST) % 365]));
+    return mm.map((v) => (v / avg) * 100);
+  };
+  // US: estimated conceptions on each date = births 266 days later (non-leap reference year)
+  BD.usConc = (m, d) => { if (m === 2 && d === 29) return null; const b = BD.fromDoyN(BD.doyN(m, d) + BD.GEST); const r = BD.us(b.m, b.d); return r ? { ...r, bm: b.m, bd: b.d } : null; };
+  // busiest seven-day window of estimated conceptions (365-day ring)
+  const WK = (() => {
+    const v = d3.range(365).map((k) => { const c = BD.fromDoyN(k); const r = BD.usConc(c.m, c.d); return r ? r.i : 100; });
+    let best = -1, bi = 0; for (let k = 0; k < 365; k++) { let s = 0; for (let j = 0; j < 7; j++) s += v[(k + j) % 365]; if (s > best) { best = s; bi = k; } }
+    return { a: BD.fromDoyN(bi), b: BD.fromDoyN(bi + 6), mean: best / 7 };
+  })();
+  BD.WK = WK;
+  const concRank = (() => { const all = []; for (let m = 1; m <= 12; m++) for (let d = 1; d <= [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; d++) { const v = BD.usConc(m, d); if (v) all.push({ m, d, i: v.i }); } return all.sort((a, b) => b.i - a.i); })();
+
+  BD.text(() => {
+    const c = youConc(), lo = BD.concOf(S.m, S.d, 14), hi = BD.concOf(S.m, S.d, -14);
+    document.getElementById('bd-conc-you').innerHTML = '<span class="ic">You · estimate</span><p>Born on <b>' + BD.esc(BD.dname(S.m, S.d)) + '</b>? Then you were probably conceived around <b>' + BD.esc(BD.dname(c.m, c.d)) + '</b>, most likely between ' + BD.esc(BD.dname(lo.m, lo.d)) + ' and ' + BD.esc(BD.dname(hi.m, hi.d)) + ' (38 weeks earlier, give or take two). If you were born early or late, shift it by the same amount.</p>';
+    sel.value = String(cm());
+    const tb = [...BD.US].sort((a, b) => a.rank - b.rank)[0];
+    BD.put('h5', 'America’s busiest birthdays, in ' + BD.MON[tb.m - 1] + ', point back to conceptions in ' + BD.MON[WK.a.m - 1] + ': the busiest week for estimated conceptions runs from ' + BD.esc(BD.dname(WK.a.m, WK.a.d)) + ' to ' + BD.esc(BD.dname(WK.b.m, WK.b.d)));
+    const g = S.g, e = BD.win(g, 'early'), lw = BD.win(g, 'late');
+    BD.put('cw_early', 'Earliest ten years (' + BD.winLabel(e) + ')'); BD.put('cw_late', 'Latest ten years (' + BD.winLabel(lw) + ')');
+    const ce = BD.concMonths(g, e), cl = BD.concMonths(g, lw);
+    const z = concRank[concRank.length - 1], zv = BD.usConc(z.m, z.d), qz = { m: z.m, d: z.d, bm: zv.bm, bd: zv.bd };
+    BD.put('t5', '<b>What it shows (estimate):</b> in ' + BD.esc(BD.cn(g)) + ', the month with the most estimated conceptions per day was ' + BD.MON[BD.argmax(ce)] + ' in ' + BD.winLabel(e) + ' and ' + BD.MON[BD.argmax(cl)] + ' in ' + BD.winLabel(lw) + '. In the US calendar the quietest estimated conception date, ' + BD.esc(BD.dname(qz.m, qz.d)) + ', is simply ' + BD.esc(BD.dname(qz.bm, qz.bd)) + (BD.holName(qz.bm, qz.bd) ? ' (' + BD.holName(qz.bm, qz.bd) + ')' : '') + ' moved back 38 weeks: that dip comes from planned births avoiding the holiday, not from fewer conceptions. Shifting a birth calendar back is a rough guide, not a record of when anyone conceived.');
+  });
+
+  BD.chart(document.getElementById('bd-conc-bars'), (el) => {
+    const g = S.g, ys = BD.win(g, K5.win), ix = BD.concMonths(g, ys), sm = cm() - 1;
+    const W = Math.max(260, el.clientWidth), HH = 226, m = { t: 24, r: 8, b: 40, l: 40 };
+    const svg = BD.svg(el, W, HH, 'Estimated conceptions per day by month in ' + BD.cn(g) + ', ' + BD.winLabel(ys) + ' (estimate)');
+    const x = d3.scaleBand().domain(d3.range(12)).range([m.l, W - m.r]).paddingInner(0.25).paddingOuter(0.1);
+    const lo = Math.min(94, d3.min(ix) - 1), hi = Math.max(106, d3.max(ix) + 1), y = d3.scaleLinear().domain([lo, hi]).range([HH - m.b, m.t]);
+    const ax = BD.layer(svg, 'ax'), bars = BD.layer(svg, 'bars'), lab = BD.layer(svg, 'lab');
+    ax.selectAll('*').remove();
+    y.ticks(4).forEach((v) => { ax.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); ax.append('text').attr('x', m.l - 6).attr('y', y(v)).attr('dy', '0.34em').attr('text-anchor', 'end').text(v === 100 ? 'avg' : (v > 100 ? '+' : '−') + Math.abs(v - 100) + '%'); });
+    ax.append('line').attr('class', 'axis').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(100)).attr('y2', y(100)).attr('stroke-width', 1.5);
+    ax.selectAll('text.mo').data(d3.range(12)).join('text').attr('x', (i) => x(i) + x.bandwidth() / 2).attr('y', HH - 6).attr('text-anchor', 'middle').style('font-weight', (i) => (i === sm ? 700 : 400)).style('fill', (i) => (i === sm ? BD.C.ink : null)).text((i) => (x.bandwidth() > 26 ? BD.MS[i] : BD.MI[i]));
+    const t = svg.transition().duration(BD.DUR);
+    bars.selectAll('rect').data(d3.range(12).map((i) => ({ i, v: ix[i] })), (d) => d.i).join((en) => en.append('rect').attr('rx', 3).attr('y', y(100)).attr('height', 0))
+      .attr('x', (d) => x(d.i)).attr('width', x.bandwidth()).attr('stroke', (d) => (d.i === sm ? BD.C.ink : 'none')).attr('stroke-width', 2.5).attr('stroke-dasharray', '4 2')
+      .transition(t).attr('y', (d) => y(Math.max(100, d.v))).attr('height', (d) => Math.max(1, Math.abs(y(d.v) - y(100)))).attr('fill', (d) => (d.v >= 100 ? BD.C.warm : BD.C.cool)).attr('opacity', (d) => (d.i === sm ? 1 : 0.7));
+    lab.selectAll('*').remove();
+    const v = ix[sm], bx = x(sm) + x.bandwidth() / 2;
+    lab.append('text').attr('class', 'lbl').attr('x', Math.min(W - 50, Math.max(m.l + 40, bx))).attr('y', v >= 100 ? y(v) - 8 : y(v) + 16).attr('text-anchor', 'middle').text('Est. ' + BD.pp(v));
+    const b0 = BD.fromDoyN(BD.doyN(sm + 1, 1) + BD.GEST), b1 = BD.fromDoyN(BD.doyN(sm + 1, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][sm]) + BD.GEST);
+    document.getElementById('bd-conc-res').innerHTML = 'Babies conceived in <b>' + BD.MON[sm] + '</b> are typically born between <b>' + BD.esc(BD.dname(b0.m, b0.d)) + '</b> and <b>' + BD.esc(BD.dname(b1.m, b1.d)) + '</b> (estimate). In ' + BD.esc(BD.cn(g)) + ', ' + BD.winLabel(ys) + ', ' + BD.MON[sm] + ' had an estimated ' + BD.mf(v) + ' conceptions per day than an average month.';
+    svg.on('pointermove pointerdown', (ev) => {
+      const [px] = d3.pointer(ev, svg.node()); const i = Math.floor((px - m.l) / ((W - m.l - m.r) / 12));
+      if (i < 0 || i > 11) { BD.hideTip(el); return; }
+      const a = BD.fromDoyN(BD.doyN(i + 1, 1) + BD.GEST);
+      BD.showTip(el, '<div class="t">Conceived in ' + BD.MON[i] + ' (estimate)</div><div><b>' + BD.mf(ix[i]) + '</b> conceptions per day than average</div><div class="m">From births around ' + BD.MON[a.m - 1] + ', ' + BD.winLabel(ys) + '</div>', x(i) + x.bandwidth() / 2, y(Math.max(100, ix[i])));
+    }).on('pointerleave', () => BD.hideTip(el));
+  });
+
+  BD.chart(document.getElementById('bd-conc-cal'), (el) => {
+    const c = youConc(), marks = [{ m: 12, d: 25, dot: true }, { m: 1, d: 1, dot: true }];
+    BD.calendar(el, {
+      label: 'Estimated US conception dates: births moved back 266 days (estimate). Busiest estimated conception date: ' + BD.dname(concRank[0].m, concRank[0].d) + '.',
+      val: (m, d) => BD.usConc(m, d), marks, rows: [cm()], you: c,
+      tip: (q) => (q.v ? '<div class="t">Conceived ' + BD.esc(BD.dname(q.m, q.d)) + ' (estimate)' + (BD.holName(q.m, q.d) ? ' · ' + BD.holName(q.m, q.d) : '') + '</div><div>Born around <b>' + BD.esc(BD.dname(q.v.bm, q.v.bd)) + '</b></div><div>' + BD.mf(q.v.i) + ' births on that date than an average day like it</div>' : '<div class="t">29 February</div><div>No estimate: no birth date maps back to it in a 365-day year.</div>'),
+    });
+  });
+}
+</script>
+<script>
+{
+  // ---------- Chapter 6: explore any country × decade ----------
+  const BD = window.BD, S = BD.S;
+  const DEC = d3.range(1960, BD.MAXY + 1, 10);
+  const E = BD.E = { b: S.g === 'IT' ? 'SE' : 'IT', dec: null };
+  const selB = document.getElementById('bd-ex-b'), q = document.getElementById('bd-ex-q'), form = document.getElementById('bd-ex-form'), res = document.getElementById('bd-ex-res');
+  selB.innerHTML = BD.CT.map((c) => '<option value="' + c.g + '">' + BD.esc(c.name) + '</option>').join('');
+  document.getElementById('bd-ex-list').innerHTML = BD.CT.map((c) => '<option value="' + BD.esc(c.name) + '"></option>').join('');
+  const decWrap = document.getElementById('bd-dec');
+  decWrap.insertAdjacentHTML('beforeend', DEC.map((d) => '<button type="button" class="dw-chip bd-decb" data-dec="' + d + '" aria-pressed="false">' + d + 's</button>').join(''));
+  const yrs = (g, d) => BD.years(g).filter((y) => y >= d && y <= d + 9);
+  const both = (d) => yrs(S.g, d).length && yrs(E.b, d).length;
+  const curDec = () => { if (E.dec !== null) return E.dec; const ok = DEC.filter(both); return ok.length ? ok[ok.length - 1] : DEC.filter((d) => yrs(S.g, d).length).pop(); };
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, '').trim();
+  let msg = '';
+  selB.addEventListener('change', () => { E.b = selB.value; msg = ''; BD.refresh(['bd-ex-chart']); });
+  decWrap.addEventListener('click', (e) => { const b = e.target.closest('.bd-decb'); if (!b) return; E.dec = +b.dataset.dec; msg = ''; BD.refresh(['bd-ex-chart']); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const s = norm(q.value || '');
+    if (!s) { msg = 'Type the name of a country, for example Portugal.'; BD.refresh(['bd-ex-chart']); return; }
+    const hit = BD.CT.find((c) => norm(c.name) === s) || BD.CT.find((c) => norm(c.name).startsWith(s)) || BD.CT.find((c) => norm(c.name).includes(s)) || (s === 'eu' ? BD.BYG.get('EU27_2020') : null);
+    if (!hit) { msg = 'No country matches “' + BD.esc(q.value.trim()) + '”. The data covers ' + (BD.CT.length - 1) + ' European countries and the EU as a whole; try Portugal, Sweden or Poland.'; BD.refresh(['bd-ex-chart']); return; }
+    if (hit.g === S.g) { msg = BD.esc(hit.name) + ' is already your country. Pick another one to compare, or change your country in the bar at the top.'; BD.refresh(['bd-ex-chart']); return; }
+    E.b = hit.g; msg = ''; q.value = ''; BD.refresh(['bd-ex-chart']);
+  });
+  BD.on((old) => { if (old.g !== S.g && E.b === S.g) E.b = old.g; });
+
+  BD.chart(document.getElementById('bd-ex-chart'), (el) => {
+    const A = S.g, B = E.b, d = curDec();
+    selB.value = B;
+    document.getElementById('bd-ex-a').textContent = BD.BYG.get(A).name;
+    decWrap.querySelectorAll('.bd-decb').forEach((b) => { b.setAttribute('aria-pressed', String(+b.dataset.dec === d)); });
+    const ya = yrs(A, d), yb = yrs(B, d), ia = BD.avgIdx(A, ya), ib = BD.avgIdx(B, yb);
+    const lab = (g, ys) => BD.BYG.get(g).name + (ys.length && ys.length < 10 ? ' (' + (ys.length === 1 ? ys[0] : ys[0] + '–' + ys[ys.length - 1]) + ')' : '');
+    // headline + result
+    const dl = d + 's';
+    if (ia && ib) {
+      const pa = BD.argmax(ia), pb = BD.argmax(ib);
+      BD.put('h6', 'In the ' + dl + ', ' + BD.esc(BD.poss(A)) + ' busiest month for births was ' + BD.MON[pa] + (pa === pb ? ', and ' + BD.esc(BD.poss(B)) + ' too' : '; ' + BD.esc(BD.poss(B)) + ' was ' + BD.MON[pb]));
+      res.innerHTML = msg || BD.esc(BD.cnC(A)) + ': <b>' + BD.MON[pa] + '</b> ' + BD.pp(ia[pa]) + ', gap to the quietest month ' + BD.gap(ia).toFixed(0) + '%. ' + BD.esc(BD.cnC(B)) + ': <b>' + BD.MON[pb] + '</b> ' + BD.pp(ib[pb]) + ', gap ' + BD.gap(ib).toFixed(0) + '%.';
+    } else {
+      BD.put('h6', 'Compare any two countries, decade by decade');
+      const miss = [!ia ? A : null, !ib ? B : null].filter(Boolean).map((g) => BD.cn(g) + ' (data ' + BD.BYG.get(g).y0 + '–' + BD.BYG.get(g).y1 + ')');
+      res.innerHTML = msg || 'No data in the ' + dl + ' for ' + BD.esc(miss.join(' or ')) + '. Pick another decade.';
+    }
+    document.getElementById('bd-ex-leg').innerHTML = '<span><svg width="24" height="10" aria-hidden="true"><line x1="0" x2="24" y1="5" y2="5" stroke="var(--bd-ink)" stroke-width="2.5"/></svg>' + BD.esc(BD.BYG.get(A).name) + '</span><span><svg width="24" height="10" aria-hidden="true"><line x1="0" x2="24" y1="5" y2="5" stroke="var(--bd-cmp)" stroke-width="2.5" stroke-dasharray="5 3"/></svg>' + BD.esc(BD.BYG.get(B).name) + '</span><span><svg width="24" height="10" aria-hidden="true"><line x1="0" x2="24" y1="5" y2="5" stroke="var(--bd-axis)" stroke-width="1.2"/></svg>' + BD.esc(BD.BYG.get(A).name) + ', other decades</span>';
+    // chart
+    const W = Math.max(260, el.clientWidth), phone = W < 560, HH = phone ? 250 : 300, m = { t: 16, r: phone ? 12 : 120, b: 26, l: 42 };
+    const others = DEC.filter((x) => x !== d).map((x) => ({ d: x, v: BD.avgIdx(A, yrs(A, x)) })).filter((o) => o.v);
+    const vals = [ia, ib, ...others.map((o) => o.v)].filter(Boolean).flat();
+    const svg = BD.svg(el, W, HH, 'Births per day by month compared with an average day, ' + dl + ': ' + lab(A, ya) + ' and ' + lab(B, yb));
+    const x = d3.scalePoint().domain(d3.range(12)).range([m.l + 6, W - m.r - 6]);
+    const y = d3.scaleLinear().domain([Math.min(90, (d3.min(vals) || 95) - 1), Math.max(110, (d3.max(vals) || 105) + 1)]).range([HH - m.b, m.t]).nice();
+    const key = W + ''; if (el._key !== key) { svg.selectAll('*').remove(); el._key = key; }
+    const ax = BD.layer(svg, 'ax'), ctx = BD.layer(svg, 'ctx'), ln = BD.layer(svg, 'ln'), lb = BD.layer(svg, 'lb'), hv = BD.layer(svg, 'hv');
+    ax.selectAll('*').remove();
+    y.ticks(5).forEach((v) => { ax.append('line').attr('class', v === 100 ? 'axis' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); ax.append('text').attr('x', m.l - 6).attr('y', y(v)).attr('dy', '0.34em').attr('text-anchor', 'end').text(v === 100 ? 'avg' : (v > 100 ? '+' : '−') + Math.abs(v - 100) + '%'); });
+    ax.selectAll('text.mo').data(d3.range(12)).join('text').attr('x', (i) => x(i)).attr('y', HH - 8).attr('text-anchor', 'middle').text((i) => (phone ? BD.MI[i] : BD.MS[i]));
+    const line = d3.line().x((v, i) => x(i)).y((v) => y(v)).curve(d3.curveMonotoneX);
+    const t = svg.transition().duration(BD.DUR);
+    ctx.selectAll('path').data(others, (o) => o.d).join((en) => en.append('path').attr('fill', 'none').attr('stroke', BD.C.axis).attr('stroke-width', 1.1).attr('opacity', 0.55).attr('d', (o) => line(o.v))).transition(t).attr('d', (o) => line(o.v));
+    const series = [{ k: 'a', v: ia, col: BD.C.ink, dash: null, name: BD.BYG.get(A).name }, { k: 'b', v: ib, col: BD.C.cmp, dash: '6 4', name: BD.BYG.get(B).name }].filter((s) => s.v);
+    ln.selectAll('path').data(series, (s) => s.k).join((en) => en.append('path').attr('fill', 'none').attr('stroke-width', 2.6).attr('d', (s) => line(s.v)))
+      .attr('stroke', (s) => s.col).attr('stroke-dasharray', (s) => s.dash).transition(t).attr('d', (s) => line(s.v));
+    ln.selectAll('g.pts').data(series, (s) => s.k).join('g').attr('class', 'pts').each(function (s) {
+      d3.select(this).selectAll('circle').data(s.v).join((en) => en.append('circle').attr('r', 3.5).attr('cx', (v, i) => x(i)).attr('cy', (v) => y(v))).attr('fill', s.col).attr('stroke', BD.C.panel).attr('stroke-width', 1.5).transition(t).attr('cx', (v, i) => x(i)).attr('cy', (v) => y(v));
+    });
+    lb.selectAll('*').remove();
+    if (!phone) {
+      const ends = series.map((s) => ({ s, y: y(s.v[11]) })).sort((a, b) => a.y - b.y);
+      if (ends.length === 2 && ends[1].y - ends[0].y < 16) { const mid = (ends[0].y + ends[1].y) / 2; ends[0].y = mid - 8; ends[1].y = mid + 8; }
+      ends.forEach((e) => lb.append('text').attr('class', 'lbl').attr('x', x(11) + 10).attr('y', e.y).attr('dy', '0.34em').style('fill', e.s.col).text(e.s.name.length > 15 ? e.s.name.slice(0, 14) + '…' : e.s.name));
+    }
+    let rule = hv.select('line'); if (rule.empty()) rule = hv.append('line').attr('class', 'ref').attr('y1', m.t).attr('y2', HH - m.b).style('opacity', 0);
+    svg.on('pointermove pointerdown', (ev) => {
+      const [px] = d3.pointer(ev, svg.node()); const i = Math.max(0, Math.min(11, Math.round((px - x(0)) / x.step())));
+      rule.attr('x1', x(i)).attr('x2', x(i)).style('opacity', 1);
+      BD.showTip(el, '<div class="t">' + BD.MON[i] + ', ' + dl + '</div>' + series.map((s) => '<div>' + BD.esc(s.name) + ': <b>' + BD.pp(s.v[i]) + '</b> per day</div>').join('') + (series.length ? '' : '<div class="m">No data</div>'), x(i), y(d3.max(series, (s) => s.v[i]) || 100));
+    }).on('pointerleave', () => { rule.style('opacity', 0); BD.hideTip(el); });
+    // table view
+    BD.put('th_a', BD.esc(BD.BYG.get(A).name) + ': busiest month, gap'); BD.put('th_b', BD.esc(BD.BYG.get(B).name) + ': busiest month, gap');
+    const cell = (g, x0) => { const v = BD.avgIdx(g, yrs(g, x0)); return v ? BD.MON[BD.argmax(v)] + ' ' + BD.pp(v[BD.argmax(v)]) + ', ' + BD.gap(v).toFixed(0) + '%' : '<span class="dw-muted">no data</span>'; };
+    document.getElementById('bd-ex-tb').innerHTML = DEC.map((x0) => '<tr class="' + (x0 === d ? 'on' : '') + '"><td><button type="button" data-dec="' + x0 + '" aria-label="Show the ' + x0 + 's">' + x0 + 's</button></td><td>' + cell(A, x0) + '</td><td>' + cell(B, x0) + '</td></tr>').join('');
+    BD.put('t6', '<b>What it shows:</b> ' + (() => { const rows = DEC.map((x0) => ({ x0, a: BD.avgIdx(A, yrs(A, x0)) })).filter((r) => r.a); if (rows.length < 2) return BD.esc(BD.cnC(A)) + ' has data for only one decade here.'; const f = rows[0], l = rows[rows.length - 1]; const pf = BD.argmax(f.a), pl = BD.argmax(l.a); return BD.esc(BD.poss(A)) + ' birth calendar ' + (pf === pl ? 'kept ' + BD.aMon(pf).replace(/^an? /, 'its ') + ' peak from the ' + f.x0 + 's to the ' + l.x0 + 's' : 'went from ' + BD.aMon(pf) + ' peak in the ' + f.x0 + 's to ' + BD.aMon(pl) + ' peak in the ' + l.x0 + 's') + ', with the gap between busiest and quietest month going from ' + BD.gap(f.a).toFixed(0) + '% to ' + BD.gap(l.a).toFixed(0) + '%.'; })() + ' Decade averages smooth out odd single months' + (() => { const r = BD.row(A, 2021); if (!r) return ', such as January 2021, about nine months after the first COVID-19 lockdowns.'; const j = BD.idx(A, 2021)[0]; return ', such as January 2021, about nine months after the first COVID-19 lockdowns: in ' + BD.esc(BD.cn(A)) + ' it had ' + BD.mf(j) + ' births per day than an average day that year.'; })());
+  });
+  document.getElementById('bd-ex-tb').addEventListener('click', (e) => { const b = e.target.closest('button[data-dec]'); if (!b) return; E.dec = +b.dataset.dec; msg = ''; BD.refresh(['bd-ex-chart']); });
+}
+</script>
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>

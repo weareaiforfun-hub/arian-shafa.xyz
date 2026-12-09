@@ -1,0 +1,1329 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* ================= THEME TOKENS: every colour and font in this story lives here. Restyle by editing this block only. ================= */
+.st{
+  --s-paper:#F3EFE6;--s-card:#FFFFFF;--s-ink:#14213D;--s-muted:#4C566D;--s-line:rgba(20,33,61,.13);--s-line2:rgba(20,33,61,.32);
+  /* street-sign enamel: plates, primary buttons, focus */
+  --s-sign:#1B3A6B;--s-on-sign:#FFFFFF;--s-sign-edge:#FFFFFF;
+  /* "you": reflective amber marker for the reader's city */
+  --s-hl:#F2B705;--s-hl-ink:#14213D;--s-hl-soft:rgba(242,183,5,.22);
+  /* data: women / men / several people, non-binary or unclear (validated: CVD + normal-vision separation, 3:1 on white and paper) */
+  --s-w:#D9502A;--s-m:#3463A8;--s-o:#1A8F6E;--s-w-soft:rgba(217,80,42,.16);--s-m-soft:rgba(52,99,168,.14);--s-o-soft:rgba(26,143,110,.16);
+  --s-grid:#E6E1D4;--s-axis:#8C8778;--s-tint:rgba(27,58,107,.06);--s-empty:#E9E4D8;
+  --s-bar:rgba(255,255,255,.96);--s-shade:rgba(20,33,61,.16);--s-scrim:rgba(20,33,61,.34);
+  --s-warn-bg:#FFF4D6;--s-warn-line:#E8C66E;--s-warn-ink:#5B4510;
+  --s-map-bg:#EDE8DC;--s-map-land:#FBF9F4;--s-map-edge:#B9B2A0;
+  --s-font:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --s-sign-font:'DIN Alternate','Bahnschrift','D-DIN','DIN 1451','Arial Narrow','Roboto Condensed',system-ui,sans-serif;
+  --s-radius:12px;--s-shadow:0 1px 0 rgba(20,33,61,.05),0 10px 26px rgba(20,33,61,.06);
+}
+/* ================= end of theme tokens ================= */
+</style>
+<style>
+#dash-root{--dash-gutter:0}
+.dw.st{--color-fg:var(--s-ink);--color-fg-muted:var(--s-muted);--color-bg:var(--s-paper);--color-panel:var(--s-card);--color-border-line:var(--s-line2);
+  --cc-scrim:var(--s-scrim);--cc-acc:var(--s-sign);--cc-hl:var(--s-hl-soft);--cc-dot:var(--s-sign);--cc-edge:var(--s-ink);--cc-ring:var(--s-sign);
+  background:var(--s-paper);color:var(--s-ink);color-scheme:light;padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box}
+.dw{display:grid;gap:22px;font-family:var(--s-font);color:var(--s-ink);max-width:1180px;margin:0 auto;position:relative}
+.dw *,.dw *::before,.dw *::after{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--s-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--s-sign);font-weight:700}
+.s-head{display:grid;gap:14px}
+.s-plate{display:inline-block;justify-self:start;background:var(--s-sign);color:var(--s-on-sign);border-radius:14px;padding:6px;box-shadow:0 2px 0 rgba(20,33,61,.25),0 10px 24px rgba(20,33,61,.18);max-width:100%}
+.s-plate>span{display:block;border:3px solid var(--s-sign-edge);border-radius:9px;padding:10px clamp(14px,2.4vw,26px) 12px}
+.dw-title{font-family:var(--s-sign-font);font-weight:700;font-size:clamp(34px,6.4vw,74px);line-height:1;letter-spacing:-.01em;margin:0}
+.s-plate small{display:block;font-family:var(--s-sign-font);font-size:clamp(13px,1.5vw,16px);letter-spacing:.14em;text-transform:uppercase;opacity:.86;margin-top:6px}
+.dw-dek{font-size:clamp(17px,1.8vw,20px);line-height:1.5;max-width:66ch;margin:0}
+.dw-dek b{font-variant-numeric:tabular-nums}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.dw-about>div{background:var(--s-card);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:14px 18px}
+.dw-about h3{font-size:14px;font-weight:700;margin:0 0 4px}
+.dw-about p{margin:0;font-size:14.5px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:14px}
+.dw-steps>span{color:var(--s-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--s-line2);border-radius:999px;color:var(--s-ink);text-decoration:none;background:var(--s-card)}
+.dw-steps a:hover{border-color:var(--s-ink)}
+.dw-steps a i{font-style:normal;font-weight:700;color:var(--s-on-sign);background:var(--s-sign);border-radius:6px;min-width:1.5em;text-align:center;font-variant-numeric:tabular-nums}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.dw-card{background:var(--s-card);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:clamp(16px,2.4vw,28px);min-width:0;box-shadow:var(--s-shadow)}
+.dw-kpis .dw-card{padding:14px 16px;box-shadow:none;border-top:4px solid var(--c,var(--s-sign))}
+.dw-kpi-l{font-size:13px;color:var(--s-muted);font-weight:600}
+.dw-kpi-v{font-family:var(--s-sign-font);font-weight:700;font-size:clamp(30px,3.4vw,40px);line-height:1.08;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.dw-kpi-s{font-size:12.5px;color:var(--s-muted);line-height:1.4}
+.dw-step{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--s-sign);margin:0 0 6px}
+.dw-h2{font-family:var(--s-sign-font);font-weight:700;font-size:clamp(23px,2.8vw,32px);line-height:1.14;letter-spacing:-.005em;margin:0 0 8px;max-width:34ch}
+.dw-sub{color:var(--s-muted);margin:0 0 16px;max-width:76ch;font-size:15.5px}
+.dw-take{margin:16px 0 0;font-size:15.5px;line-height:1.55;max-width:80ch}
+.dw-take b,.s-try b{font-weight:700}
+.s-try{margin:16px 0 0;font-size:15px;padding:10px 14px;border-left:3px solid var(--s-hl);background:var(--s-tint);border-radius:0 10px 10px 0;max-width:80ch}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--s-line2);background:var(--s-card);color:var(--s-ink);cursor:pointer;touch-action:manipulation}
+.dw-chip.sm{font-size:13.5px;padding:0 12px}
+.dw-chip[aria-pressed=true]{background:var(--s-ink);color:var(--s-card);border-color:var(--s-ink)}
+.dw-chip i{font-style:normal;opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.dw-btn{background:var(--s-sign);color:var(--s-on-sign);border-color:var(--s-sign);font-weight:700;padding:0 20px}
+.dw-btn.s-ghost{background:transparent;color:var(--s-sign)}
+.dw-btn[hidden]{display:none}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw input:focus-visible,.dw select:focus-visible,.dw button:focus-visible,.dw a:focus-visible,.dw [tabindex]:focus-visible{outline:2px solid var(--s-sign);outline-offset:2px}
+.dw-result{font-size:16px;min-height:1.6em;margin:8px 0 12px;max-width:80ch}
+.dw>section[id]{scroll-margin-top:84px}
+@media (max-width:640px){.dw>section[id]{scroll-margin-top:70px}}
+.dw-foot{font-size:13px;color:var(--s-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:90ch}
+.s-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.s-lab{font-size:12.5px;color:var(--s-muted);margin-right:2px;font-weight:600}
+.s-sel{font:inherit;font-size:15px;min-height:40px;max-width:240px;padding:0 8px;border:1px solid var(--s-line2);border-radius:10px;background:var(--s-card);color:var(--s-ink)}
+.s-fig{position:relative;width:100%;min-width:0}
+.s-svg{display:block;overflow:visible;font-family:var(--s-font);-webkit-user-select:none;user-select:none}
+.s-svg text{font-size:12px;fill:var(--s-muted)}
+.s-svg .s-grid{stroke:var(--s-grid);stroke-width:1}
+.s-svg .s-ref{stroke:var(--s-ink);stroke-width:1.5;stroke-dasharray:4 3}
+.s-svg .s-halo{paint-order:stroke;stroke:var(--s-card);stroke-width:4px;stroke-linejoin:round}
+.s-svg .s-ink{fill:var(--s-ink)}
+.s-svg .s-b{font-weight:700}
+.s-tip{position:absolute;z-index:6;pointer-events:none;background:var(--s-card);border:1px solid var(--s-line2);box-shadow:0 6px 18px var(--s-shade);border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;max-width:280px;color:var(--s-ink)}
+.s-tip b{font-variant-numeric:tabular-nums}
+.s-tip .h{font-weight:700;margin-bottom:2px}
+.s-tip .m{color:var(--s-muted)}
+.s-tip i.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.s-badge{font-size:13.5px;padding:8px 12px;border-radius:10px;background:var(--s-warn-bg);border:1px solid var(--s-warn-line);color:var(--s-warn-ink);margin:0 0 12px;max-width:76ch}
+.s-badge[hidden]{display:none}
+.s-note{font-size:12.5px;color:var(--s-muted);margin:6px 0 0;line-height:1.45}
+.s-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--s-muted);margin:4px 0 10px}
+.s-legend span{display:inline-flex;align-items:center;gap:6px}
+.s-sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.s-sw.ln{height:4px;border-radius:2px;width:18px}
+.s-sw.ring{background:transparent;border:2px solid var(--s-ink);border-radius:50%}
+.s-sw.you{background:var(--s-hl);border-radius:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dw input[type=range].s-range{-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:0;min-width:0;cursor:pointer;touch-action:pan-y}
+.dw input[type=range].s-range::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--s-w) 0 var(--p,30%),var(--s-grid) var(--p,30%) 100%)}
+.dw input[type=range].s-range::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--s-w) 0 var(--p,30%),var(--s-grid) var(--p,30%) 100%)}
+.dw input[type=range].s-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:var(--s-sign);border:3px solid var(--s-card);margin-top:-10px;box-shadow:0 1px 4px var(--s-shade)}
+.dw input[type=range].s-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--s-sign);border:3px solid var(--s-card);box-shadow:0 1px 4px var(--s-shade)}
+.s-seg{display:inline-flex;border:1px solid var(--s-line2);border-radius:999px;overflow:hidden;background:var(--s-card)}
+.s-seg button{font:inherit;font-size:13.5px;min-height:40px;padding:0 12px;border:0;background:transparent;color:var(--s-ink);cursor:pointer;white-space:nowrap}
+.s-seg button+button{border-left:1px solid var(--s-line)}
+.s-seg button[aria-pressed=true]{background:var(--s-ink);color:var(--s-card)}
+/* sticky "you" bar */
+.s-you{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;background:var(--s-bar);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--s-line2);border-radius:var(--s-radius);box-shadow:0 6px 18px var(--s-shade)}
+.s-you-t{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--s-hl-ink);background:var(--s-hl);padding:3px 8px;border-radius:6px}
+.s-you-c{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--s-muted)}
+.s-you-sum{font-size:13.5px;color:var(--s-ink);margin-left:auto}
+.s-you-sum b{font-variant-numeric:tabular-nums}
+.s-you .s-sh{display:none}
+@media (max-width:640px){
+  .s-you{padding:6px 8px;gap:6px;border-radius:12px;flex-wrap:nowrap}
+  .s-you-t,.s-you-c .s-cl,.s-you-sum,.s-you .s-lg{display:none}
+  .s-you .s-sh{display:inline}
+  .s-you-c{flex:1 1 auto;min-width:0}
+  .s-you .s-sel{max-width:none;width:100%;font-size:14px;padding:0 4px}
+  .s-you .s-seg button{padding:0 9px;font-size:12.5px}
+}
+/* chapter 1: ranking */
+.s-rank-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px}
+.s-rank-ctl label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--s-muted);font-weight:600}
+.s-row{cursor:pointer}
+.s-row:hover .s-rowbg,.s-row:focus .s-rowbg{fill:var(--s-tint)}
+.s-row:focus{outline:none}
+.s-row:focus-visible .s-rowbg{stroke:var(--s-sign);stroke-width:2}
+.s-row.part .s-segw,.s-row.part .s-segm{opacity:.45}
+.s-row.you .s-lbl{font-weight:800;fill:var(--s-ink)}
+/* chapter 2: guess */
+.s-guess{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;padding:12px 14px;border-radius:12px;background:var(--s-tint)}
+.s-guess input{flex:1 1 200px}
+.s-guess output{font-family:var(--s-sign-font);font-weight:700;font-size:26px;min-width:3em;font-variant-numeric:tabular-nums}
+.s-g2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px 28px;align-items:start;margin-top:12px}
+@media (max-width:720px){.s-g2{grid-template-columns:1fr}}
+.s-score{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.s-score span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--s-line2);font-variant-numeric:tabular-nums}
+.s-score span.done{border-color:var(--s-ink);background:var(--s-card)}
+.s-big{font-family:var(--s-sign-font);font-weight:700;font-size:clamp(40px,6vw,64px);line-height:1;margin:4px 0;font-variant-numeric:tabular-nums}
+.s-cmp{font-size:15px;line-height:1.5;margin:6px 0 0}
+/* chapter 3: dots */
+.s-city-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+/* chapter 4 */
+.dw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 28px}
+.s-sub-h{font-size:15px;font-weight:700;margin:0 0 4px}
+.s-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;margin-top:18px}
+.s-top ol{margin:6px 0 0;padding-left:22px;font-size:14px;line-height:1.45}
+.s-top li{margin:0 0 6px}
+.s-top li span{color:var(--s-muted)}
+.s-top h4{margin:0;font-size:14px;display:flex;align-items:center;gap:6px}
+/* chapter 5: lookup */
+.s-search{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:end;margin:0 0 10px}
+.s-search label{display:grid;gap:4px;font-size:12.5px;color:var(--s-muted);font-weight:600;flex:1 1 260px;max-width:460px}
+.s-in{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--s-line2);border-radius:10px;background:var(--s-card);color:var(--s-ink);width:100%}
+.s-results{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.s-res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;padding:12px 14px;border:1px solid var(--s-line);border-radius:12px;background:var(--s-card)}
+.s-res .nm{font-family:var(--s-sign-font);font-weight:700;font-size:16px;display:inline-block;background:var(--s-sign);color:var(--s-on-sign);padding:3px 10px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--s-sign),inset 0 0 0 3.5px var(--s-sign-edge)}
+.s-res .who{margin:6px 0 0;font-size:14.5px;line-height:1.5}
+.s-res .who b{font-weight:700}
+.s-res .who .m{color:var(--s-muted)}
+.s-res .acts{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.s-res .acts a,.s-res .acts button{font:inherit;font-size:13.5px;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--s-line2);background:var(--s-card);color:var(--s-ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+@media (max-width:520px){.s-res{grid-template-columns:1fr}.s-res .acts{flex-direction:row;flex-wrap:wrap;align-items:center}}
+.s-gtag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--s-line2);margin-left:6px;vertical-align:2px}
+.s-gtag i{width:9px;height:9px;border-radius:50%;display:inline-block}
+/* chapter 6: map */
+.s-map-wrap{position:relative;border:1px solid var(--s-line2);border-radius:12px;overflow:hidden;background:var(--s-map-bg);touch-action:pan-y}
+.s-map-wrap svg{display:block;cursor:grab}
+.s-map-wrap svg:active{cursor:grabbing}
+.s-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.s-zoom button{width:40px;height:40px;border-radius:10px;border:1px solid var(--s-line2);background:var(--s-card);color:var(--s-ink);font:700 20px/1 var(--s-font);cursor:pointer;box-shadow:0 2px 8px var(--s-shade)}
+.s-zoom button.rs{font-size:12px;font-weight:700}
+.s-map-msg{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--s-muted);pointer-events:none}
+.s-map-msg[hidden]{display:none}
+.s-map .st-l{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.s-map .st-hov{fill:none;stroke:var(--s-ink);stroke-width:3.5px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.s-map .mid-h{fill:none;stroke:var(--s-card);stroke-width:6px;stroke-linecap:round}
+.s-map .mid-x{fill:none;stroke:var(--s-ink);stroke-width:2.5px;stroke-linecap:round}
+.s-map-hint{position:absolute;left:10px;bottom:28px;z-index:4;background:var(--s-card);border:1px solid var(--s-line2);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--s-ink);pointer-events:none;box-shadow:0 2px 8px var(--s-shade)}
+.s-map-hint[hidden]{display:none}
+.s-map-attr{position:absolute;right:6px;bottom:4px;z-index:3;font-size:11px;color:var(--s-muted);background:var(--s-bar);padding:1px 6px;border-radius:4px;pointer-events:none}
+.s-map .st-hit{fill:none;stroke:transparent;stroke-width:14px;vector-effect:non-scaling-stroke;cursor:pointer}
+.s-map .st-hl{fill:none;stroke:var(--s-hl);stroke-width:9px;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.9;pointer-events:none}
+.s-map .bd{fill:var(--s-map-land);stroke:var(--s-map-edge);stroke-width:1.2px;vector-effect:non-scaling-stroke;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.s-fig *{transition:none!important}}
+</style>
+<style>
+/* Explain drawer: dotted-underline terms, side drawer on desktop, bottom sheet on phone (same pattern as the other stories). */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--s-card);color:var(--s-ink);border-left:2px solid var(--cc-edge,var(--s-ink));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px var(--s-shade);font-family:var(--s-font);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--s-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--s-line2);background:transparent;color:var(--s-ink);font:400 26px/1 var(--s-font);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:700 28px/1.15 var(--s-sign-font);margin:4px 0 14px;color:var(--s-ink)}
+.cc-txt{font-size:16.5px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--s-ink))}
+.cc-src{font-size:12px;color:var(--s-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--s-line2)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--s-line2);background:transparent;color:var(--s-ink);font:600 14px/1.2 var(--s-font);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--s-ink)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--s-ink));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px var(--s-shade)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--s-line2);margin:2px auto 10px}
+  .cc-term h2{font-size:25px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <!-- Hatching for partly checked cities and small groups. SVG patterns cannot read CSS variables in every browser: the stroke mirrors --s-ink at low opacity. -->
+    <pattern id="st-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="transparent"/><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(20,33,61,.35)" stroke-width="2"/></pattern>
+  </defs>
+</svg>
+
+<div class="dw st" id="st">
+  <header id="top" class="s-head">
+    <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 14 · Street names in 69 cities, from OpenStreetMap and Wikidata</p>
+    <div class="s-plate"><span><h1 class="dw-title">The Streets Named After Men</h1><small>-straat · -straße · rue · ulica · calle</small></span></div>
+    <p class="dw-dek" id="st-dek">Groningen has <b>—</b> streets named after men and <b>—</b> named after women. Across the cities where volunteers have checked their street names, men get <b>—</b> streets named after a person. Whose name is on yours?</p>
+  </header>
+
+  <section class="dw-about" aria-label="About the data">
+    <div><h3>What's counted</h3><p>Street names in 69 cities, one count per name, however many segments it has. A street is <button type="button" class="cc-t" data-term="person" aria-haspopup="dialog" aria-expanded="false">named after a person</button> when someone has linked it in <button type="button" class="cc-t" data-term="osm" aria-haspopup="dialog" aria-expanded="false">OpenStreetMap</button> to that person's <button type="button" class="cc-t" data-term="wikidata" aria-haspopup="dialog" aria-expanded="false">Wikidata</button> entry, which records their gender.</p></div>
+    <div><h3>What's left out</h3><p>Streets nobody has linked yet. Some cities are thoroughly done, others barely started, so this page marks the 39 cities that look <button type="button" class="cc-t" data-term="well" aria-haspopup="dialog" aria-expanded="false">well checked</button>. Streets named after several people, or whose links disagree, are kept apart (<button type="button" class="cc-t" data-term="gender" aria-haspopup="dialog" aria-expanded="false">how gender is counted</button>).</p></div>
+    <div><h3>Who publishes it, and when</h3><p>The volunteer project <button type="button" class="cc-t" data-term="esn" aria-haspopup="dialog" aria-expanded="false">EqualStreetNames</button>, started in Brussels in 2020, keeps one data repository per city, updated by an automatic job. The copies used here were updated between January and December 2026 and downloaded on 9 December 2026. Licence: <button type="button" class="cc-t" data-term="odbl" aria-haspopup="dialog" aria-expanded="false">ODbL</button>.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#rank"><i>1</i>Every city, ranked</a><a href="#guess"><i>2</i>Guess your city</a><a href="#country"><i>3</i>Same country</a><a href="#who"><i>4</i>Who gets a street</a><a href="#street"><i>5</i>Your street</a><a href="#map"><i>6</i>The map</a></nav>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card" style="--c:var(--s-w)"><div class="dw-kpi-l">Women's share of person-named streets</div><div class="dw-kpi-v" id="kpi-share">—</div><div class="dw-kpi-s" id="kpi-share-s">—</div></div>
+    <div class="dw-card" style="--c:var(--s-m)"><div class="dw-kpi-l">Men honoured for every woman</div><div class="dw-kpi-v" id="kpi-ratio">—</div><div class="dw-kpi-s" id="kpi-ratio-s">—</div></div>
+    <div class="dw-card" style="--c:var(--s-sign)"><div class="dw-kpi-l">Cities where women get one street in five</div><div class="dw-kpi-v" id="kpi-fifth">—</div><div class="dw-kpi-s" id="kpi-fifth-s">—</div></div>
+    <div class="dw-card" style="--c:var(--s-o)"><div class="dw-kpi-l">Typical birth decade of the honoured</div><div class="dw-kpi-v" id="kpi-born">—</div><div class="dw-kpi-s" id="kpi-born-s">—</div></div>
+    <div class="dw-card" style="--c:var(--s-hl)"><div class="dw-kpi-l" id="kpi-you-l">Your city</div><div class="dw-kpi-v" id="kpi-you">?</div><div class="dw-kpi-s" id="kpi-you-s">Make your guess in Chapter 2 first</div></div>
+  </div>
+
+  <div class="s-you" id="st-you" role="region" aria-label="Your settings: city and which cities to include. Every chapter follows them.">
+    <span class="s-you-t">You</span>
+    <label class="s-you-c"><span class="s-cl">Your city</span><select class="s-sel" id="st-city" aria-label="Your city"></select></label>
+    <div class="s-seg" role="group" aria-label="Which cities to include">
+      <button type="button" data-scope="well" aria-pressed="true"><span class="s-lg">Well checked </span><span class="s-sh">Checked </span><span data-n="well">39</span></button><button type="button" data-scope="all" aria-pressed="false"><span class="s-lg">All </span><span class="s-sh">All </span><span data-n="all">69</span></button>
+    </div>
+    <span class="s-you-sum" id="st-you-sum" aria-live="polite"></span>
+  </div>
+
+  <!-- ============ Chapter 1 ============ -->
+  <section class="dw-card" id="rank">
+    <p class="dw-step">Chapter 1 · Every city, ranked</p>
+    <h2 class="dw-h2" id="r-h">—</h2>
+    <p class="dw-sub">Each bar is one city's <button type="button" class="cc-t" data-term="person" aria-haspopup="dialog" aria-expanded="false">person-named streets</button>, split into those named after a woman (left) and after a man (right). The dashed line marks half and half. The number is women's share. Hover over or tap a bar for the counts; tap a city to make it yours.</p>
+    <div class="s-rank-ctl" id="st-rank-ctl">
+      <div class="s-chips" role="group" aria-label="Country" id="r-cc" style="margin:0"></div>
+      <label>Sort <select class="s-sel" id="r-sort" aria-label="Sort the cities">
+        <option value="share">Women's share, highest first</option><option value="low">Women's share, lowest first</option><option value="size">Most person-named streets</option><option value="linked">Share of names linked</option><option value="az">City name, A to Z</option>
+      </select></label>
+    </div>
+    <div class="s-legend"><span><i class="s-sw" style="background:var(--s-w)"></i>Named after a woman</span><span><i class="s-sw" style="background:var(--s-m)"></i>Named after a man</span><span><i class="s-sw you"></i>Your city</span><span id="r-leg-part" hidden><i class="s-sw" style="background:repeating-linear-gradient(45deg,var(--s-grid) 0 3px,var(--s-line2) 3px 5px)"></i>○ Partly checked (faded, hatched)</span></div>
+    <p class="s-badge" id="r-badge" hidden></p>
+    <div class="s-fig" id="st-rank"></div>
+    <p class="s-try"><b>Try this:</b> sort by <i>Most person-named streets</i>: the big cities all sit near one in ten. Then switch the bar at the top to <i>All 69</i> and look for Leiden.</p>
+    <p class="dw-take" id="r-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 2 ============ -->
+  <section class="dw-card" id="guess">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2" id="g-h">Guess first: what share of your city's person-named streets honour women?</h2>
+    <p class="dw-sub">Drag the slider to your guess and the grid fills in: one square is one per cent of the city's streets named after one woman or one man. Then press Reveal. The city comes from the bar at the top; change it there or with the buttons below to try another.</p>
+    <div class="s-guess" id="st-guessrow">
+      <label for="g-range">My guess for <b id="g-city">—</b>:</label>
+      <input type="range" class="s-range" id="g-range" min="0" max="100" step="1" value="30" aria-describedby="g-result">
+      <output id="g-out" for="g-range">30%</output>
+      <button type="button" class="dw-btn" id="g-reveal">Reveal</button>
+      <button type="button" class="dw-btn s-ghost" id="g-again" hidden>Guess again</button>
+    </div>
+    <p class="s-badge" id="g-badge" hidden></p>
+    <div class="s-g2">
+      <div class="s-fig" id="st-waffle"></div>
+      <div>
+        <p class="dw-result" id="g-result" aria-live="polite">Make your guess, then press Reveal.</p>
+        <div id="g-post" hidden>
+          <div class="s-big" id="g-big">—</div>
+          <p class="s-cmp" id="g-cmp">—</p>
+        </div>
+        <div class="s-chips" role="group" aria-label="Try another city" id="g-try" style="margin-top:12px"></div>
+        <div class="s-score" id="g-score" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="s-legend" style="margin-top:12px"><span><i class="s-sw" style="background:var(--s-w)"></i>Women (after Reveal)</span><span><i class="s-sw" style="background:var(--s-m)"></i>Men (after Reveal)</span><span><i class="s-sw" style="background:var(--s-w-soft);outline:2px dashed var(--s-w);outline-offset:-2px"></i>Your guess</span></div>
+    <p class="s-try"><b>Try this:</b> guess three cities in a row and watch your average miss. Most people guess too high.</p>
+    <p class="dw-take" id="g-take"><b>What it shows:</b> make your guess first.</p>
+  </section>
+
+  <!-- ============ Chapter 3 ============ -->
+  <section class="dw-card" id="country">
+    <p class="dw-step">Chapter 3 · Same country, different choices</p>
+    <h2 class="dw-h2" id="c-h">—</h2>
+    <p class="dw-sub">Each dot is a city, placed by women's share of its person-named streets. Bigger dots have more person-named streets. The short vertical line on each row marks the country's middle city (median). Tap a dot or a city button to make it your city.</p>
+    <div class="s-chips" role="group" aria-label="Which countries" id="c-group">
+      <span class="s-lab">Show</span>
+      <button type="button" class="dw-chip sm" data-g="lowde" aria-pressed="true">Netherlands, Belgium &amp; Germany</button>
+      <button type="button" class="dw-chip sm" data-g="all" aria-pressed="false">Every country with two or more cities</button>
+    </div>
+    <div class="s-city-chips" role="group" aria-label="Cities in your country" id="c-cities"></div>
+    <div class="s-legend"><span><i class="s-sw ring" style="border-color:var(--s-sign);background:var(--s-m-soft)"></i>City (size = person-named streets)</span><span><i class="s-sw you" style="border-radius:50%"></i>Your city</span><span id="c-leg-part" hidden><i class="s-sw ring" style="border-style:dashed"></i>Partly checked (hollow)</span></div>
+    <div class="s-fig" id="st-dots"></div>
+    <p class="s-try"><b>Try this:</b> switch the bar at the top to <i>All 69</i>: Leiden's hollow dot jumps far ahead of Groningen and Assen. Open <button type="button" class="cc-t" data-term="leiden" aria-haspopup="dialog" aria-expanded="false">why Leiden looks so different</button>.</p>
+    <p class="dw-take" id="c-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 4 ============ -->
+  <section class="dw-card" id="who">
+    <p class="dw-step">Chapter 4 · Who gets a street</p>
+    <h2 class="dw-h2" id="w-h">—</h2>
+    <p class="dw-sub">Left: women's share of person-named streets by what the honoured person was known for, a <button type="button" class="cc-t" data-term="roles" aria-haspopup="dialog" aria-expanded="false">role read from their Wikidata description</button>. Right: women's share by the decade the honoured person was <button type="button" class="cc-t" data-term="era" aria-haspopup="dialog" aria-expanded="false">born</button>, for the role you pick. Tap a role to filter the right-hand chart.</p>
+    <div class="s-chips" role="group" aria-label="Role" id="st-who-chips"></div>
+    <div class="s-chips" role="group" aria-label="Which cities" id="w-scope">
+      <span class="s-lab">Cities</span>
+      <button type="button" class="dw-chip sm" data-ws="all" aria-pressed="true">All cities in view</button>
+      <button type="button" class="dw-chip sm" data-ws="you" aria-pressed="false" id="w-scope-you">Your city</button>
+    </div>
+    <div class="s-legend"><span><i class="s-sw" style="background:var(--s-w)"></i>Women</span><span><i class="s-sw" style="background:var(--s-m)"></i>Men</span><span><i class="s-sw" style="background:repeating-linear-gradient(45deg,var(--s-w-soft) 0 3px,var(--s-w) 3px 5px)"></i>Fewer than 20 streets: treat with care</span></div>
+    <div class="dw-two">
+      <div><p class="s-sub-h">By role</p><div class="s-fig" id="st-roles"></div></div>
+      <div><p class="s-sub-h" id="w-era-h">By birth period</p><div class="s-fig" id="st-era"></div></div>
+    </div>
+    <div class="s-top" id="w-top"></div>
+    <p class="s-try"><b>Try this:</b> tap <i>Royalty &amp; nobility</i>, then <i>Science, scholarship &amp; teaching</i>, and compare the right-hand chart. Then switch to <i>Your city</i>.</p>
+    <p class="dw-take" id="w-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 5 ============ -->
+  <section class="dw-card" id="street">
+    <p class="dw-step">Chapter 5 · Your street</p>
+    <h2 class="dw-h2" id="l-h">—</h2>
+    <p class="dw-sub">Type part of a street name, or of a person's name, to see who the street honours, their years, their gender as Wikidata records it, and a link to their Wikidata entry. Only streets linked to a person are listed; the city is the one in the bar at the top.</p>
+    <form class="s-search" id="st-search" role="search">
+      <label>Street or person in <span id="l-city">—</span><input class="s-in" id="l-q" type="search" autocomplete="off" spellcheck="false" placeholder="For example: Curie" aria-describedby="l-note"></label>
+      <button type="button" class="dw-btn s-ghost" id="l-rand">A random street</button>
+      <button type="button" class="dw-btn s-ghost" id="l-randw">A random woman's street</button>
+    </form>
+    <p class="dw-result" id="l-note" aria-live="polite">—</p>
+    <ul class="s-results" id="l-results"></ul>
+    <p class="s-try"><b>Try this:</b> search for a name you know, such as <i>Curie</i>, <i>Mozart</i> or <i>Anne Frank</i>. Then press <i>Show on map</i>.</p>
+    <p class="dw-take" id="l-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 6 ============ -->
+  <section class="dw-card" id="map">
+    <p class="dw-step">Chapter 6 · Explore a city</p>
+    <h2 class="dw-h2" id="m-h">—</h2>
+    <p class="dw-sub">Every person-named street in the city, coloured by the honoured person's gender; the pale shape is the city boundary. Streets that nobody has linked to a person are not drawn. Zoom with the buttons, with Ctrl (⌘ on a Mac) and the scroll wheel, or with two fingers; drag to move (two fingers on a phone), and hover over or tap a street to read its name. The <button type="button" class="cc-t" data-term="middle" aria-haspopup="dialog" aria-expanded="false">middle of the city</button> is marked with a cross.</p>
+    <div class="s-chips" role="group" aria-label="Which streets to show" id="m-filter">
+      <span class="s-lab">Show</span>
+      <button type="button" class="dw-chip sm" data-mf="all" aria-pressed="true">All</button>
+      <button type="button" class="dw-chip sm" data-mf="w" aria-pressed="false">Women</button>
+      <button type="button" class="dw-chip sm" data-mf="m" aria-pressed="false">Men</button>
+      <button type="button" class="dw-chip sm" data-mf="o" aria-pressed="false">Several people, non-binary or unclear</button>
+    </div>
+    <div class="s-legend"><span><i class="s-sw ln" style="background:var(--s-w)"></i>Woman (drawn thicker)</span><span><i class="s-sw ln" style="background:var(--s-m)"></i>Man</span><span><i class="s-sw ln" style="background:var(--s-o)"></i>Several people, non-binary or unclear</span><span><i class="s-sw" style="background:var(--s-map-land);border:1px solid var(--s-map-edge)"></i>City boundary</span></div>
+    <div class="s-map-wrap" id="st-map">
+      <div class="s-zoom"><button type="button" id="m-in" aria-label="Zoom in">+</button><button type="button" id="m-out" aria-label="Zoom out">−</button><button type="button" class="rs" id="m-reset" aria-label="Reset the map view">Fit</button></div>
+      <div class="s-map-msg" id="m-msg">Loading the streets…</div>
+    </div>
+    <p class="s-note" id="m-count">—</p>
+    <p class="s-try"><b>Try this:</b> choose <i>Women</i> and zoom out: in many cities the orange lines gather towards the edges. Then pick Paris or Berlin in the bar at the top.</p>
+    <p class="dw-take" id="m-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Data: the EqualStreetNames repository of each city (OpenStreetMap street names linked through the <code>name:etymology:wikidata</code> tag to Wikidata, where the project reads each person's sex or gender). Counts per city come from each repository's <code>gender.csv</code> and match its <code>metadata.json</code>; people's names, birth and death years and descriptions come from the details in its <code>ways.geojson</code> and <code>relations.geojson</code>. A city is <i>well checked</i> here when at least 20% of all its names are linked and at least 100 are named after one woman or one man. Era and role use the street's first listed honouree of the street's gender. Roles are keyword matches on the English Wikidata description (first matching word wins). Distances on the map are from the median longitude and latitude of the midpoints of all streets named after one woman or one man. Scripts and a README to rebuild every file are kept with the site's data-preparation files.</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-person">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="person" hidden><h2 id="cc-h-person">Person-named street</h2><p class="cc-txt">A street, square, lane or other named public space whose name has been linked to the Wikidata entry of a human being, including a few biblical figures and people known by one name. One name counts once per city, however many pieces of road carry it. Names honouring a place, an event, a plant or a thing are not person-named.</p><p class="cc-fact" data-fill="person">—</p><p class="cc-src">Source: <a href="https://github.com/EqualStreetNames/equalstreetnames/blob/master/docs/README.md" target="_blank" rel="noopener">EqualStreetNames documentation</a></p></section>
+      <section class="cc-term" data-k="gender" hidden><h2 id="cc-h-gender">How gender is counted</h2><p class="cc-txt">EqualStreetNames reads each person's sex or gender from Wikidata (property P21) and sorts streets into cis women, trans women, cis men, trans men, non-binary, intersex, several people, unclear, and not a person. This page counts women (cis and trans) and men (cis and trans). Streets named after several people, non-binary or intersex people, and names whose links disagree (for example one segment linked to a person and another to a place, marked “unclear”) are shown separately and left out of women's share.</p><p class="cc-fact" data-fill="gender">—</p><p class="cc-src">Source: <a href="https://github.com/EqualStreetNames/equalstreetnames#data" target="_blank" rel="noopener">EqualStreetNames, data description</a>; counts from each city's metadata.json</p></section>
+      <section class="cc-term" data-k="well" hidden><h2 id="cc-h-well">Well checked</h2><p class="cc-txt">A city only counts the streets that volunteers have linked. Where few names are linked, many person-named streets are simply missing, and the women's share can swing either way. This page calls a city well checked when at least a fifth of all its street names are linked to Wikidata and at least 100 of them are named after one woman or one man. It is a rule of thumb, not proof: the switch at the top shows all 69 cities.</p><p class="cc-fact" data-fill="well">—</p><p class="cc-src">Rule chosen for this page; counts from each city's gender.csv and other.csv</p></section>
+      <section class="cc-term" data-k="leiden" hidden><h2 id="cc-h-leiden">Why Leiden looks so different</h2><p class="cc-txt">Leiden has the highest women's share of any sizeable city here, 80 women against 158 men. But only 298 of its 1,960 street names are linked so far (15%). Its list of unlinked names includes many streets that are clearly named after people, both men (Hugo de Grootstraat, Jacob Catslaan, Constantijn Huygenslaan, Frans van Mierisstraat) and women (Lise Meitnerweg, Anna Blamanpad). Until those are linked, Leiden's share can't be compared with Groningen's or Assen's.</p><p class="cc-fact" data-fill="leiden">—</p><p class="cc-src">Source: <a href="https://leiden.equalstreetnames.eu/" target="_blank" rel="noopener">EqualStreetNames Leiden</a>, gender.csv and other.csv (checked by hand, December 2026)</p></section>
+      <section class="cc-term" data-k="esn" hidden><h2 id="cc-h-esn">EqualStreetNames</h2><p class="cc-txt">A volunteer project coordinated by Open Knowledge Belgium with OpenStreetMap Belgium and Wikimedia Belgium. It started in Brussels in March 2020, where 100 volunteers linked street names to the people they honour, and has since been copied by volunteers in dozens of cities. Each city has its own map and data repository, refreshed by an automatic job; how recently varies by city.</p><p class="cc-fact">71 cities listed in the project's repository · 69 with data in December 2026</p><p class="cc-src">Source: <a href="https://equalstreetnames.org/" target="_blank" rel="noopener">equalstreetnames.org</a> and the <a href="https://github.com/EqualStreetNames/equalstreetnames" target="_blank" rel="noopener">project repository</a></p></section>
+      <section class="cc-term" data-k="osm" hidden><h2 id="cc-h-osm">OpenStreetMap</h2><p class="cc-txt">A free map of the world made by volunteers. Each street carries its name, and can carry a tag, <code>name:etymology:wikidata</code>, saying which Wikidata item the name refers to. EqualStreetNames reads that tag.</p><p class="cc-fact">© OpenStreetMap contributors · Open Database License 1.0</p><p class="cc-src">Source: <a href="https://wiki.openstreetmap.org/wiki/Key:name:etymology:wikidata" target="_blank" rel="noopener">OpenStreetMap wiki</a></p></section>
+      <section class="cc-term" data-k="wikidata" hidden><h2 id="cc-h-wikidata">Wikidata</h2><p class="cc-txt">The free knowledge base behind Wikipedia. Each person has an entry (an ID starting with Q) with facts such as their sex or gender, birth and death dates and a one-line description. Anyone can edit it, so it can contain mistakes; links on this page take you to each entry.</p><p class="cc-fact">Wikidata's data is public domain (CC0)</p><p class="cc-src">Source: <a href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noopener">Wikidata licensing</a></p></section>
+      <section class="cc-term" data-k="roles" hidden><h2 id="cc-h-roles">Roles read from descriptions</h2><p class="cc-txt">Wikidata gives most people a short English description, such as “Dutch admiral” or “French physicist and chemist”. This page sorts each honoured person into one of eight roles by the first keyword that appears in that description (admiral → politics, law &amp; military; physicist → science). People with no English description or no matching word go into “Other or no description”. It is a rough guide, not a census of occupations.</p><p class="cc-fact" data-fill="roles">—</p><p class="cc-src">Keyword rules written for this page; descriptions from Wikidata (CC0) via EqualStreetNames</p></section>
+      <section class="cc-term" data-k="era" hidden><h2 id="cc-h-era">Birth period</h2><p class="cc-txt">The birth year Wikidata records for the street's honoured person. It says when the person lived, not when the street was named; that date is not in the data. Saints and other early figures often have approximate years.</p><p class="cc-fact" data-fill="era">—</p><p class="cc-src">Source: Wikidata (CC0) via EqualStreetNames</p></section>
+      <section class="cc-term" data-k="middle" hidden><h2 id="cc-h-middle">The middle of the city</h2><p class="cc-txt">Not the historic centre or the town hall: the point halfway between all the city's streets named after one woman or one man, east to west and north to south (the median of their midpoints). Distances are straight lines from there to each street's midpoint.</p><p class="cc-fact" data-fill="middle">—</p><p class="cc-src">Calculated for this page from the street geometry</p></section>
+      <section class="cc-term" data-k="odbl" hidden><h2 id="cc-h-odbl">Open Database License (ODbL)</h2><p class="cc-txt">OpenStreetMap's licence. You may copy, change and share the data, also commercially, if you credit “© OpenStreetMap contributors” and share databases you derive from it under the same licence. The data files of this story are therefore shared under the ODbL, credited “© OpenStreetMap contributors, EqualStreetNames”.</p><p class="cc-fact">Wikidata facts: CC0 · EqualStreetNames Brussels: CC BY-SA 4.0</p><p class="cc-src">Source: <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Data Commons</a></p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="person">Person-named street</button><button type="button" class="cc-chip" data-term="gender">How gender is counted</button><button type="button" class="cc-chip" data-term="well">Well checked</button><button type="button" class="cc-chip" data-term="leiden">Leiden</button><button type="button" class="cc-chip" data-term="esn">EqualStreetNames</button><button type="button" class="cc-chip" data-term="osm">OpenStreetMap</button><button type="button" class="cc-chip" data-term="wikidata">Wikidata</button><button type="button" class="cc-chip" data-term="roles">Roles</button><button type="button" class="cc-chip" data-term="era">Birth period</button><button type="button" class="cc-chip" data-term="middle">Middle of the city</button><button type="button" class="cc-chip" data-term="odbl">ODbL</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ===================== Core: data, state, helpers, city files, the sticky bar ===================== */
+{
+  const ST = window.ST = {};
+  const $ = ST.$ = (s, r = document) => r.querySelector(s);
+  const $$ = ST.$$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const RM = ST.RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  ST.dur = (ms) => (RM ? 0 : ms);
+  ST.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const num = ST.num = d3.format(',');
+  ST.pct = (x, d = 1) => (x == null || !isFinite(x) ? '—' : (x * 100).toFixed(d) + '%');
+  ST.fit = (s, w, fs = 12) => { const max = Math.floor(w / (fs * 0.56)); return s.length <= max ? s : max < 4 ? s.slice(0, 3) : s.slice(0, max - 1) + '…'; };
+  ST.norm = (s) => String(s || '').toLowerCase().replace(/ß/g, 'ss').replace(/[łŀ]/g, 'l').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  ST.words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+
+  /* ---------- data ---------- */
+  const n0 = (v) => (v == null || v === '' ? 0 : +v);
+  const C = ST.cities = dash.data('cities').data.map((r) => {
+    const c = {i: +r.i, id: r.id, city: r.city, cc: r.cc, country: r.country, upd: r.upd, names: +r.names, linked: +r.linked,
+      f: n0(r.f), fx: n0(r.fx), m0: n0(r.m), mx: n0(r.mx), nb: n0(r.nb), x: n0(r.x), multi: n0(r.multi), unk: n0(r.unk), notp: n0(r.notp),
+      dw: r.dw == null || r.dw === '' ? null : +r.dw, dm: r.dm == null || r.dm === '' ? null : +r.dm, site: r.site};
+    c.w = c.f + c.fx; c.m = c.m0 + c.mx; c.n = c.w + c.m; c.other = c.nb + c.x + c.multi + c.unk; c.persons = c.n + c.other;
+    c.share = c.n ? c.w / c.n : null; c.link = c.names ? c.linked / c.names : 0;
+    c.well = c.link >= 0.2 && c.n >= 100;
+    return c;
+  });
+  ST.byId = new Map(C.map((c) => [c.id, c]));
+  ST.byI = new Map(C.map((c) => [c.i, c]));
+  ST.born = dash.data('born').data.map((r) => ({i: +r.i, dec: +r.dec, w: +r.w, m: +r.m}));
+  ST.roleRows = dash.data('roles').data.map((r) => ({i: +r.i, role: r.role, era: +r.era, w: +r.w, m: +r.m}));
+  ST.top = dash.data('top').data.map((r) => ({q: r.q, label: r.label, g: r.g, b: r.b == null ? null : +r.b, x: r.x == null ? null : +r.x, desc: r.desc || '', role: r.role, ncity: +r.ncity, nstreet: +r.nstreet, cities: String(r.cities || '').split(' ').filter(Boolean).map(Number)}));
+  ST.ROLE = {
+    royal: {l: 'Royalty & nobility', pl: 'royals and nobles', sh: 'royals'}, religion: {l: 'Religion & saints', pl: 'saints and clergy', sh: 'saints and clergy'},
+    politics: {l: 'Politics, law & military', pl: 'politicians, lawyers and soldiers', sh: 'politicians and soldiers'}, activism: {l: 'Activism & resistance', pl: 'activists and resistance fighters', sh: 'activists'},
+    arts: {l: 'Arts, letters & media', pl: 'artists and writers', sh: 'artists and writers'}, science: {l: 'Science, scholarship & teaching', pl: 'scientists and scholars', sh: 'scientists and scholars'},
+    business: {l: 'Business & philanthropy', pl: 'business people and benefactors', sh: 'business people'}, sport: {l: 'Sport', pl: 'athletes', sh: 'athletes'}, other: {l: 'Other or no description', pl: 'others'},
+  };
+  ST.ROLE_KEYS = ['royal', 'religion', 'politics', 'activism', 'arts', 'science', 'business', 'sport', 'other'];
+  ST.ERA = [{k: 0, l: 'before 1500', s: '<1500'}, {k: 1, l: '1500–1699', s: '1500–1699'}, {k: 2, l: '1700–1799', s: '1700s'}, {k: 3, l: '1800–1849', s: '1800–49'}, {k: 4, l: '1850–1899', s: '1850–99'}, {k: 5, l: '1900–1949', s: '1900–49'}, {k: 6, l: '1950 or later', s: '1950+'}];
+  ST.GROUP = (g) => (g === 'F' || g === 'FX' ? 'w' : g === 'M' || g === 'MX' ? 'm' : 'o');
+  ST.GLABEL = {F: 'Woman', FX: 'Woman', M: 'Man', MX: 'Man', NB: 'Non-binary', X: 'Intersex', '+': 'Several people', '?': 'Unclear'};
+  ST.COL = {w: 'var(--s-w)', m: 'var(--s-m)', o: 'var(--s-o)'};
+  ST.GNAME = {w: 'women', m: 'men', o: 'several people, non-binary or unclear'};
+
+  /* ---------- state + tiny pub/sub ---------- */
+  const LANG_CITY = {NL: 'groningen', BE: 'brussels', DE: 'berlin', AT: 'vienna', FR: 'paris', CH: 'zurich', PL: 'warsaw', PT: 'lisbon', DK: 'copenhagen', LU: 'luxembourg', RS: 'belgrade', IT: 'bolzano', ES: 'madrid', BY: 'minsk', EE: 'tallinn', GR: 'athens', HU: 'budapest', RO: 'bucharest', ME: 'tivat', ZA: 'capetown', TH: 'bangkok', PH: 'sanpablo', AU: 'fremantle', GB: 'chester-le-street', US: 'sanfrancisco'};
+  const pickCity = () => {
+    try { const s = localStorage.getItem('streets-city'); if (s && ST.byId.has(s)) return s; } catch (e) { /* storage blocked */ }
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (const l of langs) { const m = /[-_]([A-Za-z]{2})$/.exec(l || ''), id = m && LANG_CITY[m[1].toUpperCase()], c = id && ST.byId.get(id); if (c && c.well) return id; }
+    return 'groningen';
+  };
+  const S = ST.S = {city: pickCity(), scope: 'well', cc: 'all', sort: 'share', group: 'lowde', role: 'all', ws: 'all', mf: 'all', hl: null, cdata: null, revealed: {}};
+  const subs = [];
+  ST.on = (keys, fn) => { subs.push({keys: keys.split(/\s+/), fn}); };
+  ST.set = (o) => {
+    const ch = new Set();
+    Object.keys(o).forEach((k) => { if (S[k] !== o[k]) { S[k] = o[k]; ch.add(k); } });
+    if (!ch.size) return;
+    subs.forEach((s) => { if (s.keys.some((k) => ch.has(k))) { try { s.fn(ch); } catch (e) { console.error('[streets]', e); } } });
+  };
+  ST.inScope = (c) => S.scope === 'all' || c.well;
+  ST.scoped = () => C.filter(ST.inScope);
+  ST.city = () => ST.byId.get(S.city);
+  ST.median = (arr) => { const a = arr.filter((v) => v != null && isFinite(v)).sort((x, y) => x - y); if (!a.length) return null; const k = a.length >> 1; return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2; };
+  ST.pool = (list) => { const w = d3.sum(list, (c) => c.w), m = d3.sum(list, (c) => c.m); return {w, m, share: w + m ? w / (w + m) : null}; };
+  ST.inC = (country) => (['Netherlands', 'United Kingdom', 'United States', 'Philippines'].includes(country) ? 'the ' : '') + country;
+  ST.partTag = (c) => (c.well ? '' : ' (partly checked: ' + Math.round(c.link * 100) + '% of names linked)');
+
+  /* ---------- tooltips (one per figure) ---------- */
+  ST.tip = (fig) => {
+    let t = fig.querySelector(':scope > .s-tip');
+    if (!t) { t = document.createElement('div'); t.className = 's-tip'; t.hidden = true; t.setAttribute('role', 'status'); fig.appendChild(t); }
+    return {
+      show(html, x, y) {
+        t.innerHTML = html; t.hidden = false;
+        const W = fig.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+        let lx = x + 14; if (lx + tw > W) lx = x - tw - 14; if (lx < 0) lx = Math.max(0, Math.min(W - tw, x - tw / 2));
+        let ly = y - th - 12; if (ly < -8) ly = y + 18;
+        t.style.left = lx + 'px'; t.style.top = ly + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  };
+  ST.svg = (fig, W, H, label) => {
+    let s = d3.select(fig).select(':scope > svg.s-svg');
+    if (s.empty()) s = d3.select(fig).insert('svg', ':first-child').attr('class', 's-svg').attr('role', 'img');
+    return s.attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H).attr('aria-label', label);
+  };
+  ST.textW = (svg, labels, cls) => { const g = svg.append('g'); let w = 0; labels.forEach((l) => { const t = g.append('text').text(l); if (cls) t.attr('class', cls); w = Math.max(w, t.node().getComputedTextLength()); }); g.remove(); return Math.ceil(w); };
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.s-fig, .s-map-wrap')) $$('.s-tip').forEach((t) => { t.hidden = true; }); });
+
+  /* ---------- per-city street files (loaded on demand from c/<id>.json, same site) ---------- */
+  const TOK = {'¤': '-Straße', '¦': 'straße', '¬': 'Straße', '±': 'straat', '¹': 'Rue ', '²': 'Avenue ', '³': 'Place ', '¼': 'Calle de ', '½': 'strasse', '¾': 'laan', '×': '-Platz', '÷': 'Boulevard ', 'µ': 'Allée ', '¶': '-Weg', '·': 'platz', '¸': 'gasse', '«': 'Rua ', '»': 'Square ', '¿': 'Avenida '};
+  const untok = (s) => s.replace(/[¤¦¬±¹²³¼½¾×÷µ¶·¸«»¿]/g, (ch) => TOK[ch]);
+  const RCODE = {k: 'royal', r: 'religion', p: 'politics', a: 'activism', w: 'arts', s: 'science', b: 'business', t: 'sport', o: 'other'};
+  const GRID = 5000;
+  const decLine = (str, ox, oy) => {
+    let i = 0, lat = oy, lng = ox; const out = [];
+    while (i < str.length) {
+      let b, sh = 0, res = 0;
+      do { b = str.charCodeAt(i++) - 63; res |= (b & 0x1f) << sh; sh += 5; } while (b >= 0x20);
+      lat += (res & 1) ? ~(res >> 1) : (res >> 1);
+      sh = 0; res = 0;
+      do { b = str.charCodeAt(i++) - 63; res |= (b & 0x1f) << sh; sh += 5; } while (b >= 0x20);
+      lng += (res & 1) ? ~(res >> 1) : (res >> 1);
+      out.push([lng / GRID, lat / GRID]);
+    }
+    return out;
+  };
+  ST.decode = (j) => {
+    const ox = j.bb ? j.bb[0] : 0, oy = j.bb ? j.bb[1] : 0;
+    const people = (j.p ? j.p.split('\n') : []).map((r) => { const f = r.split('|'); return {q: 'Q' + parseInt(f[0], 36), label: f[1], g: f[2], b: f[3] === '' ? null : +f[3], dRaw: f[4], role: RCODE[f[5]] || 'other', x: null, done: false}; });
+    const G = j.g ? j.g.split('\n') : [];
+    const streets = (j.s ? j.s.split('\n') : []).map((r, k) => {
+      const f = r.split('|'), name = untok(f[0]), g = f[1];
+      const refs = f[2] ? f[2].split(',').map((x) => parseInt(x, 36)) : [];
+      refs.forEach((ix) => {
+        const p = people[ix]; if (!p || p.done) return;
+        if (p.label[0] === '@') { const a = p.label.slice(1).split(',').map(Number); p.label = name.substr(a[0], a[1]); }
+        if (p.g === '') p.g = g;
+        p.x = p.dRaw === '' ? null : p.dRaw[0] === 'D' ? +p.dRaw.slice(1) : (p.b != null ? p.b + (+p.dRaw) : null);
+        p.done = true;
+      });
+      const lines = (G[k] || '').split(' ').filter(Boolean).map((s) => decLine(s, ox, oy));
+      return {name, g, grp: ST.GROUP(g), refs, lines, key: ST.norm(name)};
+    });
+    people.forEach((p) => { p.key = ST.norm(p.label); });
+    const boundary = (j.bd || []).map((s) => decLine(s, ox, oy));
+    return {id: j.id, bb: j.bb ? j.bb.map((v) => v / GRID) : null, people, streets, boundary};
+  };
+  const cache = new Map();
+  ST.load = (id) => {
+    if (!cache.has(id)) {
+      const p = fetch('c/' + id + '.json').then((r) => { if (!r.ok) throw new Error('c/' + id + '.json ' + r.status); return r.json(); }).then(ST.decode);
+      p.catch(() => cache.delete(id));
+      cache.set(id, p);
+    }
+    return cache.get(id);
+  };
+  ST.D = null; ST.loadErr = null;
+  const loadCity = () => {
+    const id = S.city; ST.loadErr = null;
+    ST.set({cdata: 'loading:' + id});
+    ST.load(id).then((d) => { if (S.city !== id) return; ST.D = d; ST.set({cdata: id}); })
+      .catch((e) => { if (S.city !== id) return; ST.loadErr = e.message; ST.D = null; ST.set({cdata: 'error:' + id}); console.warn('[streets]', e.message); });
+  };
+  ST.on('city', loadCity);
+  ST.loadCity = loadCity;
+  ST.ready = () => ST.D && S.cdata === S.city;
+
+  /* ---------- redraw on width change ---------- */
+  const resizers = [];
+  ST.onResize = (fn) => resizers.push(fn);
+  let lastW = 0;
+  const ro = new ResizeObserver((ents) => {
+    const w = Math.round(ents[0].contentRect.width);
+    if (!lastW) { lastW = w; return; }
+    if (Math.abs(w - lastW) < 2) return;
+    lastW = w; clearTimeout(ST._rt);
+    ST._rt = setTimeout(() => resizers.forEach((f) => { try { f(); } catch (e) { console.error('[streets]', e); } }), 120);
+  });
+  ro.observe(document.getElementById('st'));
+
+  /* ---------- the sticky bar ---------- */
+  const sel = $('#st-city');
+  const byCountry = d3.groups(C, (c) => c.country).sort((a, b) => a[0].localeCompare(b[0]));
+  byCountry.forEach(([country, list]) => {
+    const og = document.createElement('optgroup'); og.label = country;
+    list.sort((a, b) => a.city.localeCompare(b.city)).forEach((c) => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.city + (c.well ? '' : ' · partly checked'); og.appendChild(o); });
+    sel.appendChild(og);
+  });
+  sel.value = S.city;
+  sel.addEventListener('change', () => ST.set({city: sel.value}));
+  ST.on('city', () => { sel.value = S.city; try { localStorage.setItem('streets-city', S.city); } catch (e) { /* ignore */ } });
+  $$('[data-scope]').forEach((b) => b.addEventListener('click', () => ST.set({scope: b.dataset.scope})));
+  const nWell = C.filter((c) => c.well).length;
+  $$('[data-n="well"]').forEach((e) => { e.textContent = nWell; });
+  $$('[data-n="all"]').forEach((e) => { e.textContent = C.length; });
+  ST.on('scope', () => $$('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === S.scope))));
+  const sum = () => { const c = ST.city(); $('#st-you-sum').innerHTML = ST.esc(c.city) + ': <b>' + ST.pct(c.share) + '</b> women · ' + num(c.n) + ' streets' + (c.well ? '' : ' · partly checked'); };
+  ST.on('city', sum); sum();
+}
+</script>
+
+<script>
+/* ===================== Dek + KPI cards ===================== */
+{
+  const ST = window.ST, S = ST.S, $ = ST.$, num = ST.num;
+  const put = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+  const medDecade = (list, key) => {
+    const set = new Set(list.map((c) => c.i)), cnt = new Map();
+    ST.born.forEach((r) => { if (set.has(r.i) && r[key]) cnt.set(r.dec, (cnt.get(r.dec) || 0) + r[key]); });
+    const decs = [...cnt.keys()].sort((a, b) => a - b), tot = d3.sum(decs, (d) => cnt.get(d));
+    let acc = 0; for (const d of decs) { acc += cnt.get(d); if (acc >= tot / 2) return d; }
+    return null;
+  };
+  ST.medDecade = medDecade;
+  const dek = () => {
+    const g = ST.byId.get('groningen'), W = ST.C_WELL = ST.cities.filter((c) => c.well), p = ST.pool(W);
+    const b = $('#st-dek').querySelectorAll('b');
+    b[0].textContent = num(g.m); b[1].textContent = num(g.w);
+    b[2].textContent = Math.round((1 - p.share) * 100) + ' of every 100';
+  };
+  dek();
+  const kpis = () => {
+    const L = ST.scoped(), p = ST.pool(L), n = L.length;
+    put('#kpi-share', ST.pct(p.share));
+    put('#kpi-share-s', num(p.w) + ' streets named after women, ' + num(p.m) + ' after men, in ' + n + (S.scope === 'well' ? ' well-checked' : '') + ' cities');
+    put('#kpi-ratio', (p.m / p.w).toFixed(1));
+    put('#kpi-ratio-s', 'men per woman on the street signs, all ' + n + ' cities pooled');
+    const fifth = L.filter((c) => c.share >= 0.2).sort((a, b) => b.share - a.share);
+    put('#kpi-fifth', fifth.length + ' of ' + n);
+    put('#kpi-fifth-s', fifth.length ? fifth.slice(0, 4).map((c) => c.city + ' ' + ST.pct(c.share)).join(', ') + (fifth.length > 4 ? ' and ' + (fifth.length - 4) + ' more' : '') + (S.scope === 'all' ? ' (some partly checked)' : '') : 'none');
+    const dw = medDecade(L, 'w'), dm = medDecade(L, 'm');
+    put('#kpi-born', (dw != null ? dw + 's' : '—') + ' · ' + (dm != null ? dm + 's' : '—'));
+    put('#kpi-born-s', 'women · men honoured: the middle (median) birth decade' + (dw != null && dm != null ? (dw > dm ? '; the women lived more recently' : dw < dm ? '; the men lived more recently' : '') : ''));
+  };
+  ST.kpiYou = () => {
+    const c = ST.city();
+    put('#kpi-you-l', 'Your city: ' + c.city);
+    if (!S.revealed[c.id]) { put('#kpi-you', '?'); put('#kpi-you-s', 'Make your guess in Chapter 2 first'); return; }
+    put('#kpi-you', ST.pct(c.share));
+    put('#kpi-you-s', num(c.w) + ' of ' + num(c.n) + ' person-named streets honour women' + (c.well ? '' : ' (partly checked)'));
+  };
+  ST.on('scope', kpis); ST.on('city revealed', ST.kpiYou);
+  kpis(); ST.kpiYou();
+}
+</script>
+<script>
+/* ===================== Chapter 1: every city, ranked ===================== */
+{
+  const ST = window.ST, S = ST.S, $ = ST.$, $$ = ST.$$, num = ST.num;
+  const fig = $('#st-rank'), tip = ST.tip(fig);
+  const ccBox = $('#r-cc'), sortSel = $('#r-sort');
+  const chips = () => {
+    const L = ST.scoped().filter((c) => c.n > 0);
+    const counts = d3.rollups(L, (v) => v.length, (c) => c.cc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    if (S.cc !== 'all' && !counts.some((x) => x[0] === S.cc)) S.cc = 'all';
+    const name = new Map(L.map((c) => [c.cc, c.country]));
+    ccBox.innerHTML = '<span class="s-lab">Country</span>' + [['all', 'All', L.length]].concat(counts.map(([cc, n]) => [cc, name.get(cc), n]))
+      .map(([cc, l, n]) => '<button type="button" class="dw-chip sm" data-cc="' + cc + '" aria-pressed="' + (S.cc === cc) + '">' + ST.esc(l) + '<i>' + n + '</i></button>').join('');
+  };
+  ccBox.addEventListener('click', (e) => { const b = e.target.closest('[data-cc]'); if (b) ST.set({cc: b.dataset.cc}); });
+  sortSel.addEventListener('change', () => ST.set({sort: sortSel.value}));
+  const SORT = {share: (a, b) => b.share - a.share || b.n - a.n, low: (a, b) => a.share - b.share || b.n - a.n, size: (a, b) => b.n - a.n, linked: (a, b) => b.link - a.link, az: (a, b) => a.city.localeCompare(b.city)};
+  const tipHTML = (c) => '<div class="h">' + ST.esc(c.city) + ', ' + ST.esc(c.country) + '</div>' +
+    '<div><i class="sw" style="background:var(--s-w)"></i>Women: <b>' + num(c.w) + '</b> · <i class="sw" style="background:var(--s-m)"></i>Men: <b>' + num(c.m) + '</b></div>' +
+    '<div>Women’s share: <b>' + ST.pct(c.share) + '</b></div>' +
+    (c.other ? '<div class="m">Also ' + num(c.other) + ' named after several people, non-binary people or unclear</div>' : '') +
+    '<div class="m">' + num(c.linked) + ' of ' + num(c.names) + ' names linked (' + Math.round(c.link * 100) + '%)' + (c.well ? '' : ' · partly checked') + '</div>' +
+    '<div class="m">Data updated ' + c.upd + '</div>';
+  const draw = () => {
+    chips();
+    const W = Math.max(280, fig.clientWidth), phone = W < 560;
+    const rows = ST.scoped().filter((c) => c.n > 0 && (S.cc === 'all' || c.cc === S.cc)).sort(SORT[S.sort]);
+    const rowH = 26, top = 26, H = top + rows.length * rowH + 6;
+    const svg = ST.svg(fig, W, H, 'Women’s share of person-named streets in ' + rows.length + ' cities, ' + sortSel.options[sortSel.selectedIndex].text.toLowerCase());
+    const labW = phone ? 112 : Math.min(210, ST.textW(svg, rows.map((c) => c.city + (c.well ? '' : ' ○'))) + 30), valW = 50;
+    const x = d3.scaleLinear([0, 1], [labW, W - valW]);
+    let ax = svg.select('g.ax'); if (ax.empty()) ax = svg.append('g').attr('class', 'ax');
+    const ticks = [0, 0.25, 0.5, 0.75, 1];
+    ax.selectAll('line.s-grid').data(ticks).join('line').attr('class', 's-grid').attr('x1', x).attr('x2', x).attr('y1', top - 4).attr('y2', H - 4);
+    ax.selectAll('text').data(ticks).join('text').attr('x', x).attr('y', 12).attr('text-anchor', (d) => (d === 0 ? 'start' : d === 1 ? 'end' : 'middle')).text((d) => (d === 0.5 ? 'half' : Math.round(d * 100) + '%'));
+    let body = svg.select('g.body'); if (body.empty()) body = svg.append('g').attr('class', 'body');
+    const t = svg.transition().duration(ST.dur(500));
+    const g = body.selectAll('g.s-row').data(rows, (c) => c.id).join(
+      (en) => {
+        const r = en.append('g').attr('class', 's-row').attr('tabindex', 0).attr('role', 'button').attr('transform', (c, i) => 'translate(0,' + (top + i * rowH) + ')').style('opacity', 0);
+        r.append('rect').attr('class', 's-rowbg').attr('x', 0).attr('height', rowH).attr('rx', 6).attr('fill', 'transparent');
+        r.append('rect').attr('class', 's-you-m').attr('x', 0).attr('y', 4).attr('height', rowH - 8).attr('rx', 4).style('fill', 'var(--s-hl)');
+        r.append('text').attr('class', 's-lbl').attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end');
+        r.append('rect').attr('class', 's-segw').attr('y', (rowH - 14) / 2).attr('height', 14).attr('rx', 2).style('fill', 'var(--s-w)');
+        r.append('rect').attr('class', 's-segm').attr('y', (rowH - 14) / 2).attr('height', 14).attr('rx', 2).style('fill', 'var(--s-m)');
+        r.append('rect').attr('class', 's-hatch').attr('y', (rowH - 14) / 2).attr('height', 14).style('fill', 'url(#st-hatch)').style('pointer-events', 'none');
+        r.append('text').attr('class', 's-val s-ink').attr('y', rowH / 2).attr('dy', '0.35em');
+        return r;
+      },
+      (up) => up,
+      (ex) => ex.transition().duration(ST.dur(250)).style('opacity', 0).remove());
+    g.classed('part', (c) => !c.well).classed('you', (c) => c.id === S.city)
+      .attr('aria-label', (c) => c.city + ': ' + ST.pct(c.share) + ' of person-named streets honour women, ' + num(c.w) + ' of ' + num(c.n) + (c.well ? '' : ', partly checked') + '. Press Enter to make it your city.');
+    g.transition(t).attr('transform', (c, i) => 'translate(0,' + (top + i * rowH) + ')').style('opacity', 1);
+    g.select('.s-rowbg').attr('width', W);
+    g.select('.s-you-m').attr('width', (c) => (c.id === S.city ? labW - 2 : 0));
+    g.select('.s-lbl').attr('x', labW - 8).text((c) => ST.fit(c.city, labW - 22) + (c.well ? '' : ' ○'));
+    g.select('.s-segw').transition(t).attr('x', x(0)).attr('width', (c) => Math.max(0, x(c.share) - x(0) - 1));
+    g.select('.s-segm').transition(t).attr('x', (c) => x(c.share) + 1).attr('width', (c) => Math.max(0, x(1) - x(c.share) - 1));
+    g.select('.s-hatch').attr('x', x(0)).attr('width', (c) => (c.well ? 0 : x(1) - x(0)));
+    g.select('.s-val').attr('x', W - valW + 8).text((c) => ST.pct(c.share));
+    let ref = svg.select('line.s-ref'); if (ref.empty()) ref = svg.append('line').attr('class', 's-ref');
+    ref.attr('x1', x(0.5)).attr('x2', x(0.5)).attr('y1', top - 4).attr('y2', H - 4).raise();
+    g.on('pointermove', (e, c) => { const [px, py] = d3.pointer(e, fig); tip.show(tipHTML(c), px, py); })
+      .on('pointerleave', (e) => { if (e.pointerType !== 'touch') tip.hide(); })
+      .on('click', (e, c) => { ST.set({city: c.id}); })
+      .on('keydown', (e, c) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ST.set({city: c.id}); } });
+    // empty state + your-city note
+    const you = ST.city(), badge = $('#r-badge');
+    const shown = rows.some((c) => c.id === you.id);
+    badge.hidden = shown;
+    if (!shown) badge.textContent = !ST.inScope(you) ? 'Your city, ' + you.city + ', is only partly checked (' + Math.round(you.link * 100) + '% of its names linked), so it is not in this list. Switch the bar at the top to All ' + ST.cities.length + ' to see it.' : 'Your city, ' + you.city + ', is in ' + ST.inC(you.country) + ': choose All or ' + you.country + ' above to see it.';
+    $('#r-leg-part').hidden = S.scope !== 'all';
+    head();
+  };
+  const head = () => {
+    const L = ST.scoped().filter((c) => c.n > 0), N = L.length;
+    const med = ST.median(L.map((c) => c.share)), menK = Math.round((1 - med) * 10);
+    const n80 = L.filter((c) => c.share <= 0.2).length;
+    $('#r-h').textContent = 'In the typical city, about ' + ST.words[menK] + ' in ten person-named streets honour men';
+    const hi = L.filter((c) => c.share >= 0.2).sort((a, b) => b.share - a.share), lo = L.slice().sort((a, b) => a.share - b.share)[0];
+    let s = '<b>What it shows:</b> in ' + n80 + ' of these ' + N + ' cities men get at least four in every five person-named streets. The middle city gives women ' + ST.pct(med) + '. ';
+    s += hi.length ? 'Only ' + hi.map((c) => ST.esc(c.city) + ' (' + ST.pct(c.share) + ')').join(' and ').replace(/ and (?=[^]*and)/, ', ') + (hi.length === 1 ? ' gives' : ' give') + ' women one street in five or more; ' : 'No city gives women one street in five; ';
+    s += 'the lowest is ' + ST.esc(lo.city) + ' (' + ST.pct(lo.share) + '). ';
+    if (S.scope === 'all') {
+      const odd = ST.cities.filter((c) => !c.well && c.n >= 100).sort((a, b) => b.share - a.share)[0];
+      if (odd) s += 'Partly checked cities spread wider: ' + ST.esc(odd.city) + ' shows ' + ST.pct(odd.share) + ', but only ' + Math.round(odd.link * 100) + '% of its street names are linked (<button type="button" class="cc-t" data-term="leiden" aria-haspopup="dialog" aria-expanded="false">why</button>).';
+    } else s += 'Cities that are only partly linked are hidden; the bar at the top shows them too.';
+    $('#r-take').innerHTML = s;
+  };
+  ST.on('scope cc sort city', draw);
+  ST.onResize(draw);
+  draw();
+}
+</script>
+
+<script>
+/* ===================== Chapter 2: guess first ===================== */
+{
+  const ST = window.ST, S = ST.S, $ = ST.$, $$ = ST.$$, num = ST.num;
+  const fig = $('#st-waffle'), range = $('#g-range'), out = $('#g-out');
+  const st = {guess: 30, rev: false, scores: {}};
+  const actual = () => { const c = ST.city(); return Math.round(c.share * 100); };
+  const paintRange = () => { range.style.setProperty('--p', st.guess + '%'); out.textContent = st.guess + '%'; range.setAttribute('aria-valuetext', st.guess + ' per cent'); };
+  const draw = (animate) => {
+    const c = ST.city(), W = Math.max(220, Math.min(340, fig.clientWidth || 300));
+    const gap = 3, cell = Math.floor((W - gap * 9) / 10), H = cell * 10 + gap * 9;
+    const svg = ST.svg(fig, W, H, st.rev ? c.city + ': ' + actual() + ' of 100 squares are women, against your guess of ' + st.guess : 'Your guess: ' + st.guess + ' of 100 squares');
+    const a = actual(), data = d3.range(100);
+    const cells = svg.selectAll('rect.cell').data(data).join('rect').attr('class', 'cell').attr('rx', 3)
+      .attr('x', (i) => (i % 10) * (cell + gap)).attr('y', (i) => Math.floor(i / 10) * (cell + gap)).attr('width', cell).attr('height', cell);
+    const fillOf = (i) => (st.rev ? (i < a ? 'var(--s-w)' : 'var(--s-m)') : i < st.guess ? 'var(--s-w-soft)' : 'var(--s-empty)');
+    if (animate && !ST.RM) {
+      cells.style('fill', (i) => (i < st.guess ? 'var(--s-w-soft)' : 'var(--s-empty)'))
+        .transition().delay((i) => i * 12).duration(180).style('fill', fillOf);
+    } else cells.interrupt().style('fill', fillOf);
+    const outl = svg.selectAll('rect.gs').data(data.filter((i) => i < st.guess)).join('rect').attr('class', 'gs').attr('rx', 3)
+      .attr('x', (i) => (i % 10) * (cell + gap) + 1).attr('y', (i) => Math.floor(i / 10) * (cell + gap) + 1).attr('width', cell - 2).attr('height', cell - 2)
+      .style('fill', 'none').style('stroke', st.rev ? 'var(--s-ink)' : 'var(--s-w)').style('stroke-width', 2).style('stroke-dasharray', '4 3').style('pointer-events', 'none');
+    outl.raise();
+  };
+  const text = () => {
+    const c = ST.city(), L = ST.scoped().filter((x) => x.n > 0), med = ST.median(L.map((x) => x.share));
+    $('#g-city').textContent = c.city;
+    $('#g-h').textContent = 'Guess first: what share of ' + c.city + '’s person-named streets honour women?';
+    const badge = $('#g-badge');
+    badge.hidden = c.well;
+    if (!c.well) badge.textContent = c.city + ' is only partly checked: ' + Math.round(c.link * 100) + '% of its ' + num(c.names) + ' street names are linked so far' + (c.n < 100 ? ', and only ' + num(c.n) + ' are named after one woman or one man' : '') + '. Its share could change a lot as more are linked.';
+    $('#g-reveal').hidden = st.rev; $('#g-again').hidden = !st.rev;
+    $('#g-post').hidden = !st.rev;
+    if (!st.rev) { $('#g-result').textContent = 'Your guess: ' + st.guess + '% of ' + c.city + '’s person-named streets honour women. Press Reveal.'; $('#g-take').innerHTML = '<b>What it shows:</b> make your guess first.'; return; }
+    const off = st.guess - c.share * 100, aoff = Math.abs(off);
+    $('#g-result').textContent = (aoff <= 2 ? 'Spot on. ' : 'You guessed ' + st.guess + '%: ' + Math.round(aoff) + ' points too ' + (off > 0 ? 'high. ' : 'low. ')) + c.city + ': ' + num(c.w) + ' of ' + num(c.n) + ' person-named streets honour women.';
+    $('#g-big').textContent = ST.pct(c.share);
+    const lower = L.filter((x) => x.share < c.share).length;
+    $('#g-cmp').textContent = 'Women’s share in ' + c.city + '. The middle city in view gives women ' + ST.pct(med) + '; ' + lower + ' of the ' + L.length + ' cities in view have a lower share than ' + c.city + (ST.inScope(c) ? '' : ' (which is not itself in view)') + '. For every woman, ' + c.city + ' honours ' + (c.w ? (c.m / c.w).toFixed(1) + ' men' : num(c.m) + ' men and no women') + '.';
+    const done = Object.keys(st.scores), avg = done.length ? d3.mean(done, (k) => Math.abs(st.scores[k])) : 0, hiN = done.filter((k) => st.scores[k] > 2).length;
+    $('#g-take').innerHTML = '<b>What it shows:</b> ' + (done.length > 1 ? 'over ' + done.length + ' cities you missed by ' + avg.toFixed(0) + ' points on average, guessing too high ' + hiN + ' times. ' : '') + 'In ' + L.filter((x) => x.share <= 0.2).length + ' of the ' + L.length + ' cities in view, women get no more than one person-named street in five.';
+  };
+  const score = () => {
+    const box = $('#g-score'), keys = Object.keys(st.scores);
+    box.innerHTML = keys.map((id) => '<span class="done">' + ST.esc(ST.byId.get(id).city) + ': off by ' + Math.round(Math.abs(st.scores[id])) + '</span>').join('') +
+      '<span>' + (keys.length ? 'Average miss: ' + Math.round(d3.mean(keys, (k) => Math.abs(st.scores[k]))) + ' points over ' + keys.length + (keys.length === 1 ? ' city' : ' cities') : 'Your score appears here after each Reveal') + '</span>';
+  };
+  const tryChips = () => {
+    const pool = ['paris', 'berlin', 'gent', 'brussels', 'copenhagen', 'freiburg-im-breisgau', 'warsaw', 'groningen'].filter((id) => id !== S.city && ST.byId.has(id)).slice(0, 5);
+    $('#g-try').innerHTML = '<span class="s-lab">Try another</span>' + pool.map((id) => '<button type="button" class="dw-chip sm" data-gc="' + id + '" aria-pressed="false">' + ST.esc(ST.byId.get(id).city) + '</button>').join('');
+  };
+  $('#g-try').addEventListener('click', (e) => { const b = e.target.closest('[data-gc]'); if (b) ST.set({city: b.dataset.gc}); });
+  range.addEventListener('input', () => { st.guess = +range.value; st.rev = false; paintRange(); draw(false); text(); });
+  $('#g-reveal').addEventListener('click', () => {
+    st.rev = true; const c = ST.city(); st.scores[c.id] = st.guess - c.share * 100;
+    const rv = Object.assign({}, S.revealed); rv[c.id] = st.guess; ST.set({revealed: rv});
+    draw(true); text(); score();
+  });
+  $('#g-again').addEventListener('click', () => { st.rev = false; draw(false); text(); range.focus(); });
+  ST.on('city', () => { st.rev = false; tryChips(); draw(false); text(); });
+  ST.on('scope', text);
+  ST.onResize(() => draw(false));
+  paintRange(); tryChips(); draw(false); text(); score();
+}
+</script>
+<script>
+/* ===================== Chapter 3: same country, different choices ===================== */
+{
+  const ST = window.ST, S = ST.S, $ = ST.$, $$ = ST.$$, num = ST.num;
+  const fig = $('#st-dots'), tip = ST.tip(fig);
+  $$('#c-group [data-g]').forEach((b) => b.addEventListener('click', () => ST.set({group: b.dataset.g})));
+  ST.on('group', () => $$('#c-group [data-g]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === S.group))));
+  $('#c-cities').addEventListener('click', (e) => { const b = e.target.closest('[data-cid]'); if (b) ST.set({city: b.dataset.cid}); });
+  const countries = () => {
+    const L = ST.scoped().filter((c) => c.n > 0), you = ST.city();
+    const by = d3.group(L, (c) => c.cc);
+    let ccs = S.group === 'lowde' ? ['NL', 'BE', 'DE'].filter((cc) => by.has(cc)) : [...by.keys()].filter((cc) => by.get(cc).length >= 2);
+    if (!ccs.includes(you.cc) && by.has(you.cc)) ccs.push(you.cc);
+    const rows = ccs.map((cc) => { const list = by.get(cc).slice().sort((a, b) => a.share - b.share); return {cc, country: list[0].country, list, med: ST.median(list.map((c) => c.share))}; });
+    if (S.group === 'all') rows.sort((a, b) => b.med - a.med);
+    return rows;
+  };
+  const tipHTML = (c) => '<div class="h">' + ST.esc(c.city) + '</div><div>Women’s share: <b>' + ST.pct(c.share) + '</b></div><div>' + num(c.w) + ' women · ' + num(c.m) + ' men</div><div class="m">' + Math.round(c.link * 100) + '% of names linked' + (c.well ? '' : ' · partly checked') + '</div>';
+  const draw = () => {
+    const rows = countries(), you = ST.city();
+    const W = Math.max(280, fig.clientWidth), phone = W < 560;
+    const labW = phone ? 92 : 150, rowH = phone ? 66 : 70, top = 8, H = top + rows.length * rowH + 30;
+    const all = rows.flatMap((r) => r.list);
+    const xmax = Math.max(0.3, (d3.max(all, (c) => c.share) || 0) + 0.04);
+    const svg = ST.svg(fig, W, H, 'Women’s share of person-named streets by city, grouped by country: ' + rows.map((r) => r.country + ' ' + r.list.map((c) => c.city + ' ' + ST.pct(c.share)).join(', ')).join('; '));
+    const x = d3.scaleLinear([0, xmax], [labW + 10, W - 16]);
+    const rr = d3.scaleSqrt([0, d3.max(ST.cities, (c) => c.n)], [3, phone ? 13 : 16]);
+    const ticks = x.ticks(phone ? 4 : 6);
+    svg.selectAll('line.s-grid').data(ticks).join('line').attr('class', 's-grid').attr('x1', x).attr('x2', x).attr('y1', top).attr('y2', H - 24);
+    svg.selectAll('text.xt').data(ticks).join('text').attr('class', 'xt').attr('x', x).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => Math.round(d * 100) + '%');
+    const t = svg.transition().duration(ST.dur(450));
+    const g = svg.selectAll('g.crow').data(rows, (r) => r.cc).join((en) => { const r = en.append('g').attr('class', 'crow').attr('transform', (d, i) => 'translate(0,' + (top + i * rowH) + ')'); r.append('line').attr('class', 'base'); r.append('text').attr('class', 'cn s-ink s-b'); r.append('text').attr('class', 'cs'); r.append('line').attr('class', 'med'); r.append('line').attr('class', 'spread'); r.append('g').attr('class', 'dots'); r.append('g').attr('class', 'lbls'); return r; });
+    g.transition(t).attr('transform', (d, i) => 'translate(0,' + (top + i * rowH) + ')');
+    const cy = rowH / 2;
+    g.select('.base').attr('x1', labW + 10).attr('x2', W - 16).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--s-grid)').style('stroke-width', 1);
+    g.select('.cn').attr('x', 0).attr('y', cy - 3).text((r) => ST.fit(r.country, labW - 4, 13));
+    g.select('.cs').attr('x', 0).attr('y', cy + 13).text((r) => r.list.length + (r.list.length === 1 ? ' city' : ' cities'));
+    g.select('.spread').transition(t).attr('x1', (r) => x(r.list[0].share)).attr('x2', (r) => x(r.list[r.list.length - 1].share)).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--s-axis)').style('stroke-width', 3).style('stroke-linecap', 'round');
+    g.select('.med').transition(t).attr('x1', (r) => x(r.med)).attr('x2', (r) => x(r.med)).attr('y1', cy - 20).attr('y2', cy + 20).style('stroke', 'var(--s-ink)').style('stroke-width', 2);
+    g.each(function (r) {
+      const dg = d3.select(this).select('.dots');
+      const list = r.list.slice().sort((a, b) => b.n - a.n);
+      const d = dg.selectAll('circle').data(list, (c) => c.id).join((en) => en.append('circle').attr('cx', (c) => x(c.share)).attr('cy', cy).attr('r', 0));
+      d.attr('tabindex', 0).attr('role', 'button').attr('aria-label', (c) => c.city + ': ' + ST.pct(c.share) + (c.well ? '' : ', partly checked') + '. Press Enter to make it your city.')
+        .style('cursor', 'pointer').style('fill', (c) => (c.id === you.id ? 'var(--s-hl)' : c.well ? 'var(--s-m-soft)' : 'transparent'))
+        .style('stroke', (c) => (c.id === you.id ? 'var(--s-ink)' : 'var(--s-m)')).style('stroke-width', (c) => (c.id === you.id ? 2.5 : 1.5)).style('stroke-dasharray', (c) => (c.well ? null : '3 2'));
+      d.transition(t).attr('cx', (c) => x(c.share)).attr('cy', cy).attr('r', (c) => rr(c.n));
+      d.filter((c) => c.id === you.id).raise();
+      d.on('pointermove', (e, c) => { const [px, py] = d3.pointer(e, fig); tip.show(tipHTML(c), px, py); }).on('pointerleave', (e) => { if (e.pointerType !== 'touch') tip.hide(); })
+        .on('click', (e, c) => ST.set({city: c.id})).on('keydown', (e, c) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ST.set({city: c.id}); } });
+      // labels: your city, plus the lowest and highest city of the row when there is room
+      const want = [];
+      const lo = r.list[0], hi = r.list[r.list.length - 1];
+      if (r.list.some((c) => c.id === you.id)) want.push({c: you, you: true});
+      if (r.list.length > 1) { if (hi.id !== you.id) want.push({c: hi}); if (lo.id !== you.id) want.push({c: lo}); }
+      const placed = [];
+      const lab = [];
+      want.forEach((w) => {
+        const txt = ST.fit(w.c.city, phone ? 96 : 150) + ' ' + ST.pct(w.c.share, 0);
+        const wpx = txt.length * 6.6, px = x(w.c.share), rad = rr(w.c.n);
+        const below = w.you ? false : w.c === lo && r.list.length > 1 && hi !== lo;
+        const yy = w.you ? cy - rad - 7 : below ? cy + rad + 14 : cy - rad - 7;
+        let x0 = Math.max(labW + 4, Math.min(W - 8 - wpx, px - wpx / 2));
+        const box = [x0, yy - 11, x0 + wpx, yy + 3];
+        if (placed.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) return;
+        placed.push(box); lab.push({txt, x: x0, y: yy, you: !!w.you});
+      });
+      d3.select(this).select('.lbls').selectAll('text').data(lab).join('text').attr('class', (l) => 's-halo' + (l.you ? ' s-ink s-b' : '')).attr('x', (l) => l.x).attr('y', (l) => l.y).text((l) => l.txt);
+    });
+    $('#c-leg-part').hidden = S.scope !== 'all';
+    // city chips for your country
+    const mine = ST.scoped().filter((c) => c.cc === you.cc && c.n > 0).sort((a, b) => b.share - a.share);
+    $('#c-cities').innerHTML = '<span class="s-lab">' + ST.esc(you.country) + '</span>' + (mine.length ? mine.map((c) => '<button type="button" class="dw-chip sm" data-cid="' + c.id + '" aria-pressed="' + (c.id === you.id) + '">' + ST.esc(c.city) + '<i>' + ST.pct(c.share, 0) + '</i></button>').join('') : '<span class="s-note" style="margin:0">' + ST.esc(you.city) + ' is partly checked; switch the bar at the top to All ' + ST.cities.length + ' to see it here.</span>');
+    text(rows);
+  };
+  const text = () => {
+    const L = ST.scoped().filter((c) => c.n > 0), by = d3.group(L, (c) => c.cc), you = ST.city();
+    const pick = (cc) => { const l = (by.get(cc) || []).slice().sort((a, b) => a.share - b.share); return l.length >= 2 ? l : null; };
+    const l = pick(you.cc) || pick('BE') || pick('DE');
+    if (l) { const hi = l[l.length - 1], lo = l[0]; $('#c-h').textContent = 'Same country, different choices: in ' + ST.inC(hi.country) + ', ' + hi.city + ' gives women ' + ST.pct(hi.share) + ' of its person-named streets, ' + lo.city + ' ' + ST.pct(lo.share); }
+    let best = null;
+    by.forEach((list) => { if (list.length < 2) return; const s = list.slice().sort((a, b) => a.share - b.share), gap = s[s.length - 1].share - s[0].share; if (!best || gap > best.gap) best = {gap, lo: s[0], hi: s[s.length - 1]}; });
+    const nl = (by.get('NL') || []).slice().sort((a, b) => a.share - b.share);
+    let s = '<b>What it shows:</b> ';
+    if (best) s += 'the widest gap inside one country is in ' + ST.esc(ST.inC(best.hi.country)) + ': from ' + ST.pct(best.lo.share) + ' in ' + ST.esc(best.lo.city) + ' to ' + ST.pct(best.hi.share) + ' in ' + ST.esc(best.hi.city) + ', ' + (best.gap * 100).toFixed(1) + ' points apart. ';
+    if (nl.length) s += 'In the Netherlands: ' + nl.map((c) => ST.esc(c.city) + ' ' + ST.pct(c.share) + (c.well ? '' : ' (partly checked)')).join(', ') + '. ';
+    s += 'Street names are chosen locally, so a city’s own decisions and how thoroughly its volunteers have linked it both shape these numbers; the data cannot separate the two, or say why one city differs from another.';
+    $('#c-take').innerHTML = s;
+  };
+  ST.on('scope group city', draw);
+  ST.onResize(draw);
+  draw();
+}
+</script>
+
+<script>
+/* ===================== Chapter 4: who gets a street ===================== */
+{
+  const ST = window.ST, S = ST.S, $ = ST.$, $$ = ST.$$, num = ST.num;
+  const figR = $('#st-roles'), figE = $('#st-era'), tipR = ST.tip(figR), tipE = ST.tip(figE);
+  const chipBox = $('#st-who-chips');
+  chipBox.innerHTML = '<span class="s-lab">Role</span>' + ['all'].concat(ST.ROLE_KEYS).map((k) => '<button type="button" class="dw-chip sm" data-role="' + k + '" aria-pressed="' + (k === S.role) + '">' + (k === 'all' ? 'All roles' : ST.esc(ST.ROLE[k].l)) + '</button>').join('');
+  chipBox.addEventListener('click', (e) => { const b = e.target.closest('[data-role]'); if (b) ST.set({role: b.dataset.role}); });
+  ST.on('role', () => $$('[data-role]', chipBox).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.role === S.role))));
+  $$('#w-scope [data-ws]').forEach((b) => b.addEventListener('click', () => ST.set({ws: b.dataset.ws})));
+  ST.on('ws', () => $$('#w-scope [data-ws]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ws === S.ws))));
+  const cityIds = () => new Set(S.ws === 'you' ? [ST.city().i] : ST.scoped().map((c) => c.i));
+  const agg = (ids) => {
+    const role = new Map(ST.ROLE_KEYS.map((k) => [k, {k, w: 0, m: 0}])), era = new Map();
+    ST.roleRows.forEach((r) => {
+      if (!ids.has(r.i)) return;
+      const a = role.get(r.role); if (a) { a.w += r.w; a.m += r.m; }
+      if (S.role === 'all' || S.role === r.role) { const e = era.get(r.era) || {k: r.era, w: 0, m: 0}; e.w += r.w; e.m += r.m; era.set(r.era, e); }
+    });
+    return {role: [...role.values()].map((a) => Object.assign(a, {n: a.w + a.m, share: a.w + a.m ? a.w / (a.w + a.m) : null})), era};
+  };
+  const drawRoles = (A) => {
+    const W = Math.max(260, figR.clientWidth), phone = W < 460;
+    const rows = A.role.filter((r) => r.n > 0).sort((a, b) => (a.k === 'other') - (b.k === 'other') || b.share - a.share);
+    const rowH = 30, top = 20, H = top + rows.length * rowH + 4;
+    const svg = ST.svg(figR, W, H, 'Women’s share by role: ' + rows.map((r) => ST.ROLE[r.k].l + ' ' + ST.pct(r.share)).join(', '));
+    const labW = phone ? 128 : 190, valW = 46, x = d3.scaleLinear([0, 1], [labW, W - valW]);
+    const ticks = [0, 0.5, 1];
+    svg.selectAll('line.s-grid').data(ticks).join('line').attr('class', 's-grid').attr('x1', x).attr('x2', x).attr('y1', top - 4).attr('y2', H);
+    svg.selectAll('text.xt').data(ticks).join('text').attr('class', 'xt').attr('x', x).attr('y', 11).attr('text-anchor', (d) => (d === 0 ? 'start' : d === 1 ? 'end' : 'middle')).text((d) => (d === 0.5 ? 'half' : Math.round(d * 100) + '%'));
+    const t = svg.transition().duration(ST.dur(450));
+    const g = svg.selectAll('g.rrow').data(rows, (r) => r.k).join((en) => {
+      const r = en.append('g').attr('class', 'rrow s-row').attr('tabindex', 0).attr('role', 'button').attr('transform', (d, i) => 'translate(0,' + (top + i * rowH) + ')');
+      r.append('rect').attr('class', 's-rowbg').attr('x', 0).attr('height', rowH).attr('rx', 6).attr('fill', 'transparent');
+      r.append('text').attr('class', 'lb').attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end');
+      r.append('rect').attr('class', 'bw').attr('y', 8).attr('height', 14).attr('rx', 2).style('fill', 'var(--s-w)');
+      r.append('rect').attr('class', 'bm').attr('y', 8).attr('height', 14).attr('rx', 2).style('fill', 'var(--s-m)');
+      r.append('rect').attr('class', 'bh').attr('y', 8).attr('height', 14).style('fill', 'url(#st-hatch)').style('pointer-events', 'none');
+      r.append('text').attr('class', 'vl s-ink').attr('y', rowH / 2).attr('dy', '0.35em');
+      return r;
+    });
+    g.transition(t).attr('transform', (d, i) => 'translate(0,' + (top + i * rowH) + ')').style('opacity', (r) => (S.role === 'all' || S.role === r.k ? 1 : 0.35));
+    g.attr('aria-label', (r) => ST.ROLE[r.k].l + ': ' + ST.pct(r.share) + ' women, ' + num(r.w) + ' of ' + num(r.n) + ' streets. Press Enter to filter by this role.').attr('aria-pressed', (r) => String(S.role === r.k));
+    g.select('.s-rowbg').attr('width', W);
+    g.select('.lb').attr('x', labW - 8).style('font-weight', (r) => (S.role === r.k ? 700 : null)).style('fill', (r) => (S.role === r.k ? 'var(--s-ink)' : null)).text((r) => ST.fit(ST.ROLE[r.k].l, labW - 12));
+    g.select('.bw').transition(t).attr('x', x(0)).attr('width', (r) => Math.max(0, x(r.share) - x(0) - 1));
+    g.select('.bm').transition(t).attr('x', (r) => x(r.share) + 1).attr('width', (r) => Math.max(0, x(1) - x(r.share) - 1));
+    g.select('.bh').attr('x', x(0)).attr('width', (r) => (r.n < 20 ? x(1) - x(0) : 0));
+    g.select('.vl').attr('x', W - valW + 8).text((r) => ST.pct(r.share, 0));
+    g.on('pointermove', (e, r) => { const [px, py] = d3.pointer(e, figR); tipR.show('<div class="h">' + ST.esc(ST.ROLE[r.k].l) + '</div><div>Women: <b>' + num(r.w) + '</b> · Men: <b>' + num(r.m) + '</b></div><div>Women’s share: <b>' + ST.pct(r.share) + '</b></div>' + (r.n < 20 ? '<div class="m">Fewer than 20 streets</div>' : ''), px, py); })
+      .on('pointerleave', (e) => { if (e.pointerType !== 'touch') tipR.hide(); })
+      .on('click', (e, r) => ST.set({role: S.role === r.k ? 'all' : r.k}))
+      .on('keydown', (e, r) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ST.set({role: S.role === r.k ? 'all' : r.k}); } });
+  };
+  const drawEra = (A) => {
+    const W = Math.max(260, figE.clientWidth), phone = W < 460, H = phone ? 250 : 280;
+    const cols = ST.ERA.map((e) => { const a = A.era.get(e.k) || {w: 0, m: 0}; return Object.assign({}, e, {w: a.w, m: a.m, n: a.w + a.m, share: a.w + a.m ? a.w / (a.w + a.m) : null}); });
+    const unk = A.era.get(9);
+    const ymax = Math.max(0.3, Math.min(1, (d3.max(cols, (c) => (c.n >= 20 ? c.share : 0)) || 0) + 0.06));
+    const m = {t: 22, b: 44, l: 34, r: 6};
+    const svg = ST.svg(figE, W, H, 'Women’s share by birth period' + (S.role === 'all' ? '' : ' for ' + ST.ROLE[S.role].l) + ': ' + cols.map((c) => c.l + ' ' + (c.n ? ST.pct(c.share) : 'none')).join(', '));
+    const x = d3.scaleBand(cols.map((c) => c.k), [m.l, W - m.r]).padding(0.28), y = d3.scaleLinear([0, ymax], [H - m.b, m.t]).nice();
+    const yt = y.ticks(4);
+    svg.selectAll('line.s-grid').data(yt).join('line').attr('class', 's-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.selectAll('text.yt').data(yt).join('text').attr('class', 'yt').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text((d) => Math.round(d * 100) + '%');
+    const bw = Math.min(40, x.bandwidth()), off = (x.bandwidth() - bw) / 2;
+    const t = svg.transition().duration(ST.dur(450));
+    const g = svg.selectAll('g.col').data(cols, (c) => c.k).join((en) => { const r = en.append('g').attr('class', 'col'); r.append('rect').attr('class', 'hit').attr('fill', 'transparent'); r.append('path').attr('class', 'bar'); r.append('rect').attr('class', 'hat').style('fill', 'url(#st-hatch)').style('pointer-events', 'none'); r.append('text').attr('class', 'val s-ink'); r.append('text').attr('class', 'el'); r.append('text').attr('class', 'en'); return r; });
+    const barPath = (c) => { const x0 = x(c.k) + off, y0 = y(0), h = c.n ? y(0) - y(c.share) : 0, r = Math.min(4, h, bw / 2); return 'M' + x0 + ',' + y0 + 'V' + (y0 - h + r) + 'Q' + x0 + ',' + (y0 - h) + ' ' + (x0 + r) + ',' + (y0 - h) + 'H' + (x0 + bw - r) + 'Q' + (x0 + bw) + ',' + (y0 - h) + ' ' + (x0 + bw) + ',' + (y0 - h + r) + 'V' + y0 + 'Z'; };
+    g.select('.hit').attr('x', (c) => x(c.k)).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.t - m.b);
+    g.select('.bar').style('fill', 'var(--s-w)').style('opacity', (c) => (c.n >= 20 ? 1 : 0.45)).transition(t).attr('d', barPath);
+    g.select('.hat').attr('x', (c) => x(c.k) + off).attr('width', bw).transition(t).attr('y', (c) => (c.n ? y(c.share) : y(0))).attr('height', (c) => (c.n && c.n < 20 ? y(0) - y(c.share) : 0));
+    g.select('.val').attr('text-anchor', 'middle').attr('x', (c) => x(c.k) + x.bandwidth() / 2).transition(t).attr('y', (c) => (c.n ? y(c.share) - 6 : y(0) - 6)).text((c) => (c.n ? ST.pct(c.share, 0) : 'none'));
+    g.select('.el').attr('text-anchor', 'middle').attr('x', (c) => x(c.k) + x.bandwidth() / 2).attr('y', H - m.b + 16).text((c) => (phone ? c.s : c.s));
+    g.select('.en').attr('text-anchor', 'middle').attr('x', (c) => x(c.k) + x.bandwidth() / 2).attr('y', H - m.b + 31).style('font-size', '11px').text((c) => (phone ? num(c.n) : num(c.n) + ' st.'));
+    g.on('pointermove', (e, c) => { const [px, py] = d3.pointer(e, figE); tipE.show('<div class="h">Born ' + c.l + '</div><div>Women: <b>' + num(c.w) + '</b> · Men: <b>' + num(c.m) + '</b></div><div>Women’s share: <b>' + (c.n ? ST.pct(c.share) : '—') + '</b></div>' + (c.n && c.n < 20 ? '<div class="m">Fewer than 20 streets: treat with care</div>' : ''), px, py); })
+      .on('pointerleave', (e) => { if (e.pointerType !== 'touch') tipE.hide(); });
+    $('#w-era-h').textContent = 'By birth period' + (S.role === 'all' ? ', all roles' : ': ' + ST.ROLE[S.role].l) + (unk && unk.w + unk.m ? ' (' + num(unk.w + unk.m) + ' without a birth year left out)' : '');
+  };
+  const top = () => {
+    const pick = (gs) => ST.top.filter((p) => gs.includes(p.g) && (S.role === 'all' || p.role === S.role)).slice(0, 5);
+    const li = (p) => '<li><b>' + ST.esc(p.label) + '</b> <span>(' + (p.b != null ? p.b : '?') + (p.x != null ? '–' + p.x : '') + ') · ' + ST.esc(p.desc || ST.ROLE[p.role].l) + ' · in ' + p.ncity + ' cities</span></li>';
+    const blk = (title, col, list) => '<div><h4><i class="s-sw" style="background:' + col + '"></i>' + title + '</h4>' + (list.length ? '<ol>' + list.map(li).join('') + '</ol>' : '<p class="s-note">None among the 40 most-honoured ' + (col === 'var(--s-w)' ? 'women' : 'men') + ' in this role.</p>') + '</div>';
+    $('#w-top').innerHTML = blk('Most honoured women, across all 69 cities' + (S.role === 'all' ? '' : ' · ' + ST.ESC_ROLE(S.role)), 'var(--s-w)', pick(['F', 'FX'])) + blk('Most honoured men, across all 69 cities' + (S.role === 'all' ? '' : ' · ' + ST.ESC_ROLE(S.role)), 'var(--s-m)', pick(['M', 'MX']));
+  };
+  ST.ESC_ROLE = (k) => ST.esc(ST.ROLE[k].l);
+  const text = () => {
+    // headline + takeaway always describe all cities in view (all roles), whatever the chapter filters
+    const ids = new Set(ST.scoped().map((c) => c.i));
+    const role = new Map(), era = new Map();
+    ST.roleRows.forEach((r) => { if (!ids.has(r.i)) return; const a = role.get(r.role) || {w: 0, m: 0}; a.w += r.w; a.m += r.m; role.set(r.role, a); const e = era.get(r.era) || {w: 0, m: 0}; e.w += r.w; e.m += r.m; era.set(r.era, e); });
+    const rs = [...role.entries()].filter(([k, a]) => k !== 'other' && a.w + a.m >= 150).map(([k, a]) => ({k, share: a.w / (a.w + a.m)})).sort((a, b) => b.share - a.share);
+    if (rs.length >= 3) {
+      const lo = rs[rs.length - 1];
+      $('#w-h').textContent = 'Women’s share is highest among ' + ST.ROLE[rs[0].k].sh + ' and ' + ST.ROLE[rs[1].k].sh + '; ' + ST.ROLE[lo.k].pl + ' are ' + (lo.share < 0.1 ? 'almost all men' : 'mostly men');
+    }
+    const sh = (k) => { const e = era.get(k); return e && e.w + e.m ? e.w / (e.w + e.m) : null; };
+    const L = ST.scoped(), dw = ST.medDecade(L, 'w'), dm = ST.medDecade(L, 'm');
+    const ar = rs.find((r) => r.k === 'activism'), pr = rs.find((r) => r.k === 'politics');
+    $('#w-take').innerHTML = '<b>What it shows:</b> among streets honouring people born in the 1700s, ' + ST.pct(sh(2)) + ' are named after women; for people born 1900–1949 it is ' + ST.pct(sh(5)) + '. The women honoured lived more recently: their middle birth decade is the ' + dw + 's, against the ' + dm + 's for men. ' +
+      (ar && pr ? 'Women hold ' + ST.pct(ar.share, 0) + ' of streets for activists and resistance fighters but ' + ST.pct(pr.share, 0) + ' of those for politicians, lawyers and soldiers. ' : '') +
+      'The newest group, people born after 1950, is small. Roles are read by keyword from short descriptions and a fifth of streets have none, so treat role shares as rough.';
+  };
+  const draw = () => { const A = agg(cityIds()); drawRoles(A); drawEra(A); top(); $('#w-scope-you').textContent = 'Your city: ' + ST.city().city; };
+  ST.on('role ws', draw);
+  ST.on('scope', () => { draw(); text(); });
+  ST.on('city', () => { if (S.ws === 'you') draw(); else $('#w-scope-you').textContent = 'Your city: ' + ST.city().city; });
+  ST.onResize(draw);
+  draw(); text();
+}
+</script>
+<script>
+/* ===================== Chapter 5: your street (lookup) ===================== */
+{
+  const ST = window.ST, S = ST.S, $ = ST.$, num = ST.num;
+  const qIn = $('#l-q'), list = $('#l-results'), note = $('#l-note');
+  const MAX = 12;
+  let timer = null, mode = 'q', pick = null;
+  const fy = (y) => (y < 0 ? -y + ' BC' : String(y));
+  const yrs = (p) => (p.b != null && p.x != null ? ' (' + fy(p.b) + '–' + fy(p.x) + ')' : p.b != null ? ' (born ' + fy(p.b) + ')' : p.x != null ? ' (died ' + fy(p.x) + ')' : '');
+  const card = (s) => {
+    const D = ST.D, ppl = s.refs.map((ix) => D.people[ix]).filter(Boolean), col = ST.COL[s.grp];
+    let who;
+    if (!ppl.length) who = '<p class="who m">Gender from the project’s own list for this city; no Wikidata entry is attached to the street.</p>';
+    else who = '<p class="who">' + (s.g === '?' ? '<span class="m">Its links disagree (for example a person on one segment and a place on another). Linked to: </span>' : 'Named after ') +
+      ppl.map((p) => '<b>' + ST.esc(p.label) + '</b>' + ST.esc(yrs(p)) + (ppl.length > 1 || s.g === '+' ? ' <span class="m">(' + (ST.GLABEL[p.g] || 'gender not recorded').toLowerCase() + ')</span>' : '') + ' <span class="m">· ' + ST.esc(ST.ROLE[p.role].l) + '</span>').join('; ') + '</p>';
+    const links = ppl.slice(0, 3).map((p) => '<a href="https://www.wikidata.org/wiki/' + p.q + '" target="_blank" rel="noopener" aria-label="Wikidata entry for ' + ST.esc(p.label) + ' (opens in a new tab)">Wikidata' + (ppl.length > 1 ? ': ' + ST.esc(ST.fit(p.label, 110, 13)) : '') + ' ↗</a>').join('');
+    const map = s.lines.length ? '<button type="button" data-hl="' + ST.esc(s.name) + '">Show on map</button>' : '<span class="s-note" style="margin:0">Not drawn on the map: no street shape in the data</span>';
+    return '<li class="s-res"><div><span class="nm">' + ST.esc(s.name) + '</span><span class="s-gtag"><i style="background:' + col + '"></i>' + (ST.GLABEL[s.g] || s.g) + '</span>' + who + '</div><div class="acts">' + links + map + '</div></li>';
+  };
+  const render = () => {
+    const c = ST.city();
+    $('#l-city').textContent = c.city;
+    if (!ST.ready()) {
+      list.innerHTML = '';
+      if (String(S.cdata).startsWith('error:')) note.innerHTML = 'Could not load the streets of ' + ST.esc(c.city) + ' (' + ST.esc(ST.loadErr || 'error') + '). <button type="button" class="dw-chip sm" data-retry>Try again</button>';
+      else note.textContent = 'Loading the streets of ' + c.city + '…';
+      return;
+    }
+    const D = ST.D, raw = qIn.value.trim(), nq = ST.norm(raw);
+    let rows, msg;
+    if (mode === 'pick' && pick) { rows = [pick.s]; msg = 'A random ' + (pick.w ? 'woman’s street' : 'street') + ' from the ' + num(pick.n) + ' in ' + c.city + '. Press again for another.'; }
+    else if (nq.length < 2) {
+      const famous = new Set(ST.top.map((p) => p.q));
+      rows = D.streets.filter((s) => s.refs.some((ix) => D.people[ix] && famous.has(D.people[ix].q)));
+      rows = rows.filter((s) => s.grp === 'w').slice(0, 2).concat(rows.filter((s) => s.grp !== 'w').slice(0, 2));
+      if (!rows.length) rows = D.streets.filter((s) => s.grp === 'w').slice(0, 3);
+      msg = raw.length === 1 ? 'Type at least two letters.' : 'Type to search ' + c.city + '’s ' + num(D.streets.length) + ' person-named streets. Some ' + (rows.length ? 'examples, named after people honoured in many cities:' : '');
+    } else {
+      const hits = [];
+      D.streets.forEach((s) => {
+        let sc = -1;
+        if (s.key.startsWith(nq) || s.key.includes(' ' + nq)) sc = 0;
+        else if (s.refs.some((ix) => { const p = D.people[ix]; return p && (p.key.startsWith(nq) || p.key.includes(' ' + nq)); })) sc = 1;
+        else if (s.key.includes(nq) || s.refs.some((ix) => D.people[ix] && D.people[ix].key.includes(nq))) sc = 2;
+        if (sc >= 0) hits.push({s, sc});
+      });
+      hits.sort((a, b) => a.sc - b.sc || a.s.name.localeCompare(b.s.name));
+      rows = hits.slice(0, MAX).map((h) => h.s);
+      msg = hits.length ? num(hits.length) + (hits.length === 1 ? ' street matches' : ' streets match') + ' “' + raw + '” in ' + c.city + (hits.length > MAX ? '; showing the first ' + MAX + '. Type more to narrow it down.' : '.')
+        : 'No person-named street in ' + c.city + ' matches “' + raw + '”. Only ' + Math.round(c.link * 100) + '% of the city’s ' + num(c.names) + ' street names are linked to Wikidata, so your street may honour someone nobody has linked yet, or a place or thing.';
+    }
+    note.textContent = msg;
+    list.innerHTML = rows.map(card).join('');
+  };
+  const text = () => {
+    const c = ST.city();
+    $('#l-h').textContent = 'In ' + c.city + ', ' + num(c.w) + ' person-named streets honour a woman and ' + num(c.m) + ' a man. Is yours one of them?';
+    const agg = {w: new Map(), m: new Map()};
+    ST.roleRows.forEach((r) => { if (r.i !== c.i || r.role === 'other') return; agg.w.set(r.role, (agg.w.get(r.role) || 0) + r.w); agg.m.set(r.role, (agg.m.get(r.role) || 0) + r.m); });
+    const top = (mp) => [...mp.entries()].sort((a, b) => b[1] - a[1])[0];
+    const tw = top(agg.w), tm = top(agg.m);
+    let s = '<b>What it shows:</b> ';
+    if (tw && tw[1] > 0 && tm && tm[1] > 0) s += 'in ' + ST.esc(c.city) + ', the largest group of women honoured are ' + ST.ROLE[tw[0]].pl + ' (' + num(tw[1]) + ' of ' + num(c.w) + ' streets); among men it is ' + ST.ROLE[tm[0]].pl + ' (' + num(tm[1]) + ' of ' + num(c.m) + '). ';
+    s += 'The search covers the ' + num(c.persons) + ' street names linked to a person; ' + Math.round(c.link * 100) + '% of the city’s ' + num(c.names) + ' names are linked to Wikidata at all.' + (c.well ? '' : ' ' + ST.esc(c.city) + ' is only partly checked, so many person-named streets are missing.');
+    $('#l-take').innerHTML = s;
+  };
+  $('#st-search').addEventListener('submit', (e) => { e.preventDefault(); mode = 'q'; render(); });
+  qIn.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { mode = 'q'; render(); }, 140); });
+  const rand = (w) => {
+    if (!ST.ready()) return;
+    const pool = ST.D.streets.filter((s) => s.refs.length && (!w || s.grp === 'w'));
+    if (!pool.length) { note.textContent = 'No ' + (w ? 'women’s streets' : 'streets') + ' with a linked person in ' + ST.city().city + '.'; list.innerHTML = ''; return; }
+    let s = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1 && pick && s === pick.s) s = pool[(pool.indexOf(s) + 1) % pool.length];
+    pick = {s, w, n: pool.length}; mode = 'pick'; qIn.value = ''; render();
+  };
+  $('#l-rand').addEventListener('click', () => rand(false));
+  $('#l-randw').addEventListener('click', () => rand(true));
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-hl]'); if (!b) return;
+    ST.set({hl: {name: b.dataset.hl, t: Date.now()}});
+    const m = document.getElementById('map'); if (m) m.scrollIntoView({behavior: ST.RM ? 'auto' : 'smooth', block: 'start'});
+  });
+  note.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) ST.loadCity(); });
+  ST.on('city', () => { mode = 'q'; pick = null; text(); });
+  ST.on('cdata', render);
+  text(); render();
+}
+</script>
+
+<script>
+/* ===================== Chapter 6: the map ===================== */
+{
+  const ST = window.ST, S = ST.S, $ = ST.$, $$ = ST.$$, num = ST.num;
+  const wrap = $('#st-map'), msg = $('#m-msg'), tip = ST.tip(wrap);
+  const hint = document.createElement('div'); hint.className = 's-map-hint'; hint.hidden = true; hint.textContent = 'Hold Ctrl (⌘ on a Mac) and scroll to zoom'; wrap.appendChild(hint);
+  const attr = document.createElement('div'); attr.className = 's-map-attr'; attr.textContent = '© OpenStreetMap contributors, EqualStreetNames'; wrap.appendChild(attr);
+  let svg = null, gZ = null, gMid = null, zoom = null, W = 0, H = 0, built = null, del = null, pts = [], mid = null, hov = null, hintT = 0;
+  const WIDTH = {w: '2.4px', o: '1.6px', m: '1.2px'};
+  $$('#m-filter [data-mf]').forEach((b) => b.addEventListener('click', () => ST.set({mf: b.dataset.mf})));
+  const shown = (s) => S.mf === 'all' || s.grp === S.mf;
+  const setup = () => {
+    svg = d3.select(wrap).insert('svg', ':first-child').attr('class', 's-map').attr('role', 'img');
+    gZ = svg.append('g').attr('class', 'zl');
+    gZ.append('path').attr('class', 'bd').attr('fill-rule', 'evenodd');
+    gZ.append('path').attr('class', 'st-hl');
+    gZ.append('g').attr('class', 'ln');
+    gZ.append('path').attr('class', 'st-hov');
+    gMid = svg.append('g').attr('class', 'mid').attr('aria-hidden', 'true');
+    gMid.append('path').attr('d', 'M-9,0H9M0,-9V9').attr('class', 'mid-h');
+    gMid.append('path').attr('d', 'M-9,0H9M0,-9V9').attr('class', 'mid-x');
+    zoom = d3.zoom().scaleExtent([1, 24])
+      .filter((e) => (e.type === 'wheel' ? e.ctrlKey || e.metaKey : e.type === 'touchstart' ? e.touches.length >= 2 : !e.button))
+      .on('zoom', (e) => { gZ.attr('transform', e.transform); placeMid(e.transform); tip.hide(); });
+    svg.call(zoom);
+    svg.on('wheel.hint', (e) => { if (e.ctrlKey || e.metaKey) return; hint.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { hint.hidden = true; }, 1400); });
+    svg.on('pointermove', (e) => { if (e.buttons && e.pointerType === 'mouse') return; near(e); })
+      .on('pointerleave', (e) => { if (e.pointerType !== 'touch') { tip.hide(); gZ.select('.st-hov').attr('d', null); } })
+      .on('click', (e) => near(e, true));
+  };
+  const placeMid = (t) => { if (!mid) { gMid.attr('display', 'none'); return; } const p = t.apply(mid); gMid.attr('display', null).attr('transform', 'translate(' + p[0] + ',' + p[1] + ')'); };
+  const build = () => {
+    const D = ST.D, c = ST.city();
+    if (!svg) setup();
+    W = Math.max(280, wrap.clientWidth); H = Math.round(Math.min(640, Math.max(340, W * (W < 560 ? 1.15 : 0.62))));
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const ext = (p) => { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; };
+    D.boundary.forEach((r) => r.forEach(ext));
+    D.streets.forEach((s) => s.lines.forEach((l) => l.forEach(ext)));
+    if (!isFinite(x0)) { svg.attr('display', 'none'); msg.hidden = false; msg.textContent = 'No street shapes in the data for ' + c.city + '.'; built = null; return; }
+    const kx = Math.cos(((y0 + y1) / 2) * Math.PI / 180), pad = 14;
+    const sw = Math.max(1e-6, (x1 - x0) * kx), sh = Math.max(1e-6, y1 - y0), sc = Math.min((W - 2 * pad) / sw, (H - 2 * pad) / sh);
+    const ox = (W - sw * sc) / 2, oy = (H - sh * sc) / 2;
+    const proj = (p) => [ox + (p[0] - x0) * kx * sc, oy + (y1 - p[1]) * sc];
+    const f1 = (v) => Math.round(v * 10) / 10;
+    svg.attr('display', null).attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H)
+      .attr('aria-label', 'Map of ' + c.city + ': ' + num(c.w) + ' streets named after women in orange, ' + num(c.m) + ' after men in blue. Use the search in Chapter 5 to find a street by name.');
+    D.streets.forEach((s) => { s._pp = s.lines.map((l) => l.map(proj)); s._d = s._pp.length ? s._pp.map((l) => 'M' + l.map((q) => f1(q[0]) + ',' + f1(q[1])).join('L')).join('') : null; });
+    gZ.select('.bd').attr('d', D.boundary.map((r) => 'M' + r.map((p) => { const q = proj(p); return f1(q[0]) + ',' + f1(q[1]); }).join('L') + 'Z').join(''));
+    gZ.select('.ln').selectAll('g').data(['m', 'o', 'w']).join('g').attr('class', (k) => 'g-' + k).style('stroke', (k) => ST.COL[k])
+      .each(function (k) { d3.select(this).selectAll('path').data(D.streets.filter((s) => s.grp === k && s._d), (s) => s.name).join('path').attr('class', 'st-l').attr('d', (s) => s._d).style('stroke-width', WIDTH[k]); });
+    // the middle: median of the midpoints (mean of vertices) of streets named after one woman or one man
+    const mids = D.streets.filter((s) => (s.grp === 'w' || s.grp === 'm') && s.lines.length).map((s) => { const v = s.lines.flat(); return [d3.mean(v, (p) => p[0]), d3.mean(v, (p) => p[1])]; });
+    mid = mids.length >= 20 ? proj([d3.median(mids, (p) => p[0]), d3.median(mids, (p) => p[1])]) : null;
+    built = {id: D.id, W, proj};
+    svg.call(zoom.transform, d3.zoomIdentity);
+    zoom.translateExtent([[0, 0], [W, H]]).extent([[0, 0], [W, H]]);
+    placeMid(d3.zoomIdentity);
+    applyFilter();
+    msg.hidden = true;
+    count();
+  };
+  // nearest street: Delaunay over points sampled every ~3 px along each visible street, then an exact distance check
+  const index = () => {
+    pts = [];
+    if (!ST.ready()) { del = null; return; }
+    ST.D.streets.forEach((s, si) => {
+      if (!s._pp || !shown(s)) return;
+      s._pp.forEach((l) => { for (let k = 0; k < l.length; k++) { const a = l[k]; pts.push([a[0], a[1], si]); const b = l[k + 1]; if (!b) break; const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.floor(d / 3); for (let j = 1; j < n; j++) pts.push([a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n, si]); } });
+    });
+    del = pts.length >= 3 ? d3.Delaunay.from(pts, (p) => p[0], (p) => p[1]) : null;
+  };
+  const segD = (px, py, l) => { let m = Infinity; for (let k = 0; k < l.length - 1; k++) { const a = l[k], b = l[k + 1], dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy; let t = L2 ? ((px - a[0]) * dx + (py - a[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t)); m = Math.min(m, Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy)); } if (l.length === 1) m = Math.hypot(px - l[0][0], py - l[0][1]); return m; };
+  const near = (e, tap) => {
+    if (!del || !ST.ready()) return;
+    const [mx, my] = d3.pointer(e, svg.node()), T = d3.zoomTransform(svg.node()), [bx, by] = T.invert([mx, my]);
+    const i = del.find(bx, by), cand = new Set([pts[i][2]]);
+    for (const j of del.neighbors(i)) cand.add(pts[j][2]);
+    let best = null, bd = Infinity;
+    cand.forEach((si) => { const s = ST.D.streets[si]; s._pp.forEach((l) => { const d = segD(bx, by, l); if (d < bd) { bd = d; best = s; } }); });
+    if (!best || bd * T.k > (e.pointerType === 'touch' || tap ? 18 : 12)) { if (hov) { hov = null; gZ.select('.st-hov').attr('d', null); } tip.hide(); return; }
+    hov = best;
+    gZ.select('.st-hov').attr('d', best._d);
+    const [wx, wy] = d3.pointer(e, wrap);
+    tip.show(tipHTML(best), wx, wy);
+  };
+  const tipHTML = (s) => {
+    const ppl = s.refs.map((ix) => ST.D.people[ix]).filter(Boolean);
+    return '<div class="h">' + ST.esc(s.name) + '</div><div><i class="sw" style="background:' + ST.COL[s.grp] + '"></i>' + (ST.GLABEL[s.g] || s.g) + '</div>' +
+      ppl.slice(0, 3).map((p) => '<div class="m">' + ST.esc(p.label) + (p.b != null ? ' (' + (p.b < 0 ? -p.b + ' BC' : p.b) + (p.x != null ? '–' + (p.x < 0 ? -p.x + ' BC' : p.x) : '') + ')' : '') + '</div>').join('') + (ppl.length > 3 ? '<div class="m">and ' + (ppl.length - 3) + ' more</div>' : '');
+  };
+  const applyFilter = () => {
+    $$('#m-filter [data-mf]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mf === S.mf)));
+    if (!svg) return;
+    gZ.selectAll('.ln > g').attr('display', (k) => (S.mf === 'all' || S.mf === k ? null : 'none'));
+    gZ.select('.st-hov').attr('d', null); tip.hide();
+    index(); count();
+  };
+  const count = () => {
+    const c = ST.city();
+    if (!ST.ready()) { $('#m-count').textContent = '—'; return; }
+    const D = ST.D, drawn = D.streets.filter((s) => s.lines.length), by = d3.rollup(drawn, (v) => v.length, (s) => s.grp), miss = D.streets.length - drawn.length;
+    const vis = drawn.filter(shown).length;
+    $('#m-count').textContent = c.city + ': ' + num(drawn.length) + ' person-named streets drawn (' + num(by.get('w') || 0) + ' women, ' + num(by.get('m') || 0) + ' men, ' + num(by.get('o') || 0) + ' several people, non-binary or unclear)' + (S.mf === 'all' ? '' : ', ' + num(vis) + ' shown') + '.' + (miss ? ' ' + num(miss) + ' more ' + (miss === 1 ? 'has' : 'have') + ' no street shape in the data.' : '') + (mid ? ' The cross marks the middle of the city.' : '');
+  };
+  const text = () => {
+    const c = ST.city(), f = (v) => v.toFixed(1).replace(/\.0$/, '') + ' km';
+    let h;
+    if (c.dw == null || c.dm == null) h = 'In ' + c.city + ', ' + num(c.w) + ' streets for women and ' + num(c.m) + ' for men, street by street';
+    else if (c.dw > c.dm * 1.1) h = 'In ' + c.city + ', streets named after women lie further from the middle: typically ' + f(c.dw) + ' away, against ' + f(c.dm) + ' for men';
+    else if (c.dw < c.dm / 1.1) h = 'In ' + c.city + ', streets named after women lie closer to the middle: typically ' + f(c.dw) + ' away, against ' + f(c.dm) + ' for men';
+    else h = 'In ' + c.city + ', streets named after women lie about as far from the middle as men’s: typically ' + f(c.dw) + ' against ' + f(c.dm);
+    $('#m-h').textContent = h;
+    const L = ST.scoped().filter((x) => x.dw != null && x.dm != null), fur = L.filter((x) => x.dw > x.dm).length;
+    $('#m-take').innerHTML = '<b>What it shows:</b> in ' + fur + ' of the ' + L.length + ' cities in view with enough streets to compare, the typical woman’s street lies further from the middle than the typical man’s' + (c.dw != null && c.dm != null && L.includes(c) ? '; ' + ST.esc(c.city) + (c.dw > c.dm ? ' is one of them' : ' is not one of them') : '') + '. The data has no naming dates, so it cannot say why. One possible explanation is that many women were honoured only recently, and new streets are mostly built at the edges of a city: the pattern goes with where new neighbourhoods are, and is not proof of it. Distances are medians, in straight lines.' + (c.dw == null ? ' ' + ST.esc(c.city) + ' has too few mapped streets named after women to compare.' : '');
+  };
+  const reset = () => { if (svg) svg.transition().duration(ST.dur(350)).call(zoom.transform, d3.zoomIdentity); };
+  $('#m-in').addEventListener('click', () => { if (svg) svg.transition().duration(ST.dur(250)).call(zoom.scaleBy, 1.6); });
+  $('#m-out').addEventListener('click', () => { if (svg) svg.transition().duration(ST.dur(250)).call(zoom.scaleBy, 0.625); });
+  $('#m-reset').addEventListener('click', reset);
+  const focus = () => {
+    const h = S.hl; if (!h || !ST.ready() || !built) return;
+    const s = ST.D.streets.find((x) => x.name === h.name);
+    if (!s || !s._pp || !s._pp.length) return;
+    if (!shown(s)) ST.set({mf: 'all'});
+    gZ.select('.st-hl').attr('d', s._d);
+    const v = s._pp.flat(), ex = d3.extent(v, (p) => p[0]), ey = d3.extent(v, (p) => p[1]);
+    const k = Math.max(2, Math.min(14, 0.35 * Math.min(W / Math.max(1, ex[1] - ex[0]), H / Math.max(1, ey[1] - ey[0]))));
+    const cx = (ex[0] + ex[1]) / 2, cy = (ey[0] + ey[1]) / 2;
+    svg.transition().duration(ST.dur(700)).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * cx, H / 2 - k * cy).scale(k))
+      .on('end', () => { const T = d3.zoomTransform(svg.node()), p = T.apply([cx, cy]); tip.show(tipHTML(s), p[0], p[1]); });
+    if (ST.RM) { const T = d3.zoomTransform(svg.node()), p = T.apply([cx, cy]); tip.show(tipHTML(s), p[0], p[1]); }
+    $('#m-count').textContent = 'Showing ' + s.name + ' (highlighted in amber). Press Fit to see the whole city.';
+  };
+  ST.on('cdata', () => {
+    const c = ST.city();
+    if (ST.ready()) { if (!built || built.id !== ST.D.id) { build(); gZ.select('.st-hl').attr('d', null); } focus(); return; }
+    built = null; if (svg) svg.attr('display', 'none');
+    tip.hide(); msg.hidden = false;
+    msg.textContent = String(S.cdata).startsWith('error:') ? 'Could not load the streets of ' + c.city + '. Pick the city again in the bar at the top to retry.' : 'Loading the streets of ' + c.city + '…';
+    count();
+  });
+  ST.on('mf', applyFilter);
+  ST.on('hl', focus);
+  ST.on('city', () => { S.hl = null; text(); });
+  ST.on('scope', text);
+  ST.onResize(() => { if (ST.ready()) { build(); if (S.hl) gZ.select('.st-hl').attr('d', null); } });
+  text();
+}
+</script>
+
+<script>
+/* ===================== Explain-drawer facts, computed from the data ===================== */
+{
+  const ST = window.ST, S = ST.S, num = ST.num;
+  const put = (k, html) => document.querySelectorAll('.cc-fact[data-fill="' + k + '"]').forEach((e) => { e.innerHTML = html; });
+  const C = ST.cities, sum = (f) => d3.sum(C, f);
+  const fixed = () => {
+    put('person', 'All ' + C.length + ' cities: ' + num(sum((c) => c.persons)) + ' person-named streets out of ' + num(sum((c) => c.names)) + ' street names; ' + num(sum((c) => c.n)) + ' of them honour one woman or one man.');
+    put('gender', 'All ' + C.length + ' cities: ' + num(sum((c) => c.w)) + ' streets for women (' + num(sum((c) => c.fx)) + ' trans women), ' + num(sum((c) => c.m)) + ' for men (' + num(sum((c) => c.mx)) + ' trans men), ' + num(sum((c) => c.nb)) + ' non-binary, ' + num(sum((c) => c.x)) + ' intersex, ' + num(sum((c) => c.multi)) + ' several people, ' + num(sum((c) => c.unk)) + ' unclear.');
+    const le = ST.byId.get('leiden');
+    if (le) put('leiden', 'Leiden: ' + num(le.w) + ' women, ' + num(le.m) + ' men (' + ST.pct(le.share) + ') · ' + num(le.linked) + ' of ' + num(le.names) + ' names linked (' + Math.round(le.link * 100) + '%)');
+    const R = ST.roleRows, tot = d3.sum(R, (r) => r.w + r.m), oth = d3.sum(R.filter((r) => r.role === 'other'), (r) => r.w + r.m), unk = d3.sum(R.filter((r) => r.era === 9), (r) => r.w + r.m);
+    put('roles', 'All ' + C.length + ' cities: ' + ST.pct(oth / tot, 0) + ' of the ' + num(tot) + ' streets for one woman or one man land in “Other or no description”.');
+    put('era', 'All ' + C.length + ' cities: ' + ST.pct(unk / tot, 1) + ' of the ' + num(tot) + ' streets for one woman or one man have no birth year for the person.');
+  };
+  const mine = () => {
+    const c = ST.city(), nW = C.filter((x) => x.well).length;
+    put('well', nW + ' of ' + C.length + ' cities pass. ' + ST.esc(c.city) + ': ' + Math.round(c.link * 100) + '% of names linked, ' + num(c.n) + ' streets for one woman or one man, so ' + (c.well ? 'well checked.' : 'partly checked.'));
+    put('middle', c.dw != null && c.dm != null ? ST.esc(c.city) + ': women’s streets typically ' + c.dw.toFixed(2) + ' km from the middle, men’s ' + c.dm.toFixed(2) + ' km (medians).' : ST.esc(c.city) + ' has too few mapped streets named after women (or too few in all) to compare.');
+  };
+  fixed(); mine();
+  ST.on('city', mine);
+}
+</script>
+
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      // Frames that grow to fit the page cannot pin a fixed panel to the screen: anchor it near the word instead.
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>
+
+<script>
+/* ===================== Start: load the street file for the reader's city ===================== */
+window.ST.loadCity();
+</script>

@@ -1,0 +1,1445 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* ================= THEME TOKENS: every colour and font in this story lives here. Restyle by editing this block only. ================= */
+.day{
+  --d-paper:#F2F1F8;--d-card:#FFFFFF;--d-ink:#1C1A3A;--d-muted:#55536F;--d-line:rgba(28,26,58,.14);--d-line2:rgba(28,26,58,.32);
+  --d-acc:#B4400E;--d-on-acc:#FFFFFF;--d-acc2:#3D4AB8;--d-hl:#E39A00;--d-grid:#E7E6F0;--d-axis:#8C8AA3;--d-tint:rgba(61,74,184,.07);
+  --d-warn-bg:#FFF4DC;--d-warn-line:#E9C98A;--d-warn-ink:#5A4413;
+  --d-bar:rgba(255,255,255,.96);--d-shade:rgba(28,26,58,.18);--d-scrim:rgba(28,26,58,.34);
+  --d-you:#1C1A3A;--d-other:#B3B1C9;--d-guess:#B4400E;--d-more:#B4400E;--d-less:#3D4AB8;
+  /* the activity groups of the day chart (order validated for colour-vision deficiency as stacked neighbours) */
+  --a-sleep:#3D4AB8;--a-eat:#E8692A;--a-work:#1F8FD8;--a-commute:#C99A06;--a-home:#C2477E;--a-tv:#7A4FD0;--a-free:#0E9478;--a-unsp:#9A98AE;--a-rest:#D9D8E3;
+  --a-tv-l:rgba(122,79,208,.16);--a-tv-2:#8C8AA3;
+  /* women and men */
+  --s-f:#C8366B;--s-m:#2E6CA8;--s-t:#8C8AA3;
+  --d-font:'Avenir Next',Avenir,'Segoe UI',Roboto,system-ui,-apple-system,sans-serif;
+  --d-serif:Charter,'Bitstream Charter','Sitka Text',Cambria,Georgia,serif;
+  --d-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --d-radius:16px;--d-shadow:0 1px 0 rgba(28,26,58,.05),0 10px 28px rgba(28,26,58,.07);
+}
+/* ================= end of theme tokens ================= */
+</style>
+<style>
+#dash-root{--dash-gutter:0}
+.dw.day{--color-fg:var(--d-ink);--color-fg-muted:var(--d-muted);--color-bg:var(--d-paper);--color-panel:var(--d-card);--color-border-line:var(--d-line2);
+  --font-anthropic-sans:var(--d-font);--font-anthropic-serif:var(--d-serif);
+  --cc-scrim:var(--d-scrim);--cc-acc:var(--d-acc);--cc-hl:rgba(61,74,184,.14);--cc-dot:var(--d-acc2);--cc-edge:var(--d-ink);--cc-ring:var(--d-hl);
+  background:var(--d-paper);color:var(--d-ink);color-scheme:light;padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box}
+.dw{display:grid;gap:22px;font-family:var(--d-font);color:var(--d-ink);max-width:1240px;margin:0 auto;position:relative}
+.dw *,.dw *::before,.dw *::after{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--d-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--d-acc2);font-weight:700}
+.d-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:end}
+.d-head-mark{width:clamp(96px,13vw,160px);height:auto}
+@media (max-width:640px){.d-head{grid-template-columns:1fr}.d-head-mark{display:none}}
+.dw-title{font-family:var(--d-serif);font-weight:400;font-size:clamp(40px,6.6vw,78px);line-height:1;letter-spacing:-.02em;margin:8px 0 14px}
+.dw-dek{font-size:clamp(17px,1.8vw,20px);line-height:1.5;max-width:64ch;margin:0}
+.dw-dek b{font-variant-numeric:tabular-nums}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.dw-about>div{background:var(--d-card);border:1px solid var(--d-line);border-radius:var(--d-radius);padding:14px 18px}
+.dw-about h3{font-size:14px;font-weight:700;margin:0 0 4px}
+.dw-about p{margin:0;font-size:14.5px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:14px}
+.dw-steps>span{color:var(--d-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--d-line2);border-radius:999px;color:var(--d-ink);text-decoration:none;background:var(--d-card)}
+.dw-steps a:hover{border-color:var(--d-ink)}
+.dw-steps a i{font-style:normal;font-weight:700;color:var(--d-acc);font-variant-numeric:tabular-nums}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.dw-card{background:var(--d-card);border:1px solid var(--d-line);border-radius:var(--d-radius);padding:clamp(14px,2.4vw,28px);min-width:0;box-shadow:var(--d-shadow)}
+.dw-kpis .dw-card{padding:14px 16px;box-shadow:none;border-top:4px solid var(--c,var(--d-acc2))}
+.dw-kpi-l{font-size:13px;color:var(--d-muted);font-weight:600}
+.dw-kpi-v{font-family:var(--d-serif);font-size:clamp(30px,3.4vw,40px);line-height:1.08;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.dw-kpi-s{font-size:12.5px;color:var(--d-muted);line-height:1.4}
+.dw-step{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--d-acc);margin:0 0 6px}
+.dw-h2{font-family:var(--d-serif);font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.14;letter-spacing:-.01em;margin:0 0 8px;max-width:34ch}
+.dw-sub{color:var(--d-muted);margin:0 0 16px;max-width:76ch;font-size:15.5px}
+.dw-take{margin:16px 0 0;font-size:15.5px;line-height:1.55;max-width:80ch}
+.dw-take b,.d-try b{font-weight:700}
+.d-try{margin:16px 0 0;font-size:15px;padding:10px 14px;border-left:3px solid var(--d-hl);background:var(--d-tint);border-radius:0 10px 10px 0;max-width:80ch}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--d-line2);background:var(--d-card);color:var(--d-ink);cursor:pointer;touch-action:manipulation}
+.dw-chip.sm{font-size:13.5px;padding:0 12px}
+.dw-chip[aria-pressed=true]{background:var(--d-ink);color:var(--d-card);border-color:var(--d-ink)}
+.dw-chip:disabled{opacity:.42;cursor:not-allowed}
+.dw-btn{background:var(--d-acc2);color:var(--d-on-acc);border-color:var(--d-acc2);font-weight:700;padding:0 20px}
+.dw-btn.d-ghost{background:transparent;color:var(--d-acc2)}
+.dw-btn[hidden],.dw-chip[hidden]{display:none}
+.dw button:focus-visible,.dw input:focus-visible,.dw select:focus-visible,.dw a:focus-visible,.dw [tabindex]:focus-visible{outline:2px solid var(--d-hl);outline-offset:2px}
+.dw-result{font-size:16px;min-height:1.6em;margin:8px 0 12px;max-width:80ch}
+.dw>section[id]{scroll-margin-top:84px}
+@media (max-width:640px){.dw>section[id]{scroll-margin-top:70px}}
+.dw-foot{font-size:13px;color:var(--d-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:90ch}
+.d-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.d-lab{font-size:12.5px;color:var(--d-muted);margin-right:2px;font-weight:600}
+.d-fig{position:relative;width:100%;min-width:0}
+.d-svg{display:block;overflow:visible;font-family:var(--d-font);-webkit-user-select:none;user-select:none}
+.d-svg text{font-size:12px;fill:var(--d-muted)}
+.d-svg .d-grid{stroke:var(--d-grid);stroke-width:1}
+.d-svg .d-base{stroke:var(--d-axis);stroke-width:1}
+.d-svg .d-halo{paint-order:stroke;stroke:var(--d-card);stroke-width:4px;stroke-linejoin:round}
+.d-svg .d-ink{fill:var(--d-ink)}
+.d-svg .d-b{font-weight:700}
+.d-tip{position:absolute;z-index:6;pointer-events:none;background:var(--d-card);border:1px solid var(--d-line2);box-shadow:0 6px 18px var(--d-shade);border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;max-width:260px;color:var(--d-ink)}
+.d-tip b{font-variant-numeric:tabular-nums}
+.d-tip .h{font-weight:700;margin-bottom:2px}
+.d-tip .m{color:var(--d-muted)}
+.d-tip i.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.d-badge{font-size:13.5px;padding:8px 12px;border-radius:10px;background:var(--d-warn-bg);border:1px solid var(--d-warn-line);color:var(--d-warn-ink);margin:0 0 12px;max-width:76ch}
+.d-badge[hidden]{display:none}
+.d-note{font-size:12.5px;color:var(--d-muted);margin:6px 0 0;line-height:1.45}
+.d-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--d-muted);margin:8px 0 0}
+.d-key span{display:inline-flex;align-items:center;gap:6px}
+.d-sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.d-sw.ln{height:3px;border-radius:2px;width:18px}
+.d-sw.dash{height:0;border-top:2.5px dashed var(--a-tv-2);width:18px;border-radius:0;background:none!important}
+.d-sw.hatch{background:repeating-linear-gradient(135deg,var(--d-other) 0 2px,transparent 2px 5px)!important;border:1px solid var(--d-axis)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.d-sel{font:inherit;font-size:15px;min-height:40px;max-width:220px;padding:0 8px;border:1px solid var(--d-line2);border-radius:10px;background:var(--d-card);color:var(--d-ink)}
+.d-seg{display:inline-flex;border:1px solid var(--d-line2);border-radius:999px;overflow:hidden;background:var(--d-card);flex:none}
+.d-seg button{font:inherit;font-size:13.5px;min-height:40px;min-width:44px;padding:0 12px;border:0;background:transparent;color:var(--d-ink);cursor:pointer;white-space:nowrap}
+.d-seg button+button{border-left:1px solid var(--d-line)}
+.d-seg button[aria-pressed=true]{background:var(--d-ink);color:var(--d-card)}
+.d-seg button:disabled{opacity:.4;cursor:not-allowed}
+/* range inputs */
+.dw input[type=range].d-range{-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:0;min-width:0;cursor:pointer;touch-action:pan-y}
+.dw input[type=range].d-range::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--trk,var(--d-grid))}
+.dw input[type=range].d-range::-moz-range-track{height:8px;border-radius:4px;background:var(--trk,var(--d-grid))}
+.dw input[type=range].d-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:var(--d-ink);border:3px solid var(--d-card);margin-top:-9px;box-shadow:0 1px 4px var(--d-shade)}
+.dw input[type=range].d-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--d-ink);border:3px solid var(--d-card);box-shadow:0 1px 4px var(--d-shade)}
+/* sticky "you" bar */
+.d-you{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;background:var(--d-bar);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--d-line2);border-top:3px solid var(--d-acc2);border-radius:var(--d-radius);box-shadow:0 6px 18px var(--d-shade)}
+.d-you-t{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--d-acc2)}
+.d-you-c{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--d-muted)}
+.d-you-sum{font-size:13px;color:var(--d-muted);flex:1 1 200px;min-width:0}
+.d-you-sum b{color:var(--d-ink)}
+.d-sexsel-w{display:none!important}
+@media (max-width:640px){
+  .d-you{padding:6px 7px;gap:6px;border-radius:12px;flex-wrap:nowrap}
+  .d-you-t,.d-you-c .d-cl,.d-you-sum,.d-sexseg{display:none!important}
+  .d-sexsel-w{display:flex!important}
+  .d-you-c{flex:1 1 0;min-width:0}
+  .d-you .d-sel{max-width:none;width:100%;font-size:14px;padding:0 3px}
+  .d-you-c:has(#d-geo){flex-grow:1.3}
+}
+/* chapter 1: the day chart */
+.d1-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+@media (max-width:860px){.d1-grid{grid-template-columns:minmax(0,1fr)}}
+.d-timerow{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.d-timerow .d-range{flex:1 1 200px}
+.d-clockout{font-family:var(--d-mono);font-size:24px;font-variant-numeric:tabular-nums;min-width:3.3em;color:var(--d-ink)}
+.d-play{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--d-ink);background:var(--d-ink);color:var(--d-card);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.d-play svg{width:14px;height:14px;fill:currentColor}
+.d-face{width:40px;height:40px;flex:none}
+.d-legend{display:grid;grid-template-columns:1fr;gap:4px}
+@media (max-width:860px){.d-legend{grid-template-columns:1fr 1fr;gap:4px 8px}}
+.d-lg{display:grid;grid-template-columns:14px minmax(0,1fr) auto;grid-template-rows:auto 4px;column-gap:8px;row-gap:3px;align-items:center;min-height:40px;padding:5px 8px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--d-ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.d-lg:hover{border-color:var(--d-line2)}
+.d-lg[aria-pressed=true]{border-color:var(--d-ink);background:var(--d-tint)}
+.d-lg .d-sw{grid-row:1/3}
+.d-lg .l{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-lg .l .s{display:none}
+.d-lg b{font-variant-numeric:tabular-nums;font-size:14px}
+.d-lg .bar{grid-column:2/4;height:4px;border-radius:2px;background:var(--d-grid);overflow:hidden}
+.d-lg .bar i{display:block;height:100%;border-radius:2px;transition:width .15s}
+@media (max-width:860px){.d-lg{font-size:13px;padding:4px 6px}.d-lg .l .f{display:none}.d-lg .l .s{display:inline}}
+.d-legend-h{font-size:12.5px;color:var(--d-muted);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.d-legend-h b{font-family:var(--d-mono);color:var(--d-ink);font-size:14px}
+.d-cmp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;font-size:13.5px;color:var(--d-muted)}
+.d-cmp[hidden]{display:none}
+.d-cursor{stroke:var(--d-ink);stroke-width:1.5}
+.d-svg .d-band-l{font-size:12.5px;font-weight:700;pointer-events:none}
+/* chapter 2 */
+.d-guess{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;padding:12px 14px;border-radius:12px;background:var(--d-tint)}
+.d-guess .d-range{flex:1 1 200px}
+.d-guess output{font-family:var(--d-serif);font-size:24px;min-width:5.4em;font-variant-numeric:tabular-nums}
+.d-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px;margin-top:18px}
+.d-sub-h{font-size:15px;font-weight:700;margin:0 0 4px}
+.d-sub-s{font-size:13.5px;color:var(--d-muted);margin:0 0 8px}
+.d-locked{font-size:14.5px;color:var(--d-muted);padding:14px;border:1px dashed var(--d-line2);border-radius:12px;margin-top:16px}
+/* chapter 5 */
+.d-me{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.d-me{grid-template-columns:minmax(0,1fr)}}
+.d-me-form{display:grid;gap:2px}
+.d-me-row{display:grid;grid-template-columns:minmax(0,1fr) 5.4em;align-items:center;column-gap:10px}
+.d-me-row label{font-size:14px;font-weight:600;grid-column:1/3}
+.d-me-row output{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+.d-me-out{display:grid;gap:12px}
+.d-mo{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
+.d-mo .n{font-size:14px;font-weight:600}
+.d-mo .dv{position:relative;height:22px;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--d-axis) calc(50% - .5px),var(--d-axis) calc(50% + .5px),transparent calc(50% + .5px))}
+.d-mo .dv i{position:absolute;top:3px;height:16px;border-radius:3px;transition:left .25s,width .25s}
+.d-mo .dv span{position:absolute;top:2px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d-mo .t{grid-column:2/3;font-size:12.5px;color:var(--d-muted);line-height:1.35}
+@media (max-width:640px){.d-mo{grid-template-columns:minmax(0,1fr)}.d-mo .t{grid-column:1/2}}
+.d-me-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--d-muted);margin-left:calc(9em + 12px)}
+@media (max-width:640px){.d-me-scale{margin-left:0}}
+.d-me-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* chapter 6 */
+.d-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px;border:1px solid var(--d-line2);border-radius:12px;background:var(--d-paper);margin:0 0 12px}
+.d-filters .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.d-filters .d-seg .s{display:none}
+@media (max-width:640px){.d-filters .grp>.d-lab{flex-basis:100%}.d-filters .d-seg .f{display:none}.d-filters .d-seg .s{display:inline}}
+.d-search{position:relative;flex:1 1 260px;min-width:0}
+.d-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--d-line2);border-radius:10px;background:var(--d-card);color:var(--d-ink);width:100%}
+.d-hits{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.d-hits:empty{display:none}
+.d-hits p{margin:0;font-size:13.5px;color:var(--d-muted)}
+.d-ex-sel{max-width:100%;width:100%}
+.d-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.d-table th{text-align:left;font-weight:600;color:var(--d-muted);font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--d-line2)}
+.d-table td{padding:6px 8px;border-bottom:1px solid var(--d-line)}
+.d-table .n{text-align:right;font-variant-numeric:tabular-nums}
+.d-wt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.d-wt th,.d-wt td{padding:5px 8px;border-bottom:1px solid var(--d-line);text-align:right;font-variant-numeric:tabular-nums}
+.d-wt th:first-child,.d-wt td:first-child{text-align:left}
+.d-wt th{color:var(--d-muted);font-weight:600;font-size:12.5px}
+</style>
+
+<style>
+/* Explain drawer (Pattern C): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw{position:relative}
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:400 30px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:26px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<div class="dw day" id="day">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="d-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ECEBF4"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8C8AA3" stroke-width="2.4"/></pattern>
+      <pattern id="d-hatch-rest" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><rect width="5" height="5" fill="#ECEBF4"/><line x1="0" y1="0" x2="0" y2="5" stroke="#B3B1C9" stroke-width="2"/></pattern>
+    </defs>
+  </svg>
+
+  <header id="top" class="d-head">
+    <div>
+      <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 16 · A day in the life of eleven countries</p>
+      <h1 class="dw-title">24 Hours in Europe</h1>
+      <p class="dw-dek">Thousands of people in eleven countries wrote down what they did in every ten minutes of a day. Put the <button type="button" class="cc-t" data-term="diary" aria-haspopup="dialog" aria-expanded="false">diaries</button> together and you can watch a whole country wake up, go to work, sit down to eat and switch on the TV. <span id="d-dek-n">—</span></p>
+    </div>
+    <svg class="d-head-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--d-ink)" stroke-width="5"/><path d="M60 60 L60 6 A54 54 0 0 1 106.8 33 Z" style="fill:var(--a-work)"/><path d="M60 60 L106.8 33 A54 54 0 0 1 106.8 87 Z" style="fill:var(--a-eat)"/><path d="M60 60 L106.8 87 A54 54 0 0 1 33 106.8 Z" style="fill:var(--a-tv)"/><path d="M60 60 L33 106.8 A54 54 0 0 1 60 6 Z" style="fill:var(--a-sleep)"/><circle cx="60" cy="60" r="6" fill="var(--d-card)" stroke="var(--d-ink)" stroke-width="3"/></svg>
+  </header>
+
+  <section class="dw-about" aria-label="About the data">
+    <div><h3>Who kept the diaries</h3><p>People in private households in Austria, Bulgaria, Croatia, Estonia, Finland, Germany, Hungary, the Netherlands, Norway, Poland and Serbia, aged 10 and over (15 and over in Croatia and Serbia). Each was asked to keep a diary for one weekday and one weekend day (seven days in the Netherlands): the <button type="button" class="cc-t" data-term="hetus" aria-haspopup="dialog" aria-expanded="false">Harmonised European Time Use Survey</button>.</p></div>
+    <div><h3>When</h3><p>The “2020 wave” was actually collected <button type="button" class="cc-t" data-term="fieldwork" aria-haspopup="dialog" aria-expanded="false">between 2019 and 2025</button>, partly during the COVID-19 pandemic. Earlier waves from around 2000 and 2010 are compared only where the tables match.</p></div>
+    <div><h3>What's left out</h3><p>People in care homes, prisons and other institutions. About 18 countries take part in this wave, but only 11 have been published. Groups with too few diaries are hidden or <button type="button" class="cc-t" data-term="flag" aria-haspopup="dialog" aria-expanded="false">flagged as less reliable</button>.</p></div>
+    <div><h3>Who publishes it</h3><p>National statistics offices ran the surveys; Eurostat, the EU's statistics office, harmonised them and publishes the tables under CC BY 4.0. These are survey estimates, not counts.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#clock"><i>1</i>The day</a><a href="#alone"><i>2</i>Guess: alone</a><a href="#unpaid"><i>3</i>Unpaid work</a><a href="#screens"><i>4</i>Screens</a><a href="#you"><i>5</i>Your day</a><a href="#explore"><i>6</i>Explore</a></nav>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card" style="--c:var(--a-sleep)"><div class="dw-kpi-l">Sleep a day</div><div class="dw-kpi-v" id="kpi-sleep">—</div><div class="dw-kpi-s" id="kpi-sleep-s">—</div></div>
+    <div class="dw-card" style="--c:var(--a-tv)"><div class="dw-kpi-l">The TV moment</div><div class="dw-kpi-v" id="kpi-tv">—</div><div class="dw-kpi-s" id="kpi-tv-s">—</div></div>
+    <div class="dw-card" style="--c:var(--d-acc)"><div class="dw-kpi-l">Waking hours alone</div><div class="dw-kpi-v" id="kpi-alone">?</div><div class="dw-kpi-s" id="kpi-alone-s">Make your guess in Chapter 2 first</div></div>
+    <div class="dw-card" style="--c:var(--a-home)"><div class="dw-kpi-l">Women's extra unpaid work</div><div class="dw-kpi-v" id="kpi-gap">—</div><div class="dw-kpi-s" id="kpi-gap-s">—</div></div>
+  </div>
+
+  <div class="d-you" id="d-bar" role="region" aria-label="Your settings: country, sex and age. Every chapter follows them.">
+    <span class="d-you-t">You</span>
+    <label class="d-you-c"><span class="d-cl">Country</span><select class="d-sel" id="d-geo" aria-label="Your country"></select></label>
+    <div class="d-seg d-sexseg" role="group" aria-label="Women, men or everyone"><button type="button" data-sex="T" aria-pressed="true">Everyone</button><button type="button" data-sex="F" aria-pressed="false">Women</button><button type="button" data-sex="M" aria-pressed="false">Men</button></div>
+    <label class="d-you-c d-sexsel-w"><span class="d-cl">Who</span><select class="d-sel" id="d-sexsel" aria-label="Women, men or everyone"><option value="T">Everyone</option><option value="F">Women</option><option value="M">Men</option></select></label>
+    <label class="d-you-c"><span class="d-cl">Age</span><select class="d-sel" id="d-age" aria-label="Your age group"></select></label>
+    <span class="d-you-sum" id="d-you-sum" aria-live="polite">—</span>
+  </div>
+
+  <!-- ============ Chapter 1 ============ -->
+  <section class="dw-card" id="clock">
+    <p class="dw-step">Chapter 1 · The day</p>
+    <h2 class="dw-h2" id="d1-h">—</h2>
+    <p class="dw-sub">Each colour is one kind of activity, stacked to 100% of people. Read across to follow the day from 04:00 to 04:00; the thickness of a band is the <button type="button" class="cc-t" data-term="prate" aria-haspopup="dialog" aria-expanded="false">share of people</button> doing that as their <button type="button" class="cc-t" data-term="main" aria-haspopup="dialog" aria-expanded="false">main activity</button> in each ten-minute slot. The list is the legend: it shows the shares at the clock time, and tapping an activity shows it on its own. Chart follows your country and Women/Men choice (this table has no age groups).</p>
+    <div class="d-timerow" id="d-timerow">
+      <button type="button" class="d-play" id="d-play" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z"/></svg><span>Play the day</span></button>
+      <svg class="d-face" id="d-face" viewBox="0 0 40 40" aria-hidden="true"></svg>
+      <input type="range" class="d-range" id="d-time" min="0" max="143" step="1" value="48" aria-label="Time of day">
+      <output class="d-clockout" id="d-time-out" for="d-time">12:00</output>
+    </div>
+    <div class="d1-grid">
+      <div>
+        <div class="d-fig" id="d-clock-fig"></div>
+        <div class="d-key" id="d-clock-key"></div>
+      </div>
+      <div>
+        <p class="d-legend-h"><span>Share of people at <b id="d-legend-t">12:00</b></span><button type="button" class="dw-btn d-ghost" id="d-all" hidden>Show all</button></p>
+        <div class="d-legend" id="d-legend" role="group" aria-label="Activities. Tap one to show it on its own."></div>
+        <div class="d-cmp" id="d-cmp" hidden><label for="d-cmp-sel">Compare with</label><select class="d-sel" id="d-cmp-sel"></select></div>
+      </div>
+    </div>
+    <p class="d-note">The grey hatched sliver is travel with no stated purpose, which Eurostat's grouping leaves out. <button type="button" class="cc-t" data-term="home" aria-haspopup="dialog" aria-expanded="false">“Housework, care &amp; trips”</button> includes travel for shopping, care and leisure.</p>
+    <p class="d-try"><b>Try this:</b> press Play the day, then tap <i>TV &amp; video</i> and compare your country with Serbia, or with women and men.</p>
+    <p class="dw-take" id="d1-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 2 ============ -->
+  <section class="dw-card" id="alone">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2">Guess first: how many waking hours do people spend alone?</h2>
+    <p class="dw-sub">The diary asked, for every ten minutes awake, whether you were <button type="button" class="cc-t" data-term="alone" aria-haspopup="dialog" aria-expanded="false">alone</button> or with people you know. Guess how long, on an average day, <span id="d2-who">people in your country</span> are alone. Then press Reveal.</p>
+    <div class="d-guess" id="d-guessrow">
+      <label for="d-guess">My guess:</label>
+      <input type="range" class="d-range" id="d-guess" min="0" max="720" step="10" value="240" aria-describedby="d-guess-res">
+      <output id="d-guess-out" for="d-guess">4 h 00 min</output>
+      <button type="button" class="dw-btn" id="d-reveal">Reveal</button>
+      <button type="button" class="dw-btn d-ghost" id="d-again" hidden>Guess again</button>
+    </div>
+    <p class="dw-result" id="d-guess-res" aria-live="polite">Drag the slider to your guess, then press Reveal.</p>
+    <div class="d-fig" id="d-alone-fig"></div>
+    <p class="d-note"><svg width="22" height="12" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><rect x="0.5" y="0.5" width="21" height="11" rx="2" fill="url(#d-hatch)" stroke="var(--d-muted)"/></svg>Hatched bar: <button type="button" class="cc-t" data-term="ee" aria-haspopup="dialog" aria-expanded="false">Estonia counts time at work or school as alone</button>, so it is not ranked with the others.</p>
+    <p class="d-locked" id="d-alone-lock">Reveal your guess to see who people spend their waking hours with, and how time alone changes with age.</p>
+    <div class="d-two" id="d-alone-more" hidden>
+      <div><p class="d-sub-h" id="d-with-h">Who people spend their waking hours with</p><p class="d-sub-s">Hours a day in company of each kind of person. They overlap: an hour with your partner and children counts in both.</p><div class="d-fig" id="d-with-fig"></div></div>
+      <div><p class="d-sub-h" id="d-aage-h">Time alone by age</p><p class="d-sub-s">Hours alone a day, women and men, in each age group. Your age group is shaded.</p><div class="d-fig" id="d-aage-fig"></div><div class="d-key" id="d-aage-key"></div></div>
+    </div>
+    <p class="d-try"><b>Try this:</b> after the reveal, set the age in the bar to 75+ and then to 25–34, and watch how much of the day is spent alone.</p>
+    <p class="dw-take" id="d2-take"><b>What it shows:</b> make your guess first.</p>
+  </section>
+
+  <!-- ============ Chapter 3 ============ -->
+  <section class="dw-card" id="unpaid">
+    <p class="dw-step">Chapter 3 · Who does the unpaid work</p>
+    <h2 class="dw-h2" id="d3-h">—</h2>
+    <p class="dw-sub">Each row compares women (●) and men (■) on an average day, counting everyone in the group, also those who did none that day. The number on the right is how much more time women spend. Switch between <button type="button" class="cc-t" data-term="unpaid" aria-haspopup="dialog" aria-expanded="false">unpaid work</button>, its two biggest parts, and all work, paid and unpaid together.</p>
+    <div class="d-chips" id="d-unpaid-chips" role="group" aria-label="Which work">
+      <span class="d-lab">Show</span>
+      <button type="button" class="dw-chip sm" data-m="unp" aria-pressed="true">Unpaid work</button>
+      <button type="button" class="dw-chip sm" data-m="dom" aria-pressed="false">Housework</button>
+      <button type="button" class="dw-chip sm" data-m="care" aria-pressed="false">Care for others</button>
+      <button type="button" class="dw-chip sm" data-m="pu" aria-pressed="false">Paid + unpaid</button>
+    </div>
+    <div class="d-two" style="margin-top:4px">
+      <div><p class="d-sub-h" id="d3a-h">By age</p><p class="d-sub-s" id="d3a-s">—</p><div class="d-fig" id="d-unpaid-a"></div></div>
+      <div><p class="d-sub-h" id="d3b-h">By country</p><p class="d-sub-s" id="d3b-s">—</p><div class="d-fig" id="d-unpaid-b"></div></div>
+    </div>
+    <div class="d-key"><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" style="fill:var(--s-f)"/></svg>Women</span><span><svg width="14" height="14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" style="fill:var(--s-m)"/></svg>Men</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#55536F" stroke-width="2"/></svg>Hollow / †: low reliability</span></div>
+    <p class="d-try"><b>Try this:</b> switch to <i>Paid + unpaid</i>: in most countries the gap nearly closes. Then pick your own age in the bar.</p>
+    <p class="dw-take" id="d3-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 4 ============ -->
+  <section class="dw-card" id="screens">
+    <p class="dw-step">Chapter 4 · Screens</p>
+    <h2 class="dw-h2" id="d4-h">—</h2>
+    <p class="dw-sub">The line is the share of people whose main activity in each ten-minute slot was <button type="button" class="cc-t" data-term="tv" aria-haspopup="dialog" aria-expanded="false">watching TV or video</button>, streaming included. Set it beside an earlier survey of the same country where one exists: the TV group and the time-of-day table are built the same way in <button type="button" class="cc-t" data-term="waves" aria-haspopup="dialog" aria-expanded="false">all three waves</button>.</p>
+    <div class="d-chips" id="d-wave" role="group" aria-label="Compare with an earlier survey">
+      <span class="d-lab">Compare</span>
+      <button type="button" class="dw-chip sm" data-w="2020" aria-pressed="false">2020 only</button>
+      <button type="button" class="dw-chip sm" data-w="2010" aria-pressed="true">vs 2010</button>
+      <button type="button" class="dw-chip sm" data-w="2000" aria-pressed="false">vs 2000</button>
+    </div>
+    <p class="d-badge" id="d-wave-badge" hidden></p>
+    <div class="d-fig" id="d-tv-fig"></div>
+    <div class="d-key" id="d-tv-key"></div>
+    <div class="d-two">
+      <div><p class="d-sub-h" id="d-scr-h">All screen time by age, 2020</p><p class="d-sub-s">Hours a day of <button type="button" class="cc-t" data-term="screen" aria-haspopup="dialog" aria-expanded="false">screen time</button> (light bar) and the part spent watching TV or video as the main activity (dark bar). Your age group is outlined.</p><div class="d-fig" id="d-scr-fig"></div></div>
+      <div><p class="d-sub-h">Then and now, where the tables match</p><p class="d-sub-s" id="d-wt-s">—</p><div id="d-wt"></div></div>
+    </div>
+    <p class="d-try"><b>Try this:</b> pick Hungary and compare with 2010, then drag across the chart: it moves the same clock as Chapter 1.</p>
+    <p class="dw-take" id="d4-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <!-- ============ Chapter 5 ============ -->
+  <section class="dw-card" id="you">
+    <p class="dw-step">Chapter 5 · Your day vs your country</p>
+    <h2 class="dw-h2" id="d5-h">How does your day compare with people like you?</h2>
+    <p class="dw-sub">Set your hours on a typical day. Each bar shows how far you are from the <button type="button" class="cc-t" data-term="avg" aria-haspopup="dialog" aria-expanded="false">average</button> for <span id="d5-who">people in your country</span> (set country, women/men and age in the bar at the top). Right of the centre line: you spend more time; left: less.</p>
+    <div class="d-me">
+      <form class="d-me-form" id="d-me-form" onsubmit="return false"></form>
+      <div>
+        <div class="d-me-scale" aria-hidden="true"><span id="d5-lo">less</span><span>same</span><span id="d5-hi">more</span></div>
+        <div class="d-me-out" id="d-me-out"></div>
+        <p class="dw-result" id="d-me-sum" aria-live="polite">—</p>
+      </div>
+    </div>
+    <div class="d-me-btns"><button type="button" class="dw-btn d-ghost" id="d-me-avg">Set to the average</button><button type="button" class="dw-btn d-ghost" id="d-me-reset">Back to my example day</button></div>
+    <p class="d-try"><b>Try this:</b> set Women or Men and your age in the bar first. Paid work compares you with everyone your age, also people who did not work that day; the small print under each bar gives the time among only those who did.</p>
+    <p class="dw-take" id="d5-take"><b>What it shows:</b> averages hide very different days. A country's average paid work is low because it mixes full-time workers with students, retirees and weekend days.</p>
+  </section>
+
+  <!-- ============ Chapter 6 ============ -->
+  <section class="dw-card" id="explore">
+    <p class="dw-step">Chapter 6 · Explore</p>
+    <h2 class="dw-h2" id="d6-h">Explore every activity in every country</h2>
+    <p class="dw-sub">Pick any of 46 activities, from dish washing to computer games. Bars compare the 11 countries for the women/men and age group set in the bar at the top; the line chart shows the same activity across ages in your country.</p>
+    <div class="d-filters" id="d-ex-filters">
+      <div class="d-search">
+        <label class="vh" for="d-ex-q">Search activities</label>
+        <input class="d-in" id="d-ex-q" type="search" placeholder="Search, e.g. dish, games, walk" autocomplete="off" spellcheck="false">
+        <div class="d-hits" id="d-ex-hits" aria-live="polite"></div>
+      </div>
+      <label class="grp" style="flex:1 1 240px;min-width:0"><span class="d-lab">Activity</span><select class="d-sel d-ex-sel" id="d-ex-act"></select></label>
+      <div class="grp"><span class="d-lab">Measure</span><div class="d-seg" role="group" aria-label="Measure" id="d-ex-m"><button type="button" data-m="t" aria-pressed="true"><span class="f">Time, everyone</span><span class="s">Time, all</span></button><button type="button" data-m="p" aria-pressed="false"><span class="f">Share who did it</span><span class="s">Share doing it</span></button><button type="button" data-m="q" aria-pressed="false"><span class="f">Time, doers</span><span class="s">Time, doers</span></button></div></div>
+      <div class="grp"><span class="d-lab">Days</span><div class="d-seg" role="group" aria-label="Days of the week" id="d-ex-d"><button type="button" data-d="all" aria-pressed="true">All</button><button type="button" data-d="D1-5" aria-pressed="false">Mon–Fri</button><button type="button" data-d="D6-7" aria-pressed="false">Sat–Sun</button></div></div>
+    </div>
+    <p class="d-badge" id="d-ex-badge" hidden></p>
+    <p class="dw-result" id="d-ex-sum" aria-live="polite">—</p>
+    <div class="d-two" style="margin-top:0">
+      <div><p class="d-sub-h" id="d-ex-a-h">By country</p><div class="d-fig" id="d-ex-fig"></div></div>
+      <div><p class="d-sub-h" id="d-ex-b-h">By age</p><div class="d-fig" id="d-ex-age"></div><div class="d-key" id="d-ex-age-key"></div></div>
+    </div>
+    <details class="dw-foot"><summary>These numbers as a table</summary><div id="d-ex-table"></div></details>
+    <p class="d-try"><b>Try this:</b> search “games”, switch to <i>Share who did it</i>, then to <i>Sat–Sun</i>. Or try “dish washing” for women and then men.</p>
+    <p class="dw-take" id="d6-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>All figures come from Eurostat's HETUS tables (2020 wave, downloaded 9 December 2026) and, for the TV and screen comparisons, the 2000 and 2010 waves. Times in “h:mm” were converted to minutes; shares by time of day were rounded to one decimal. The day chart uses Eurostat's eight published activity groups for the time-of-day table; the hatched remainder (100% minus their sum) matches the time Eurostat lists as travel with no stated purpose. “Time, everyone” is the average over all people, including those who did not do the activity that day; “Time, doers” is the average among those who did; “Share who did it” is the participation rate. Figures based on fewer than 50 diaries (175 for the Netherlands) are flagged † or hatched; Eurostat does not publish those based on fewer than 20 (70). Estonia's time alone includes time at work and school (Eurostat footnote). The processing scripts are in the site's data folder (chartsandchapters-data/day).</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-diary">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="diary" hidden><h2 id="cc-h-diary">The ten-minute diary</h2><p class="cc-txt">Each person in the survey was asked to keep a diary for one weekday and one weekend day; in the Netherlands it was seven diary days per person. The day is split into 144 slots of ten minutes, and for each slot they wrote down their main activity, anything they did at the same time, where they were and who was with them. Coders then turned the words into standard activity codes.</p><p class="cc-fact">In the Netherlands people kept seven diary days instead of two</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/tus_20_esms.htm" target="_blank" rel="noopener">Eurostat metadata, HETUS 2020 (sections 3.2 and 11.2)</a></p></section>
+      <section class="cc-term" data-k="hetus" hidden><h2 id="cc-h-hetus">HETUS</h2><p class="cc-txt">The Harmonised European Time Use Surveys: national surveys that follow common Eurostat guidelines so that countries can be compared. They run about every ten years. Each country's statistics office collects the diaries; Eurostat harmonises them and publishes the tables.</p><p class="cc-fact">2020 wave published so far: Austria, Bulgaria, Croatia, Estonia, Finland, Germany, Hungary, the Netherlands, Norway, Poland, Serbia</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/tus_20_esms.htm" target="_blank" rel="noopener">Eurostat metadata, HETUS 2020</a></p></section>
+      <section class="cc-term" data-k="fieldwork" hidden><h2 id="cc-h-fieldwork">When the diaries were kept</h2><p class="cc-txt">Each country ran its survey over about a year, so the “2020 wave” spans six years. Some countries collected diaries during COVID-19 restrictions, which may have changed how people spent their days (more time at home, less travel).</p><p class="cc-fact" id="cc-fieldwork-fact">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/tus_20_esms.htm" target="_blank" rel="noopener">Eurostat metadata, section 3.8 and 15.2</a></p></section>
+      <section class="cc-term" data-k="flag" hidden><h2 id="cc-h-flag">Low reliability</h2><p class="cc-txt">A survey figure based on few diaries can be far off by chance. Eurostat does not publish figures based on fewer than 20 diaries and flags those based on fewer than 50 as low reliability. This page marks flagged figures with † or a hatched or hollow mark.</p><p class="cc-fact">In the Netherlands the limits are 70 and 175 diaries, because each person kept seven days</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/tus_20_esms.htm" target="_blank" rel="noopener">Eurostat metadata, section 11.2</a></p></section>
+      <section class="cc-term" data-k="prate" hidden><h2 id="cc-h-prate">Share of people (participation rate)</h2><p class="cc-txt">In the day chart: the percentage of all people whose main activity in that ten-minute slot was in a group. In Chapter 6, “Share who did it” is the percentage of people who did an activity at all on the diary day, for at least ten minutes.</p><p class="cc-fact" id="cc-prate-fact">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/tus_20startime/default/table?lang=en" target="_blank" rel="noopener">Eurostat tus_20startime</a></p></section>
+      <section class="cc-term" data-k="main" hidden><h2 id="cc-h-main">Main activity</h2><p class="cc-txt">The diary has room for two things at once, such as cooking while listening to the radio. The respondent decides which is the main activity. Charts on this page use the main activity only, except Eurostat's screen-time and unpaid-work totals, which are its own aggregates.</p><p class="cc-fact">Every slot has exactly one main activity, so the day chart always adds up to about 100%</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/tus_20_esms.htm" target="_blank" rel="noopener">Eurostat metadata, section 3.4</a></p></section>
+      <section class="cc-term" data-k="home" hidden><h2 id="cc-h-home">“Housework, care &amp; trips”</h2><p class="cc-txt">Eurostat's time-of-day table puts household and family care, handicrafts and travel codes 936 to 980 in one group. Those codes cover trips for shopping, for childcare and household care, and for leisure and social life. Travel to work or school is a separate group. Travel with no stated purpose falls in no group: it is the hatched sliver at the top of the chart.</p><p class="cc-fact" id="cc-home-fact">—</p><p class="cc-src">Source: group code AC3_713_936-980 in <a href="https://ec.europa.eu/eurostat/databrowser/view/tus_20startime/default/table?lang=en" target="_blank" rel="noopener">tus_20startime</a>, checked against the minutes in tus_20age</p></section>
+      <section class="cc-term" data-k="alone" hidden><h2 id="cc-h-alone">Alone</h2><p class="cc-txt">For each ten minutes awake, people ticked whether they were alone or with people they know: partner, children, parents, other household members or other people they know. Being among strangers, on a bus or in a shop, counts as alone.</p><p class="cc-fact">The diary instruction: “If you are along with strangers (i.e. people you don't know), you indicate ‘alone’ as well.”</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/web/products-manuals-and-guidelines/-/ks-gq-20-011" target="_blank" rel="noopener">Eurostat, HETUS 2018 guidelines</a></p></section>
+      <section class="cc-term" data-k="ee" hidden><h2 id="cc-h-ee">Estonia's time alone</h2><p class="cc-txt">Estonia's figure is far above every other country, and Eurostat's footnote explains why: in Estonia, “person alone” includes time spent on employment and school. Elsewhere, colleagues and classmates count as people you know. So Estonia's number measures something different and is not ranked here.</p><p class="cc-fact" id="cc-ee-fact">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/Annexes/tus_20_esms_an_Footnote.xlsx" target="_blank" rel="noopener">Eurostat footnotes for tus_20wwhom</a></p></section>
+      <section class="cc-term" data-k="unpaid" hidden><h2 id="cc-h-unpaid">Unpaid work</h2><p class="cc-txt">Eurostat's own totals. “Unpaid work” covers unpaid domestic work, unpaid care for children and adults, and volunteering. “Housework” is the unpaid domestic part: cooking, cleaning, laundry, gardening, shopping and the like. “Care for others” is unpaid care work, published only for four broad age groups. “Paid + unpaid” adds paid work.</p><p class="cc-fact">These are Eurostat's aggregates; the parts do not add up exactly to the total, because Eurostat builds each one separately</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/tus_20npaywork/default/table?lang=en" target="_blank" rel="noopener">Eurostat tus_20npaywork, tus_20npaydomw, tus_20npaycarew, tus_20work</a></p></section>
+      <section class="cc-term" data-k="tv" hidden><h2 id="cc-h-tv">Watching TV or video</h2><p class="cc-txt">Code 821 of the 2018 activity list: watching TV, DVDs or video, including internet TV, video on demand such as Netflix, streaming and shows on YouTube. Games, social media and other computer use are separate codes. In 2000 and 2010 the group was called “Television and video”.</p><p class="cc-fact">“Watched show on Netflix; watched movie on YouTube” are listed as examples of code 821</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/web/products-manuals-and-guidelines/-/ks-gq-20-011" target="_blank" rel="noopener">Eurostat, HETUS 2018 guidelines, activity coding list</a></p></section>
+      <section class="cc-term" data-k="screen" hidden><h2 id="cc-h-screen">Screen time</h2><p class="cc-txt">Eurostat's indicator “time spent watching TV or other media, playing computer games and any similar screen activities”. It is wider than the TV line: it also counts games and other screen activities. The 2000/2010 version is labelled as counting screens as a main or secondary activity; the 2020 table's exact make-up is not spelled out, so read the change over time as a broad direction.</p><p class="cc-fact" id="cc-screen-fact">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/tus_20screen/default/table?lang=en" target="_blank" rel="noopener">Eurostat tus_20screen</a> and <a href="https://ec.europa.eu/eurostat/databrowser/view/tus_00screen/default/table?lang=en" target="_blank" rel="noopener">tus_00screen</a></p></section>
+      <section class="cc-term" data-k="waves" hidden><h2 id="cc-h-waves">Comparing the waves</h2><p class="cc-txt">The 2020 wave switched to a revised activity list (ACL 2018) and uses different age groups, so most tables cannot be lined up with 2000 and 2010. This page compares only the TV curve by time of day (same table design and an equivalent TV group), TV minutes for the age groups both waves share, and Eurostat's screen-time total. The older “time alone” table is not comparable: it gives Hungary 17 h 32 min alone in 2010, which cannot be waking time.</p><p class="cc-fact">Countries in both the 2010 and 2020 time-of-day tables: Estonia, Finland, Germany, Hungary, the Netherlands, Norway, Poland, Serbia</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/tus_20_esms.htm" target="_blank" rel="noopener">Eurostat metadata, section 15.2</a>; <a href="https://ec.europa.eu/eurostat/databrowser/view/tus_00alone/default/table?lang=en" target="_blank" rel="noopener">tus_00alone</a></p></section>
+      <section class="cc-term" data-k="avg" hidden><h2 id="cc-h-avg">Average over everyone</h2><p class="cc-txt">Eurostat's “time spent” is averaged over everyone in the group and over all days of the week, including people who did not do the activity at all that day. That is why average paid work looks short: it mixes working days with weekends, and workers with students and retirees. “Among those who did it” averages only the people who recorded the activity that day.</p><p class="cc-fact" id="cc-avg-fact">—</p><p class="cc-src">Source: <a href="https://ec.europa.eu/eurostat/cache/metadata/en/tus_20_esms.htm" target="_blank" rel="noopener">Eurostat metadata, section 3.4</a></p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="diary">The ten-minute diary</button><button type="button" class="cc-chip" data-term="hetus">HETUS</button><button type="button" class="cc-chip" data-term="fieldwork">When the diaries were kept</button><button type="button" class="cc-chip" data-term="flag">Low reliability</button><button type="button" class="cc-chip" data-term="prate">Share of people</button><button type="button" class="cc-chip" data-term="main">Main activity</button><button type="button" class="cc-chip" data-term="home">Housework, care &amp; trips</button><button type="button" class="cc-chip" data-term="alone">Alone</button><button type="button" class="cc-chip" data-term="ee">Estonia's time alone</button><button type="button" class="cc-chip" data-term="unpaid">Unpaid work</button><button type="button" class="cc-chip" data-term="tv">Watching TV or video</button><button type="button" class="cc-chip" data-term="screen">Screen time</button><button type="button" class="cc-chip" data-term="waves">Comparing the waves</button><button type="button" class="cc-chip" data-term="avg">Average over everyone</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ===================== Core: data, state, formatting, shared helpers ===================== */
+{
+  const DY = window.DAY = {};
+  const $ = DY.$ = (s, r = document) => r.querySelector(s);
+  const $$ = DY.$$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  DY.RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  DY.dur = (ms) => (DY.RM ? 0 : ms);
+  DY.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  DY.phone = () => window.innerWidth <= 640;
+  const pad = (n) => String(n).padStart(2, '0');
+
+  /* ---------- data ---------- */
+  const meta = DY.meta = dash.data('meta').data;
+  DY.GEOS = Object.keys(meta.geo).sort((a, b) => meta.geo[a].localeCompare(meta.geo[b]));
+  DY.geoName = (g) => meta.geo[g] || g;
+  DY.inName = (g) => (g === 'NL' ? 'the Netherlands' : DY.geoName(g));
+  DY.AGES = ['TOTAL', 'Y10-14', 'Y15-24', 'Y25-34', 'Y35-44', 'Y45-54', 'Y55-64', 'Y65-74', 'Y_GE75'];
+  DY.AGE_LAB = {TOTAL: 'All ages', 'Y10-14': '10–14', 'Y15-24': '15–24', 'Y25-34': '25–34', 'Y35-44': '35–44', 'Y45-54': '45–54', 'Y55-64': '55–64', 'Y65-74': '65–74', Y_GE75: '75+',
+    'Y15-29': '15–29', 'Y30-44': '30–44', 'Y45-64': '45–64', Y_GE65: '65+'};
+  DY.SEX_LAB = {T: 'Everyone', F: 'Women', M: 'Men'};
+  const cell = DY.cell = (s) => { if (s == null || s === '') return null; const t = String(s); return {v: parseFloat(t), low: t.endsWith('u')}; };
+  const put = (o, path, v) => { let x = o; for (let i = 0; i < path.length - 1; i++) x = x[path[i]] || (x[path[i]] = {}); x[path[path.length - 1]] = v; };
+  DY.ACTS = Object.keys(meta.acts);
+
+  DY.clock = {};
+  dash.data('clock').data.forEach((r) => put(DY.clock, [r.wave, r.geo, r.sex, r.act], r.v.split(' ').map(Number)));
+  DY.act = {};
+  dash.data('act').data.forEach((r) => { const o = {}; DY.ACTS.forEach((c) => { o[c] = cell(r[c]); }); put(DY.act, [r.geo, r.sex, r.age, r.u], o); });
+  DY.week = {};
+  dash.data('week').data.forEach((r) => { const o = {}; DY.ACTS.forEach((c) => { o[c] = cell(r[c]); }); put(DY.week, [r.geo, r.sex, r.day, r.u], o); });
+  DY.alone = {};
+  const PERS = ['TOTAL', 'ALN', 'PTN', 'CH', 'PAR', 'HH_OTH', 'KNW_OTH'];
+  dash.data('alone').data.forEach((r) => { const o = {}; PERS.forEach((p) => { o[p] = cell(r[p]); }); put(DY.alone, [r.geo, r.sex, r.age], o); });
+  DY.agg = {};
+  dash.data('agg').data.forEach((r) => put(DY.agg, [r.tab, r.geo, r.sex, r.age], {t: cell(r.t), p: cell(r.p)}));
+  DY.waves = dash.data('waves').data.map((r) => ({ind: r.ind, wave: r.wave, geo: r.geo, sex: r.sex, age: r.age, c: cell(r.t)}));
+
+  DY.actCell = (geo, sex, age, u, code) => { const o = DY.act[geo] && DY.act[geo][sex] && DY.act[geo][sex][age] && DY.act[geo][sex][age][u]; return o ? o[code] : null; };
+  DY.ageOK = (geo, age) => !!(DY.act[geo] && DY.act[geo].T && DY.act[geo].T[age]);
+
+  /* ---------- formatting ---------- */
+  DY.hm = (m) => { if (m == null || !isFinite(m)) return '—'; m = Math.round(m); const h = Math.floor(m / 60), mm = m % 60; return h ? h + ' h ' + pad(mm) + ' min' : mm + ' min'; };
+  DY.hmS = (m) => { if (m == null || !isFinite(m)) return '—'; m = Math.round(m); const h = Math.floor(m / 60), mm = m % 60; return h ? h + ' h ' + pad(mm) : mm + ' min'; };
+  DY.hmD = (d) => { if (d == null || !isFinite(d)) return '—'; d = Math.round(d); return (d > 0 ? '+' : d < 0 ? '−' : '±') + DY.hmS(Math.abs(d)); };
+  DY.clockT = (i) => { const m = (240 + i * 10) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+  DY.pct = (v) => (v == null ? '—' : v < 1 && v > 0 ? '<1%' : v < 10 ? (Math.round(v * 10) / 10) + '%' : Math.round(v) + '%');
+  DY.cellTxt = (c, kind) => (c ? (kind === 'p' ? DY.pct(c.v) : DY.hmS(c.v)) + (c.low ? '†' : '') : 'not published');
+  DY.who = (geo, sex, age, opt = {}) => {
+    const s = sex === 'F' ? 'women' : sex === 'M' ? 'men' : 'people';
+    const a = age && age !== 'TOTAL' ? ' aged ' + DY.AGE_LAB[age] : '';
+    return s + a + (opt.noGeo ? '' : ' in ' + DY.inName(geo));
+  };
+
+  /* ---------- state + tiny pub/sub ---------- */
+  const pickGeo = () => {
+    try { const s = localStorage.getItem('day-geo'); if (s && meta.geo[s]) return s; } catch (e) { /* storage blocked */ }
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (const l of langs) { const m = /[-_]([A-Za-z]{2})$/.exec(l || ''); if (m && meta.geo[m[1].toUpperCase()]) return m[1].toUpperCase(); }
+    return 'NL';
+  };
+  const S = DY.S = {geo: pickGeo(), sex: 'T', age: 'TOTAL', t: 48, focus: null, cmp: '', guess: 240, revealed: false, unp: 'unp', wave: '2010', exAct: 'AC812', exM: 't', exD: 'all'};
+  const subs = [];
+  DY.on = (keys, fn) => { subs.push({keys: keys.split(/\s+/), fn}); };
+  DY.set = (o) => {
+    const ch = new Set();
+    Object.keys(o).forEach((k) => { if (S[k] !== o[k]) { S[k] = o[k]; ch.add(k); } });
+    if (!ch.size) return;
+    subs.forEach((s) => { if (s.keys.some((k) => ch.has(k))) { try { s.fn(ch); } catch (e) { console.error('[day]', e); } } });
+  };
+
+  /* ---------- tooltips and svg ---------- */
+  DY.tip = (fig) => {
+    const el = () => {
+      let t = fig.querySelector(':scope > .d-tip');
+      if (!t) { t = document.createElement('div'); t.className = 'd-tip'; t.hidden = true; t.setAttribute('role', 'status'); fig.appendChild(t); }
+      return t;
+    };
+    return {
+      show(html, x, y) {
+        const t = el(); t.innerHTML = html; t.hidden = false;
+        const W = fig.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+        let lx = x + 14; if (lx + tw > W) lx = x - tw - 14; if (lx < 0) lx = Math.max(0, Math.min(W - tw, x - tw / 2));
+        let ly = y - th - 12; if (ly < -8) ly = y + 18;
+        t.style.left = lx + 'px'; t.style.top = ly + 'px';
+      },
+      hide() { const t = fig.querySelector(':scope > .d-tip'); if (t) t.hidden = true; },
+    };
+  };
+  DY.svg = (fig, W, H, label) => d3.select(fig).append('svg').attr('class', 'd-svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', label);
+  DY.textW = (svg, labels, cls) => { const g = svg.append('g'); let w = 0; labels.forEach((l) => { const t = g.append('text').text(l); if (cls) t.attr('class', cls); w = Math.max(w, t.node().getComputedTextLength()); }); g.remove(); return Math.ceil(w); };
+  DY.hourTicks = (maxMin) => { const h = maxMin / 60; const step = h > 10 ? 2 : h > 4 ? 1 : h > 2 ? 0.5 : h > 1 ? 0.25 : h > 0.5 ? 1 / 6 : h > 0.25 ? 1 / 12 : 1 / 30; const out = []; for (let v = 0; v <= h + 1e-9; v += step) out.push(Math.round(v * 60)); return out; };
+  DY.hTick = (m) => (m === 0 ? '0' : m % 60 === 0 ? (m / 60) + ' h' : DY.hmS(m));
+
+  /* ---------- redraw on width change ---------- */
+  const resizers = [];
+  DY.onResize = (fn) => resizers.push(fn);
+  let lastW = 0;
+  const root = document.getElementById('day');
+  new ResizeObserver((ents) => {
+    const w = Math.round(ents[0].contentRect.width);
+    if (!lastW) { lastW = w; return; }
+    if (Math.abs(w - lastW) < 2) return;
+    lastW = w; clearTimeout(DY._rt);
+    DY._rt = setTimeout(() => resizers.forEach((f) => { try { f(); } catch (e) { console.error('[day]', e); } }), 120);
+  }).observe(root);
+
+  /* ---------- the sticky bar ---------- */
+  const gsel = $('#d-geo'), asel = $('#d-age'), xsel = $('#d-sexsel');
+  DY.GEOS.forEach((g) => { const o = document.createElement('option'); o.value = g; o.textContent = DY.geoName(g); gsel.appendChild(o); });
+  DY.AGES.forEach((a) => { const o = document.createElement('option'); o.value = a; o.textContent = DY.AGE_LAB[a]; asel.appendChild(o); });
+  const syncBar = () => {
+    gsel.value = S.geo; asel.value = S.age; xsel.value = S.sex;
+    $$('.d-sexseg [data-sex]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sex === S.sex)));
+    Array.from(asel.options).forEach((o) => { o.disabled = !DY.ageOK(S.geo, o.value); });
+    $('#d-you-sum').innerHTML = 'Showing <b>' + DY.esc(DY.who(S.geo, S.sex, S.age)) + '</b> in every chapter' + (DY._ageNote ? '. ' + DY.esc(DY._ageNote) : '');
+  };
+  gsel.addEventListener('change', () => {
+    const g = gsel.value; const o = {geo: g};
+    DY._ageNote = '';
+    if (!DY.ageOK(g, S.age)) { o.age = 'TOTAL'; DY._ageNote = DY.geoName(g) + ' did not survey ' + DY.AGE_LAB[S.age] + '-year-olds, so all ages are shown'; }
+    try { localStorage.setItem('day-geo', g); } catch (e) { /* ignore */ }
+    DY.set(o);
+  });
+  asel.addEventListener('change', () => { DY._ageNote = ''; DY.set({age: asel.value}); });
+  xsel.addEventListener('change', () => DY.set({sex: xsel.value}));
+  $$('.d-sexseg [data-sex]').forEach((b) => b.addEventListener('click', () => DY.set({sex: b.dataset.sex})));
+  DY.on('geo sex age', syncBar);
+  syncBar();
+}
+</script>
+
+<script>
+/* ===================== Activity groups of the day chart ===================== */
+{
+  const DY = window.DAY;
+  DY.KEYS = ['sleep', 'eat', 'work', 'commute', 'home', 'tv', 'free', 'unsp', 'rest'];
+  DY.LAB = {sleep: 'Sleep & personal care', eat: 'Eating', work: 'Work & study', commute: 'Travel to work or school', home: 'Housework, care & trips', tv: 'TV & video', free: 'Social life & other free time', unsp: 'Diary-keeping & unspecified', rest: 'Other travel (no purpose given)'};
+  DY.SHORT = {sleep: 'Sleep & care', eat: 'Eating', work: 'Work & study', commute: 'Commute', home: 'Home & care', tv: 'TV & video', free: 'Free time', unsp: 'Unspecified', rest: 'Other travel'};
+  DY.COL = (k) => 'var(--a-' + k + ')';
+  DY.ONDARK = {sleep: 1, work: 1, home: 1, tv: 1, free: 1};
+  DY.series = (geo, sex, wave = '2020') => {
+    const c = DY.clock[wave] && DY.clock[wave][geo] && DY.clock[wave][geo][sex];
+    if (!c || !c.sleep) return null;
+    const out = {};
+    DY.KEYS.slice(0, 8).forEach((k) => { out[k] = c[k]; });
+    out.rest = c.sleep.map((_, i) => Math.max(0, 100 - DY.KEYS.slice(0, 8).reduce((a, k) => a + c[k][i], 0)));
+    return out;
+  };
+  DY.peak = (arr, from = 0, to = 144) => { let bi = from; for (let i = from; i < to; i++) if (arr[i] > arr[bi]) bi = i; return {i: bi, v: arr[bi]}; };
+  DY.dayShare = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
+}
+</script>
+
+<script>
+/* ===================== Title line + KPI cards ===================== */
+{
+  const DY = window.DAY, S = DY.S, $ = DY.$;
+  const putT = (sel, v) => { const e = $(sel); if (e) e.textContent = v; };
+  const dek = () => {
+    const s = DY.series(S.geo, 'T'); if (!s) return;
+    const w = DY.peak(s.work), tv = DY.peak(s.tv, 60);
+    putT('#d-dek-n', 'In ' + DY.inName(S.geo) + ', the busiest moment for work and school is ' + DY.clockT(w.i) + ', when ' + DY.pct(w.v) + ' of people are at it; by ' + DY.clockT(tv.i) + ', ' + DY.pct(tv.v) + ' are watching TV or video.');
+  };
+  const kpis = () => {
+    const sl = DY.actCell(S.geo, S.sex, S.age, 't', 'AC01');
+    putT('#kpi-sleep', sl ? DY.hmS(sl.v) + (sl.low ? '†' : '') : '—');
+    putT('#kpi-sleep-s', 'Average for ' + DY.who(S.geo, S.sex, S.age) + ', weekdays and weekends together');
+    const s = DY.series(S.geo, S.sex);
+    if (s) { const p = DY.peak(s.tv, 60); putT('#kpi-tv', DY.clockT(p.i)); putT('#kpi-tv-s', DY.pct(p.v) + ' of ' + DY.who(S.geo, S.sex, null) + ' are watching TV or video then, the most of any time of day'); }
+    if (!S.revealed) { putT('#kpi-alone', '?'); putT('#kpi-alone-s', 'Make your guess in Chapter 2 first'); }
+    else {
+      const a = DY.alone[S.geo] && DY.alone[S.geo][S.sex] && DY.alone[S.geo][S.sex][S.age];
+      putT('#kpi-alone', a && a.ALN ? DY.hmS(a.ALN.v) + (a.ALN.low ? '†' : '') : '—');
+      putT('#kpi-alone-s', a && a.ALN && a.TOTAL ? 'Of ' + DY.hmS(a.TOTAL.v) + ' awake (' + Math.round(a.ALN.v / a.TOTAL.v * 100) + '%), for ' + DY.who(S.geo, S.sex, S.age) + (S.geo === 'EE' ? '. Estonia counts work and school as alone' : '') : 'Not published for this group');
+    }
+    const f = DY.agg.unp[S.geo] && DY.agg.unp[S.geo].F[S.age], m = DY.agg.unp[S.geo] && DY.agg.unp[S.geo].M[S.age];
+    if (f && m && f.t && m.t) { putT('#kpi-gap', DY.hmD(f.t.v - m.t.v)); putT('#kpi-gap-s', 'a day: women ' + DY.hmS(f.t.v) + ', men ' + DY.hmS(m.t.v) + ' of unpaid work, ' + (S.age === 'TOTAL' ? 'all ages' : 'aged ' + DY.AGE_LAB[S.age]) + ', ' + DY.inName(S.geo)); }
+    else { putT('#kpi-gap', '—'); putT('#kpi-gap-s', 'Not published for this group'); }
+  };
+  DY.on('geo', dek); DY.on('geo sex age revealed', kpis);
+  dek(); kpis();
+  DY.kpis = kpis;
+}
+</script>
+
+<script>
+/* ===================== Chapter 1: the day chart ===================== */
+{
+  const DY = window.DAY, S = DY.S, $ = DY.$, $$ = DY.$$;
+  const fig = $('#d-clock-fig'), leg = $('#d-legend'), tip = DY.tip(fig);
+  let G = null;
+
+  /* the legend doubles as readout and filter */
+  DY.KEYS.forEach((k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'd-lg'; b.dataset.k = k; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<i class="d-sw" style="background:' + (k === 'rest' ? 'url(#d-hatch-rest)' : DY.COL(k)) + '"></i><span class="l"><span class="f">' + DY.esc(DY.LAB[k]) + '</span><span class="s">' + DY.esc(DY.SHORT[k]) + '</span></span><b>—</b><span class="bar"><i style="background:' + DY.COL(k) + '"></i></span>';
+    if (k === 'rest') b.querySelector('.d-sw').classList.add('hatch');
+    b.addEventListener('click', () => DY.set({focus: S.focus === k ? null : k}));
+    leg.appendChild(b);
+  });
+  $('#d-all').addEventListener('click', () => DY.set({focus: null}));
+  const cmpSel = $('#d-cmp-sel');
+  const fillCmp = () => {
+    cmpSel.replaceChildren();
+    const add = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; cmpSel.appendChild(o); };
+    add('', 'nothing'); add('sex', 'women and men in ' + DY.inName(S.geo));
+    DY.GEOS.filter((g) => g !== S.geo).forEach((g) => add(g, DY.geoName(g)));
+    cmpSel.value = S.cmp === S.geo ? '' : S.cmp;
+  };
+  cmpSel.addEventListener('change', () => DY.set({cmp: cmpSel.value}));
+
+  const build = () => {
+    fig.replaceChildren();
+    const W = Math.max(260, fig.clientWidth), ph = DY.phone(), H = ph ? 270 : 390;
+    const m = {t: 24, r: 6, b: 26, l: 36};
+    const svg = DY.svg(fig, W, H, 'Day chart');
+    const x = d3.scaleLinear().domain([0, 144]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().range([H - m.b, m.t]);
+    const gGrid = svg.append('g'), gArea = svg.append('g'), gCmp = svg.append('g'), gLab = svg.append('g'), gAx = svg.append('g');
+    const step = ph ? 36 : W < 700 ? 18 : 12;
+    for (let i = 0; i <= 144; i += step) {
+      gAx.append('line').attr('class', 'd-base').attr('x1', x(i)).attr('x2', x(i)).attr('y1', H - m.b).attr('y2', H - m.b + 4);
+      gAx.append('text').attr('x', x(i)).attr('y', H - 8).attr('text-anchor', i === 0 ? 'start' : i === 144 ? 'end' : 'middle').text(DY.clockT(i % 144));
+    }
+    gAx.append('line').attr('class', 'd-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    const cur = svg.append('g').attr('pointer-events', 'none');
+    cur.append('line').attr('class', 'd-cursor').attr('y1', m.t - 6).attr('y2', H - m.b);
+    cur.append('text').attr('class', 'd-ink d-b d-halo').attr('y', m.t - 10).attr('text-anchor', 'middle');
+    cur.append('circle').attr('r', 5).attr('stroke', 'var(--d-card)').attr('stroke-width', 2).style('opacity', 0);
+    const hit = svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent').style('touch-action', 'pan-y').style('cursor', 'crosshair');
+    G = {svg, W, H, m, x, y, gGrid, gArea, gCmp, gLab, cur, ph};
+    const at = (ev) => Math.max(0, Math.min(143, Math.floor(x.invert(d3.pointer(ev, svg.node())[0]))));
+    const showTip = (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node()); const i = at(ev); const s = DY.series(S.geo, S.sex); if (!s) return;
+      let k = null;
+      if (S.focus) k = S.focus;
+      else { const val = y.invert(py); let acc = 0; for (const kk of DY.KEYS) { acc += s[kk][i]; if (val <= acc) { k = kk; break; } } if (!k) k = 'rest'; }
+      tip.show('<div class="h">' + DY.clockT(i) + '–' + DY.clockT(i).slice(0, 4) + '9</div><div><i class="sw" style="background:' + DY.COL(k) + '"></i>' + DY.esc(DY.LAB[k]) + ': <b>' + DY.pct(s[k][i]) + '</b></div><div class="m">of ' + DY.esc(DY.who(S.geo, S.sex, null)) + '</div>', px, py);
+    };
+    hit.on('pointerdown pointermove', (ev) => { const hover = ev.type === 'pointermove' && ev.pointerType === 'mouse' && ev.buttons === 0; if (!(hover && DY.playing())) { DY.stopPlay(); DY.set({t: at(ev)}); } showTip(ev); })
+      .on('pointerleave', () => tip.hide());
+    draw(false);
+  };
+
+  const draw = (anim) => {
+    if (!G) return;
+    const s = DY.series(S.geo, S.sex); if (!s) return;
+    const {x, y, m, W, H} = G, d = anim ? DY.dur(550) : 0;
+    const f = S.focus;
+    let cmpS = [];
+    if (f) {
+      if (S.cmp === 'sex') ['F', 'M'].forEach((sx) => { const q = DY.series(S.geo, sx); if (q) cmpS.push({k: sx, v: q[f], col: 'var(--s-' + sx.toLowerCase() + ')', lab: DY.SEX_LAB[sx] + ', ' + DY.geoName(S.geo), dash: null}); });
+      else if (S.cmp && S.cmp !== S.geo) { const q = DY.series(S.cmp, S.sex); if (q) cmpS.push({k: S.cmp, v: q[f], col: 'var(--d-ink)', lab: DY.geoName(S.cmp), dash: '5 4'}); }
+    }
+    const top = f ? Math.max(5, d3.max(s[f]), ...cmpS.map((c) => d3.max(c.v))) : 100;
+    y.domain([0, f ? top * 1.08 : 100]).nice();
+    // grid + y labels
+    const yt = y.ticks(G.ph ? 4 : 5);
+    G.gGrid.selectAll('line').data(yt, (v) => v).join((e) => e.append('line').attr('class', 'd-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('opacity', 0))
+      .transition().duration(d).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('opacity', 1);
+    G.gGrid.selectAll('text').data(yt, (v) => v).join((e) => e.append('text').attr('x', m.l - 6).attr('text-anchor', 'end').attr('dy', '0.32em').attr('y', (v) => y(v)).style('opacity', 0))
+      .text((v) => v + '%').transition().duration(d).attr('y', (v) => y(v)).style('opacity', 1);
+    // bands
+    let acc = new Array(144).fill(0);
+    const zero = new Array(144).fill(0);
+    const bands = DY.KEYS.map((k) => {
+      const v = s[k];
+      if (f) return {k, y0: zero, y1: k === f ? v : zero};
+      const y0 = acc.slice(); acc = acc.map((a, i) => a + v[i]); return {k, y0, y1: acc.slice()};
+    });
+    const area = (b) => d3.area().x((_, i) => x(i + 0.5)).y0((_, i) => y(Math.min(b.y0[i], y.domain()[1]))).y1((_, i) => y(Math.min(b.y1[i], y.domain()[1])))(zero);
+    G.gArea.selectAll('path').data(bands, (b) => b.k).join((e) => e.append('path').attr('d', area).style('opacity', 1))
+      .attr('fill', (b) => (b.k === 'rest' ? 'url(#d-hatch-rest)' : DY.COL(b.k)))
+      .attr('stroke', 'var(--d-card)').attr('stroke-width', (b) => (f ? 0 : 0.6))
+      .transition().duration(d).attr('d', area).style('opacity', (b) => (f && b.k !== f ? 0 : 1));
+    // comparison lines
+    const line = (c) => d3.line().x((_, i) => x(i + 0.5)).y((v) => y(v))(c.v);
+    G.gCmp.selectAll('path').data(cmpS, (c) => c.k).join((e) => e.append('path').attr('fill', 'none').attr('stroke-width', 2.2).style('opacity', 0))
+      .attr('stroke', (c) => c.col).attr('stroke-dasharray', (c) => c.dash).transition().duration(d).attr('d', line).style('opacity', 1);
+    // direct labels in the bands (stacked view only)
+    G.gLab.selectAll('*').remove();
+    if (!f) {
+      const placed = [];
+      bands.forEach((b) => {
+        if (b.k === 'rest' || b.k === 'unsp') return;
+        const th = (i) => y(b.y0[i]) - y(b.y1[i]);
+        const cand = d3.range(144).filter((i) => th(i) >= (G.ph ? 17 : 19)).sort((p, q) => th(q) - th(p));
+        if (!cand.length) return;
+        const TINY = {sleep: 'Sleep', eat: 'Eating', work: 'Work', commute: 'Commute', home: 'Home', tv: 'TV', free: 'Free time'};
+        const labs = G.ph || W < 620 ? [DY.SHORT[b.k], TINY[b.k]] : [DY.LAB[b.k], DY.SHORT[b.k]];
+        // try the full label, then a shorter one, at the thickest spots first; it must sit inside the band across its whole width and miss other labels
+        let done = false;
+        for (const lab of labs) {
+        if (done) break;
+        const tw = (DY.textW(G.svg, [lab], 'd-band-l') || lab.length * 6.9) + 8;
+        for (const c of cand.slice(0, 40)) {
+          const cx = Math.max(m.l + tw / 2, Math.min(W - m.r - tw / 2, x(c + 0.5)));
+          const i0 = Math.max(0, Math.floor(x.invert(cx - tw / 2))), i1 = Math.min(143, Math.ceil(x.invert(cx + tw / 2)));
+          let top = -Infinity, bot = Infinity;
+          for (let i = i0; i <= i1; i++) { top = Math.max(top, y(b.y1[i])); bot = Math.min(bot, y(b.y0[i])); }
+          if (bot - top < (G.ph ? 12 : 15)) continue;
+          const midY = (top + bot) / 2;
+          const box = {x0: cx - tw / 2 - 4, x1: cx + tw / 2 + 4, y0: midY - 10, y1: midY + 10};
+          if (placed.some((p) => box.x0 < p.x1 && box.x1 > p.x0 && box.y0 < p.y1 && box.y1 > p.y0)) continue;
+          placed.push(box);
+          G.gLab.append('text').attr('class', 'd-band-l').attr('x', cx).attr('y', midY).attr('dy', '0.35em').attr('text-anchor', 'middle')
+            .style('fill', DY.ONDARK[b.k] ? '#FFFFFF' : 'var(--d-ink)').text(lab).style('opacity', 0).transition().delay(d).duration(DY.dur(200)).style('opacity', 1);
+          done = true;
+          break;
+        }
+        }
+      });
+    }
+    G.svg.attr('aria-label', 'Share of ' + DY.who(S.geo, S.sex, null) + ' doing each activity, every ten minutes from 04:00 to 04:00' + (f ? ', showing ' + DY.LAB[f] + ' only' : ''));
+    // key under the chart
+    const key = $('#d-clock-key'); key.replaceChildren();
+    if (f) {
+      const add = (html) => { const sp = document.createElement('span'); sp.innerHTML = html; key.appendChild(sp); };
+      add('<i class="d-sw" style="background:' + DY.COL(f) + '"></i>' + DY.esc(DY.LAB[f]) + ', ' + DY.esc(DY.who(S.geo, S.sex, null)));
+      cmpS.forEach((c) => add('<i class="d-sw ln" style="background:' + c.col + (c.dash ? ';background:repeating-linear-gradient(90deg,' + c.col + ' 0 5px,transparent 5px 9px)' : '') + '"></i>' + DY.esc(c.lab)));
+      const pk = DY.peak(s[f]); add('Peak: <b style="color:var(--d-ink)">' + DY.pct(pk.v) + ' at ' + DY.clockT(pk.i) + '</b>');
+    }
+    cursor();
+  };
+
+  const face = $('#d-face');
+  const cursor = () => {
+    const s = DY.series(S.geo, S.sex); if (!s) return;
+    const i = S.t;
+    if (G) {
+      const cx = G.x(i + 0.5);
+      G.cur.select('line').attr('x1', cx).attr('x2', cx);
+      G.cur.select('text').attr('x', Math.max(G.m.l + 18, Math.min(G.W - G.m.r - 18, cx))).text(DY.clockT(i));
+      const c = G.cur.select('circle');
+      if (S.focus) c.attr('cx', cx).attr('cy', G.y(s[S.focus][i])).style('fill', DY.COL(S.focus)).style('opacity', 1); else c.style('opacity', 0);
+    }
+    $$('.d-lg', leg).forEach((b) => {
+      const k = b.dataset.k, v = s[k][i];
+      b.querySelector('b').textContent = DY.pct(v);
+      b.querySelector('.bar i').style.width = Math.min(100, v) + '%';
+      b.setAttribute('aria-label', DY.LAB[k] + ': ' + DY.pct(v) + ' at ' + DY.clockT(i) + (S.focus === k ? ', shown on its own. Tap to show all.' : '. Tap to show on its own.'));
+    });
+    $('#d-legend-t').textContent = DY.clockT(i);
+    $('#d-time-out').textContent = DY.clockT(i);
+    const r = $('#d-time'); if (+r.value !== i) r.value = i;
+    r.setAttribute('aria-valuetext', DY.clockT(i) + ' to ' + DY.clockT(i).slice(0, 4) + '9');
+    const mins = (240 + i * 10) % 1440, hA = (mins / 60 % 12) * 30, mA = (mins % 60) * 6;
+    face.innerHTML = '<circle cx="20" cy="20" r="17" fill="var(--d-card)" stroke="var(--d-ink)" stroke-width="2.5"/><line x1="20" y1="20" x2="' + (20 + 9 * Math.sin(hA * Math.PI / 180)).toFixed(1) + '" y2="' + (20 - 9 * Math.cos(hA * Math.PI / 180)).toFixed(1) + '" stroke="var(--d-ink)" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="20" x2="' + (20 + 13 * Math.sin(mA * Math.PI / 180)).toFixed(1) + '" y2="' + (20 - 13 * Math.cos(mA * Math.PI / 180)).toFixed(1) + '" stroke="var(--d-acc)" stroke-width="2" stroke-linecap="round"/>';
+  };
+
+  const legendState = () => {
+    $$('.d-lg', leg).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === S.focus)));
+    $('#d-all').hidden = !S.focus; $('#d-cmp').hidden = !S.focus;
+  };
+  const head = () => {
+    const s = DY.series(S.geo, S.sex); if (!s) return;
+    const w = DY.peak(s.work), e = DY.peak(s.eat), tv = DY.peak(s.tv, 60);
+    $('#d1-h').textContent = 'In ' + DY.inName(S.geo) + ', work peaks at ' + DY.clockT(w.i) + ', meals at ' + DY.clockT(e.i) + ' and TV at ' + DY.clockT(tv.i);
+    // the shared rhythm vs the different timing, across all countries
+    const pk = DY.GEOS.map((g) => { const sr = DY.series(g, 'T'); return {g, e: DY.peak(sr.eat), ev: DY.peak(sr.eat, 72, 114), tv: DY.peak(sr.tv, 60)}; });
+    const early = pk.filter((d) => d.e.i < 66), late = pk.filter((d) => d.e.i >= 66);
+    const first = early.length ? early.reduce((a, b) => (b.e.i < a.e.i ? b : a)) : null;
+    const evMin = pk.reduce((a, b) => (b.ev.i < a.ev.i ? b : a)), evMax = pk.reduce((a, b) => (b.ev.i > a.ev.i ? b : a));
+    const tMin = pk.reduce((a, b) => (b.tv.i < a.tv.i ? b : a)), tMax = pk.reduce((a, b) => (b.tv.i > a.tv.i ? b : a));
+    const names = (arr) => { const n = arr.map((d) => DY.esc(DY.inName(d.g))); return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
+    let meal = '';
+    if (first && late.length) meal = 'In ' + early.length + ' of ' + pk.length + ' countries the busiest moment for eating comes before 15:00 (as early as ' + DY.clockT(first.e.i) + ' in ' + DY.esc(DY.inName(first.g)) + '); in ' + names(late) + ' it is the evening meal. ';
+    meal += 'The evening meal itself peaks anywhere from ' + DY.clockT(evMin.ev.i) + ' (' + DY.esc(DY.inName(evMin.g)) + ') to ' + DY.clockT(evMax.ev.i) + ' (' + DY.esc(DY.inName(evMax.g)) + ')';
+    $('#d1-take').innerHTML = '<b>What it shows:</b> every country shares the same rhythm: asleep at 04:00, busiest at work late in the morning, in front of the TV after dark. The timing differs. ' + meal + '; TV peaks from ' + DY.clockT(tMin.tv.i) + ' (' + DY.esc(DY.inName(tMin.g)) + ') to ' + DY.clockT(tMax.tv.i) + ' (' + DY.esc(DY.inName(tMax.g)) + '). Everyone, all ages.';
+  };
+
+  /* play the day */
+  const playBtn = $('#d-play');
+  const ICON_PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z"/></svg><span>Play the day</span>';
+  const ICON_PAUSE = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.1" y="1.5" width="3.4" height="11" rx="1"/></svg><span>Pause</span>';
+  let playT = null;
+  DY.playing = () => !!playT;
+  DY.stopPlay = () => { if (playT) clearInterval(playT); playT = null; playBtn.setAttribute('aria-pressed', 'false'); playBtn.innerHTML = ICON_PLAY; };
+  DY.play = () => {
+    if (playT) { DY.stopPlay(); return; }
+    if (S.t >= 143) DY.set({t: 0});
+    playBtn.setAttribute('aria-pressed', 'true'); playBtn.innerHTML = ICON_PAUSE;
+    playT = setInterval(() => { if (S.t >= 143) { DY.stopPlay(); return; } DY.set({t: S.t + 1}); }, 90);
+  };
+  playBtn.addEventListener('click', DY.play);
+  $('#d-time').addEventListener('input', (e) => { DY.stopPlay(); DY.set({t: +e.target.value}); });
+
+  DY.on('geo sex', () => { fillCmp(); draw(true); head(); });
+  DY.on('focus cmp', () => { legendState(); draw(true); });
+  DY.on('t', cursor);
+  DY.onResize(build);
+  fillCmp(); legendState(); build(); head();
+}
+</script>
+
+<script>
+/* ===================== Chapter 2: guess the time alone ===================== */
+{
+  const DY = window.DAY, S = DY.S, $ = DY.$;
+  const fig = $('#d-alone-fig'), tip = DY.tip(fig);
+  const range = $('#d-guess'), out = $('#d-guess-out'), res = $('#d-guess-res');
+  const get = (g, sx, a) => (DY.alone[g] && DY.alone[g][sx] && DY.alone[g][sx][a]) || null;
+  const val = (g) => { const r = get(g, S.sex, S.age); return r && r.ALN ? r.ALN : null; };
+
+  const draw = (anim) => {
+    fig.replaceChildren();
+    const W = Math.max(260, fig.clientWidth), ph = DY.phone();
+    const rows = DY.GEOS.map((g) => ({g, c: val(g), ee: g === 'EE'}));
+    if (S.revealed) rows.sort((a, b) => (a.ee - b.ee) || ((b.c ? b.c.v : -1) - (a.c ? a.c.v : -1)));
+    const rh = ph ? 26 : 28, m = {t: 30, r: 62, b: 24, l: 0};
+    const H = m.t + rows.length * rh + m.b;
+    const svg = DY.svg(fig, W, H, 'Hours alone a day by country');
+    m.l = DY.textW(svg, rows.map((r) => DY.geoName(r.g))) + 10;
+    const max = Math.max(12 * 60, d3.max(rows, (r) => (r.c ? r.c.v : 0)) || 0, S.guess);
+    const x = d3.scaleLinear().domain([0, max]).range([m.l, W - m.r]);
+    const ticks = DY.hourTicks(max).filter((v) => v % (ph ? 240 : 120) === 0);
+    ticks.forEach((v) => { svg.append('line').attr('class', 'd-grid').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t - 4).attr('y2', H - m.b); svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(DY.hTick(v)); });
+    const d = anim ? DY.dur(700) : 0;
+    rows.forEach((r, i) => {
+      const yy = m.t + i * rh, bh = rh * 0.62, you = r.g === S.geo;
+      const g = svg.append('g').attr('transform', 'translate(0,' + yy + ')');
+      g.append('text').attr('x', m.l - 8).attr('y', rh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', you ? 'd-ink d-b' : null).text(DY.geoName(r.g));
+      if (!r.c) { g.append('text').attr('x', m.l + 4).attr('y', rh / 2).attr('dy', '0.35em').text(S.revealed ? 'not published for this group' : '?'); return; }
+      const fill = r.ee ? 'url(#d-hatch)' : you ? 'var(--d-you)' : 'var(--d-other)';
+      const bar = g.append('rect').attr('x', m.l).attr('y', (rh - bh) / 2).attr('height', bh).attr('rx', 3).attr('fill', fill).attr('stroke', r.ee ? 'var(--d-axis)' : 'none')
+        .attr('width', S.revealed && !anim ? Math.max(0, x(r.c.v) - m.l) : 0);
+      if (S.revealed) {
+        if (anim) bar.transition().delay(i * DY.dur(40)).duration(d).ease(d3.easeCubicOut).attr('width', Math.max(0, x(r.c.v) - m.l));
+        const t = g.append('text').attr('x', x(r.c.v) + 6).attr('y', rh / 2).attr('dy', '0.35em').attr('class', you ? 'd-ink d-b' : 'd-ink').text(DY.hmS(r.c.v) + (r.c.low ? '†' : '') + (r.ee ? ' *' : ''));
+        if (anim) t.style('opacity', 0).transition().delay(i * DY.dur(40) + d).duration(DY.dur(200)).style('opacity', 1);
+        g.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l).attr('height', rh).attr('fill', 'transparent')
+          .on('pointerenter pointermove', (ev) => { const [px, py] = d3.pointer(ev, fig); const a = get(r.g, S.sex, S.age); tip.show('<div class="h">' + DY.esc(DY.geoName(r.g)) + '</div><div>Alone: <b>' + DY.hm(r.c.v) + (r.c.low ? ' † low reliability' : '') + '</b></div>' + (a && a.TOTAL ? '<div class="m">of ' + DY.hm(a.TOTAL.v) + ' awake (' + Math.round(r.c.v / a.TOTAL.v * 100) + '%)</div>' : '') + (r.ee ? '<div class="m">Counts work and school as alone: not comparable</div>' : ''), px, py); })
+          .on('pointerleave', () => tip.hide());
+      } else {
+        g.append('text').attr('x', m.l + 6).attr('y', rh / 2).attr('dy', '0.35em').attr('class', 'd-b').style('fill', 'var(--d-axis)').text('?');
+      }
+    });
+    // your guess
+    const gx = x(S.guess);
+    svg.append('line').attr('x1', gx).attr('x2', gx).attr('y1', m.t - 8).attr('y2', H - m.b).attr('stroke', 'var(--d-guess)').attr('stroke-width', 2.5).attr('stroke-dasharray', '6 4');
+    svg.append('text').attr('x', Math.max(m.l, Math.min(W - 4, gx))).attr('y', m.t - 14).attr('text-anchor', gx > W - 90 ? 'end' : gx < m.l + 60 ? 'start' : 'middle').attr('class', 'd-b d-halo').style('fill', 'var(--d-guess)').text('Your guess ' + DY.hmS(S.guess));
+    svg.attr('aria-label', S.revealed ? 'Hours alone a day for ' + DY.who(S.geo, S.sex, S.age, {noGeo: true}) + ' in 11 countries, your guess marked' : 'Your guess of ' + DY.hm(S.guess) + ' alone; the bars are hidden until you press Reveal');
+  };
+
+  const result = () => {
+    out.textContent = DY.hm(S.guess);
+    range.setAttribute('aria-valuetext', DY.hm(S.guess));
+    $('#d2-who').textContent = DY.who(S.geo, S.sex, S.age);
+    $('#d-reveal').hidden = S.revealed; $('#d-again').hidden = !S.revealed;
+    $('#d-alone-more').hidden = !S.revealed; $('#d-alone-lock').hidden = S.revealed;
+    if (!S.revealed) { res.textContent = 'Drag the slider to your guess for ' + DY.who(S.geo, S.sex, S.age) + ', then press Reveal.'; $('#d2-take').innerHTML = '<b>What it shows:</b> make your guess first.'; return; }
+    const c = val(S.geo), a = get(S.geo, S.sex, S.age);
+    if (!c) { res.textContent = 'Eurostat publishes no figure for ' + DY.who(S.geo, S.sex, S.age) + ' (too few diaries).'; return; }
+    const off = S.guess - c.v;
+    const verdict = Math.abs(off) <= 15 ? 'Spot on: within 15 minutes.' : 'You guessed ' + DY.hm(S.guess) + ', ' + DY.hm(Math.abs(off)) + ' too ' + (off > 0 ? 'high.' : 'low.');
+    const comp = DY.GEOS.filter((g) => g !== 'EE' && val(g)).sort((p, q) => val(q).v - val(p).v);
+    const rank = comp.indexOf(S.geo) + 1;
+    res.textContent = 'Actually ' + DY.hm(c.v) + (c.low ? ' (low reliability)' : '') + (a && a.TOTAL ? ', ' + Math.round(c.v / a.TOTAL.v * 100) + '% of the ' + DY.hm(a.TOTAL.v) + ' they are awake' : '') + '. ' + verdict +
+      (S.geo === 'EE' ? ' Estonia counts time at work or school as alone, so it is not ranked.' : rank ? ' That is number ' + rank + ' of the ' + comp.length + ' comparable countries.' : '');
+    const top = comp[0], bot = comp[comp.length - 1];
+    const old = get(S.geo, S.sex, 'Y_GE75'), mid = get(S.geo, S.sex, 'Y35-44');
+    $('#d2-take').innerHTML = '<b>What it shows:</b> leaving Estonia aside, ' + DY.esc(DY.who(S.geo, S.sex, S.age, {noGeo: true})) + ' are alone longest in ' + DY.esc(DY.inName(top)) + ' (' + DY.hmS(val(top).v) + ') and shortest in ' + DY.esc(DY.inName(bot)) + ' (' + DY.hmS(val(bot).v) + '). ' +
+      (old && old.ALN && mid && mid.ALN ? 'In ' + DY.esc(DY.inName(S.geo)) + ', ' + (S.sex === 'F' ? 'women' : S.sex === 'M' ? 'men' : 'people') + ' aged 75+ spend ' + DY.hmS(old.ALN.v) + ' alone, against ' + DY.hmS(mid.ALN.v) + ' at 35–44, the years when many live with a partner and children.' : '') + ' Alone is not the same as lonely: these diaries record company, not feelings.';
+  };
+
+  /* who people spend their waking hours with */
+  const PL = [['PTN', 'Partner'], ['CH', 'Children'], ['PAR', 'Parents'], ['HH_OTH', 'Others at home'], ['KNW_OTH', 'Other people they know'], ['ALN', 'Alone']];
+  const withFig = $('#d-with-fig'), wtip = DY.tip(withFig);
+  const drawWith = () => {
+    withFig.replaceChildren();
+    if (!S.revealed) return;
+    const a = get(S.geo, S.sex, S.age);
+    $('#d-with-h').textContent = 'Who ' + DY.who(S.geo, S.sex, S.age) + ' spend their waking hours with';
+    const W = Math.max(260, withFig.clientWidth), rh = 30, m = {t: 6, r: 62, b: 22, l: 0};
+    const H = m.t + PL.length * rh + m.b;
+    const svg = DY.svg(withFig, W, H, 'Hours a day with each kind of person');
+    m.l = DY.textW(svg, PL.map((p) => p[1])) + 10;
+    const max = a && a.TOTAL ? a.TOTAL.v : 960;
+    const x = d3.scaleLinear().domain([0, max]).range([m.l, W - m.r]);
+    DY.hourTicks(max).filter((v) => v % 240 === 0).forEach((v) => { svg.append('line').attr('class', 'd-grid').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t).attr('y2', H - m.b); svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(DY.hTick(v)); });
+    PL.forEach(([k, lab], i) => {
+      const c = a ? a[k] : null, yy = m.t + i * rh;
+      svg.append('text').attr('x', m.l - 8).attr('y', yy + rh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', k === 'ALN' ? 'd-ink d-b' : null).text(lab);
+      svg.append('rect').attr('x', m.l).attr('y', yy + rh * 0.2).attr('width', x(max) - m.l).attr('height', rh * 0.6).attr('rx', 3).attr('fill', 'var(--d-grid)');
+      if (!c) { svg.append('text').attr('x', m.l + 6).attr('y', yy + rh / 2).attr('dy', '0.35em').text('not published'); return; }
+      svg.append('rect').attr('x', m.l).attr('y', yy + rh * 0.2).attr('height', rh * 0.6).attr('rx', 3).attr('fill', c.low ? 'url(#d-hatch)' : k === 'ALN' ? 'var(--d-acc)' : 'var(--d-acc2)').attr('width', 0)
+        .transition().duration(DY.dur(500)).attr('width', Math.max(0, x(c.v) - m.l));
+      svg.append('text').attr('x', x(Math.max(c.v, 0)) + 6).attr('y', yy + rh / 2).attr('dy', '0.35em').attr('class', 'd-ink').text(DY.hmS(c.v) + (c.low ? '†' : ''));
+      svg.append('rect').attr('x', 0).attr('y', yy).attr('width', W).attr('height', rh).attr('fill', 'transparent')
+        .on('pointerenter pointermove', (ev) => { const [px, py] = d3.pointer(ev, withFig); wtip.show('<div class="h">' + lab + '</div><div><b>' + DY.hm(c.v) + '</b> a day' + (c.low ? ' († low reliability)' : '') + '</div>' + (a.TOTAL ? '<div class="m">' + Math.round(c.v / a.TOTAL.v * 100) + '% of ' + DY.hm(a.TOTAL.v) + ' awake</div>' : ''), px, py); })
+        .on('pointerleave', () => wtip.hide());
+    });
+  };
+
+  /* time alone by age */
+  const ageFig = $('#d-aage-fig'), atip = DY.tip(ageFig);
+  DY.ageLines = (fig, tipObj, getV, opt) => {
+    fig.replaceChildren();
+    const ages = DY.AGES.slice(1);
+    const W = Math.max(260, fig.clientWidth), ph = DY.phone(), H = ph ? 232 : 250, m = {t: 18, r: ph ? 46 : 56, b: ph ? 40 : 28, l: 44};
+    const svg = DY.svg(fig, W, H, opt.label);
+    const x = d3.scalePoint().domain(ages).range([m.l + 8, W - m.r]).padding(0.1);
+    const ser = ['F', 'M'].map((sx) => ({sx, pts: ages.map((a) => ({a, c: getV(sx, a)})).filter((p) => p.c)}));
+    const maxV = d3.max(ser.flatMap((s) => s.pts.map((p) => p.c.v))) || 1;
+    const y = d3.scaleLinear().domain([0, maxV * 1.1]).nice().range([H - m.b, m.t]);
+    const fmtY = opt.pct ? (v) => v + '%' : DY.hTick;
+    const yt = opt.pct ? y.ticks(4) : DY.hourTicks(y.domain()[1]).filter((v, i, arr) => arr.length <= 6 || i % 2 === 0);
+    yt.forEach((v) => { svg.append('line').attr('class', 'd-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); svg.append('text').attr('x', m.l - 6).attr('y', y(v)).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmtY(v)); });
+    if (opt.hl && opt.hl !== 'TOTAL' && x(opt.hl) != null) svg.append('rect').attr('x', x(opt.hl) - x.step() / 2).attr('y', m.t - 6).attr('width', x.step()).attr('height', H - m.b - m.t + 6).attr('fill', 'var(--d-tint)').attr('stroke', 'var(--d-line2)');
+    ages.forEach((a, i) => svg.append('text').attr('x', x(a)).attr('y', ph && i % 2 === 0 ? H - 22 : H - 8).attr('text-anchor', 'middle').style('font-size', ph ? '11px' : '12px').attr('class', a === opt.hl ? 'd-ink d-b' : null).text(DY.AGE_LAB[a]));
+    ser.forEach((s) => {
+      const col = 'var(--s-' + s.sx.toLowerCase() + ')';
+      svg.append('path').datum(s.pts).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 2.2).attr('d', d3.line().x((p) => x(p.a)).y((p) => y(p.c.v)));
+      s.pts.forEach((p) => {
+        const px = x(p.a), py = y(p.c.v);
+        const mk = s.sx === 'F' ? svg.append('circle').attr('cx', px).attr('cy', py).attr('r', 5) : svg.append('rect').attr('x', px - 4.5).attr('y', py - 4.5).attr('width', 9).attr('height', 9);
+        mk.attr('fill', p.c.low ? 'var(--d-card)' : col).attr('stroke', col).attr('stroke-width', 2);
+      });
+      const last = s.pts[s.pts.length - 1];
+      if (last) svg.append('text').attr('x', x(last.a) + 9).attr('y', y(last.c.v)).attr('dy', '0.35em').attr('class', 'd-b d-halo').style('fill', col).text(s.sx === 'F' ? 'Women' : 'Men');
+    });
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r + 20).attr('height', H - m.b).attr('fill', 'transparent')
+      .on('pointermove pointerdown', (ev) => {
+        const [px, py] = d3.pointer(ev, svg.node());
+        const a = ages.reduce((b, c) => (Math.abs(x(c) - px) < Math.abs(x(b) - px) ? c : b));
+        const f = getV('F', a), mm = getV('M', a);
+        const fm = (c) => (c ? (opt.pct ? DY.pct(c.v) : DY.hm(c.v)) + (c.low ? ' †' : '') : 'not published');
+        tipObj.show('<div class="h">Aged ' + DY.AGE_LAB[a] + '</div><div><i class="sw" style="background:var(--s-f)"></i>Women: <b>' + fm(f) + '</b></div><div><i class="sw" style="background:var(--s-m)"></i>Men: <b>' + fm(mm) + '</b></div>', px, py);
+      }).on('pointerleave', () => tipObj.hide());
+    return svg;
+  };
+  const drawAge = () => {
+    if (!S.revealed) { ageFig.replaceChildren(); return; }
+    $('#d-aage-h').textContent = 'Time alone by age in ' + DY.inName(S.geo);
+    DY.ageLines(ageFig, atip, (sx, a) => { const r = get(S.geo, sx, a); return r ? r.ALN : null; }, {label: 'Hours alone a day by age group, women and men, ' + DY.geoName(S.geo), hl: S.age});
+  };
+
+  range.addEventListener('input', () => { DY.set({guess: +range.value, revealed: false}); });
+  $('#d-reveal').addEventListener('click', () => { DY.set({revealed: true}); });
+  $('#d-again').addEventListener('click', () => { DY.set({revealed: false}); range.focus(); });
+  DY.on('guess', () => { draw(false); result(); });
+  DY.on('revealed', (ch) => { draw(S.revealed); result(); drawWith(); drawAge(); });
+  DY.on('geo sex age', () => { draw(false); result(); drawWith(); drawAge(); });
+  DY.onResize(() => { draw(false); drawWith(); drawAge(); });
+  draw(false); result();
+}
+</script>
+
+<script>
+/* ===================== Chapter 3: who does the unpaid work ===================== */
+{
+  const DY = window.DAY, S = DY.S, $ = DY.$, $$ = DY.$$;
+  const NAME = {unp: 'unpaid work', dom: 'housework', care: 'care for others', pu: 'paid and unpaid work'};
+  const CARE_AGES = ['TOTAL', 'Y15-29', 'Y30-44', 'Y45-64', 'Y_GE65'];
+  const CARE_MAP = {TOTAL: 'TOTAL', 'Y15-24': 'Y15-29', 'Y35-44': 'Y30-44', 'Y45-54': 'Y45-64', 'Y55-64': 'Y45-64', 'Y65-74': 'Y_GE65', Y_GE75: 'Y_GE65'};
+  const ages = () => (S.unp === 'care' ? CARE_AGES : DY.AGES.filter((a) => DY.ageOK(S.geo, a)));
+  const myAge = () => (S.unp === 'care' ? (CARE_MAP[S.age] || null) : S.age);
+  const get = (tab, g, sx, a) => { const r = DY.agg[tab] && DY.agg[tab][g] && DY.agg[tab][g][sx] && DY.agg[tab][g][sx][a]; return r && r.t ? r.t : null; };
+
+  const dumbbell = (fig, rows, opt) => {
+    fig.replaceChildren();
+    const tip = DY.tip(fig);
+    const W = Math.max(260, fig.clientWidth), ph = DY.phone(), rh = ph ? 30 : 32, m = {t: 8, r: ph ? 62 : 74, b: 24, l: 0};
+    const H = m.t + rows.length * rh + m.b;
+    const svg = DY.svg(fig, W, H, opt.label);
+    m.l = DY.textW(svg, rows.map((r) => r.lab), 'd-b') + 12;
+    const max = d3.max(rows.flatMap((r) => [r.f ? r.f.v : 0, r.m ? r.m.v : 0])) || 60;
+    const x = d3.scaleLinear().domain([0, max * 1.05]).range([m.l, W - m.r]);
+    const tk = DY.hourTicks(max * 1.05); const every = tk.length > (ph ? 5 : 8) ? Math.ceil(tk.length / (ph ? 4 : 7)) : 1;
+    tk.filter((_, i) => i % every === 0).forEach((v) => { svg.append('line').attr('class', 'd-grid').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t).attr('y2', H - m.b); svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(DY.hTick(v)); });
+    const d = DY.dur(500);
+    rows.forEach((r, i) => {
+      const yy = m.t + i * rh + rh / 2, g = svg.append('g');
+      if (r.hl) g.append('rect').attr('x', 0).attr('y', yy - rh / 2 + 1).attr('width', W).attr('height', rh - 2).attr('rx', 6).attr('fill', 'var(--d-tint)').attr('stroke', 'var(--d-line2)');
+      g.append('text').attr('x', m.l - 10).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', r.hl ? 'd-ink d-b' : null).text(r.lab);
+      if (!r.f || !r.m) { g.append('text').attr('x', m.l + 4).attr('y', yy).attr('dy', '0.35em').text('not published'); return; }
+      g.append('line').attr('y1', yy).attr('y2', yy).attr('stroke', 'var(--d-other)').attr('stroke-width', 4).attr('stroke-linecap', 'round').attr('x1', x(r.m.v)).attr('x2', x(r.m.v))
+        .transition().duration(d).attr('x1', x(Math.min(r.f.v, r.m.v))).attr('x2', x(Math.max(r.f.v, r.m.v)));
+      g.append('rect').attr('x', x(r.m.v) - 5.5).attr('y', yy - 5.5).attr('width', 11).attr('height', 11).attr('fill', r.m.low ? 'var(--d-card)' : 'var(--s-m)').attr('stroke', 'var(--s-m)').attr('stroke-width', 2);
+      g.append('circle').attr('cy', yy).attr('r', 6.5).attr('fill', r.f.low ? 'var(--d-card)' : 'var(--s-f)').attr('stroke', 'var(--s-f)').attr('stroke-width', 2).attr('cx', x(r.m.v)).transition().duration(d).attr('cx', x(r.f.v));
+      const gap = r.f.v - r.m.v;
+      g.append('text').attr('x', W - 2).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'd-ink d-b').text(DY.hmD(gap) + (r.f.low || r.m.low ? '†' : ''));
+      g.append('rect').attr('x', 0).attr('y', yy - rh / 2).attr('width', W).attr('height', rh).attr('fill', 'transparent')
+        .on('pointerenter pointermove', (ev) => { const [px, py] = d3.pointer(ev, fig); tip.show('<div class="h">' + DY.esc(r.tipH) + '</div><div><i class="sw" style="background:var(--s-f)"></i>Women: <b>' + DY.hm(r.f.v) + (r.f.low ? ' †' : '') + '</b></div><div><i class="sw" style="background:var(--s-m)"></i>Men: <b>' + DY.hm(r.m.v) + (r.m.low ? ' †' : '') + '</b></div><div class="m">Women ' + (gap >= 0 ? 'more' : 'less') + ': ' + DY.hm(Math.abs(gap)) + ' a day</div>', px, py); })
+        .on('pointerleave', () => tip.hide());
+    });
+  };
+
+  const draw = () => {
+    const tab = S.unp, ma = myAge();
+    $$('#d-unpaid-chips [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === tab)));
+    $('#d3a-h').textContent = 'By age, ' + DY.inName(S.geo);
+    $('#d3a-s').textContent = 'Hours of ' + NAME[tab] + ' a day.' + (tab === 'care' ? ' Care is published only for four broad age groups.' : '') + ' Your age group is shaded.';
+    dumbbell($('#d-unpaid-a'), ages().map((a) => ({lab: DY.AGE_LAB[a], tipH: DY.AGE_LAB[a] + ', ' + DY.geoName(S.geo), hl: a === ma, f: get(tab, S.geo, 'F', a), m: get(tab, S.geo, 'M', a)})),
+      {label: 'Hours of ' + NAME[tab] + ' a day, women and men, by age, ' + DY.geoName(S.geo)});
+    const ageB = ma || 'TOTAL';
+    $('#d3b-h').textContent = 'By country, ' + (ageB === 'TOTAL' ? 'all ages' : 'aged ' + DY.AGE_LAB[ageB]);
+    $('#d3b-s').textContent = 'Sorted by the gap. ' + (ma ? '' : 'There is no care figure for your exact age group, so all ages are shown. ') + 'Your country is shaded.';
+    const rows = DY.GEOS.map((g) => ({g, lab: DY.geoName(g), tipH: DY.geoName(g) + ', ' + (ageB === 'TOTAL' ? 'all ages' : 'aged ' + DY.AGE_LAB[ageB]), hl: g === S.geo, f: get(tab, g, 'F', ageB), m: get(tab, g, 'M', ageB)}))
+      .sort((a, b) => ((b.f && b.m ? b.f.v - b.m.v : -1e9) - (a.f && a.m ? a.f.v - a.m.v : -1e9)));
+    dumbbell($('#d-unpaid-b'), rows, {label: 'Hours of ' + NAME[tab] + ' a day, women and men, by country'});
+    // take-away for the current selection
+    const f = get(tab, S.geo, 'F', ageB), m = get(tab, S.geo, 'M', ageB), pf = get('pu', S.geo, 'F', ageB), pm = get('pu', S.geo, 'M', ageB);
+    const uf = get('unp', S.geo, 'F', ageB), um = get('unp', S.geo, 'M', ageB);
+    let t = '<b>What it shows:</b> ';
+    if (f && m) t += 'In ' + DY.esc(DY.inName(S.geo)) + ', women ' + (ageB === 'TOTAL' ? '' : 'aged ' + DY.AGE_LAB[ageB] + ' ') + 'spend ' + DY.hm(f.v) + ' a day on ' + NAME[tab] + ', men ' + DY.hm(m.v) + '. ';
+    if (tab !== 'pu' && pf && pm && uf && um) t += 'Count paid work too and the difference shrinks from ' + DY.hmS(Math.abs(uf.v - um.v)) + ' to ' + DY.hmS(Math.abs(pf.v - pm.v)) + (pf.v >= pm.v ? ' more for women' : ' more for men') + ': men do more of the paid work, women more of the unpaid. ';
+    if (tab === 'pu') { const n = DY.GEOS.filter((g) => { const a = get('pu', g, 'F', ageB), b = get('pu', g, 'M', ageB); return a && b && a.v > b.v; }).length; t += 'Women do more work in total, paid and unpaid together, in ' + n + ' of 11 countries at this age. '; }
+    t += 'The gap is widest in the years with young children.';
+    $('#d3-take').innerHTML = t;
+  };
+  const head = () => {
+    const gaps = DY.GEOS.map((g) => { const f = get('unp', g, 'F', 'TOTAL'), m = get('unp', g, 'M', 'TOTAL'); return {g, d: f && m ? f.v - m.v : null}; }).filter((x) => x.d != null);
+    const pos = gaps.filter((x) => x.d > 0).length, lo = gaps.reduce((a, b) => (b.d < a.d ? b : a)), hi = gaps.reduce((a, b) => (b.d > a.d ? b : a));
+    $('#d3-h').textContent = 'Women do more unpaid work than men in ' + (pos === gaps.length ? 'all ' + gaps.length : pos + ' of ' + gaps.length) + ' countries: from ' + DY.hmS(lo.d) + ' more a day in ' + DY.inName(lo.g) + ' to ' + DY.hmS(hi.d) + ' in ' + DY.inName(hi.g);
+  };
+  $$('#d-unpaid-chips [data-m]').forEach((b) => b.addEventListener('click', () => DY.set({unp: b.dataset.m})));
+  DY.on('unp geo age', draw);
+  DY.onResize(draw);
+  head(); draw();
+}
+</script>
+
+<script>
+/* ===================== Chapter 4: screens ===================== */
+{
+  const DY = window.DAY, S = DY.S, $ = DY.$, $$ = DY.$$;
+  const fig = $('#d-tv-fig'), tip = DY.tip(fig);
+  let G = null;
+  const tvOf = (w, g, sx) => { const c = DY.clock[w] && DY.clock[w][g] && DY.clock[w][g][sx]; return c ? c.tv : null; };
+  const wave = () => (S.wave !== '2020' && tvOf(S.wave, S.geo, S.sex) ? S.wave : '2020');
+
+  const build = () => {
+    fig.replaceChildren();
+    const W = Math.max(260, fig.clientWidth), ph = DY.phone(), H = ph ? 230 : 290, m = {t: 24, r: 8, b: 26, l: 36};
+    const svg = DY.svg(fig, W, H, 'TV by time of day');
+    const x = d3.scaleLinear().domain([0, 144]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().range([H - m.b, m.t]);
+    const gGrid = svg.append('g'), gPlot = svg.append('g'), gAx = svg.append('g');
+    const step = ph ? 36 : W < 700 ? 18 : 12;
+    for (let i = 0; i <= 144; i += step) gAx.append('text').attr('x', x(i)).attr('y', H - 8).attr('text-anchor', i === 0 ? 'start' : i === 144 ? 'end' : 'middle').text(DY.clockT(i % 144));
+    gAx.append('line').attr('class', 'd-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    const area = gPlot.append('path').attr('fill', 'var(--a-tv-l)');
+    const old = gPlot.append('path').attr('fill', 'none').attr('stroke', 'var(--a-tv-2)').attr('stroke-width', 2.2).attr('stroke-dasharray', '6 4');
+    const now = gPlot.append('path').attr('fill', 'none').attr('stroke', 'var(--a-tv)').attr('stroke-width', 2.5);
+    const cur = svg.append('g').attr('pointer-events', 'none');
+    cur.append('line').attr('class', 'd-cursor').attr('y1', m.t - 6).attr('y2', H - m.b);
+    cur.append('text').attr('class', 'd-ink d-b d-halo').attr('y', m.t - 10).attr('text-anchor', 'middle');
+    cur.append('circle').attr('class', 'n').attr('r', 5).attr('fill', 'var(--a-tv)').attr('stroke', 'var(--d-card)').attr('stroke-width', 2);
+    cur.append('circle').attr('class', 'o').attr('r', 4.5).attr('fill', 'var(--a-tv-2)').attr('stroke', 'var(--d-card)').attr('stroke-width', 2);
+    const hit = svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent').style('touch-action', 'pan-y').style('cursor', 'crosshair');
+    G = {svg, W, H, m, x, y, gGrid, area, old, now, cur, ph};
+    hit.on('pointerdown pointermove', (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node()); const i = Math.max(0, Math.min(143, Math.floor(x.invert(px))));
+      const hover = ev.type === 'pointermove' && ev.pointerType === 'mouse' && ev.buttons === 0;
+      if (!(hover && DY.playing())) { DY.stopPlay(); DY.set({t: i}); }
+      const a = tvOf('2020', S.geo, S.sex), w = wave(), b = w !== '2020' ? tvOf(w, S.geo, S.sex) : null;
+      tip.show('<div class="h">' + DY.clockT(i) + '</div><div><i class="sw" style="background:var(--a-tv)"></i>2020: <b>' + DY.pct(a[i]) + '</b> watching</div>' + (b ? '<div><i class="sw" style="background:var(--a-tv-2)"></i>' + w + ': <b>' + DY.pct(b[i]) + '</b></div>' : ''), px, py);
+    }).on('pointerleave', () => tip.hide());
+    draw(false);
+  };
+  const draw = (anim) => {
+    if (!G) return;
+    const {x, y, m, W} = G, d = anim ? DY.dur(500) : 0;
+    const a = tvOf('2020', S.geo, S.sex), w = wave(), b = w !== '2020' ? tvOf(w, S.geo, S.sex) : null;
+    $$('#d-wave [data-w]').forEach((btn) => { const ok = btn.dataset.w === '2020' || !!tvOf(btn.dataset.w, S.geo, S.sex); btn.disabled = !ok; btn.setAttribute('aria-pressed', String(btn.dataset.w === w)); btn.title = ok ? '' : DY.geoName(S.geo) + ' has no ' + btn.dataset.w + ' time-of-day table'; });
+    const badge = $('#d-wave-badge');
+    if (S.wave !== '2020' && w === '2020') { badge.hidden = false; const other = S.wave === '2010' ? '2000' : '2010'; badge.textContent = DY.geoName(S.geo) + ' was not in the ' + S.wave + ' time-of-day table, so only 2020 is shown. ' + (tvOf(other, S.geo, S.sex) ? 'It was in ' + other + ': try “vs ' + other + '”.' : 'Pick another country to compare.'); }
+    else badge.hidden = true;
+    y.domain([0, Math.max(d3.max(a), b ? d3.max(b) : 0) * 1.1]).nice();
+    const yt = y.ticks(G.ph ? 4 : 5);
+    G.gGrid.selectAll('line').data(yt, (v) => v).join('line').attr('class', 'd-grid').attr('x1', m.l).attr('x2', W - m.r).transition().duration(d).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
+    G.gGrid.selectAll('text').data(yt, (v) => v).join('text').attr('x', m.l - 6).attr('text-anchor', 'end').attr('dy', '0.32em').text((v) => v + '%').transition().duration(d).attr('y', (v) => y(v));
+    const ln = d3.line().x((_, i) => x(i + 0.5)).y((v) => y(v));
+    G.area.transition().duration(d).attr('d', d3.area().x((_, i) => x(i + 0.5)).y0(y(0)).y1((v) => y(v))(a));
+    G.now.transition().duration(d).attr('d', ln(a));
+    G.old.style('opacity', b ? 1 : 0); if (b) G.old.transition().duration(d).attr('d', ln(b));
+    G.svg.attr('aria-label', 'Share of ' + DY.who(S.geo, S.sex, null) + ' watching TV or video every ten minutes, 2020' + (b ? ' and ' + w : ''));
+    const key = $('#d-tv-key');
+    key.innerHTML = '<span><i class="d-sw ln" style="background:var(--a-tv)"></i>2020 wave (' + DY.esc(DY.meta.fieldwork[S.geo]) + ')</span>' + (b ? '<span><i class="d-sw dash"></i>' + w + ' wave</span>' : '') + '<span>' + DY.esc(DY.who(S.geo, S.sex, null)) + '</span>';
+    cursor(); head();
+  };
+  const cursor = () => {
+    if (!G) return;
+    const a = tvOf('2020', S.geo, S.sex), w = wave(), b = w !== '2020' ? tvOf(w, S.geo, S.sex) : null, i = S.t, cx = G.x(i + 0.5);
+    G.cur.select('line').attr('x1', cx).attr('x2', cx);
+    G.cur.select('text').attr('x', Math.max(G.m.l + 18, Math.min(G.W - G.m.r - 18, cx))).text(DY.clockT(i) + ' · ' + DY.pct(a[i]));
+    G.cur.select('circle.n').attr('cx', cx).attr('cy', G.y(a[i]));
+    G.cur.select('circle.o').attr('cx', cx).attr('cy', b ? G.y(b[i]) : -99).style('opacity', b ? 1 : 0);
+  };
+  const head = () => {
+    const a = tvOf('2020', S.geo, S.sex), p = DY.peak(a, 60), b10 = tvOf('2010', S.geo, S.sex);
+    let h = 'TV still owns the evening: at ' + DY.clockT(p.i) + ', ' + DY.pct(p.v) + ' of ' + DY.who(S.geo, S.sex, null) + ' are watching';
+    if (b10) { const v = b10[p.i], df = p.v - v; h += Math.abs(df) <= 3 ? ', about as many as in 2010 (' + DY.pct(v) + ')' : df < 0 ? ', fewer than in 2010 (' + DY.pct(v) + ')' : ', more than in 2010 (' + DY.pct(v) + ')'; }
+    $('#d4-h').textContent = h;
+  };
+
+  /* screen time by age */
+  const sfig = $('#d-scr-fig'), stip = DY.tip(sfig);
+  const scr = (g, sx, a) => { const r = DY.agg.scr && DY.agg.scr[g] && DY.agg.scr[g][sx] && DY.agg.scr[g][sx][a]; return r ? r.t : null; };
+  const drawScr = () => {
+    sfig.replaceChildren();
+    $('#d-scr-h').textContent = 'All screen time by age, ' + DY.geoName(S.geo) + ', 2020';
+    const ages = DY.AGES.filter((a) => DY.ageOK(S.geo, a));
+    const W = Math.max(260, sfig.clientWidth), rh = 28, m = {t: 6, r: 96, b: 22, l: 0};
+    const H = m.t + ages.length * rh + m.b;
+    const svg = DY.svg(sfig, W, H, 'Screen time by age, ' + DY.who(S.geo, S.sex, null));
+    m.l = DY.textW(svg, ages.map((a) => DY.AGE_LAB[a])) + 10;
+    const rows = ages.map((a) => ({a, s: scr(S.geo, S.sex, a), tv: DY.actCell(S.geo, S.sex, a, 't', 'AC821')}));
+    const max = d3.max(rows, (r) => (r.s ? r.s.v : 0)) || 60;
+    const x = d3.scaleLinear().domain([0, max * 1.05]).range([m.l, W - m.r]);
+    DY.hourTicks(max * 1.05).filter((v) => v % 60 === 0).forEach((v) => { svg.append('line').attr('class', 'd-grid').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t).attr('y2', H - m.b); svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(DY.hTick(v)); });
+    rows.forEach((r, i) => {
+      const yy = m.t + i * rh, hl = r.a === S.age;
+      svg.append('text').attr('x', m.l - 8).attr('y', yy + rh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', hl ? 'd-ink d-b' : null).text(DY.AGE_LAB[r.a]);
+      if (!r.s) { svg.append('text').attr('x', m.l + 4).attr('y', yy + rh / 2).attr('dy', '0.35em').text('not published'); return; }
+      svg.append('rect').attr('x', m.l).attr('y', yy + 4).attr('height', rh - 8).attr('rx', 3).attr('fill', r.s.low ? 'url(#d-hatch)' : 'var(--a-tv-l)').attr('stroke', hl ? 'var(--d-ink)' : 'rgba(122,79,208,.5)').attr('stroke-width', hl ? 2 : 1).attr('width', 0).transition().duration(DY.dur(450)).attr('width', x(r.s.v) - m.l);
+      if (r.tv) svg.append('rect').attr('x', m.l).attr('y', yy + 9).attr('height', rh - 18).attr('rx', 2).attr('fill', 'var(--a-tv)').attr('width', 0).transition().duration(DY.dur(450)).attr('width', Math.max(0, Math.min(x(r.tv.v), x(r.s.v)) - m.l));
+      svg.append('text').attr('x', x(r.s.v) + 6).attr('y', yy + rh / 2).attr('dy', '0.35em').attr('class', hl ? 'd-ink d-b' : 'd-ink').text(DY.hmS(r.s.v) + (r.s.low ? '†' : ''));
+      svg.append('rect').attr('x', 0).attr('y', yy).attr('width', W).attr('height', rh).attr('fill', 'transparent')
+        .on('pointerenter pointermove', (ev) => { const [px, py] = d3.pointer(ev, sfig); stip.show('<div class="h">Aged ' + DY.AGE_LAB[r.a] + '</div><div>All screen time: <b>' + DY.hm(r.s.v) + (r.s.low ? ' †' : '') + '</b></div><div><i class="sw" style="background:var(--a-tv)"></i>TV or video as main activity: <b>' + (r.tv ? DY.hm(r.tv.v) : '—') + '</b></div>', px, py); })
+        .on('pointerleave', () => stip.hide());
+    });
+  };
+
+  /* then and now table */
+  const drawWaves = () => {
+    const box = $('#d-wt'); box.replaceChildren();
+    const W = DY.waves.filter((r) => r.geo === S.geo);
+    const sx = S.sex;
+    const cellOf = (ind, wv, a, s) => { const r = W.find((q) => q.ind === ind && q.wave === wv && q.age === a && q.sex === s); return r && r.c ? DY.hmS(r.c.v) + (r.c.low ? '†' : '') : '—'; };
+    const has = (wv) => W.some((q) => q.wave === wv);
+    const cols = ['2000', '2010', '2020'].filter(has);
+    $('#d-wt-s').textContent = cols.length > 1 ? 'Hours a day in ' + DY.inName(S.geo) + '. TV as main activity is shown for the age groups both waves share; screen time is for everyone, both sexes.' : DY.geoName(S.geo) + ' took part only in the 2020 wave, so there is nothing to compare.';
+    const t = document.createElement('table'); t.className = 'd-wt';
+    let html = '<thead><tr><th>' + DY.esc(DY.SEX_LAB[sx]) + '</th>' + cols.map((c) => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>';
+    [['tvm', 'Y45-64', 'TV & video, aged 45–64'], ['tvm', 'Y65-74', 'TV & video, aged 65–74'], ['tvm', 'Y_GE65', 'TV & video, aged 65+']].forEach(([ind, a, lab]) => {
+      const vals = cols.map((c) => cellOf(ind, c, a, sx));
+      if (vals.filter((v) => v !== '—').length < 2) return;
+      html += '<tr><td>' + lab + '</td>' + vals.map((v) => '<td>' + v + '</td>').join('') + '</tr>';
+    });
+    const sv = cols.map((c) => cellOf('scr', c, 'TOTAL', 'T'));
+    html += '<tr><td>All screen time, everyone*</td>' + sv.map((v) => '<td>' + v + '</td>').join('') + '</tr></tbody>';
+    t.innerHTML = html; box.appendChild(t);
+    const n = document.createElement('p'); n.className = 'd-note';
+    n.innerHTML = '* Broadly comparable only: the activity list was revised for 2020. <button type="button" class="cc-t" data-term="screen" aria-haspopup="dialog" aria-expanded="false">Why</button>.';
+    box.appendChild(n);
+  };
+  const take = () => {
+    const both = DY.GEOS.filter((g) => tvOf('2010', g, 'T'));
+    const fell = both.filter((g) => DY.dayShare(tvOf('2020', g, 'T')) < DY.dayShare(tvOf('2010', g, 'T')));
+    const sc = DY.GEOS.map((g) => { const a = DY.waves.find((r) => r.ind === 'scr' && r.wave === '2010' && r.geo === g), b = DY.waves.find((r) => r.ind === 'scr' && r.wave === '2020' && r.geo === g); return a && b && a.c && b.c ? b.c.v - a.c.v : null; }).filter((v) => v != null);
+    const rose = sc.filter((v) => v > 0).length;
+    const ag = DY.AGES.slice(1).filter((a) => DY.ageOK(S.geo, a)).map((a) => ({a, c: scr(S.geo, S.sex, a)})).filter((r) => r.c);
+    const topA = ag.reduce((p, q) => (q.c.v > p.c.v ? q : p), ag[0]);
+    $('#d4-take').innerHTML = '<b>What it shows:</b> even with streaming counted, TV took a smaller share of the day in 2020 than in 2010 in ' + fell.length + ' of the ' + both.length + ' countries in both surveys, and its evening peak sits at about the same time. Eurostat\'s wider screen-time total, which also counts games and other screens, was higher in 2020 in ' + rose + ' of ' + sc.length + ' countries with a 2010 figure, a broad direction given the revised activity list. ' +
+      (topA ? 'In ' + DY.esc(DY.inName(S.geo)) + ', ' + (S.sex === 'F' ? 'women' : S.sex === 'M' ? 'men' : 'people') + ' aged ' + DY.AGE_LAB[topA.a] + ' have the most screen time: ' + DY.hm(topA.c.v) + ' a day.' : '');
+  };
+  $$('#d-wave [data-w]').forEach((b) => b.addEventListener('click', () => { if (!b.disabled) DY.set({wave: b.dataset.w}); }));
+  DY.on('wave', () => draw(true));
+  DY.on('geo sex', () => { draw(true); drawScr(); drawWaves(); take(); });
+  DY.on('age', () => { drawScr(); take(); });
+  DY.on('t', cursor);
+  DY.onResize(() => { build(); drawScr(); });
+  build(); drawScr(); drawWaves(); take();
+}
+</script>
+
+<script>
+/* ===================== Chapter 5: your day vs your country ===================== */
+{
+  const DY = window.DAY, S = DY.S, $ = DY.$;
+  const ROWS = [['sleep', 'AC01', 'Sleep', 7.5], ['eat', 'AC021', 'Eating', 1.25], ['work', 'AC1', 'Paid work', 8], ['study', 'AC2', 'Study', 0], ['home', 'AC3_713', 'Housework & family care', 1.5], ['tv', 'AC821', 'TV & video', 1.5], ['travel', 'AC9', 'Travel', 1]];
+  const form = $('#d-me-form'), outBox = $('#d-me-out');
+  const me = {};
+  ROWS.forEach(([k, code, lab, def]) => {
+    me[k] = def;
+    const row = document.createElement('div'); row.className = 'd-me-row';
+    row.innerHTML = '<label for="d-me-' + k + '">' + DY.esc(lab) + '</label><input type="range" class="d-range" id="d-me-' + k + '" min="0" max="16" step="0.25" value="' + def + '"><output for="d-me-' + k + '" id="d-me-' + k + '-o"></output>';
+    form.appendChild(row);
+    row.querySelector('input').addEventListener('input', (e) => { me[k] = +e.target.value; render(); });
+  });
+  const tot = document.createElement('p'); tot.className = 'd-note'; tot.id = 'd-me-tot'; form.appendChild(tot);
+  const setInputs = (vals) => { ROWS.forEach(([k]) => { me[k] = vals[k]; $('#d-me-' + k).value = vals[k]; }); render(); };
+  $('#d-me-reset').addEventListener('click', () => { const v = {}; ROWS.forEach(([k, , , def]) => { v[k] = def; }); setInputs(v); });
+  $('#d-me-avg').addEventListener('click', () => { const v = {}; ROWS.forEach(([k, code]) => { const c = DY.actCell(S.geo, S.sex, S.age, 't', code); v[k] = c ? Math.round(c.v / 15) / 4 : 0; }); setInputs(v); });
+
+  const render = () => {
+    $('#d5-who').textContent = DY.who(S.geo, S.sex, S.age);
+    const rows = ROWS.map(([k, code, lab]) => {
+      const t = DY.actCell(S.geo, S.sex, S.age, 't', code), q = DY.actCell(S.geo, S.sex, S.age, 'q', code), p = DY.actCell(S.geo, S.sex, S.age, 'p', code);
+      return {k, lab, you: me[k] * 60, t, q, p, d: t ? me[k] * 60 - t.v : null};
+    });
+    const lim = Math.max(120, d3.max(rows, (r) => (r.d == null ? 0 : Math.abs(r.d))) || 0);
+    const span = Math.ceil(lim / 60) * 60;
+    $('#d5-lo').textContent = '−' + (span / 60) + ' h'; $('#d5-hi').textContent = '+' + (span / 60) + ' h';
+    outBox.replaceChildren();
+    rows.forEach((r) => {
+      $('#d-me-' + r.k + '-o').textContent = DY.hmS(r.you);
+      const el = document.createElement('div'); el.className = 'd-mo';
+      const dv = document.createElement('div'); dv.className = 'dv';
+      if (r.d != null) {
+        const w = Math.abs(r.d) / span * 50, more = r.d > 0;
+        const bar = document.createElement('i'); bar.style.background = more ? 'var(--d-more)' : 'var(--d-less)';
+        bar.style.left = (more ? 50 : 50 - w) + '%'; bar.style.width = Math.max(0.6, w) + '%'; dv.appendChild(bar);
+        const lab = document.createElement('span'); lab.textContent = Math.abs(r.d) < 8 ? 'about the same' : DY.hmD(r.d);
+        lab.style.color = 'var(--d-ink)';
+        if (more) { if (w > 30) { lab.style.right = (100 - 50 - w + 1) + '%'; lab.style.color = '#FFFFFF'; } else lab.style.left = 'calc(' + (50 + w) + '% + 6px)'; }
+        else { if (w > 30) { lab.style.left = (50 - w + 1) + '%'; lab.style.color = '#FFFFFF'; } else lab.style.right = 'calc(' + (50 + w) + '% + 6px)'; }
+        dv.appendChild(lab);
+      }
+      dv.setAttribute('role', 'img');
+      dv.setAttribute('aria-label', r.lab + ': you ' + DY.hm(r.you) + (r.t ? ', average ' + DY.hm(r.t.v) + ', difference ' + DY.hmD(r.d) : ', no average published'));
+      const n = document.createElement('div'); n.className = 'n'; n.textContent = r.lab;
+      const t = document.createElement('div'); t.className = 't';
+      t.textContent = r.t ? 'You ' + DY.hmS(r.you) + ' · average ' + DY.hmS(r.t.v) + (r.t.low ? '†' : '') + (r.q && r.p && r.p.v < 97 ? ' · ' + DY.hmS(r.q.v) + ' among the ' + DY.pct(r.p.v) + ' who did any that day' : '') : 'No figure published for this group';
+      el.append(n, dv, t); outBox.appendChild(el);
+    });
+    const sum = rows.reduce((a, r) => a + r.you, 0);
+    tot.textContent = 'Your hours add up to ' + DY.hm(sum) + (sum > 1440 ? ', more than 24 hours: take some away.' : '; the other ' + DY.hm(1440 - sum) + ' is free time, personal care and everything else.');
+    tot.style.color = sum > 1440 ? 'var(--d-acc)' : '';
+    const big = rows.filter((r) => r.d != null).reduce((a, b) => (Math.abs(b.d) > Math.abs(a.d) ? b : a), {d: 0});
+    $('#d-me-sum').textContent = big.k ? 'Your biggest difference: ' + big.lab.toLowerCase() + ', ' + DY.hm(Math.abs(big.d)) + (big.d > 0 ? ' more' : ' less') + ' than the average for ' + DY.who(S.geo, S.sex, S.age) + '.' + (S.sex === 'T' ? ' Choose Women or Men in the bar for a closer match.' : '') : '—';
+    $('#d5-h').textContent = 'Your day vs ' + DY.who(S.geo, S.sex, S.age);
+  };
+  DY.on('geo sex age', render);
+  render();
+}
+</script>
+
+<script>
+/* ===================== Chapter 6: explore every activity ===================== */
+{
+  const DY = window.DAY, S = DY.S, $ = DY.$, $$ = DY.$$;
+  const SHORT = {AC0: 'Personal care, all', AC01: 'Sleeping', AC021: 'Eating', AC03: 'Other personal care (washing, dressing)', AC1: 'Paid work (employment)', AC2: 'Study, all', AC21_X_212: 'School or university (not homework)', AC212: 'Homework', AC221: 'Free-time study',
+    AC3_713: 'Household and family care, all', AC300_371: 'Household management', AC31_X_312: 'Food preparation (not dish washing)', AC312: 'Dish washing', AC32_X_321: 'Household upkeep (not cleaning)', AC321: 'Cleaning the home', AC33: 'Laundry and care for textiles', AC34: 'Gardening and pet care', AC35: 'Construction and repairs', AC36: 'Shopping and services',
+    'AC38_X_382-383': 'Childcare (not teaching, reading, playing)', AC382_383: 'Teaching, reading, playing and talking with children', AC39: 'Help to an adult in the household',
+    'AC4-8_998_X_713': 'Leisure and social life, all', AC4: 'Voluntary work and meetings', AC511: 'Socialising with family', AC512_513_519: 'Socialising with others (visits, celebrations)', 'AC514-516': 'Virtual social life', AC52: 'Entertainment and culture', AC531: 'Resting, time out',
+    AC6_X_611: 'Sports and outdoor activities (not walking)', AC611: 'Walking and hiking', AC711_712_719_731_732_739: 'Arts, hobbies and games (not computer games)', AC72: 'Computing', 'AC733-735': 'Computer, console and mobile games', AC81_X_812: 'Reading (not books)', AC812: 'Reading books', AC821: 'Watching TV, video or DVD', AC831: 'Listening to radio or recordings',
+    AC9: 'Travel, all purposes', AC910: 'Travel to and from work', AC920: 'Travel for study', AC936: 'Travel for shopping and services', AC938_939: 'Travel for childcare and household care', 'AC940-980': 'Travel for leisure and social life', AC900: 'Other or unspecified travel', 'AC995-999': 'Filling in the diary and unspecified time'};
+  const GROUPS = [['Sleep & personal care', ['AC0', 'AC01', 'AC021', 'AC03']], ['Work & study', ['AC1', 'AC2', 'AC21_X_212', 'AC212', 'AC221']],
+    ['Home & family', ['AC3_713', 'AC300_371', 'AC31_X_312', 'AC312', 'AC32_X_321', 'AC321', 'AC33', 'AC34', 'AC35', 'AC36', 'AC38_X_382-383', 'AC382_383', 'AC39']],
+    ['Free time', ['AC4-8_998_X_713', 'AC4', 'AC511', 'AC512_513_519', 'AC514-516', 'AC52', 'AC531', 'AC6_X_611', 'AC611', 'AC711_712_719_731_732_739', 'AC72', 'AC733-735', 'AC81_X_812', 'AC812', 'AC821', 'AC831']],
+    ['Travel & other', ['AC9', 'AC910', 'AC920', 'AC936', 'AC938_939', 'AC940-980', 'AC900', 'AC995-999']]];
+  const lab = DY.exLab = (c) => SHORT[c] || DY.meta.acts[c] || c;
+  const sel = $('#d-ex-act');
+  GROUPS.forEach(([g, codes]) => { const og = document.createElement('optgroup'); og.label = g; codes.forEach((c) => { const o = document.createElement('option'); o.value = c; o.textContent = lab(c); og.appendChild(o); }); sel.appendChild(og); });
+  sel.value = S.exAct;
+  sel.addEventListener('change', () => DY.set({exAct: sel.value}));
+  const q = $('#d-ex-q'), hits = $('#d-ex-hits');
+  const ALL = GROUPS.flatMap((g) => g[1]);
+  const search = () => {
+    const s = q.value.trim().toLowerCase(); hits.replaceChildren();
+    if (!s) return;
+    const found = ALL.filter((c) => (lab(c) + ' ' + DY.meta.acts[c]).toLowerCase().includes(s)).slice(0, 8);
+    if (!found.length) { const p = document.createElement('p'); p.textContent = 'No activity matches “' + q.value.trim() + '”. Try a shorter word, such as “cook”, “game” or “walk”.'; hits.appendChild(p); return; }
+    found.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dw-chip sm'; b.setAttribute('aria-pressed', String(c === S.exAct)); b.textContent = lab(c); b.addEventListener('click', () => { DY.set({exAct: c}); }); hits.appendChild(b); });
+  };
+  q.addEventListener('input', search);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = hits.querySelector('button'); if (b) b.click(); } });
+  $$('#d-ex-m [data-m]').forEach((b) => b.addEventListener('click', () => DY.set({exM: b.dataset.m})));
+  $$('#d-ex-d [data-d]').forEach((b) => b.addEventListener('click', () => DY.set({exD: b.dataset.d})));
+
+  const MNAME = {t: 'Minutes a day, averaged over everyone', p: 'Share who did it that day', q: 'Minutes a day among those who did it'};
+  const getV = (g, sx, a, day, m, c) => {
+    if (day === 'all') return DY.actCell(g, sx, a, m, c);
+    const o = DY.week[g] && DY.week[g][sx] && DY.week[g][sx][day] && DY.week[g][sx][day][m]; return o ? o[c] : null;
+  };
+  const fmt = (c) => (c ? (S.exM === 'p' ? DY.pct(c.v) : DY.hmS(c.v)) + (c.low ? '†' : '') : '—');
+  const fig = $('#d-ex-fig'), tip = DY.tip(fig), afig = $('#d-ex-age'), atip = DY.tip(afig);
+
+  const draw = () => {
+    sel.value = S.exAct;
+    $$('#d-ex-m [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === S.exM)));
+    $$('#d-ex-d [data-d]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.d === S.exD)));
+    $$('#d-ex-hits button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === lab(S.exAct))));
+    const age = S.exD === 'all' ? S.age : 'TOTAL';
+    const badge = $('#d-ex-badge');
+    badge.hidden = !(S.exD !== 'all' && S.age !== 'TOTAL');
+    badge.textContent = 'Eurostat publishes weekday and weekend figures for all ages only, so the age group from the bar is not applied here.';
+    const dayLab = {all: 'all days', 'D1-5': 'Monday to Friday', 'D6-7': 'Saturday and Sunday'}[S.exD];
+    $('#d6-h').textContent = lab(S.exAct) + ': ' + MNAME[S.exM].toLowerCase();
+    $('#d-ex-a-h').textContent = 'By country · ' + DY.who(S.geo, S.sex, age, {noGeo: true}) + ' · ' + dayLab;
+    const rows = DY.GEOS.map((g) => ({g, c: getV(g, S.sex, age, S.exD, S.exM, S.exAct)})).sort((a, b) => (b.c ? b.c.v : -1) - (a.c ? a.c.v : -1));
+    fig.replaceChildren();
+    const W = Math.max(260, fig.clientWidth), rh = 27, m = {t: 6, r: 70, b: 22, l: 0};
+    const H = m.t + rows.length * rh + m.b;
+    const svg = DY.svg(fig, W, H, lab(S.exAct) + ', ' + MNAME[S.exM] + ', by country');
+    m.l = DY.textW(svg, rows.map((r) => DY.geoName(r.g))) + 10;
+    const max = d3.max(rows, (r) => (r.c ? r.c.v : 0)) || 1;
+    const x = d3.scaleLinear().domain([0, S.exM === 'p' ? Math.min(100, max * 1.08) : max * 1.08]).nice().range([m.l, W - m.r]);
+    const xt = S.exM === 'p' ? x.ticks(4) : DY.hourTicks(x.domain()[1]);
+    const every = xt.length > 6 ? Math.ceil(xt.length / 5) : 1;
+    xt.filter((_, i) => i % every === 0).forEach((v) => { svg.append('line').attr('class', 'd-grid').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t).attr('y2', H - m.b); svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(S.exM === 'p' ? v + '%' : DY.hTick(v)); });
+    rows.forEach((r, i) => {
+      const yy = m.t + i * rh, you = r.g === S.geo;
+      svg.append('text').attr('x', m.l - 8).attr('y', yy + rh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', you ? 'd-ink d-b' : null).text(DY.geoName(r.g));
+      if (!r.c) { svg.append('text').attr('x', m.l + 4).attr('y', yy + rh / 2).attr('dy', '0.35em').text(age === 'Y10-14' && !DY.ageOK(r.g, age) ? 'age group not surveyed' : 'not published (too few diaries)'); return; }
+      svg.append('rect').attr('x', m.l).attr('y', yy + 5).attr('height', rh - 10).attr('rx', 3).attr('fill', r.c.low ? 'url(#d-hatch)' : you ? 'var(--d-you)' : 'var(--d-acc2)').attr('opacity', you || r.c.low ? 1 : 0.55)
+        .attr('width', 0).transition().duration(DY.dur(450)).attr('width', Math.max(1, x(r.c.v) - m.l));
+      svg.append('text').attr('x', x(r.c.v) + 6).attr('y', yy + rh / 2).attr('dy', '0.35em').attr('class', you ? 'd-ink d-b' : 'd-ink').text(fmt(r.c));
+      svg.append('rect').attr('x', 0).attr('y', yy).attr('width', W).attr('height', rh).attr('fill', 'transparent')
+        .on('pointerenter pointermove', (ev) => { const [px, py] = d3.pointer(ev, fig); tip.show('<div class="h">' + DY.esc(DY.geoName(r.g)) + '</div><div>' + DY.esc(lab(S.exAct)) + ': <b>' + (S.exM === 'p' ? DY.pct(r.c.v) : DY.hm(r.c.v)) + '</b></div>' + (r.c.low ? '<div class="m">† low reliability: few diaries</div>' : '') + '<div class="m">Fieldwork ' + DY.esc(DY.meta.fieldwork[r.g]) + '</div>', px, py); })
+        .on('pointerleave', () => tip.hide());
+    });
+    // by age
+    const key = $('#d-ex-age-key');
+    if (S.exD !== 'all') {
+      afig.replaceChildren(); const p = document.createElement('p'); p.className = 'd-locked'; p.style.marginTop = '0'; p.textContent = 'Weekday and weekend figures are published for all ages only. Choose All days to see the age profile.'; afig.appendChild(p); key.replaceChildren();
+      $('#d-ex-b-h').textContent = 'By age';
+    } else {
+      $('#d-ex-b-h').textContent = 'By age · women and men · ' + DY.geoName(S.geo);
+      DY.ageLines(afig, atip, (sx, a) => DY.actCell(S.geo, sx, a, S.exM, S.exAct), {label: lab(S.exAct) + ' by age, women and men, ' + DY.geoName(S.geo), hl: S.age, pct: S.exM === 'p'});
+      key.innerHTML = '<span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" style="fill:var(--s-f)"/></svg>Women</span><span><svg width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9" style="fill:var(--s-m)"/></svg>Men</span><span>Hollow: low reliability</span>';
+    }
+    // table
+    const tb = $('#d-ex-table');
+    tb.innerHTML = '<table class="d-table"><thead><tr><th>Country</th><th class="n">' + DY.esc(MNAME[S.exM]) + '</th><th>Fieldwork</th></tr></thead><tbody>' +
+      rows.map((r) => '<tr><td>' + DY.esc(DY.geoName(r.g)) + '</td><td class="n">' + (r.c ? fmt(r.c) : 'not published') + '</td><td>' + DY.esc(DY.meta.fieldwork[r.g]) + '</td></tr>').join('') + '</tbody></table>';
+    // summary
+    const mine = rows.find((r) => r.g === S.geo), ok = rows.filter((r) => r.c);
+    const rk = ok.findIndex((r) => r.g === S.geo) + 1;
+    $('#d-ex-sum').textContent = mine && mine.c ? DY.who(S.geo, S.sex, age).replace(/^./, (c) => c.toUpperCase()) + ', ' + dayLab + ': ' + (S.exM === 'p' ? DY.pct(mine.c.v) + ' did it' : DY.hm(mine.c.v) + ' a day') + (mine.c.low ? ' (low reliability)' : '') + '. Rank ' + rk + ' of ' + ok.length + '.' : 'No figure for ' + DY.who(S.geo, S.sex, age) + ' (too few diaries or not surveyed).';
+    const top = ok[0], bot = ok[ok.length - 1];
+    $('#d6-take').innerHTML = '<b>What it shows:</b> ' + (top && bot ? DY.esc(lab(S.exAct)) + ' ranges from ' + fmt(bot.c) + ' in ' + DY.esc(DY.inName(bot.g)) + ' to ' + fmt(top.c) + ' in ' + DY.esc(DY.inName(top.g)) + ' (' + DY.esc(DY.who(S.geo, S.sex, age, {noGeo: true})) + ', ' + dayLab + '). ' : '') + 'Countries surveyed in different years, some during the pandemic, so small gaps between them may reflect timing as much as habits.';
+  };
+  DY.on('exAct exM exD geo sex age', draw);
+  DY.onResize(draw);
+  draw();
+}
+</script>
+
+<script>
+/* ===================== Drawer facts filled from the data ===================== */
+{
+  const DY = window.DAY, $ = DY.$;
+  const f = DY.meta.fieldwork;
+  const put = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  put('cc-fieldwork-fact', DY.GEOS.slice().sort((a, b) => f[a].localeCompare(f[b])).map((g) => DY.geoName(g) + ' ' + f[g]).join(' · '));
+  const nl = DY.series('NL', 'T'); const pk = DY.peak(nl.tv, 60);
+  put('cc-prate-fact', 'At ' + DY.clockT(pk.i) + ', ' + DY.pct(pk.v) + ' of people in the Netherlands had watching TV or video as their main activity');
+  const h = DY.actCell('NL', 'T', 'TOTAL', 't', 'AC3_713'), t1 = DY.actCell('NL', 'T', 'TOTAL', 't', 'AC936'), t2 = DY.actCell('NL', 'T', 'TOTAL', 't', 'AC938_939'), t3 = DY.actCell('NL', 'T', 'TOTAL', 't', 'AC940-980');
+  put('cc-home-fact', 'Netherlands, everyone: household and family care ' + DY.hmS(h.v) + ' + shopping trips ' + DY.hmS(t1.v) + ' + care trips ' + DY.hmS(t2.v) + ' + leisure trips ' + DY.hmS(t3.v) + ' = ' + DY.hmS(h.v + t1.v + t2.v + t3.v) + ', the same as the group’s share of the day (' + DY.hmS(DY.dayShare(nl.home) * 14.4) + ')');
+  const ee = DY.alone.EE.T.TOTAL, others = DY.GEOS.filter((g) => g !== 'EE').map((g) => DY.alone[g].T.TOTAL.ALN.v);
+  put('cc-ee-fact', 'Estonia: ' + DY.hmS(ee.ALN.v) + ' alone and only ' + DY.hmS(ee.KNW_OTH.v) + ' with other people they know; the other ten countries: ' + DY.hmS(d3.min(others)) + ' to ' + DY.hmS(d3.max(others)) + ' alone');
+  const sc = (g, w) => { const r = DY.waves.find((q) => q.ind === 'scr' && q.wave === w && q.geo === g); return r && r.c ? DY.hmS(r.c.v) : '—'; };
+  put('cc-screen-fact', 'Finland: ' + sc('FI', '2000') + ' (2000), ' + sc('FI', '2010') + ' (2010), ' + sc('FI', '2020') + ' (2020); Hungary: ' + sc('HU', '2010') + ' (2010), ' + sc('HU', '2020') + ' (2020)');
+  const wq = DY.actCell('NL', 'T', 'Y35-44', 'q', 'AC1'), wt = DY.actCell('NL', 'T', 'Y35-44', 't', 'AC1'), wp = DY.actCell('NL', 'T', 'Y35-44', 'p', 'AC1');
+  put('cc-avg-fact', 'Paid work, Netherlands, aged 35–44: ' + DY.hmS(wt.v) + ' averaged over everyone; ' + DY.hmS(wq.v) + ' among the ' + DY.pct(wp.v) + ' who worked on the diary day');
+}
+</script>
+
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>
