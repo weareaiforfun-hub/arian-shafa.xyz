@@ -295,6 +295,7 @@
     <p class="pv-cite" id="c2-us">In the United States, a study of tax and death records found a gap of <b>14.6 years for men and 10.1 years for women</b> in life expectancy at 40 between the richest and the poorest 1% (2001–2014). Those figures are quoted from <a href="https://pubmed.ncbi.nlm.nih.gov/27063997/">Chetty and colleagues, JAMA 2016</a>; their data are <button type="button" class="cc-t" data-term="us" aria-haspopup="dialog" aria-expanded="false">not shown here</button>.</p>
     <p class="dw-try"><b>Try this:</b> after revealing, switch to “Birth”. The gap more than doubles, because deaths before 65 now count too. Then find your own fifth (set it in the bar).</p>
     <p class="dw-take" id="t2">—</p>
+    <details class="dw-foot" id="c2-foot" hidden><summary>The numbers in this chart</summary><div class="dw-scroll"><table class="dw-table" id="c2-table"></table></div></details>
   </section>
 
   <section class="dw-card pv-ch" id="c3">
@@ -311,6 +312,7 @@
     <p class="dw-result" id="c3-res" aria-live="polite"></p>
     <p class="dw-try"><b>Try this:</b> switch to “Healthy years”. The pension line climbs toward the age until which the lowest group can expect good health.</p>
     <p class="dw-take" id="t3">—</p>
+    <details class="dw-foot"><summary>The numbers in this chart</summary><div class="dw-scroll"><table class="dw-table" id="c3-table"></table></div></details>
   </section>
 
   <section class="dw-card pv-ch" id="c4">
@@ -878,6 +880,14 @@
       const off = C2.guess - gap;
       rich(res, [L.who[4][0].toUpperCase() + L.who[4].slice(1) + ' can expect ', {b: f1(gap) + ' more years'}, ': ' + f1(cur[4].e) + ' against ' + f1(cur[0].e) + ' (' + P.pl + ', 2021–2024). You guessed ' + f1(C2.guess) + ': ' + (Math.abs(off) <= 0.5 ? 'spot on.' : f1(Math.abs(off)) + ' years too ' + (off > 0 ? 'high.' : 'low.'))]);
     }
+    $('#c2-foot').hidden = !C2.revealed;
+    if (C2.revealed) {
+      const tb = $('#c2-table'); tb.replaceChildren();
+      const tr0 = tb.insertRow(); [L.short[0].replace('Lowest 20%', 'Fifth')].concat(['Women: years left', 'Women: age reached', 'Men: years left', 'Men: age reached']).forEach((h) => tr0.appendChild(el('th', null, h)));
+      const pf = c2Pts('F'), pm = c2Pts('M');
+      [0, 1, 2, 3, 4].forEach((i) => { const tr = tb.insertRow(); [L.short[i], f1(pf[i].e), f1(pf[i].v), f1(pm[i].e), f1(pm[i].v)].forEach((v) => { tr.insertCell().textContent = v; }); });
+      const cap = tb.createCaption(); cap.textContent = 'CBS 85445NED, 2021–2024, counted from ' + (C2.age ? 'age 65' : 'birth') + '.'; cap.style.captionSide = 'bottom'; cap.style.textAlign = 'left'; cap.style.paddingTop = '6px';
+    }
     const steps = [1, 2, 3, 4].map((i) => cur[i].e - cur[i - 1].e), big = steps.indexOf(d3.max(steps));
     const t = $('#t2');
     if (!C2.revealed) rich(t, [{b: 'What it shows: '}, 'reveal the ladder first.']);
@@ -981,6 +991,12 @@
     const what = C3.m === 'le' ? 'years of life at 65' : 'years ' + DEFS[S.def].in + ' at 65';
     rich($('#t3'), [{b: 'What it shows: '}, 'from ' + perTxt(p0) + ' to ' + perTxt(p1) + ', ' + L.who[0] + ' (' + P.pl + ') went from ' + f1(v(1, p0)) + ' to ' + f1(v(1, p1)) + ' ' + what + ' (' + sg(v(1, p1) - v(1, p0)) + '); ' + L.who[n - 1] + ' ' + sg(v(n, p1) - v(n, p0)) + '. The gap went from ' + f1(v(n, p0) - v(1, p0)) + ' to ' + f1(v(n, p1) - v(1, p1)) + ' years. Meanwhile the pension age, which follows the national average, went from ' + ageTxt(AOW.get(p0 + 2)) + ' to ' + ageTxt(AOW.get(p1 + 3)) + '.']);
   };
+  const c3Table = () => {
+    const L = LENS[C3.lens], mk = c3Key(), tb = $('#c3-table'); tb.replaceChildren();
+    const tr0 = tb.insertRow(); [SX[S.sex].Pl + ' aged 65: age reached' + (C3.m === 'le' ? '' : ' in good health')].concat(PERS.map(perTxt)).forEach((h) => tr0.appendChild(el('th', null, h)));
+    d3.range(1, L.n + 1).forEach((g) => { const tr = tb.insertRow(); tr.insertCell().textContent = L.short[g - 1] + (C3.lens === 'edu' ? ' education' : ''); PERS.forEach((p) => { const v = val(C3.lens, g, S.sex, 65, p, mk); tr.insertCell().textContent = v == null ? '—' : f1(65 + v); }); });
+    const tr = tb.insertRow(); tr.insertCell().textContent = 'State pension age, last year of period'; PERS.forEach((p) => { tr.insertCell().textContent = ageTxt(AOW.get(p + 3)); });
+  };
   const c3Stop = () => { if (C3.timer) { clearInterval(C3.timer); C3.timer = null; } $('#c3-play').textContent = '▶ Play'; };
   $('#c3-play').addEventListener('click', () => {
     if (C3.timer) { c3Stop(); return; }
@@ -989,9 +1005,9 @@
     C3.timer = setInterval(() => { if (C3.idx >= PERS.length - 1) { c3Stop(); return; } C3.idx++; c3Update(true); }, RM ? 600 : 900);
   });
   $('#c3-per').addEventListener('input', (e) => { c3Stop(); C3.idx = +e.target.value; c3Update(true); });
-  $$('.c3-lens').forEach((b) => b.addEventListener('click', () => { C3.lens = b.dataset.v; $$('.c3-lens').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c3Update(true); c3Text(); }));
-  $$('.c3-m').forEach((b) => b.addEventListener('click', () => { C3.m = b.dataset.v; $$('.c3-m').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c3Update(true); c3Text(); }));
-  R.push(() => { c3Update(true); c3Text(); });
+  $$('.c3-lens').forEach((b) => b.addEventListener('click', () => { C3.lens = b.dataset.v; $$('.c3-lens').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c3Update(true); c3Text(); c3Table(); }));
+  $$('.c3-m').forEach((b) => b.addEventListener('click', () => { C3.m = b.dataset.v; $$('.c3-m').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c3Update(true); c3Text(); c3Table(); }));
+  R.push(() => { c3Update(true); c3Text(); c3Table(); });
 
   // ---------------- Chapter 4 · healthy years split wider ----------------
   const C4 = {host: $('#c4-fig'), lens: 'wlt', age: 0};
