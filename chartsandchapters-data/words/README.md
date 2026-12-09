@@ -33,7 +33,7 @@ gcc -O2 -o "$RAW/../ngfilter" ngfilter.c
 for l in eng ger fre spa ita rus heb chi_sim; do
   curl -sS "https://storage.googleapis.com/books/ngrams/books/20200217/$l/$l-1-ngrams_exports.html" > "$RAW/${l}_exports.html"
   grep -o "http://storage.googleapis.com/books/ngrams/books/20200217/$l/1-[0-9]*-of-[0-9]*\.gz" "$RAW/${l}_exports.html" | sort -u > "$RAW/${l}_urls.txt"
-  curl -sS "https://storage.googleapis.com/books/ngrams/books/20200217/$l/totalcounts-1" | tr '\t' '\n' > "$RAW/totalcounts-$l.txt"
+  curl -sS "https://storage.googleapis.com/books/ngrams/books/20200217/$l/totalcounts-1" > "$RAW/totalcounts-$l.txt"
 done
 
 # 2. stream every shard through the filter (4 in parallel, resumable; ~15 min here)
@@ -70,7 +70,7 @@ the reader picks that language.
 
 **Filter (`ngfilter.c`).** Reads a decompressed shard on stdin. Skips tokens that contain
 `_` (part-of-speech-tagged rows such as `she_PRON`, which are breakdowns of the plain row
-`she` and would double-count it; checked on `she`, `he`, `war`) or an ASCII digit. Keeps a
+`she` and would double-count it; checked on sample words such as `she`) or an ASCII digit. Keeps a
 token if, in at least one 20-year period from 1800–1819 to 2000–2019 whose corpus has at
 least 200 million tokens, it reaches 0.2 per million. Writes the token and its yearly match
 counts for 1800–2019.
@@ -78,10 +78,11 @@ counts for 1800–2019.
 **Merge.** Every token is lower-cased and its case variants summed (`She` + `she` + `SHE`
 → `she`). Tokens must consist only of letters of the language's own script (Latin,
 Cyrillic, Hebrew, CJK); single letters are dropped except real one-letter words
-(`a`, `i` in English, `y`, `o`, `a`, `e`, `à` etc. in the Romance languages, `в`, `и`,
-`с`, `к`, `о`, `у`, `я`, `а` in Russian, every single CJK character). Roman numerals
-(`ii`, `xiv` …) are dropped in Latin-script languages, except real words that look like one
-(`mix`, `civil`, `dim`, `mid`, `lid`, `dc` in English; `dix`, `mil` in French …).
+(English `a`, `i`; French `a`, `à`, `y`; Spanish `a`, `y`, `o`, `e`, `u`; Italian `a`,
+`e`, `è`, `o`, `i`; Russian `в`, `и`, `с`, `к`, `у`, `о`, `я`, `а`; none in German and
+Hebrew; every single Chinese character is kept). Roman numerals (`ii`, `xiv` …) are dropped
+in the Latin-script languages, except real words that look like one (`ROMAN_OK` in
+`build.py`, e.g. `mix`, `civil`, `dim`, `mid`, `lid` in English, `dix`, `mil` in French).
 
 **Per million.** Yearly match count ÷ the language's `totalcounts-1` match count for that
 year × 1,000,000, as the Ngram Viewer does. Google's totals include punctuation and
