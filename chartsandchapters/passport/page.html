@@ -1,0 +1,1301 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* Layout primitives shared with the other Charts & Chapters stories */
+.dw{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.dw-brand{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.dw-brand b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.dw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 8px}
+.dw-dek{font-size:17px;line-height:1.5;max-width:68ch;margin:0}
+.dw-dek b,.dw-num{font-variant-numeric:tabular-nums}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md)}
+.dw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.dw-kpi-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-kpi-v{font-family:var(--font-anthropic-serif);font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.dw-kpi-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px;line-height:1.25}
+.dw-sub{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md);max-width:72ch}
+.dw-fig{position:relative;width:100%}
+.dw-svg{display:block;overflow:visible}
+.dw-svg text{font-size:12px;fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans)}
+.dw-svg .dw-grid{stroke:var(--cds-chart-grid);stroke-width:1}
+.dw-svg .dw-note{fill:var(--color-fg);font-size:12px;paint-order:stroke;stroke:var(--color-panel);stroke-width:4px;stroke-linejoin:round}
+.dw-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:10px;padding:6px 9px;font-size:12px;line-height:1.4;z-index:3;max-width:260px}
+.dw-tip b{font-variant-numeric:tabular-nums}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--cds-gap-md);align-items:center}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer}
+.dw-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-panel);border-color:var(--color-fg)}
+.dw-chip:disabled{opacity:.45;cursor:not-allowed}
+.dw-btn{border-radius:999px;background:var(--color-fg);color:var(--color-panel);border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw-in:focus-visible{outline:2px solid var(--pp-you);outline-offset:2px}
+.dw-guessrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:var(--cds-gap-sm) 0}
+.dw-guessrow input[type=range]{flex:1 1 180px;accent-color:var(--pp-ghost);min-height:40px}
+.dw-guessrow output{font-family:var(--font-anthropic-serif);font-size:26px;min-width:3.2em;font-variant-numeric:tabular-nums}
+.dw-result{font-size:16px;min-height:3em;margin:0 0 var(--cds-gap-sm)}
+.dw-muted{color:var(--color-fg-muted)}
+.dw-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.dw-legend span{display:inline-flex;align-items:center;gap:6px}
+.dw-sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.dw-foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:80ch}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--cds-gap-md)}
+.dw-about>div{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:14px var(--cds-pad-lg)}
+.dw-about h3{font-size:14px;font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.dw-about p{margin:0;font-size:14px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:0;margin:0;font-size:14px}
+.dw-steps>span{color:var(--color-fg-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid var(--color-border-line);border-radius:999px;color:var(--color-fg);text-decoration:none;background:var(--color-panel)}
+.dw-steps a:hover{border-color:var(--color-fg)}
+.dw-steps a i{font-style:normal;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.dw-take{margin:var(--cds-gap-md) 0 0;font-size:15px;line-height:1.55;max-width:78ch}
+.dw-take b{font-weight:var(--cds-font-weight-medium)}
+.dw-step{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 2px}
+</style>
+
+<style>
+/* ===================== THEME: every colour and font of this story lives here ===================== */
+#dash-root{--dash-gutter:0}
+.dw.pp{
+  --pp-paper:#EDF1EE;      /* page background (security-paper grey-green) */
+  --pp-panel:#FFFFFF;      /* cards */
+  --pp-ink:#132340;        /* text, axes, strong marks */
+  --pp-muted:#4A5772;      /* secondary text */
+  --pp-line:#C3CCD6;       /* borders */
+  --pp-grid:#E4E9EE;       /* chart gridlines */
+  --pp-tint:#E6ECF3;       /* quiet fills */
+  --pp-you:#C0143C;        /* YOU: waterline, your country, your cell */
+  --pp-you-soft:rgba(192,20,60,.13);
+  --pp-cmp:#1F63C9;        /* the comparison country */
+  --pp-gold:#9A6400;       /* "move up" arrow */
+  --pp-ghost:#7C8BA5;      /* your guess */
+  --pp-bead:#9AA6B8;       /* beads of other countries */
+  /* World Bank regions: categorical palette, fixed order (validated adjacent order) */
+  --pp-r-SSF:#257de0; --pp-r-SAS:#f47230; --pp-r-EAS:#00b894; --pp-r-MEA:#f2a600; --pp-r-LCN:#ee7fac; --pp-r-ECS:#008a17; --pp-r-NAC:#6a4ce2;
+  /* sequential ramp for money (light = little, dark = a lot) */
+  --pp-seq-0:#F3F8FE; --pp-seq-1:#B6D5F8; --pp-seq-2:#519ced; --pp-seq-3:#2370cd; --pp-seq-4:#0f4a96; --pp-seq-5:#0A2A55;
+  --pp-cover:#3B1631;      /* passport card cover */
+  --pp-cover-ink:#F3E3B5;  /* gold lettering on the cover */
+  --pp-font:'Avenir Next','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --pp-font-display:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --pp-font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  /* runtime tokens, mapped onto the theme */
+  --color-fg:var(--pp-ink);--color-fg-muted:var(--pp-muted);--color-bg:var(--pp-paper);--color-panel:var(--pp-panel);--color-border-line:var(--pp-line);
+  --cds-chart-grid:var(--pp-grid);--cds-text-secondary:var(--pp-muted);--cds-chart-reference:var(--pp-muted);--cds-surface-popover:#FFFFFF;--cds-border:var(--pp-line);
+  --cds-shadow-popover:0 6px 20px rgba(19,35,64,.18);--cds-radius:14px;
+  --font-anthropic-sans:var(--pp-font);--font-anthropic-serif:var(--pp-font-display);
+  --cc-scrim:rgba(19,35,64,.32);--cc-acc:var(--pp-you);--cc-hl:rgba(192,20,60,.12);--cc-dot:var(--pp-you);
+  background:var(--pp-paper);color:var(--pp-ink);color-scheme:light;padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box}
+/* =================================================================================================== */
+</style>
+
+<style>
+/* Explain drawer (Pattern C): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw{position:relative}
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:400 30px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:16.5px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-steps{margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.5}
+.cc-steps li{margin-bottom:6px}
+.cc-steps b{font-variant-numeric:tabular-nums}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:26px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<style>
+/* Story components */
+.pp .dw-title{font-size:clamp(36px,5.6vw,64px);letter-spacing:-.025em}
+.pp .dw-card{box-shadow:0 1px 0 rgba(19,35,64,.04)}
+.pp-head{position:relative}
+.pp-stampmark{float:right;width:min(220px,36%);margin:0 0 10px 20px;border:2.5px solid var(--pp-you);color:var(--pp-you);border-radius:14px;padding:10px 12px;transform:rotate(-5deg);text-align:center;font-family:var(--pp-font-mono);letter-spacing:.08em;opacity:.85}
+.pp-stampmark b{display:block;font-size:clamp(15px,1.8vw,20px)}
+.pp-stampmark span{display:block;font-size:11px}
+@media(max-width:640px){.pp-stampmark{display:none}}
+/* sticky "you" bar */
+.pp-bar{position:sticky;top:0;z-index:20;background:var(--pp-ink);color:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(19,35,64,.22)}
+.pp-bar .pp-sum{display:none}
+.pp-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px}
+.pp-f{display:grid;gap:3px;font-size:12px;color:rgba(255,255,255,.78)}
+.pp-f>span:first-child{white-space:nowrap}
+.pp-row{display:flex;gap:6px;align-items:center}
+.pp-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;box-sizing:border-box}
+.pp-in option{color:var(--pp-ink);background:#fff}
+select.pp-in{max-width:170px}
+.pp-num{width:6.5em;font-variant-numeric:tabular-nums}
+.pp-seg{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:10px;overflow:hidden}
+.pp-seg button{font:inherit;font-size:14px;min-height:40px;padding:0 9px;border:0;background:transparent;color:#fff;cursor:pointer;white-space:nowrap}
+.pp-seg button[aria-pressed=true]{background:#fff;color:var(--pp-ink);font-weight:600}
+.pp-seg button:disabled{opacity:.4;cursor:not-allowed}
+.pp-stepper{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.35);border-radius:10px}
+.pp-stepper button{width:40px;min-height:40px;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.pp-stepper output{min-width:2em;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.pp-res b{font-size:20px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-res .cc-t{color:rgba(255,255,255,.85);--cc-dot:#fff;margin-left:6px;font-size:13px}
+.pp-yr input{width:110px;accent-color:#fff;min-height:40px}
+.pp-yr output{font-weight:700;color:#fff}
+.pp-bar :focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pp-note{font-size:12px;color:rgba(255,255,255,.75);margin:6px 0 0;width:100%}
+.pp-note button{font:inherit;color:#fff;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 2px;min-height:24px}
+@media (max-width:760px){
+  .pp-bar{padding:8px 12px;border-radius:12px}
+  .pp-bar .pp-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;line-height:1.3}
+  .pp-sum-t b{font-variant-numeric:tabular-nums}
+  .pp-edit{font:inherit;font-size:14px;font-weight:600;min-height:40px;min-width:64px;border-radius:999px;border:1px solid #fff;background:#fff;color:var(--pp-ink);cursor:pointer;flex:none}
+  .pp-form{display:none;margin-top:8px}
+  .pp-bar.open .pp-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pp-bar.open .pp-f.wide{grid-column:1 / -1}
+  select.pp-in{max-width:none;width:100%}
+  .pp-row{min-width:0}
+  .pp-num{flex:1 1 0;min-width:0;width:auto}
+  .pp-row .pp-seg{flex:none}
+  .pp-units .pp-seg{display:flex}
+  .pp-units .pp-seg button{white-space:normal;line-height:1.2;flex:1 1 auto}
+  .pp-seg button{padding:0 8px}
+  .pp-yr input{width:100%}
+}
+/* badges */
+.pp-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 8px;border:1.5px solid currentColor;white-space:nowrap;vertical-align:middle}
+.pp-badge.I{color:#0B6B4B}.pp-badge.C{color:#8A4B00}.pp-badge.old{color:var(--pp-muted)}
+.pp-try{margin:var(--cds-gap-md) 0 0;font-size:15px;max-width:78ch;padding:10px 14px;border-radius:12px;background:var(--pp-tint)}
+.pp-read{font-size:15px;margin:10px 0 0;max-width:78ch;min-height:1.5em}
+.pp-kv b{font-variant-numeric:tabular-nums}
+.pp-kpi-you .dw-kpi-v{color:var(--pp-you)}
+.pp-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:var(--cds-gap-md)}
+.pp-ctl .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pp-ctl .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dw-chip.sm{min-height:40px;padding:0 12px;font-size:13.5px}
+.dw-chip .dw-sw{margin-right:6px;vertical-align:-1px}
+.pp-sel{font:inherit;font-size:15px;min-height:40px;padding:0 8px;border-radius:10px;border:1px solid var(--pp-line);background:#fff;color:var(--pp-ink);max-width:220px}
+.pp-canvas-wrap{position:relative;width:100%}
+.pp-canvas-wrap canvas{position:absolute;left:0;top:0}
+.pp-canvas-wrap svg{position:absolute;left:0;top:0}
+.pp-hit{position:absolute;left:0;top:0;right:0;bottom:0;touch-action:pan-y;cursor:crosshair}
+/* chapter 2 */
+.pp-dials{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.pp-swarm-cap{font-size:14px;color:var(--pp-muted);margin:4px 0 0}
+/* chapter 4 */
+.pp-yearbig{font-family:var(--pp-font-display);font-size:clamp(28px,4vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.pp-range{flex:1 1 200px;min-height:40px;accent-color:var(--pp-ink)}
+/* chapter 5 */
+.pp-theil{margin-top:var(--cds-gap-md)}
+.pp-tbar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--pp-line);font-size:13px;font-weight:600}
+.pp-tbar div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;transition:flex-basis .6s ease}
+.pp-tbar .b{background:var(--pp-ink);color:#fff}
+.pp-tbar .w{background:var(--pp-tint);color:var(--pp-ink)}
+@media (prefers-reduced-motion:reduce){.pp-tbar div{transition:none}}
+/* chapter 6: passport card */
+.pp-cardwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md)}
+.pp-pass{border-radius:18px;overflow:hidden;border:1px solid var(--pp-line);background:#FBF8F1;box-shadow:0 10px 30px rgba(19,35,64,.14);max-width:760px}
+.pp-pass-top{background:var(--pp-cover);color:var(--pp-cover-ink);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;font-family:var(--pp-font-mono);letter-spacing:.12em;font-size:12px}
+.pp-pass-top b{font-family:var(--pp-font-display);letter-spacing:.04em;font-size:clamp(18px,2.4vw,24px);font-weight:400}
+.pp-pass-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 22px;padding:16px 18px 6px;
+  background-image:repeating-linear-gradient(135deg,rgba(19,35,64,.025) 0 2px,transparent 2px 9px)}
+.pp-field .l{font-family:var(--pp-font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pp-muted)}
+.pp-field .v{font-family:var(--pp-font-display);font-size:clamp(24px,3vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
+.pp-field .s{font-size:12.5px;color:var(--pp-muted)}
+.pp-pass-sec{padding:10px 18px 12px;border-top:1px dashed var(--pp-line)}
+.pp-pass-sec h4{margin:0 0 8px;font-family:var(--pp-font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pp-muted);font-weight:400}
+.pp-rungrow{display:grid;grid-template-columns:minmax(90px,1.1fr) 2fr auto;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.pp-rungrow .bar{height:10px;background:var(--pp-tint);border-radius:5px;position:relative;overflow:hidden}
+.pp-rungrow .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--pp-ink);border-radius:5px}
+.pp-rungrow .bar i.you{background:var(--pp-you)}
+.pp-days{display:flex;flex-wrap:wrap;gap:2px;max-width:560px;margin:6px 0}
+.pp-days i{width:7px;height:7px;border-radius:1.5px;background:var(--pp-tint)}
+.pp-days i.on{background:var(--pp-you)}
+.pp-mrz{font-family:var(--pp-font-mono);font-size:clamp(10px,1.6vw,13px);letter-spacing:.14em;padding:10px 18px 14px;color:var(--pp-ink);background:#F1ECDF;overflow-wrap:anywhere;line-height:1.5}
+.pp-cardbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+
+<div class="dw pp">
+  <header id="top" class="pp-head">
+    <div class="pp-stampmark" aria-hidden="true"><span>WORLD LADDER</span><b>ENTRY</b><span data-pp="stampyear">2024</span></div>
+    <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 5 · Incomes in <span data-pp="ncountries">172</span> countries, World Bank household surveys</p>
+    <h1 class="dw-title">The Passport Premium</h1>
+    <p class="dw-dek">Type in your household’s income once. First see where it puts you at home, then on the ladder of the whole world. The country you live in goes with more of the gap between people than your rung on your own ladder: in <b data-pp="dek-year">—</b>, <b data-pp="dek-btw">—</b> of world income inequality lay <button type="button" class="cc-t" data-term="theil" aria-haspopup="dialog" aria-expanded="false">between countries</button>.</p>
+  </header>
+
+  <div class="pp-bar" id="pp-bar" role="region" aria-label="You: your country and household income, used by every chapter">
+    <div class="pp-sum"><span class="pp-sum-t" data-pp="sum">—</span><button type="button" class="pp-edit" aria-expanded="false" aria-controls="pp-form">Edit</button></div>
+    <div class="pp-form" id="pp-form">
+      <label class="pp-f wide"><span>Your country</span><select id="pp-country" class="pp-in" aria-label="Your country"></select></label>
+      <div class="pp-f wide"><span id="pp-inc-lab">Household income</span>
+        <div class="pp-row"><input id="pp-income" class="pp-in pp-num" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-labelledby="pp-inc-lab">
+        <div class="pp-seg" role="group" aria-label="Income period"><button type="button" data-period="month" aria-pressed="true">a month</button><button type="button" data-period="year" aria-pressed="false">a year</button></div></div></div>
+      <div class="pp-f"><span id="pp-hh-lab">People sharing it</span><div class="pp-stepper" role="group" aria-labelledby="pp-hh-lab"><button type="button" data-hh="-1" aria-label="One person fewer">−</button><output id="pp-hh" aria-live="polite">1</output><button type="button" data-hh="1" aria-label="One person more">+</button></div></div>
+      <div class="pp-f pp-res"><span>Per person, per day</span><span><b data-pp="perday">—</b><button type="button" class="cc-t" data-term="convert" aria-haspopup="dialog" aria-expanded="false">how?</button></span></div>
+      <div class="pp-f wide pp-units"><span>Show money as</span><div class="pp-seg" role="group" aria-label="Units for money"><button type="button" data-units="usd" aria-pressed="true">$ a day</button><button type="button" data-units="lcu" aria-pressed="false" data-pp="unit-lcu">local a month</button></div></div>
+      <label class="pp-f pp-yr"><span>World year <output data-pp="year">—</output></span><input type="range" id="pp-year" min="1990" max="2025" step="1" value="2024" aria-label="Year for the world ladder"></label>
+      <p class="pp-note" data-pp="barnote"></p>
+    </div>
+  </div>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What’s counted</h3><p>The income or spending of the average person in each household, from the latest <button type="button" class="cc-t" data-term="survey" aria-haspopup="dialog" aria-expanded="false">household survey</button> of <b data-pp="ncountries2">—</b> countries, in <button type="button" class="cc-t" data-term="ppp" aria-haspopup="dialog" aria-expanded="false">2021 PPP dollars</button> a day. Each country is cut into 100 equal groups, its <button type="button" class="cc-t" data-term="percentile" aria-haspopup="dialog" aria-expanded="false">percentiles</button>.</p></div>
+    <div><h3>What’s left out</h3><p>Surveys miss most of the very rich, so the top of every ladder is too low. Some countries measure spending, others income: a badge says which. For the world ladder, <button type="button" class="cc-t" data-term="lineup" aria-haspopup="dialog" aria-expanded="false">years between surveys are filled in</button> by the World Bank.</p></div>
+    <div><h3>Where it comes from</h3><p>The World Bank’s <button type="button" class="cc-t" data-term="pip" aria-haspopup="dialog" aria-expanded="false">Poverty and Inequality Platform</button>, plus its price and exchange data to turn your income into the same units. All free to reuse (CC BY 4.0).</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#staircase"><i>1</i>Staircase of nations</a><a href="#guess"><i>2</i>Guess your rank</a><a href="#rungs"><i>3</i>Matching rungs</a><a href="#mountain"><i>4</i>World mountain</a><a href="#grid"><i>5</i>Move up or move country</a><a href="#card"><i>6</i>Your passport card</a></nav>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card pp-kpi-you"><div class="dw-kpi-l">You, per person per day</div><div class="dw-kpi-v" data-pp="k-day">—</div><div class="dw-kpi-s" data-pp="k-day-s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Your rank at home</div><div class="dw-kpi-v" data-pp="k-home">—</div><div class="dw-kpi-s" data-pp="k-home-s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Your rank in the world</div><div class="dw-kpi-v" data-pp="k-world">—</div><div class="dw-kpi-s" data-pp="k-world-s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">World inequality between countries</div><div class="dw-kpi-v" data-pp="k-btw">—</div><div class="dw-kpi-s" data-pp="k-btw-s">—</div></div>
+  </div>
+
+  <section class="dw-card" id="staircase">
+    <p class="dw-step">Chapter 1 · The staircase of nations</p>
+    <h2 class="dw-h2" data-pp="h1">—</h2>
+    <p class="dw-sub">Each thin row is one country: 100 beads, one for each <button type="button" class="cc-t" data-term="percentile" aria-haspopup="dialog" aria-expanded="false">percentile</button>, from its poorest hundredth on the left to its richest on the right. The scale is <button type="button" class="cc-t" data-term="log" aria-haspopup="dialog" aria-expanded="false">logarithmic</button>, so each step doubles the money. The red line is you. Hover or tap a row to read a bead; tapping also makes that country the comparison in Chapter 3.</p>
+    <div class="pp-ctl">
+      <div class="grp" role="group" aria-label="Sort the countries"><span class="lab">Sort by</span><button type="button" class="dw-chip sm" data-sort="median" aria-pressed="true">Middle income</button><button type="button" class="dw-chip sm" data-sort="gini" aria-pressed="false">Inequality (Gini)</button><button type="button" class="dw-chip sm" data-sort="region" aria-pressed="false">Region</button></div>
+      <div class="grp"><button type="button" class="dw-chip sm" data-incomeonly aria-pressed="false">Income surveys only</button></div>
+    </div>
+    <div class="dw-legend" data-pp="reglegend"></div>
+    <div class="pp-canvas-wrap" id="pp-stair" role="img" aria-label="Staircase of nations: 100 percentile beads per country on a log scale"></div>
+    <p class="pp-read" data-pp="stair-read" aria-live="polite"></p>
+    <p class="pp-try"><b>Try this:</b> find the first row, from the top, whose richest bead sits left of your red line. Then sort by inequality: wide ladders and narrow ones sit at every level of income.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-pp="t1">—</span></p>
+  </section>
+
+  <section class="dw-card" id="guess">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2">Guess first: your rank at home says little about your rank in the world</h2>
+    <p class="dw-sub">The left dial is your place at home: the share of people in your country who live on less than you. Now guess the right dial: what share of the whole world lives on less than you, in <b data-pp="g-year">—</b>? Drag the slider, then press Reveal.</p>
+    <div class="pp-dials" id="pp-dials"></div>
+    <div class="dw-guessrow">
+      <label for="pp-guess">My guess: richer than</label>
+      <input type="range" id="pp-guess" min="0" max="100" step="1" value="50" aria-label="Guess: percent of the world living on less than you">
+      <output data-pp="guess" for="pp-guess">50%</output>
+      <button type="button" class="dw-btn" id="pp-reveal">Reveal</button>
+    </div>
+    <p class="dw-result" data-pp="g-result" aria-live="polite">Make your guess, then press Reveal.</p>
+    <div class="dw-fig" id="pp-swarm" role="img" aria-label="100 people of the world; the filled ones live on less than you"></div>
+    <p class="pp-swarm-cap" data-pp="swarm-cap"></p>
+    <p class="pp-try"><b>Try this:</b> after the reveal, set the household size in the bar to 4 and watch both dials. Then pick a country where your income would be middling and guess again.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-pp="t2">—</span></p>
+  </section>
+
+  <section class="dw-card" id="rungs">
+    <p class="dw-step">Chapter 3 · Matching rungs</p>
+    <h2 class="dw-h2" data-pp="h3">—</h2>
+    <p class="dw-sub">Two ladders, each from its poorest percentile (left) to its richest (right). Each grey line joins a rung on the top ladder to the rung of the bottom ladder with the same income. Drag the red handle along the top ladder, or use the slider, to move one rung.</p>
+    <div class="dw-chips" role="group" aria-label="Ready-made pairs">
+      <button type="button" class="dw-chip sm" data-pair="me" aria-pressed="true">My country</button>
+      <button type="button" class="dw-chip sm" data-pair="DNK,IND" aria-pressed="false">Denmark – India</button>
+      <button type="button" class="dw-chip sm" data-pair="USA,MEX" aria-pressed="false">US – Mexico</button>
+      <button type="button" class="dw-chip sm" data-pair="NLD,NGA" aria-pressed="false">Netherlands – Nigeria</button>
+      <label class="pp-ctl" style="margin:0"><span class="lab">Compare with</span><select class="pp-sel" id="pp-cmp" aria-label="Country to compare with"></select></label>
+    </div>
+    <div class="dw-fig" id="pp-rungs"></div>
+    <div class="dw-guessrow"><label for="pp-rung">Rung on the top ladder</label><input type="range" id="pp-rung" min="1" max="99" step="1" value="50" aria-label="Percentile on the top ladder"><output data-pp="rungval">50th</output></div>
+    <p class="pp-read" data-pp="rung-read" aria-live="polite"></p>
+    <p class="pp-try"><b>Try this:</b> tap Denmark – India and drag to the 10th percentile. Then compare your own country with its neighbour.</p>
+    <p class="dw-take"><b>What it shows:</b> two ladders cross where a low rung in one country pays as much as a high rung in another. That gap, for the same person with the same rank, is the <button type="button" class="cc-t" data-term="premium" aria-haspopup="dialog" aria-expanded="false">passport premium</button>.</p>
+  </section>
+
+  <section class="dw-card" id="mountain">
+    <p class="dw-step">Chapter 4 · The world mountain</p>
+    <h2 class="dw-h2" data-pp="h4">—</h2>
+    <p class="dw-sub">Everyone in the world, stacked by region along the same log scale of income a day. The higher the mountain, the more people live at that income. The red outline is your country, the red line is you, the dashed line is the <button type="button" class="cc-t" data-term="povline" aria-haspopup="dialog" aria-expanded="false">$3 extreme-poverty line</button>. Below: how fast each percentile of the world grew since 1990.</p>
+    <div class="pp-ctl">
+      <button type="button" class="dw-btn" id="pp-play" aria-label="Play the years 1990 to 2025">▶ Play</button>
+      <span class="pp-yearbig" data-pp="m-year" aria-live="off">—</span>
+      <input type="range" class="pp-range" id="pp-myear" min="1990" max="2025" step="1" value="2024" aria-label="Year of the world mountain">
+      <div class="grp" role="group" aria-label="People or share"><button type="button" class="dw-chip sm" data-mt="count" aria-pressed="true">People</button><button type="button" class="dw-chip sm" data-mt="share" aria-pressed="false">Share of world</button></div>
+    </div>
+    <div class="dw-chips" role="group" aria-label="Show one region" data-pp="regchips"></div>
+    <div class="dw-fig" id="pp-mount"></div>
+    <div class="dw-fig" id="pp-gic" style="margin-top:8px"></div>
+    <p class="pp-read" data-pp="m-read" aria-live="polite"></p>
+    <p class="pp-try"><b>Try this:</b> press Play and watch South Asia and East Asia slide right, then pick Sub-Saharan Africa alone. Where is its peak in 2025 compared with the $3 line?</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-pp="t4">—</span></p>
+  </section>
+
+  <section class="dw-card" id="grid">
+    <p class="dw-step">Chapter 5 · Move up or move country</p>
+    <h2 class="dw-h2" data-pp="h5">—</h2>
+    <p class="dw-sub">Rows are countries (richest at the top), columns their ten <button type="button" class="cc-t" data-term="decile" aria-haspopup="dialog" aria-expanded="false">tenths</button> from poorest to richest; the darker the cell, the higher its average income. Your cell has a red outline. The gold arrow moves you to the top tenth at home; the blue arrow keeps your tenth but moves you to another country. Tap any cell.</p>
+    <div class="pp-ctl">
+      <div class="grp" role="group" aria-label="Move to which country"><span class="lab">Move to</span><button type="button" class="dw-chip sm" data-dest="USA" aria-pressed="true">United States</button><button type="button" class="dw-chip sm" data-dest="DEU" aria-pressed="false">Germany</button><button type="button" class="dw-chip sm" data-dest="IND" aria-pressed="false">India</button><select class="pp-sel" id="pp-dest" aria-label="Any other country"></select></div>
+      <div class="grp"><button type="button" class="dw-chip sm" data-incomeonly aria-pressed="false">Income surveys only</button></div>
+    </div>
+    <div class="dw-fig" id="pp-grid"></div>
+    <p class="pp-read" data-pp="grid-read" aria-live="polite"></p>
+    <div class="pp-theil">
+      <div class="pp-ctl" style="margin-bottom:8px"><b style="font-size:15px">Where world inequality lies, <span data-pp="th-year">—</span></b>
+        <div class="grp" role="group" aria-label="Inequality measure"><button type="button" class="dw-chip sm" data-theil="T" aria-pressed="true">Theil index</button><button type="button" class="dw-chip sm" data-theil="L" aria-pressed="false">Mean log deviation</button><button type="button" class="dw-chip sm" data-theil="V" aria-pressed="false">Variance of logs</button></div></div>
+      <div class="pp-tbar" data-pp="tbar" role="img"></div>
+      <div class="dw-fig" id="pp-tspark" style="margin-top:6px"></div>
+      <p class="pp-read" data-pp="th-read"></p>
+    </div>
+    <p class="pp-try"><b>Try this:</b> tap your own row’s top cell, then tap the cell under it in a poorer country. Switch the destination to India: who would gain by moving there?</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-pp="t5">—</span> <button type="button" class="cc-t" data-term="milanovic" aria-haspopup="dialog" aria-expanded="false">Branko Milanovic</button> found that a person’s country explains more than one-half of the variation in income across the world’s percentile groups. Our own split, from the data on this page, is in the bar above.</p>
+  </section>
+
+  <section class="dw-card" id="card">
+    <p class="dw-step">Chapter 6 · What this means for you</p>
+    <h2 class="dw-h2" data-pp="h6">—</h2>
+    <p class="dw-sub">Your ranks in one place, with their ranges. Change the bar at the top to look up any country and any income. The comparison below shows how far one hundredth of your income would go for the poorest tenth of another country.</p>
+    <div class="pp-cardwrap">
+      <div class="pp-pass" id="pp-card" aria-live="polite"></div>
+      <div class="pp-cardbtns"><label class="pp-ctl" style="margin:0"><span class="lab">Days of income in</span><select class="pp-sel" id="pp-days" aria-label="Country for the days comparison"></select></label><button type="button" class="dw-btn" id="pp-copy">Copy card as text</button><button type="button" class="dw-chip" id="pp-share" hidden>Share…</button><span class="dw-muted" data-pp="copied" aria-live="polite"></span></div>
+    </div>
+    <p class="pp-try"><b>Try this:</b> pick a country with a <button type="button" class="cc-t" data-term="survey" aria-haspopup="dialog" aria-expanded="false">consumption survey</button>, such as India, and compare it with one that measures income. The badge on the card tells you how comparable the two ranks are.</p>
+    <p class="dw-take"><b>What it shows:</b> your passport is not a rank you earned, and it is not the whole story either: within every country, ladders are long. The numbers here are informational, with ranges: small changes in how income is measured can move a rank by several places.</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Percentiles come from the World Bank Poverty and Inequality Platform (PIP) API, data version <span data-pp="pipver">—</span>. For each country’s latest survey we asked PIP for the income at which 1%, 2%, … 99% of people are poorer (the “popshare” query). With each answer PIP also gives the poverty gap, which tells how much money the people below that line hold, so we could rebuild the average of each percentile group. The world ladder, the mountain and the inequality split use PIP’s “lined-up” estimates for 218 economies in every year from 1990 to 2025, pooled with population weights; 2025 is a nowcast. Your country’s outline on the mountain is a smooth curve drawn through its lined-up 1st, 10th, 20th … 90th and 99th percentiles, so the share of people between any two of them is exact; the poorest and richest 1% are left out. Our rebuilt world share below $3 a day is checked against PIP’s own figure for every year (it differs by less than <span data-pp="maxdiff">—</span> of a percentage point). Your income is turned into 2021 PPP dollars per person per day with the World Bank’s consumer price index and its 2021 PPP conversion factor for household consumption. Ranks are shown with a range for an income 20% lower to 25% higher, because taxes, benefits in kind, irregular income and price differences inside a country all move the true figure. The data-prep scripts and notes are in the site’s source.</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-ppp">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="convert" hidden><h2 id="cc-h-convert">How your income is converted</h2><p class="cc-txt">The World Bank compares people with one ruler: money per person per day, in dollars that buy the same amount everywhere at 2021 prices. Here is your number, step by step:</p><ol class="cc-steps" data-pp="convsteps"></ol><p class="cc-fact" data-pp="convband">—</p><p class="cc-txt">PIP divides a household’s income or spending equally among everyone in it, children included, so we do the same. Surveys usually measure income after tax; if you typed a gross salary, use a lower number.</p><p class="cc-src">Sources: <a href="https://data.worldbank.org/indicator/PA.NUS.PRVT.PP" target="_blank" rel="noopener">WDI, PPP conversion factor, private consumption</a>; <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL" target="_blank" rel="noopener">WDI, consumer price index</a> (CC BY 4.0)</p></section>
+      <section class="cc-term" data-k="ppp" hidden><h2 id="cc-h-ppp">2021 PPP dollars</h2><p class="cc-txt">Purchasing power parity (PPP) dollars correct for price differences between countries: one PPP dollar buys the same basket of goods in Lagos as one dollar did in the United States. “2021” means prices are held at their 2021 level, so years can be compared.</p><p class="cc-fact">Every amount on this page is per person, per day, in 2021 PPP dollars, unless you switch the bar to your own currency.</p><p class="cc-src">Source: <a href="https://pip.worldbank.org" target="_blank" rel="noopener">World Bank, Poverty and Inequality Platform</a></p></section>
+      <section class="cc-term" data-k="percentile" hidden><h2 id="cc-h-percentile">Percentile</h2><p class="cc-txt">Line up everyone in a country from the poorest to the richest and cut the line into 100 equal groups. Each group is a percentile. Being at the 70th percentile means 70% of people live on less than you.</p><p class="cc-fact">Each bead on this page is the average of one of those groups, rebuilt from PIP’s data.</p><p class="cc-src">Source: <a href="https://pip.worldbank.org" target="_blank" rel="noopener">World Bank, Poverty and Inequality Platform</a></p></section>
+      <section class="cc-term" data-k="decile" hidden><h2 id="cc-h-decile">Tenths (deciles)</h2><p class="cc-txt">The same line of people, cut into ten equal groups instead of 100. The first tenth is the poorest 10%, the tenth tenth the richest 10%. Each cell in Chapter 5 is the average of ten percentile groups.</p><p class="cc-src">Calculated from the percentile data on this page</p></section>
+      <section class="cc-term" data-k="log" hidden><h2 id="cc-h-log">Logarithmic scale</h2><p class="cc-txt">On this scale, the distance from $1 to $2 a day equals the distance from $50 to $100: every equal step is a doubling. It lets very poor and very rich countries share one chart, and it matches how a few dollars matter more at the bottom than at the top.</p><p class="cc-src">A standard way to draw incomes</p></section>
+      <section class="cc-term" data-k="survey" hidden><h2 id="cc-h-survey">Household surveys: income or consumption</h2><p class="cc-txt">Each country’s ladder comes from a household survey. About two in five measure what households spend (consumption), mostly in Africa and Asia; the rest measure what they earn (income), mostly in Europe and the Americas. Income is usually higher than spending, especially at the top, so comparing an income country with a consumption country widens the gap a little.</p><p class="cc-fact" data-pp="survey-fact">—</p><p class="cc-txt">Surveys also miss most of the very rich, and some are old: the survey year is shown with every country.</p><p class="cc-src">Source: <a href="https://pip.worldbank.org" target="_blank" rel="noopener">World Bank, Poverty and Inequality Platform</a></p></section>
+      <section class="cc-term" data-k="lineup" hidden><h2 id="cc-h-lineup">Filled-in years</h2><p class="cc-txt">Countries run surveys every few years, not every year. To build a world ladder for one year, the World Bank moves each country’s nearest survey forward or back in time with growth in national accounts (“lined-up” estimates), and estimates the 46 economies without a usable survey from similar countries.</p><p class="cc-fact">2025 is a nowcast: an early estimate that will change as new surveys arrive.</p><p class="cc-src">Source: <a href="https://pip.worldbank.org" target="_blank" rel="noopener">World Bank, Poverty and Inequality Platform</a></p></section>
+      <section class="cc-term" data-k="pip" hidden><h2 id="cc-h-pip">Poverty and Inequality Platform</h2><p class="cc-txt">PIP is the World Bank’s official source for global poverty and inequality numbers, built from more than 2,500 household surveys. It is free and open, with a public API that this page’s data was read from.</p><p class="cc-fact" data-pp="pip-fact">—</p><p class="cc-src">Source: <a href="https://pip.worldbank.org" target="_blank" rel="noopener">pip.worldbank.org</a> · licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p></section>
+      <section class="cc-term" data-k="theil" hidden><h2 id="cc-h-theil">Inequality between and within countries</h2><p class="cc-txt">Some inequality measures can be split exactly into two parts: the gaps between country averages (as if everyone in a country had the average income) and the gaps inside countries. The Theil index and the mean log deviation are two such measures; the variance of log income is a third, and the one closest to Milanovic’s method.</p><p class="cc-fact" data-pp="theil-fact">—</p><p class="cc-txt">We computed these ourselves from 100 groups per country, so inequality inside each group is ignored: the “within” part is a little too small.</p><p class="cc-src">Calculated from <a href="https://pip.worldbank.org" target="_blank" rel="noopener">PIP lined-up percentiles</a></p></section>
+      <section class="cc-term" data-k="milanovic" hidden><h2 id="cc-h-milanovic">Branko Milanovic’s finding</h2><p class="cc-txt">In 2015 the economist Branko Milanovic used household surveys from more than 100 countries to ask how much of a person’s income is decided by where they live. He found that the country you live in, together with your place in its income ladder, explains more than one-half of the variation in income across the world’s percentile groups.</p><p class="cc-fact">“Global Inequality of Opportunity: How Much of Our Income Is Determined by Where We Live?” Review of Economics and Statistics 97(2), 2015</p><p class="cc-src">Source: <a href="https://ideas.repec.org/a/tpr/restat/v97y2015i2p452-460.html" target="_blank" rel="noopener">RePEc record of the article</a></p></section>
+      <section class="cc-term" data-k="premium" hidden><h2 id="cc-h-premium">The passport premium</h2><p class="cc-txt">The extra income that goes with living in a richer country, for a person with the same rank on their own ladder. It is a gap in the data, not a promise: people who move do not simply take the income of the rung they land on.</p><p class="cc-src">Term used on this page</p></section>
+      <section class="cc-term" data-k="povline" hidden><h2 id="cc-h-povline">The $3 poverty line</h2><p class="cc-txt">The World Bank’s international line for extreme poverty: $3.00 a day per person in 2021 PPP dollars. It is the default line in the PIP data used here; PIP also shows $4.20 and $8.30 lines for lower- and upper-middle-income countries.</p><p class="cc-fact" data-pp="pov-fact">—</p><p class="cc-src">Source: <a href="https://pip.worldbank.org" target="_blank" rel="noopener">World Bank, PIP (poverty lines listed by its API)</a></p></section>
+      <section class="cc-term" data-k="band" hidden><h2 id="cc-h-band">Why a range, not one rank</h2><p class="cc-txt">Your rank depends on details no form can capture: taxes, benefits in kind, irregular income, how prices in your city compare with your country’s average, and how old the survey is. So every rank on this page comes with the range you would get if your true income were 20% lower or 25% higher.</p><p class="cc-fact" data-pp="band-fact">—</p><p class="cc-src">A sensitivity range chosen for this page, not a statistical interval</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="convert">How your income is converted</button><button type="button" class="cc-chip" data-term="ppp">2021 PPP dollars</button><button type="button" class="cc-chip" data-term="percentile">Percentile</button><button type="button" class="cc-chip" data-term="decile">Tenths</button><button type="button" class="cc-chip" data-term="log">Logarithmic scale</button><button type="button" class="cc-chip" data-term="survey">Income or consumption</button><button type="button" class="cc-chip" data-term="lineup">Filled-in years</button><button type="button" class="cc-chip" data-term="pip">PIP</button><button type="button" class="cc-chip" data-term="theil">Between and within</button><button type="button" class="cc-chip" data-term="milanovic">Milanovic’s finding</button><button type="button" class="cc-chip" data-term="premium">Passport premium</button><button type="button" class="cc-chip" data-term="povline">$3 poverty line</button><button type="button" class="cc-chip" data-term="band">Why a range</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+/* ============ helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR = RM ? 0 : 650;
+const css = (v) => getComputedStyle(document.querySelector('.dw.pp')).getPropertyValue(v).trim();
+const REG_ORDER = ['SSF', 'SAS', 'EAS', 'MEA', 'LCN', 'ECS', 'NAC'];
+const REG_NAME = {SSF: 'Sub-Saharan Africa', SAS: 'South Asia', EAS: 'East Asia & Pacific', MEA: 'Middle East, North Africa, Afghanistan & Pakistan', LCN: 'Latin America & Caribbean', ECS: 'Europe & Central Asia', NAC: 'North America'};
+const REG_TINY = {SSF: 'Sub-Saharan', SAS: 'South Asia', EAS: 'East Asia', MEA: 'Middle East', LCN: 'Latin Am.', ECS: 'Europe', NAC: 'N. America'};
+const REG_SHORT = {SSF: 'Sub-Saharan Africa', SAS: 'South Asia', EAS: 'East Asia & Pacific', MEA: 'Middle East & N. Africa', LCN: 'Latin America', ECS: 'Europe & C. Asia', NAC: 'North America'};
+const ord = (n) => { n = Math.round(n); const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const fill = (sel, parts) => {
+  const els = typeof sel === 'string' ? $$('[data-pp="' + sel + '"]') : [sel];
+  els.forEach((e) => e && e.replaceChildren(...[].concat(parts).filter((p) => p != null && p !== false).map((p) => {
+    if (typeof p === 'string' || typeof p === 'number') return document.createTextNode(String(p));
+    if (p instanceof Node) return p;
+    const b = document.createElement(p.t || 'b'); b.textContent = p.b; if (p.c) b.className = p.c; if (p.title) b.title = p.title; return b;
+  })));
+};
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const pct0 = (v) => Math.round(v * 100) + '%';
+window.PPH = {ord};
+
+/* ============ data ============ */
+let CT = [], BY = new Map(), WY = new Map(), MT = new Map(), CD = new Map(), META = {}, YEARS = [1990, 2025], LATEST = 2024;
+let XDOM = [0.2, 1000], BINS = null;
+function parse() {
+  const arr = (s) => String(s).split(' ').map(Number);
+  CT = dash.data('countries').data.map((r) => {
+    const c = {code: r.code, name: r.name, region: r.region, svy: Math.floor(+r.svy), welfare: r.welfare, level: r.level, mean: +r.mean, median: +r.median,
+      gini: r.gini == null ? null : +r.gini, pop: +r.pop_m, cur: r.cur || '', ppp: r.ppp21 == null ? null : +r.ppp21, cpiY: r.cpi_y == null ? null : +r.cpi_y,
+      cpiR: r.cpi_ratio == null ? null : +r.cpi_ratio, pppSrc: r.ppp_src, q: arr(r.q), a: arr(r.a)};
+    c.lo = Math.log(c.a[0] < c.q[0] ? c.a[0] * c.a[0] / c.q[0] : c.q[0] * 0.7);
+    c.hi = Math.log(c.a[99] > c.q[98] ? c.a[99] * c.a[99] / c.q[98] : c.q[98] * 1.5);
+    c.xs = [c.lo, ...c.q.map(Math.log), c.hi];
+    c.dm = d3.range(10).map((d) => d3.mean(c.a.slice(d * 10, d * 10 + 10)));
+    c.conv = !!(c.ppp && c.cpiR);
+    return c;
+  });
+  BY = new Map(CT.map((c) => [c.code, c]));
+  dash.data('world').data.forEach((r) => {
+    const o = {}; Object.keys(r).forEach((k) => { o[k] = k === 'q' ? arr(r.q) : k === 'est' ? r[k] : +r[k]; });
+    o.lq = o.q.map(Math.log); WY.set(o.year, o);
+  });
+  dash.data('mountain').data.forEach((r) => MT.set(r.year + '|' + r.region, arr(r.pop_m)));
+  dash.data('cdec').data.forEach((r) => { const m = {}; Object.keys(r).forEach((k) => { if (k !== 'code' && r[k]) m[k] = arr(r[k]); }); CD.set(r.code, m); });
+  META = dash.data('meta').data;
+  YEARS = META.years;
+  LATEST = [...WY.values()].filter((w) => w.est !== 'nowcast').reduce((a, w) => Math.max(a, w.year), 1990);
+  BINS = META.bins;
+  XDOM = [Math.max(0.1, d3.min(CT, (c) => c.a[0]) * 0.85), d3.max(CT, (c) => c.a[99]) * 1.15];
+}
+
+/* ============ maths ============ */
+// share of a country's people (0-100) living on less than d $/day: piecewise log-linear between percentile thresholds
+const pctIn = (c, d) => {
+  const x = Math.log(d), xs = c.xs;
+  if (x <= xs[0]) return 0; if (x >= xs[100]) return 100;
+  let i = d3.bisectRight(xs, x) - 1; i = Math.max(0, Math.min(99, i));
+  return i + (x - xs[i]) / ((xs[i + 1] - xs[i]) || 1);
+};
+const incAt = (c, p) => { p = Math.max(0, Math.min(100, p)); const i = Math.min(99, Math.floor(p)); return Math.exp(c.xs[i] + (p - i) * (c.xs[i + 1] - c.xs[i])); };
+// world share (0-100) on less than d, from 199 world quantiles at 0.5% steps
+const worldPct = (y, d) => {
+  const w = WY.get(y); if (!w) return null; const x = Math.log(d), lq = w.lq;
+  if (x <= lq[0]) return 0.5; if (x >= lq[198]) return 99.5;
+  const i = d3.bisectRight(lq, x) - 1;
+  return 0.5 * (i + 1) + 0.5 * (x - lq[i]) / ((lq[i + 1] - lq[i]) || 1);
+};
+const worldInc = (y, p) => { const w = WY.get(y); const i = Math.max(0, Math.min(198, Math.round(p * 2) - 1)); return w.q[i]; };
+
+/* ============ state + pub/sub ============ */
+const S = window.PPS = {country: 'NLD', income: null, custom: false, period: 'month', hh: 1, entry: 'lcu', units: 'usd', year: 2024,
+  top: null, cmp: 'IND', dragP: null, sort: 'median', incomeOnly: false, guess: 50, revealed: false,
+  dest: 'USA', theil: 'T', mtMode: 'count', mtRegion: 'all', daysIn: null, pick: null};
+const YOU = ['country', 'income', 'period', 'hh', 'entry'];
+const MODS = [];
+const mod = (deps, fn) => MODS.push({deps, fn});
+function set(p) {
+  const keys = Object.keys(p); Object.assign(S, p);
+  MODS.forEach((m) => { if (m.deps === '*' || keys.some((k) => m.deps.includes(k))) { try { m.fn(keys); } catch (e) { console.error(e); } } });
+}
+window.ppSet = set;
+const C = () => BY.get(S.country);
+const TOP = () => BY.get(S.top || S.country);
+const CMP = () => BY.get(S.cmp);
+function you() {
+  const c = C(), per = S.period === 'month' ? 12 : 1;
+  const annual = (S.income || 0) * per / S.hh;
+  const d = S.entry === 'lcu' && c.conv ? annual / c.cpiR / c.ppp / 365 : annual / 365;
+  return {d: Math.max(0.01, d), lo: Math.max(0.01, d * 0.8), hi: Math.max(0.01, d * 1.25)};
+}
+const toLcuMonth = (d, c = C()) => d * 365 / 12 * c.ppp * c.cpiR;
+const lcuOn = () => S.units === 'lcu' && C().conv;
+const usd = (d) => '$' + (d < 10 ? d.toFixed(2) : d < 100 ? d.toFixed(1) : d3.format(',.0f')(d));
+const lcuFmt = (v) => v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : d3.format(',.3r')(v);
+const money = (d, short) => lcuOn() ? lcuFmt(toLcuMonth(d)) + (short ? '' : ' ' + C().cur) + '/month' : usd(d) + '/day';
+const unitLabel = () => lcuOn() ? C().cur + ' per person per month, at today’s prices' : '2021 PPP $ per person per day';
+// nice axis ticks in the chosen unit, positioned on a $/day scale
+function moneyTicks(x, narrow) {
+  const f = lcuOn() ? 365 / 12 * C().ppp * C().cpiR : 1;
+  const [a, b] = x.domain().map((v) => v * f);
+  const mant = narrow ? [1, 3] : [1, 2, 5];
+  const out = [];
+  for (let e = Math.floor(Math.log10(a)) - 1; e <= Math.ceil(Math.log10(b)); e++) mant.forEach((m) => { const v = m * Math.pow(10, e); if (v >= a && v <= b) out.push(v); });
+  const fmt = (v) => lcuOn() ? d3.format('~s')(v).replace('G', 'bn') : '$' + d3.format('~g')(v);
+  return out.map((v) => ({d: v / f, label: fmt(v)}));
+}
+const badge = (c, withYear) => {
+  const s = el('span', 'pp-badge ' + c.welfare, (c.welfare === 'I' ? 'Income' : 'Consumption') + (withYear ? ' · ' + c.svy : ''));
+  s.title = (c.welfare === 'I' ? 'Income survey' : 'Consumption survey') + ', ' + c.svy + (c.level === 'U' ? ', urban areas only' : '');
+  return s;
+};
+const regColor = (r) => css('--pp-r-' + r) || '#888';
+let SEQ = null;
+const seqColor = (d) => SEQ(d);
+function initColors() {
+  const ramp = [0, 1, 2, 3, 4, 5].map((i) => css('--pp-seq-' + i));
+  const sc = d3.scaleLog().domain([1, 120]).range([0, 1]).clamp(true);
+  const it = d3.piecewise(d3.interpolateLab, ramp);
+  SEQ = (d) => it(sc(d));
+}
+
+/* ============ tooltip ============ */
+function tipFor(host) {
+  let t = host.querySelector(':scope > .dw-tip');
+  if (!t) { t = el('div', 'dw-tip'); t.hidden = true; host.appendChild(t); }
+  return {
+    show(lines, x, y) {
+      t.replaceChildren(...lines.map((l, i) => { const d = el('div'); if (i === 0) { d.appendChild(el('b', null, l)); } else if (Array.isArray(l)) { d.append(l[0] + ': '); d.appendChild(el('b', null, l[1])); } else d.textContent = l; return d; }));
+      t.hidden = false;
+      const W = host.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+      t.style.left = Math.max(0, Math.min(W - tw, x + 12 + tw > W ? x - tw - 12 : x + 12)) + 'px';
+      t.style.top = Math.max(0, y - th - 10) + 'px';
+    },
+    hide() { t.hidden = true; },
+  };
+}
+
+/* ============ the sticky bar ============ */
+function exampleIncome(c) {
+  // the median person of the country, living alone, in local currency per month
+  if (c.conv) { const v = toLcuMonth(c.median, c); const p = Math.pow(10, Math.floor(Math.log10(v)) - 2); return Math.round(v / p) * p; }
+  const v = c.median * 365 / 12; return Math.round(v * 10) / 10;
+}
+function resetExample() {
+  const c = C();
+  set({income: exampleIncome(c), custom: false, period: 'month', hh: 1, entry: c.conv ? 'lcu' : 'usd', noteMsg: null});
+}
+function initBar() {
+  const sel = $('#pp-country');
+  [...CT].sort((a, b) => a.name.localeCompare(b.name)).forEach((c) => { const o = el('option', null, c.name); o.value = c.code; sel.appendChild(o); });
+  sel.value = S.country;
+  sel.addEventListener('change', () => {
+    const old = C(), y = you(), nc = BY.get(sel.value);
+    if (!S.custom) { S.country = nc.code; S.top = null; resetExample(); set({country: nc.code}); return; }
+    // keep the reader's income, re-expressed in the new country's currency
+    const per = S.period === 'month' ? 12 : 1;
+    let inc;
+    if (nc.conv) inc = y.d * 365 * S.hh / per * nc.cpiR * nc.ppp; else inc = y.d * 365 * S.hh / per;
+    const p = Math.pow(10, Math.floor(Math.log10(inc)) - 2);
+    set({country: nc.code, top: null, income: Math.round(inc / p) * p, entry: nc.conv ? 'lcu' : 'usd', units: nc.conv ? S.units : 'usd', noteMsg: 'kept'});
+  });
+  const inc = $('#pp-income'); let tm = null;
+  inc.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => {
+    const v = parseFloat(inc.value.replace(/[\s,'’_]/g, ''));
+    if (v > 0 && isFinite(v)) set({income: v, custom: true, noteMsg: null}); }, 220); });
+  inc.addEventListener('blur', () => { inc.value = d3.format(',~f')(S.income); });
+  $$('[data-period]').forEach((b) => b.addEventListener('click', () => set({period: b.dataset.period, custom: true, noteMsg: null})));
+  $$('[data-hh]').forEach((b) => b.addEventListener('click', () => set({hh: Math.max(1, Math.min(20, S.hh + +b.dataset.hh)), custom: true, noteMsg: null})));
+  $$('[data-units]').forEach((b) => b.addEventListener('click', () => { if (!b.disabled) set({units: b.dataset.units}); }));
+  const yr = $('#pp-year'); yr.min = YEARS[0]; yr.max = YEARS[1];
+  yr.addEventListener('input', () => set({year: +yr.value}));
+  const edit = $('.pp-edit');
+  edit.addEventListener('click', () => { const open = !$('#pp-bar').classList.contains('open'); $('#pp-bar').classList.toggle('open', open); edit.setAttribute('aria-expanded', String(open)); edit.textContent = open ? 'Done' : 'Edit'; });
+}
+function resetBtn() { const b = el('button', null, 'Back to the example'); b.type = 'button'; b.addEventListener('click', () => resetExample()); return b; }
+function exampleNote() { const c = C(); return S.custom ? ['Your numbers stay in this browser. ', resetBtn()] : ['Example: the middle person in ' + c.name + ', living alone. Type your own household income.']; }
+mod('*', (keys) => {
+  const c = C(), y = you();
+  $('#pp-country').value = c.code;
+  // leave the box alone only while the reader is typing in it
+  const inc = $('#pp-income'); if (document.activeElement !== inc || !keys || !keys.includes('income') || keys.includes('country')) inc.value = d3.format(',~f')(S.income);
+  fill($('#pp-inc-lab'), 'Household income' + (S.entry === 'lcu' ? ' (' + c.cur + ')' : ' (US$ at 2021 PPP)'));
+  $$('[data-period]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.period === S.period)));
+  $('#pp-hh').textContent = S.hh;
+  const lb = $('[data-pp="unit-lcu"]'); lb.textContent = c.conv ? c.cur + ' a month' : 'local a month'; lb.disabled = !c.conv;
+  $$('[data-units]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.units === (lcuOn() ? 'lcu' : 'usd'))));
+  fill('perday', usd(y.d));
+  $('#pp-year').value = S.year;
+  fill('year', S.year + (WY.get(S.year).est === 'nowcast' ? ' (nowcast)' : ''));
+  const per = S.period === 'month' ? 'month' : 'year';
+  fill('sum', [{b: c.code}, ' · ' + d3.format(',~f')(S.income) + ' ' + (S.entry === 'lcu' ? c.cur : 'PPP $') + '/' + per + ' · ' + S.hh + (S.hh > 1 ? ' people' : ' person') + ' → ', {b: usd(y.d)}, '/day']);
+  fill('barnote', !c.conv ? ['No recent price data for ' + c.name + ' in the World Development Indicators, so type the income in US dollars at 2021 PPP. ', S.custom ? resetBtn() : '']
+    : S.noteMsg === 'kept' ? ['We kept your income and turned it into ' + c.cur + '. ', resetBtn()] : exampleNote());
+  // conversion drawer, with the reader's own numbers
+  const steps = $('[data-pp="convsteps"]'); steps.replaceChildren();
+  const li = (parts) => { const l = el('li'); fill(l, parts); steps.appendChild(l); };
+  const annual = S.income * (S.period === 'month' ? 12 : 1);
+  if (S.entry === 'lcu' && c.conv) {
+    li(['Household income: ', {b: d3.format(',~f')(S.income) + ' ' + c.cur}, ' a ' + per + (S.period === 'month' ? ' × 12 = ' : ' = '), {b: d3.format(',.0f')(annual)}, ' a year.']);
+    li(['Per person: ÷ ' + S.hh + (S.hh > 1 ? ' people' : ' person') + ' = ', {b: d3.format(',.0f')(annual / S.hh)}, ' a year.']);
+    li(['Back to 2021 prices: consumer prices in ' + c.name + ' changed by ', {b: d3.format('+.1%')(c.cpiR - 1)}, ' from 2021 to ' + c.cpiY + ' (the latest year with data), so ÷ ' + c.cpiR.toFixed(3) + ' = ', {b: d3.format(',.0f')(annual / S.hh / c.cpiR)}, ' at 2021 prices.']);
+    li(['Into PPP dollars' + (c.pppSrc === 'P' ? ' (for ' + c.name + ' we use PIP’s own 2021 PPP, because the WDI series is not in ' + c.cur + ')' : '') + ': in 2021, ' + c.ppp.toPrecision(4) + ' ' + c.cur + ' bought as much household consumption as $1 in the United States, so ÷ ' + c.ppp.toPrecision(4) + ' = ', {b: '$' + d3.format(',.0f')(annual / S.hh / c.cpiR / c.ppp)}, ' a year.']);
+    li(['Per day: ÷ 365 = ', {b: usd(y.d)}, ' per person per day.']);
+  } else {
+    li(['Household income: ', {b: '$' + d3.format(',~f')(S.income)}, ' (2021 PPP) a ' + per + '.']);
+    li(['Per person: ÷ ' + S.hh + ', and per day: ÷ 365 = ', {b: usd(y.d)}, '.']);
+  }
+  fill('convband', 'Your range on this page: ' + usd(y.lo) + ' to ' + usd(y.hi) + ' a day (20% lower to 25% higher).');
+  fill('band-fact', 'For you now: ' + usd(y.lo) + ' to ' + usd(y.hi) + ' a day, which puts you between the ' + ord(pctIn(c, y.lo)) + ' and ' + ord(pctIn(c, y.hi)) + ' percentile at home.');
+});
+
+/* ============ KPIs and page-level numbers ============ */
+mod([...YOU, 'year', 'revealed', 'units'], () => {
+  const c = C(), y = you(), w = WY.get(S.year);
+  fill('k-day', money(y.d, true));
+  fill('k-day-s', [lcuOn() ? c.cur + ' per person, ' : '2021 PPP dollars, ', 'range ' + money(y.lo, true) + ' to ' + money(y.hi, true), ' ', $('[data-term=band]') ? '' : '']);
+  const hp = pctIn(c, y.d);
+  fill('k-home', ord(hp));
+  fill('k-home-s', ['percentile in ' + c.name + ' (' + ord(pctIn(c, y.lo)) + '–' + ord(pctIn(c, y.hi)) + ') ', badge(c, true)]);
+  const wp = worldPct(S.year, y.d);
+  fill('k-world', S.revealed ? ord(wp) : '?');
+  fill('k-world-s', S.revealed ? 'percentile of the world in ' + S.year + ' (' + ord(worldPct(S.year, y.lo)) + '–' + ord(worldPct(S.year, y.hi)) + ')' : 'Guess it first in Chapter 2');
+  const sh = w.theil_t_btw / w.theil_t;
+  fill('k-btw', pct0(sh)); fill('k-btw-s', 'of the Theil index in ' + S.year + ' lies between country averages; the rest inside countries');
+  fill('dek-year', String(S.year)); fill('dek-btw', pct0(sh)); fill('stampyear', String(S.year));
+});
+
+/* ============ Chapter 1: staircase of nations (canvas) ============ */
+const stair = { pos: new Map(), timer: null, layout: [] };
+function stairRows() {
+  const r = CT.filter((c) => !S.incomeOnly || c.welfare === 'I' || c.code === S.country);
+  if (S.sort === 'median') r.sort((a, b) => b.median - a.median);
+  else if (S.sort === 'gini') r.sort((a, b) => (b.gini || 0) - (a.gini || 0));
+  else r.sort((a, b) => REG_ORDER.indexOf(a.region) - REG_ORDER.indexOf(b.region) || b.median - a.median);
+  return r;
+}
+function drawStair() {
+  const host = $('#pp-stair'); const W = host.clientWidth; if (!W) return;
+  const phone = W < 560, rows = stairRows(), rh = phone ? 4 : 5, gapR = S.sort === 'region' ? (phone ? 18 : 24) : 0;
+  const m = {t: 30, r: 10, b: 8, l: phone ? 4 : 140};
+  let yy = m.t; const target = new Map(), groups = []; let prev = null;
+  rows.forEach((c) => { if (S.sort === 'region' && c.region !== prev) { yy += gapR; groups.push({reg: c.region, y: yy}); prev = c.region; } target.set(c.code, yy); yy += rh; });
+  const H = yy + m.b;
+  const x = d3.scaleLog().domain(XDOM).range([m.l, W - m.r]);
+  let cv = host.querySelector('canvas'), svg = host.querySelector('svg'), hit = host.querySelector('.pp-hit');
+  if (!cv) { cv = document.createElement('canvas'); host.appendChild(cv); svg = d3.select(host).append('svg').attr('class', 'dw-svg').attr('aria-hidden', 'true').node(); hit = el('div', 'pp-hit'); host.appendChild(hit); }
+  host.style.height = H + 'px';
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const y = you(), me = S.country, cmp = S.cmp;
+  const colors = {}; REG_ORDER.forEach((r) => { colors[r] = regColor(r); });
+  const youC = css('--pp-you'), cmpC = css('--pp-cmp');
+  const from = new Map(stair.pos);
+  const paint = (t) => {
+    ctx.clearRect(0, 0, W, H);
+    const cur = new Map();
+    rows.forEach((c) => { const y1 = target.get(c.code), y0 = from.has(c.code) ? from.get(c.code) : y1; cur.set(c.code, y0 + (y1 - y0) * t); });
+    rows.forEach((c) => {
+      if (c.code === me || c.code === cmp) return;
+      const ry = cur.get(c.code);
+      ctx.fillStyle = colors[c.region]; ctx.globalAlpha = c.svy < 2010 ? 0.12 : 0.22;
+      ctx.fillRect(x(c.a[0]), ry + rh / 2 - 0.5, x(c.a[99]) - x(c.a[0]), 1);
+      ctx.globalAlpha = c.svy < 2010 ? 0.35 : 0.75;
+      for (let k = 0; k < 100; k++) ctx.fillRect(x(c.a[k]) - 0.8, ry, 1.6, rh - 1);
+    });
+    ctx.globalAlpha = 1;
+    [[cmp, cmpC], [me, youC]].forEach(([code, col]) => {
+      const c = BY.get(code); if (!c || !cur.has(code)) return; const ry = cur.get(code);
+      ctx.fillStyle = col; ctx.fillRect(x(c.a[0]), ry + rh / 2 - 0.5, x(c.a[99]) - x(c.a[0]), 1);
+      for (let k = 0; k < 100; k++) ctx.fillRect(x(c.a[k]) - 1.1, ry - 1.5, 2.2, rh + 2);
+    });
+    stair.cur = cur;
+  };
+  if (stair.timer) stair.timer.stop();
+  const animate = from.size && DUR && [...target].some(([k, v]) => from.has(k) && from.get(k) !== v);
+  if (animate) { stair.timer = d3.timer((el) => { const t = Math.min(1, el / DUR); paint(d3.easeCubicInOut(t)); if (t >= 1) { stair.timer.stop(); stair.timer = null; } }); }
+  else paint(1);
+  stair.pos = target; stair.layout = rows.map((c) => ({c, y: target.get(c.code)}));
+  // overlay: axis, waterline, labels
+  const s = d3.select(svg).attr('width', W).attr('height', H); s.selectAll('*').remove();
+  const ticks = moneyTicks(x, phone);
+  s.selectAll('.g').data(ticks).join('line').attr('class', 'dw-grid').attr('x1', (d) => x(d.d)).attr('x2', (d) => x(d.d)).attr('y1', m.t - 4).attr('y2', H - m.b).style('opacity', 0.7);
+  s.selectAll('.t').data(ticks).join('text').attr('x', (d) => x(d.d)).attr('y', 12).attr('text-anchor', 'middle').text((d) => d.label);
+  // unit title on whichever side the "You" label leaves free (dropped if neither: the You label carries the unit)
+  const unitT = lcuOn() ? C().cur + '/month' : '$ a day, 2021 PPP', youT = 'You ' + money(y.d, true);
+  const wl0 = x(y.d) > W - 90, lw = youT.length * 6.8 + 8, uw = unitT.length * 5.9;
+  const ls = wl0 ? [x(y.d) - 6 - lw, x(y.d)] : [x(y.d), x(y.d) + 6 + lw];
+  const free = (a, b) => b < ls[0] - 4 || a > ls[1] + 4;
+  const uSide = free(W - m.r - uw, W - m.r) ? 'r' : free(m.l, m.l + uw) ? 'l' : null;
+  if (uSide) s.append('text').attr('x', uSide === 'l' ? m.l : W - m.r).attr('y', 26).attr('text-anchor', uSide === 'l' ? 'start' : 'end').style('font-size', '11px').text(unitT);
+  // the reader's band and waterline
+  s.append('rect').attr('x', x(y.lo)).attr('width', Math.max(1, x(y.hi) - x(y.lo))).attr('y', m.t - 4).attr('height', H - m.t - m.b + 4).style('fill', css('--pp-you-soft'));
+  s.append('line').attr('x1', x(y.d)).attr('x2', x(y.d)).attr('y1', 14).attr('y2', H - m.b).style('stroke', youC).attr('stroke-width', 2);
+  const wl = x(y.d) > W - 90;
+  s.append('text').attr('class', 'dw-note').attr('x', x(y.d) + (wl ? -6 : 6)).attr('y', 26).attr('text-anchor', wl ? 'end' : 'start').style('fill', youC).style('font-weight', 700).text('You ' + money(y.d, true));
+  const lab = (code, col) => {
+    const c = BY.get(code); if (!c || !target.has(code)) return;
+    const ry = target.get(code) + rh / 2;
+    if (!phone) s.append('text').attr('x', m.l - 8).attr('y', ry).attr('dy', '0.32em').attr('text-anchor', 'end').style('fill', col).style('font-weight', 700).text(c.name.length > 20 ? c.name.slice(0, 19) + '…' : c.name);
+    else { const lx = x(c.a[99]) + 6, left = lx > W - 80; s.append('text').attr('class', 'dw-note').attr('x', left ? x(c.a[0]) - 6 : lx).attr('y', ry).attr('dy', '0.32em').attr('text-anchor', left ? 'end' : 'start').style('fill', col).style('font-weight', 700).text(c.name); }
+  };
+  if (!phone) {
+    // a few anchors so the eye can read the order
+    const anchors = S.sort === 'region' ? [] : [rows[0], rows[Math.floor(rows.length / 2)], rows[rows.length - 1]];
+    anchors.forEach((c) => { if (!c || c.code === me || c.code === cmp) return; s.append('text').attr('x', m.l - 8).attr('y', target.get(c.code) + rh / 2).attr('dy', '0.32em').attr('text-anchor', 'end').style('font-size', '11px').text(c.name.length > 20 ? c.name.slice(0, 19) + '…' : c.name); });
+  }
+  groups.forEach((g) => s.append('text').attr('x', phone ? m.l : m.l - 8).attr('y', g.y - (phone ? 5 : 8)).attr('text-anchor', phone ? 'start' : 'end').style('font-weight', 700).style('fill', css('--pp-ink')).style('font-size', '11.5px').text(REG_SHORT[g.reg]));
+  lab(cmp, cmpC); lab(me, youC);
+  const mark = s.append('g').style('display', 'none');
+  mark.append('rect').attr('fill', 'none').style('stroke', css('--pp-ink')).attr('stroke-width', 1).attr('rx', 2);
+  mark.append('circle').attr('r', 4).style('fill', css('--pp-ink')).style('stroke', '#fff').attr('stroke-width', 1.5);
+  // hover / tap
+  const tip = tipFor(host);
+  const pick = (ev) => {
+    const [px, py] = d3.pointer(ev, host);
+    let best = null; stair.layout.forEach((L) => { const dy = Math.abs(L.y + rh / 2 - py); if (dy <= Math.max(rh, 6) && (!best || dy < best.dy)) best = {c: L.c, y: L.y, dy}; });
+    if (!best) return null;
+    const lx = Math.log(x.invert(Math.max(m.l, Math.min(W - m.r, px))));
+    let k = d3.bisectLeft(best.c.a.map(Math.log), lx); k = Math.max(0, Math.min(99, k));
+    if (k > 0 && Math.abs(Math.log(best.c.a[k - 1]) - lx) < Math.abs(Math.log(best.c.a[k]) - lx)) k--;
+    return {c: best.c, y: best.y, k, px, py};
+  };
+  const show = (ev) => {
+    const p = pick(ev); if (!p) { tip.hide(); mark.style('display', 'none'); return; }
+    mark.style('display', null);
+    mark.select('rect').attr('x', x(p.c.a[0]) - 3).attr('y', p.y - 2).attr('width', x(p.c.a[99]) - x(p.c.a[0]) + 6).attr('height', rh + 4);
+    mark.select('circle').attr('cx', x(p.c.a[p.k])).attr('cy', p.y + rh / 2);
+    tip.show([p.c.name, 'The ' + ord(p.k + 1) + ' percentile lives on ' + money(p.c.a[p.k]), ['Middle (median)', money(p.c.median)], (p.c.welfare === 'I' ? 'Income' : 'Consumption') + ' survey, ' + p.c.svy + (p.c.level === 'U' ? ', urban only' : '')], p.px, p.py);
+  };
+  hit.onpointermove = show; hit.onpointerdown = show;
+  hit.onpointerleave = () => { tip.hide(); mark.style('display', 'none'); };
+  hit.onclick = (ev) => { const p = pick(ev); if (p && p.c.code !== S.country) { set({cmp: p.c.code, top: null}); fill('stair-read', [stairText(), ' ', {b: p.c.name + ' is now the comparison in Chapter 3.'}]); } };
+  host.setAttribute('aria-label', 'Staircase of nations: ' + rows.length + ' countries, 100 percentile beads each, on a log scale of income a day. Your income is the red line at ' + money(y.d) + '.');
+}
+const nCty = (n) => (n === 1 ? '1 country' : d3.format(',')(n) + ' countries');
+function stairText() {
+  const y = you(), rows = stairRows().filter((c) => c.code !== S.country);
+  const above = rows.filter((c) => c.a[99] < y.d).sort((a, b) => b.a[99] - a.a[99]);
+  const below = rows.filter((c) => c.a[0] > y.d).sort((a, b) => a.a[0] - b.a[0]);
+  const list = (arr) => arr.slice(0, 3).map((c) => c.name).join(', ') + (arr.length > 3 ? ' and others' : '');
+  const parts = [above.length ? 'At ' + money(y.d) + ', you live on more than the richest 1% (on average) in ' + above.length + ' of the other ' + nCty(rows.length) + ' (the closest: ' + list(above) + ').'
+    : 'At ' + money(y.d) + ', the richest 1% (on average) of every other country in this view live on more than you.'];
+  parts.push(' ' + (below.length ? 'Even the poorest 1% in ' + nCty(below.length) + ' (' + list(below) + ') ' + (below.length === 1 ? 'lives' : 'live') + ' on more than you.' : 'In every other country, the poorest 1% live on less than you.'));
+  return parts.join('');
+}
+mod([...YOU, 'units', 'sort', 'incomeOnly', 'cmp'], () => {
+  drawStair(); fill('stair-read', stairText());
+  const rows = stairRows();
+  const rich = rows.reduce((a, c) => (c.median > a.median ? c : a), rows[0]);
+  const n = rows.filter((c) => c.median < rich.dm[0]).length;
+  fill('h1', ['Ladders barely overlap: the poorest tenth in ' + rich.name + ' live on more than the middle person in ' + n + ' of ' + rows.length + ' countries']);
+  const poor = rows.reduce((a, c) => (c.median < a.median ? c : a), rows[0]);
+  fill('t1', 'the ladders are long, but the gaps between them are longer. The richest tenth in ' + poor.name + ' average ' + money(poor.dm[9]) + '; the poorest tenth in ' + rich.name + ' average ' + money(rich.dm[0]) + '. Spread within a country is real, yet most of the staircase is made of whole countries standing at different heights.');
+  $$('[data-sort]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sort === S.sort)));
+  $$('[data-incomeonly]').forEach((b) => b.setAttribute('aria-pressed', String(S.incomeOnly)));
+});
+
+/* ============ Chapter 2: guess your world rank ============ */
+const dialState = {home: null, world: null};
+function drawDials() {
+  const host = $('#pp-dials'); const W = host.clientWidth; if (!W) return;
+  const c = C(), y = you(), hp = pctIn(c, y.d), wp = worldPct(S.year, y.d);
+  const dw = Math.floor((W - 12) / 2), r = Math.min(118, dw / 2 - 6), H = r + 96;
+  const specs = [
+    {key: 'home', title: 'At home in ' + c.name, sub: (c.welfare === 'I' ? 'income' : 'consumption') + ' survey, ' + c.svy, val: hp, lo: pctIn(c, y.lo), hi: pctIn(c, y.hi), show: true, col: css('--pp-ink')},
+    {key: 'world', title: 'In the world, ' + S.year, sub: S.revealed ? 'revealed' : 'your guess: ' + S.guess + '%', val: S.revealed ? wp : S.guess, lo: worldPct(S.year, y.lo), hi: worldPct(S.year, y.hi), show: S.revealed, col: S.revealed ? css('--pp-you') : css('--pp-ghost')},
+  ];
+  const sel = d3.select(host).selectAll('svg').data(specs, (d) => d.key).join((e) => {
+    const s = e.append('svg').attr('class', 'dw-svg');
+    s.append('path').attr('class', 'track'); s.append('path').attr('class', 'band'); s.append('path').attr('class', 'val');
+    s.append('line').attr('class', 'needle'); s.append('circle').attr('class', 'hub');
+    s.append('text').attr('class', 'big'); s.append('text').attr('class', 'ttl'); s.append('text').attr('class', 'sub');
+    s.append('text').attr('class', 'l0'); s.append('text').attr('class', 'l1');
+    return s;
+  });
+  sel.attr('width', dw).attr('height', H).attr('role', 'img');
+  const ang = (v) => (-90 + 180 * v / 100) * Math.PI / 180;
+  sel.each(function (d) {
+    const s = d3.select(this), cx = dw / 2, cy = r + 8;
+    s.attr('aria-label', d.title + ': ' + (d.show ? ord(d.val) + ' percentile' : 'not revealed yet, your guess is ' + S.guess + '%'));
+    const arc = d3.arc().innerRadius(r - 16).outerRadius(r).cornerRadius(3);
+    s.select('.track').attr('transform', 'translate(' + cx + ',' + cy + ')').attr('d', arc({startAngle: ang(0), endAngle: ang(100)})).style('fill', css('--pp-tint'));
+    s.select('.band').attr('transform', 'translate(' + cx + ',' + cy + ')').attr('d', d.show ? arc({startAngle: ang(d.lo), endAngle: ang(Math.max(d.hi, d.lo + 0.5))}) : null).style('fill', css('--pp-you-soft'));
+    const prev = dialState[d.key] == null ? (d.key === 'world' ? S.guess : d.val) : dialState[d.key];
+    dialState[d.key] = d.val;
+    const t = s.transition().duration(d.key === 'world' && S.revealed ? DUR * 1.8 : DUR).ease(d3.easeCubicOut);
+    t.tween('needle', () => { const iv = d3.interpolateNumber(prev, d.val); return (k) => {
+      const v = iv(k);
+      s.select('.val').attr('transform', 'translate(' + cx + ',' + cy + ')').attr('d', arc({startAngle: ang(0), endAngle: ang(Math.max(0.3, v))})).style('fill', d.col).style('opacity', d.show ? 0.9 : 0.35);
+      s.select('.needle').attr('x1', cx).attr('y1', cy).attr('x2', cx + Math.sin(ang(v)) * (r - 22)).attr('y2', cy - Math.cos(ang(v)) * (r - 22)).style('stroke', d.col).attr('stroke-width', 3).attr('stroke-linecap', 'round').attr('stroke-dasharray', d.show ? null : '4 4');
+      s.select('.big').text(d.show ? ord(v) : Math.round(v) + '%?');
+    }; });
+    s.select('.hub').attr('cx', cx).attr('cy', cy).attr('r', 6).style('fill', d.col);
+    s.select('.big').attr('x', cx).attr('y', cy + 34).attr('text-anchor', 'middle').style('font-size', Math.max(22, Math.min(34, r * 0.3)) + 'px').style('font-family', css('--pp-font-display')).style('fill', css('--pp-ink'));
+    s.select('.ttl').attr('x', cx).attr('y', cy + 58).attr('text-anchor', 'middle').style('font-weight', 700).style('fill', css('--pp-ink')).style('font-size', '13px').text(d.title.length > 28 && dw < 200 ? d.title.slice(0, 27) + '…' : d.title);
+    s.select('.sub').attr('x', cx).attr('y', cy + 74).attr('text-anchor', 'middle').style('font-size', '11.5px').text(d.sub);
+    s.select('.l0').attr('x', cx - r + 8).attr('y', cy + 3).attr('dy', '0.7em').attr('text-anchor', 'middle').style('font-size', '10.5px').text('0');
+    s.select('.l1').attr('x', cx + r - 8).attr('y', cy + 3).attr('dy', '0.7em').attr('text-anchor', 'middle').style('font-size', '10.5px').text('100');
+  });
+}
+function drawSwarm() {
+  const host = $('#pp-swarm'); const W = host.clientWidth; if (!W) return;
+  const y = you(), wp = worldPct(S.year, y.d);
+  const n = S.revealed ? Math.round(wp) : S.guess;
+  const cols = W < 420 ? 10 : 20, rowsN = 100 / cols, gap = W < 420 ? 4 : 5;
+  const cell = Math.min(26, (W - gap * (cols - 1)) / cols), H = rowsN * (cell + gap);
+  const svg = d3.select(host).selectAll('svg').data([0]).join('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+  const dots = svg.selectAll('circle').data(d3.range(100)).join('circle')
+    .attr('cx', (i) => (i % cols) * (cell + gap) + cell / 2).attr('cy', (i) => Math.floor(i / cols) * (cell + gap) + cell / 2).attr('r', cell / 2 - 1);
+  const youC = css('--pp-you'), ink = css('--pp-ink'), ghost = css('--pp-ghost'), tint = css('--pp-tint');
+  dots.transition().duration(DUR ? 250 : 0).delay((i) => (S.revealed && DUR ? i * 9 : 0))
+    .style('fill', (i) => i < n ? (S.revealed ? ink : ghost) : (i === n && S.revealed ? youC : tint))
+    .style('stroke', (i) => i === n && S.revealed ? youC : 'none').attr('stroke-width', 2);
+  host.setAttribute('aria-label', S.revealed ? 'Of 100 people in the world, ' + n + ' live on less than you.' : 'Your guess: ' + n + ' of 100 people in the world live on less than you.');
+  fill('swarm-cap', S.revealed ? ['If the world were 100 people, ', {b: String(n)}, ' would live on less than you, ' + (100 - n - 1 > 0 ? (100 - n - 1) + ' on more. You are the red one.' : 'and you would be the richest of them.')] : ['Your guess: ', {b: String(n)}, ' of 100 people in the world live on less than you.']);
+}
+mod([...YOU, 'year', 'guess', 'revealed', 'units'], () => {
+  drawDials(); drawSwarm();
+  fill('guess', S.guess + '%'); $('#pp-guess').value = S.guess; fill('g-year', String(S.year));
+  const c = C(), y = you(), wp = worldPct(S.year, y.d), hp = pctIn(c, y.d);
+  if (S.revealed) {
+    const off = Math.round(S.guess - wp);
+    fill('g-result', ['You live on more than ', {b: Math.round(wp) + '%'}, ' of the world (between ' + Math.round(worldPct(S.year, y.lo)) + '% and ' + Math.round(worldPct(S.year, y.hi)) + '% for an income 20% lower or 25% higher). At home it is ' + Math.round(hp) + '%. ',
+      Math.abs(off) <= 5 ? {b: 'You were within 5 points.'} : {b: 'You guessed ' + S.guess + '%: ' + Math.abs(off) + ' points too ' + (off > 0 ? 'high.' : 'low.')}]);
+    $('#pp-reveal').textContent = 'Hide';
+  } else { fill('g-result', 'Make your guess, then press Reveal.'); $('#pp-reveal').textContent = 'Reveal'; }
+  // takeaway: compare a middling person at home with the world, across countries (computed)
+  const mids = CT.map((k) => ({k, w: worldPct(S.year, k.median)}));
+  const top = mids.filter((m) => m.w >= 80).length, bot = mids.filter((m) => m.w <= 30).length;
+  fill('t2', 'the person exactly in the middle at home ranks very differently in the world. In ' + S.year + ', the middle person of ' + nCty(top) + ' was richer than 80% of the world, while the middle person of ' + nCty(bot) + ' was richer than 30% or less. Your rank at home is mostly about your neighbours; your rank in the world is mostly about your country.');
+});
+
+/* ============ Chapter 3: matching rungs ============ */
+const whereIn = (p) => p >= 99 ? 'among the richest 1%' : p < 1 ? 'among the poorest 1%' : 'at the ' + ord(p) + ' percentile';
+function drawRungs() {
+  const host = $('#pp-rungs'); const W = host.clientWidth; if (!W) return;
+  const A = TOP(), B = CMP(); if (!A || !B) return;
+  const phone = W < 560, y = you();
+  const m = {l: 12, r: 12}, yA = 44, gap = phone ? 150 : 170, yB = yA + gap, H = yB + 62;
+  const x = d3.scaleLinear().domain([0, 100]).range([m.l, W - m.r]);
+  const svg = d3.select(host).selectAll('svg').data([0]).join('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H);
+  svg.attr('role', 'img');
+  let g = svg.select('g.base'); if (g.empty()) { g = svg.append('g').attr('class', 'base'); svg.append('g').attr('class', 'lines'); svg.append('g').attr('class', 'beads'); svg.append('g').attr('class', 'you'); svg.append('g').attr('class', 'hl'); }
+  g.selectAll('*').remove();
+  const ink = css('--pp-ink'), youC = css('--pp-you'), cmpC = css('--pp-cmp');
+  const name = (c, ry, col) => {
+    const t = g.append('text').attr('x', x(0)).attr('y', ry).style('font-weight', 700).style('fill', col).style('font-size', '14px').text(c.name + ' ');
+    t.append('tspan').style('font-weight', 400).style('fill', css('--pp-muted')).style('font-size', '12px').text((c.welfare === 'I' ? 'income' : 'consumption') + ' survey ' + c.svy + (c.level === 'U' ? ', urban' : ''));
+  };
+  [[yA], [yB]].forEach(([ry]) => g.append('line').attr('x1', x(0)).attr('x2', x(100)).attr('y1', ry).attr('y2', ry).style('stroke', css('--pp-line')).attr('stroke-width', 8).attr('stroke-linecap', 'round'));
+  name(A, yA - 22, A.code === S.country ? youC : ink);
+  name(B, yB + 26, cmpC);
+  [0, 25, 50, 75, 100].forEach((p) => g.append('text').attr('x', x(p)).attr('y', yB + 46).attr('text-anchor', p === 0 ? 'start' : p === 100 ? 'end' : 'middle').style('font-size', '10.5px').text(p === 0 ? 'poorest' : p === 100 ? 'richest' : ord(p)));
+  // grey matching lines every 10th rung
+  const rungs = d3.range(5, 100, 10).map((p) => ({p, pb: pctIn(B, incAt(A, p))}));
+  svg.select('g.lines').selectAll('line').data(rungs, (d) => d.p).join('line')
+    .style('stroke', css('--pp-bead')).attr('stroke-width', 1.2)
+    .transition().duration(DUR).attr('x1', (d) => x(d.p)).attr('y1', yA + 5).attr('x2', (d) => x(d.pb)).attr('y2', yB - 5);
+  // beads coloured by income
+  const beads = [...A.a.map((v, i) => ({k: 'A' + i, p: i + 0.5, v, ry: yA})), ...B.a.map((v, i) => ({k: 'B' + i, p: i + 0.5, v, ry: yB}))];
+  svg.select('g.beads').selectAll('circle').data(beads, (d) => d.k).join('circle').attr('r', phone ? 1.9 : 2.6).attr('cx', (d) => x(d.p)).attr('cy', (d) => d.ry)
+    .transition().duration(DUR).style('fill', (d) => seqColor(d.v));
+  // the reader on both ladders (red triangles)
+  const ya = pctIn(A, y.d), yb = pctIn(B, y.d);
+  const yg = svg.select('g.you'); yg.selectAll('*').remove();
+  [[ya, yA], [yb, yB]].forEach(([p, ry]) => yg.append('path').attr('d', d3.symbol(d3.symbolTriangle, 70)()).attr('transform', 'translate(' + x(p) + ',' + (ry - 12) + ') rotate(180)').style('fill', youC));
+  // highlighted rung (draggable)
+  if (S.dragP == null) S.dragP = Math.round(Math.max(1, Math.min(99, ya || 50)));
+  const p = S.dragP, inc = incAt(A, p), pb = pctIn(B, inc);
+  const hl = svg.select('g.hl'); hl.selectAll('*').remove();
+  hl.append('line').attr('x1', x(p)).attr('y1', yA).attr('x2', x(pb)).attr('y2', yB).style('stroke', youC).attr('stroke-width', 2.5);
+  hl.append('circle').attr('cx', x(pb)).attr('cy', yB).attr('r', 6).style('fill', '#fff').style('stroke', youC).attr('stroke-width', 2.5);
+  const lbl = pb >= 99 ? 'richest 1%' : pb < 1 ? 'poorest 1%' : ord(pb);
+  const anc = (xx) => xx > W - 70 ? 'end' : xx < 70 ? 'start' : 'middle';
+  hl.append('text').attr('class', 'dw-note').attr('x', x(pb)).attr('y', yB - 20).attr('text-anchor', anc(x(pb))).style('font-weight', 700).style('fill', youC).text('= ' + lbl);
+  const mx = (x(p) + x(pb)) / 2;
+  hl.append('text').attr('class', 'dw-note').attr('x', mx + (pb > p ? -8 : 8)).attr('y', (yA + yB) / 2).attr('text-anchor', pb > p ? 'end' : 'start').style('font-weight', 700).text(money(inc, true));
+  const handle = hl.append('circle').attr('cx', x(p)).attr('cy', yA).attr('r', 13).style('fill', youC).style('stroke', '#fff').attr('stroke-width', 3).style('cursor', 'grab').attr('aria-hidden', 'true');
+  handle.call(d3.drag().on('drag', (ev) => { set({dragP: Math.round(Math.max(1, Math.min(99, x.invert(ev.x))))}); }));
+  svg.on('click', (ev) => { const [px, py] = d3.pointer(ev); if (Math.abs(py - yA) < 24) set({dragP: Math.round(Math.max(1, Math.min(99, x.invert(px))))}); });
+  svg.attr('aria-label', A.name + ' ladder above ' + B.name + ' ladder. The ' + ord(p) + ' percentile in ' + A.name + ', ' + money(inc) + ', would be ' + whereIn(pb) + ' in ' + B.name + '.');
+  fill('rungval', ord(p)); $('#pp-rung').value = p;
+  fill('rung-read', ['The ' + ord(p) + ' percentile in ' + A.name + ' lives on ', {b: money(inc)}, '; in ' + B.name + ' that income is ', {b: whereIn(pb)}, '. You (red triangles, ' + money(y.d, true) + ') are ' + whereIn(ya) + ' in ' + A.name + ' and would be ' + whereIn(yb) + ' in ' + B.name + '.']);
+  // headline from the data
+  const h = A.median >= B.median
+    ? 'The poorest tenth in ' + A.name + ' would be ' + whereIn(pctIn(B, A.dm[0])) + ' in ' + B.name
+    : 'The richest tenth in ' + A.name + ' would be ' + whereIn(pctIn(B, A.dm[9])) + ' in ' + B.name;
+  fill('h3', h);
+}
+mod([...YOU, 'units', 'cmp', 'top', 'dragP'], (keys) => {
+  if (keys.some((k) => ['country', 'top', 'cmp'].includes(k)) && !keys.includes('dragP')) S.dragP = null;
+  $('#pp-cmp').value = S.cmp;
+  const pair = S.top ? S.top + ',' + S.cmp : 'me';
+  $$('[data-pair]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pair === pair)));
+  drawRungs();
+});
+
+/* ============ Chapter 4: world mountain ============ */
+const mtGrid = () => { const n = BINS.n, w = (BINS.log_hi - BINS.log_lo) / n; return d3.range(n).map((i) => ({i, lo: Math.exp(BINS.log_lo + i * w), hi: Math.exp(BINS.log_lo + (i + 1) * w), mid: Math.exp(BINS.log_lo + (i + 0.5) * w)})); };
+// monotone cubic (Fritsch-Carlson) through the cumulative shares, flat at both ends:
+// a smooth outline whose mass between any two published percentiles is exactly right
+function monoCdf(xs, ys) {
+  const n = xs.length, d = [], t = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+  for (let i = 1; i < n - 1; i++) t[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
+    const a = t[i] / d[i], b = t[i + 1] / d[i], q = a * a + b * b;
+    if (q > 9) { const f = 3 / Math.sqrt(q); t[i] = f * a * d[i]; t[i + 1] = f * b * d[i]; }
+  }
+  return (x) => {
+    if (x <= xs[0]) return ys[0]; if (x >= xs[n - 1]) return ys[n - 1];
+    let i = 0; while (x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i], u = (x - xs[i]) / h, u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * ys[i] + (u3 - 2 * u2 + u) * h * t[i] + (-2 * u3 + 3 * u2) * ys[i + 1] + (u3 - u2) * h * t[i + 1];
+  };
+}
+function countryHump(code, year, grid) {
+  const r = CD.get(code); const v = r && r[String(year)]; if (!v) return null;
+  const pop = v[11], F = [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99];
+  const xs = [], ys = [];
+  for (let s = 0; s < 11; s++) { const lx = Math.log(v[s]); if (xs.length && lx <= xs[xs.length - 1] + 1e-9) ys[ys.length - 1] = F[s]; else { xs.push(lx); ys.push(F[s]); } }
+  if (xs.length < 2) return null;
+  const cdf = monoCdf(xs, ys);
+  return grid.map((g) => pop * (cdf(Math.log(g.hi)) - cdf(Math.log(g.lo))));
+}
+function drawMountain() {
+  const host = $('#pp-mount'); const W = host.clientWidth; if (!W) return;
+  const phone = W < 560, H = phone ? 270 : 330, m = {t: 46, r: 12, b: 26, l: 44};
+  const grid = mtGrid(), yr = S.year, w = WY.get(yr), y = you();
+  const keys = S.mtRegion === 'all' ? REG_ORDER : [S.mtRegion];
+  const share = S.mtMode === 'share', k = share ? 100 / w.pop_m : 1;
+  const rows = grid.map((g) => { const o = {i: g.i}; REG_ORDER.forEach((r) => { o[r] = (MT.get(yr + '|' + r) || [])[g.i] * k || 0; }); return o; });
+  const stack = d3.stack().keys(keys)(rows);
+  // fixed y scale across years so the play shows real change
+  let ymax = 0; for (let yy = YEARS[0]; yy <= YEARS[1]; yy++) { const ww = WY.get(yy), kk = share ? 100 / ww.pop_m : 1; grid.forEach((g) => { let s = 0; keys.forEach((r) => { s += ((MT.get(yy + '|' + r) || [])[g.i] || 0) * kk; }); ymax = Math.max(ymax, s); }); }
+  // your country's outline: drawn when it is in the regions shown, and kept inside the same fixed scale
+  const showHump = S.mtRegion === 'all' || C().region === S.mtRegion;
+  if (showHump) for (let yy = YEARS[0]; yy <= YEARS[1]; yy++) { const hh = countryHump(S.country, yy, grid); if (hh) ymax = Math.max(ymax, d3.max(hh) * (share ? 100 / WY.get(yy).pop_m : 1)); }
+  const x = d3.scaleLog().domain([grid[0].lo, grid[grid.length - 1].hi]).range([m.l, W - m.r]);
+  const yS = d3.scaleLinear().domain([0, ymax * 1.05]).range([H - m.b, m.t]).nice();
+  const svg = d3.select(host).selectAll('svg').data([0]).join('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H).attr('role', 'img');
+  let ax = svg.select('g.ax'); if (ax.empty()) { ax = svg.append('g').attr('class', 'ax'); svg.append('g').attr('class', 'areas'); svg.append('g').attr('class', 'over'); }
+  ax.selectAll('*').remove();
+  yS.ticks(4).forEach((t) => { ax.append('line').attr('class', 'dw-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yS(t)).attr('y2', yS(t)); ax.append('text').attr('x', m.l - 6).attr('y', yS(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(share ? t + '%' : d3.format('~s')(t * 1e6)); });
+  moneyTicks(x, phone).forEach((t) => ax.append('text').attr('x', x(t.d)).attr('y', H - 6).attr('text-anchor', 'middle').text(t.label));
+  ax.append('text').attr('x', m.l).attr('y', 12).style('font-size', '11px').text(share ? (phone ? '% of world per band' : '% of world population in each band') : (phone ? 'People per band' : 'People in each income band'));
+  ax.append('text').attr('x', W - m.r).attr('y', 12).attr('text-anchor', 'end').style('font-size', '11px').text(lcuOn() ? C().cur + '/month' : '$ a day, 2021 PPP');
+  const area = d3.area().curve(d3.curveMonotoneX).x((d) => x(grid[d.data.i].mid)).y0((d) => yS(d[0])).y1((d) => yS(d[1]));
+  const paths = svg.select('g.areas').selectAll('path').data(stack, (d) => d.key);
+  paths.exit().remove();
+  paths.enter().append('path').attr('d', area).style('fill', (d) => regColor(d.key)).style('opacity', 0.88).style('stroke', '#fff').attr('stroke-width', 0.8)
+    .merge(paths).transition().duration(S.playing ? 380 : DUR).ease(S.playing ? d3.easeLinear : d3.easeCubicInOut).attr('d', area);
+  const over = svg.select('g.over'); over.selectAll('*').remove();
+  // $3 line
+  over.append('line').attr('x1', x(3)).attr('x2', x(3)).attr('y1', m.t - 8).attr('y2', H - m.b).style('stroke', css('--pp-ink')).attr('stroke-dasharray', '4 3');
+  over.append('text').attr('class', 'dw-note').attr('x', x(3) - 4).attr('y', m.t - 10).attr('text-anchor', 'end').style('font-size', '11px').text('$3 line');
+  // your country, outlined
+  const hump = showHump ? countryHump(S.country, yr, grid) : null;
+  if (hump) {
+    const line = d3.line().curve(d3.curveMonotoneX).x((v, i) => x(grid[i].mid)).y((v) => yS(v * k));
+    line.defined((v, i) => v > 0 || (hump[i - 1] || 0) > 0 || (hump[i + 1] || 0) > 0);
+    over.append('path').attr('d', line(hump)).attr('fill', 'none').style('stroke', css('--pp-you')).attr('stroke-width', 2).style('stroke-dasharray', '1 0');
+    const iMax = d3.maxIndex(hump);
+    over.append('text').attr('class', 'dw-note').attr('x', x(grid[iMax].mid)).attr('y', yS(hump[iMax] * k) - 6).attr('text-anchor', 'middle').style('fill', css('--pp-you')).style('font-weight', 700).style('font-size', '11.5px').text(C().name);
+  }
+  over.append('line').attr('x1', x(y.d)).attr('x2', x(y.d)).attr('y1', m.t - 8).attr('y2', H - m.b).style('stroke', css('--pp-you')).attr('stroke-width', 2);
+  over.append('text').attr('class', 'dw-note').attr('x', x(y.d) + (x(y.d) > W - 60 ? -5 : 5)).attr('y', m.t - 10).attr('text-anchor', x(y.d) > W - 60 ? 'end' : 'start').style('fill', css('--pp-you')).style('font-weight', 700).style('font-size', '11.5px').text('You');
+  // hover
+  const tip = tipFor(host);
+  const rule = over.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', css('--pp-ink')).style('opacity', 0);
+  svg.on('pointermove pointerdown', (ev) => {
+    const [px, py] = d3.pointer(ev); if (px < m.l || px > W - m.r) return;
+    const lx = Math.log(x.invert(px)); const i = Math.max(0, Math.min(grid.length - 1, Math.floor((lx - BINS.log_lo) / ((BINS.log_hi - BINS.log_lo) / BINS.n))));
+    const g = grid[i], row = rows[i];
+    const tot = keys.reduce((a, r) => a + row[r], 0);
+    const f = (v) => share ? v.toFixed(2) + '%' : d3.format(',.0f')(v) + ' million';
+    const lines = [money(g.lo, true) + ' to ' + money(g.hi), ['Everyone shown', f(tot)]];
+    [...keys].sort((a, b) => row[b] - row[a]).slice(0, 3).forEach((r) => { if (row[r] > 0) lines.push([REG_SHORT[r], f(row[r])]); });
+    if (hump && hump[i] > 0) lines.push([C().name, f(hump[i] * k)]);
+    rule.attr('x1', px).attr('x2', px).style('opacity', 0.4);
+    tip.show(lines, px, Math.max(60, py));
+  }).on('pointerleave', () => { tip.hide(); rule.style('opacity', 0); });
+  svg.attr('aria-label', 'World income mountain in ' + yr + ', stacked by region, on a log scale of income a day.');
+}
+function drawGIC() {
+  const host = $('#pp-gic'); const W = host.clientWidth; if (!W) return;
+  const H = 150, m = {t: 24, r: 12, b: 26, l: 44}, b0 = YEARS[0], yr = S.year;
+  const svg = d3.select(host).selectAll('svg').data([0]).join('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H).attr('role', 'img');
+  svg.selectAll('*').remove();
+  if (yr <= b0 + 1) { svg.append('text').attr('x', m.l).attr('y', H / 2).text('Pick a year after ' + (b0 + 1) + ' to see growth since ' + b0 + '.'); return; }
+  const w0 = WY.get(b0), w1 = WY.get(yr), n = yr - b0;
+  const pts = w1.q.map((v, i) => ({p: 0.5 * (i + 1), g: (Math.pow(v / w0.q[i], 1 / n) - 1) * 100})).filter((d) => d.p >= 1 && d.p <= 99);
+  const x = d3.scaleLinear().domain([0, 100]).range([m.l, W - m.r]);
+  const ext = d3.extent(pts, (d) => d.g); const y = d3.scaleLinear().domain([Math.min(0, ext[0]), Math.max(1, ext[1])]).nice().range([H - m.b, m.t]);
+  y.ticks(4).forEach((t) => { svg.append('line').attr('class', 'dw-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)); svg.append('text').attr('x', m.l - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t + '%'); });
+  [0, 25, 50, 75, 100].forEach((t) => svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', t === 0 ? 'start' : t === 100 ? 'end' : 'middle').text(t === 0 ? 'poorest' : t === 100 ? 'richest' : ord(t)));
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', css('--pp-muted'));
+  svg.append('text').attr('x', m.l).attr('y', 12).style('font-size', '11px').text('Growth a year, ' + b0 + '–' + yr + ', by world percentile');
+  svg.append('path').datum(pts).attr('d', d3.area().curve(d3.curveMonotoneX).x((d) => x(d.p)).y0(y(0)).y1((d) => y(d.g))).style('fill', css('--pp-ink')).style('opacity', 0.1);
+  svg.append('path').datum(pts).attr('d', d3.line().curve(d3.curveMonotoneX).x((d) => x(d.p)).y((d) => y(d.g))).attr('fill', 'none').style('stroke', css('--pp-ink')).attr('stroke-width', 2);
+  const wp = worldPct(yr, you().d), gp = pts.reduce((a, d) => (Math.abs(d.p - wp) < Math.abs(a.p - wp) ? d : a), pts[0]);
+  svg.append('line').attr('x1', x(wp)).attr('x2', x(wp)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', css('--pp-you')).attr('stroke-width', 2);
+  svg.append('circle').attr('cx', x(wp)).attr('cy', y(gp.g)).attr('r', 4.5).style('fill', css('--pp-you')).style('stroke', '#fff').attr('stroke-width', 2);
+  // label where the curve is not: above it if there is room over the label's width, else inside the fill below
+  const labW = 175, right = x(wp) > W - 120, lx0 = right ? x(wp) - 5 - labW : x(wp) + 5, lx1 = lx0 + labW;
+  const span = pts.filter((d) => x(d.p) >= lx0 && x(d.p) <= lx1).map((d) => y(d.g));
+  const topOk = !span.length || d3.min(span) > m.t + 10, botOk = !span.length || d3.max(span) < H - m.b - 24;
+  const lowLab = !topOk && botOk;
+  svg.append('text').attr('class', 'dw-note').attr('x', x(wp) + (x(wp) > W - 120 ? -5 : 5)).attr('y', lowLab ? H - m.b - 8 : m.t + 4).attr('text-anchor', x(wp) > W - 120 ? 'end' : 'start').style('fill', css('--pp-you')).style('font-weight', 700).style('font-size', '11.5px').text('Your world rung: ' + d3.format('+.1f')(gp.g) + '%/yr');
+  const tip = tipFor(host), dot = svg.append('circle').attr('r', 4).style('fill', css('--pp-ink')).style('opacity', 0);
+  svg.on('pointermove pointerdown', (ev) => { const [px] = d3.pointer(ev); const p = x.invert(px); const d = pts.reduce((a, q) => (Math.abs(q.p - p) < Math.abs(a.p - p) ? q : a), pts[0]); dot.attr('cx', x(d.p)).attr('cy', y(d.g)).style('opacity', 1); tip.show([ord(d.p) + ' world percentile', ['Income ' + b0, money(w0.q[d.p * 2 - 1])], ['Income ' + yr, money(w1.q[d.p * 2 - 1])], ['Growth a year', d3.format('+.1f')(d.g) + '%']], x(d.p), y(d.g)); })
+    .on('pointerleave', () => { tip.hide(); dot.style('opacity', 0); });
+  svg.attr('aria-label', 'Yearly income growth by world percentile between ' + b0 + ' and ' + yr + '.');
+  return pts;
+}
+mod([...YOU, 'units', 'year', 'mtMode', 'mtRegion'], () => {
+  drawMountain(); const pts = drawGIC();
+  const yr = S.year, w = WY.get(yr), w0 = WY.get(YEARS[0]);
+  fill('m-year', String(yr) + (w.est === 'nowcast' ? '*' : '')); $('#pp-myear').value = yr;
+  fill('h4', 'The world ladder has changed shape: below $3 a day, ' + pct0(w0.pip_h3) + ' of people in ' + YEARS[0] + ', ' + pct0(w.pip_h3) + ' in ' + yr);
+  $$('[data-mt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mt === S.mtMode)));
+  $$('[data-reg]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.reg === S.mtRegion)));
+  const ratio = w.median / w0.median;
+  fill('m-read', ['In ' + yr + (w.est === 'nowcast' ? ' (*a nowcast)' : '') + ', the middle person of the world lived on ', {b: money(w.median)}, ', ' + (ratio >= 1 ? ratio.toFixed(1) + ' times' : 'less than') + ' the ' + money(w0.median) + ' of ' + YEARS[0] + '. ' + d3.format(',')(Math.round(w.pip_h3 * w.pop_m)) + ' million people were below $3 a day (World Bank estimate).']);
+  if (pts) {
+    const bot = pts.filter((d) => d.p <= 20), mid = pts.filter((d) => d.p > 40 && d.p <= 70), topp = pts.filter((d) => d.p >= 95);
+    fill('t4', 'between ' + YEARS[0] + ' and ' + yr + ', incomes of the world’s poorest fifth grew ' + d3.format('.1f')(d3.mean(bot, (d) => d.g)) + '% a year, the middle (40th–70th percentiles) ' + d3.format('.1f')(d3.mean(mid, (d) => d.g)) + '%, and the richest 5% ' + d3.format('.1f')(d3.mean(topp, (d) => d.g)) + '%. Asia’s hump moved right; much of Sub-Saharan Africa still sits close to the $3 line. These growth rates compare world percentiles, not the same people, and are computed by us from PIP.');
+  }
+});
+
+/* ============ Chapter 5: move up or move country ============ */
+function gridRows() { return CT.filter((c) => !S.incomeOnly || c.welfare === 'I' || c.code === S.country || c.code === S.dest).sort((a, b) => b.median - a.median); }
+function moveShare(dest, rows) {
+  const D = BY.get(dest); let win = 0, tot = 0;
+  rows.forEach((c) => { if (c.code === dest) { tot += c.pop; return; } for (let d = 0; d < 10; d++) { tot += c.pop / 10; if (D.dm[d] > c.dm[9]) win += c.pop / 10; } });
+  return win / tot;
+}
+function drawGrid() {
+  const host = $('#pp-grid'); const W = host.clientWidth; if (!W) return;
+  const phone = W < 560, rows = gridRows(), rh = 4, m = {t: 40, r: phone ? 4 : 10, b: 8, l: phone ? 4 : 140};
+  const H = m.t + rows.length * rh + m.b, cw = (W - m.l - m.r) / 10;
+  const iy = new Map(rows.map((c, i) => [c.code, m.t + i * rh]));
+  const c = C(), y = you(), D = BY.get(S.dest), hd = Math.min(9, Math.floor(pctIn(c, y.d) / 10));
+  const svg = d3.select(host).selectAll('svg').data([0]).join('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H).attr('role', 'img');
+  let gc = svg.select('g.cells'); if (gc.empty()) { svg.append('defs').html('<marker id="pp-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker>'); svg.append('g').attr('class', 'hdr'); gc = svg.append('g').attr('class', 'cells'); svg.append('g').attr('class', 'over'); }
+  const cells = rows.flatMap((r) => r.dm.map((v, d) => ({k: r.code + d, c: r, d, v})));
+  gc.selectAll('rect').data(cells, (d) => d.k).join((e) => e.append('rect').attr('y', (d) => iy.get(d.c.code)).style('opacity', 0))
+    .attr('x', (d) => m.l + d.d * cw + 0.5).attr('width', cw - 1).attr('height', rh + 0.2)
+    .style('fill', (d) => seqColor(d.v)).transition().duration(DUR).attr('y', (d) => iy.get(d.c.code)).style('opacity', 1);
+  const hdr = svg.select('g.hdr'); hdr.selectAll('*').remove();
+  d3.range(10).forEach((d) => hdr.append('text').attr('x', m.l + d * cw + cw / 2).attr('y', m.t - 8).attr('text-anchor', 'middle').style('font-size', '11px').text(phone ? d + 1 : ord(d + 1)));
+  hdr.append('text').attr('x', m.l).attr('y', 12).style('font-size', '11px').text('← poorest tenth');
+  hdr.append('text').attr('x', W - m.r).attr('y', 12).attr('text-anchor', 'end').style('font-size', '11px').text('richest tenth →');
+  const ov = svg.select('g.over'); ov.selectAll('*').remove();
+  const ink = css('--pp-ink'), youC = css('--pp-you'), cmpC = css('--pp-cmp'), gold = css('--pp-gold');
+  const rowLab = (code, col) => { const r = BY.get(code); if (!iy.has(code)) return; const ry = iy.get(code) + rh / 2; if (!phone) ov.append('text').attr('x', m.l - 8).attr('y', ry).attr('dy', '0.32em').attr('text-anchor', 'end').style('fill', col).style('font-weight', 700).text(r.name.length > 20 ? r.name.slice(0, 19) + '…' : r.name); };
+  if (iy.has(S.dest)) { ov.append('rect').attr('x', m.l - 1).attr('y', iy.get(S.dest) - 1.5).attr('width', W - m.l - m.r + 2).attr('height', rh + 3).attr('fill', 'none').style('stroke', cmpC).attr('stroke-width', 1.5); rowLab(S.dest, cmpC); }
+  rowLab(S.country, youC);
+  if (!phone) rows.forEach((r, i) => { if (i % 12 === 6 && Math.abs(iy.get(r.code) - (iy.get(S.country) || -99)) > 10 && Math.abs(iy.get(r.code) - (iy.get(S.dest) || -99)) > 10) ov.append('text').attr('x', m.l - 8).attr('y', iy.get(r.code) + rh / 2).attr('dy', '0.32em').attr('text-anchor', 'end').style('font-size', '10.5px').style('opacity', 0.8).text(r.name.length > 20 ? r.name.slice(0, 19) + '…' : r.name); });
+  const cx = (d) => m.l + d * cw + cw / 2, cy = (code) => iy.get(code) + rh / 2;
+  if (iy.has(S.country)) {
+    ov.append('line').attr('x1', cx(hd) + 6).attr('y1', cy(S.country)).attr('x2', cx(9) - 2).attr('y2', cy(S.country)).style('stroke', gold).attr('stroke-width', 2.5).attr('marker-end', 'url(#pp-ah)');
+    if (iy.has(S.dest) && S.dest !== S.country) {
+      const y0 = cy(S.country), y1 = cy(S.dest), dn = y1 > y0 ? 1 : -1;
+      if (Math.abs(y1 - y0) >= 16) ov.append('line').attr('x1', cx(hd)).attr('y1', y0 + 5 * dn).attr('x2', cx(hd)).attr('y2', y1 - 4 * dn).style('stroke', cmpC).attr('stroke-width', 2.5).attr('marker-end', 'url(#pp-ah)');
+      else { // rows too close for a straight arrow: loop out to the left of the cell
+        const xa = cx(hd) - cw / 2 + 2, bend = Math.min(26, cw / 2);
+        ov.append('path').attr('d', 'M' + (xa + 6) + ',' + y0 + 'C' + (xa - bend) + ',' + y0 + ' ' + (xa - bend) + ',' + y1 + ' ' + (xa + 4) + ',' + y1).attr('fill', 'none').style('stroke', cmpC).attr('stroke-width', 2.5).attr('marker-end', 'url(#pp-ah)');
+      }
+    }
+    ov.append('rect').attr('x', m.l + hd * cw - 1).attr('y', iy.get(S.country) - 2).attr('width', cw + 2).attr('height', rh + 4).attr('fill', 'none').style('stroke', youC).attr('stroke-width', 2.5).attr('rx', 2);
+  }
+  if (S.pick && iy.has(S.pick.code)) ov.append('rect').attr('x', m.l + S.pick.d * cw - 1).attr('y', iy.get(S.pick.code) - 2).attr('width', cw + 2).attr('height', rh + 4).attr('fill', 'none').style('stroke', ink).attr('stroke-width', 2).attr('rx', 2);
+  const tip = tipFor(host);
+  const at = (ev) => { const [px, py] = d3.pointer(ev); const i = Math.floor((py - m.t) / rh), d = Math.floor((px - m.l) / cw); if (i < 0 || i >= rows.length || d < 0 || d > 9) return null; return {c: rows[i], d, px, py}; };
+  svg.on('pointermove pointerdown', (ev) => { const p = at(ev); if (!p) { tip.hide(); return; } const v = p.c.dm[p.d]; tip.show([p.c.name + ', ' + ord(p.d + 1) + ' tenth', money(v), 'You × ' + (v / y.d < 0.1 ? (v / y.d).toFixed(2) : (v / y.d).toFixed(1)), (p.c.welfare === 'I' ? 'Income' : 'Consumption') + ' survey, ' + p.c.svy], p.px, p.py); })
+    .on('pointerleave', () => tip.hide())
+    .on('click', (ev) => { const p = at(ev); if (!p) return; set({pick: {code: p.c.code, d: p.d}, cmp: p.c.code === S.country ? S.cmp : p.c.code, top: null}); });
+  svg.attr('aria-label', 'Grid of ' + rows.length + ' countries by ten income tenths. Your cell: ' + c.name + ', ' + ord(hd + 1) + ' tenth.');
+  return {hd};
+}
+function drawTheil() {
+  const yr = S.year, w = WY.get(yr);
+  const pick = {T: ['theil_t', 'theil_t_btw', 'Theil index'], L: ['theil_l', 'theil_l_btw', 'mean log deviation'], V: ['varlog', 'varlog_btw', 'variance of log income']}[S.theil];
+  const sh = w[pick[1]] / w[pick[0]];
+  const bar = $('[data-pp="tbar"]'); bar.replaceChildren();
+  const b = el('div', 'b', 'Between countries ' + pct0(sh)), ww = el('div', 'w', 'Within ' + pct0(1 - sh));
+  b.style.flexBasis = (sh * 100) + '%'; ww.style.flexBasis = ((1 - sh) * 100) + '%'; bar.append(b, ww);
+  bar.setAttribute('aria-label', 'In ' + yr + ', ' + pct0(sh) + ' of the ' + pick[2] + ' was between countries and ' + pct0(1 - sh) + ' within them.');
+  fill('th-year', String(yr));
+  // sparkline of the between share
+  const host = $('#pp-tspark'), W = host.clientWidth, H = 96, m = {t: 10, r: 40, b: 18, l: 4};
+  const pts = []; for (let yy = YEARS[0]; yy <= YEARS[1]; yy++) { const v = WY.get(yy); pts.push({y: yy, s: v[pick[1]] / v[pick[0]]}); }
+  const x = d3.scaleLinear().domain(YEARS).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  const svg = d3.select(host).selectAll('svg').data([0]).join('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H).attr('role', 'img');
+  svg.selectAll('*').remove();
+  [0, 0.5, 1].forEach((t) => { svg.append('line').attr('class', 'dw-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)); svg.append('text').attr('x', W - m.r + 4).attr('y', y(t)).attr('dy', '0.32em').text(pct0(t)); });
+  svg.append('path').datum(pts).attr('d', d3.line().x((d) => x(d.y)).y((d) => y(d.s))).attr('fill', 'none').style('stroke', css('--pp-ink')).attr('stroke-width', 2);
+  const cur = pts.find((d) => d.y === yr);
+  svg.append('circle').attr('cx', x(yr)).attr('cy', y(cur.s)).attr('r', 5).style('fill', css('--pp-you'));
+  [YEARS[0], YEARS[1]].forEach((t, i) => svg.append('text').attr('x', x(t)).attr('y', H - 4).attr('text-anchor', i ? 'end' : 'start').text(t));
+  svg.attr('aria-label', 'Share of world inequality between countries, ' + YEARS[0] + ' to ' + YEARS[1] + ': ' + pct0(pts[0].s) + ' in ' + YEARS[0] + ', ' + pct0(pts[pts.length - 1].s) + ' in ' + YEARS[1] + '.');
+  const v0 = pts[0], vb = pts.find((d) => d.y === LATEST) || pts[pts.length - 1];
+  fill('th-read', ['By the ' + pick[2] + ', the gaps between country averages made up ', {b: pct0(sh)}, ' of world inequality in ' + yr + ([v0, vb].filter((v) => v.y !== yr).length ? ' (' + [v0, vb].filter((v) => v.y !== yr).map((v) => pct0(v.s) + ' in ' + v.y).join(', ') + '). ' : '. '), S.theil === 'V' ? 'This is our version of Milanovic’s measure: the share of the spread in log incomes explained by country alone.' : '']);
+  fill('theil-fact', 'In ' + yr + ': Theil index ' + w.theil_t.toFixed(2) + ' (' + pct0(w.theil_t_btw / w.theil_t) + ' between countries), mean log deviation ' + w.theil_l.toFixed(2) + ' (' + pct0(w.theil_l_btw / w.theil_l) + '), variance of logs ' + w.varlog.toFixed(2) + ' (' + pct0(w.varlog_btw / w.varlog) + ').');
+}
+mod([...YOU, 'units', 'dest', 'incomeOnly', 'year', 'theil', 'pick', 'cmp'], () => {
+  const g = drawGrid(); drawTheil();
+  const rows = gridRows(), c = C(), y = you(), D = BY.get(S.dest);
+  const sh = moveShare(S.dest, rows);
+  fill('h5', 'Moving country beats moving up: for ' + pct0(sh) + ' of people, keeping their tenth but living in ' + D.name + ' would pay more than reaching the top tenth at home');
+  const hd = g ? g.hd : 0, up = c.dm[9] / c.dm[hd], mv = D.dm[hd] / c.dm[hd];
+  const mvS = '× ' + (mv < 0.1 ? mv.toFixed(2) : mv.toFixed(1));
+  const parts = hd === 9 ? ['You are in the top tenth of ' + c.name + ' (average ' + money(c.dm[9]) + '), so there is no higher tenth to climb at home. Keeping your tenth in ' + D.name + ': ', {b: mvS}, '.']
+    : ['You are in the ' + ord(hd + 1) + ' tenth of ' + c.name + ' (average ' + money(c.dm[hd]) + '). Moving up to the top tenth at home: ', {b: '× ' + up.toFixed(1)}, '. Keeping your tenth in ' + D.name + ': ', {b: mvS}, '.'];
+  if (S.pick) { const P = BY.get(S.pick.code); if (P) { const v = P.dm[S.pick.d]; parts.push(' Tapped: ' + P.name + ', ' + ord(S.pick.d + 1) + ' tenth, ' + money(v) + ', that is ', {b: 'you × ' + (v / y.d < 0.1 ? (v / y.d).toFixed(2) : (v / y.d).toFixed(1))}, '. ' + (P.code !== S.country ? P.name + ' is now the comparison in Chapter 3.' : '')); } }
+  fill('grid-read', parts);
+  $$('[data-dest]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dest === S.dest)));
+  $('#pp-dest').value = S.dest;
+  $$('[data-theil]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theil === S.theil)));
+  const shUS = moveShare('USA', rows), shIN = moveShare('IND', rows);
+  fill('t5', 'for ' + pct0(shUS) + ' of people in these ' + rows.length + ' countries, the same tenth in the United States pays more than the top tenth of their own country; for India the share is ' + pct0(shIN) + '. Climbing your own ladder is a smaller move than changing ladders, for most of the world.');
+});
+
+/* ============ Chapter 6: your passport card ============ */
+function revealBtn() { const b = el('button', 'dw-chip sm', 'Reveal it'); b.type = 'button'; b.addEventListener('click', () => set({revealed: true})); return b; }
+function drawCard() {
+  const host = $('#pp-card'); const c = C(), y = you(), yr = S.year;
+  const hp = pctIn(c, y.d), wp = worldPct(yr, y.d);
+  const X = BY.get(S.daysIn || S.cmp) || CMP();
+  host.replaceChildren();
+  const top = el('div', 'pp-pass-top'); top.append(el('span', null, 'PASSPORT PREMIUM'), el('b', null, c.name), el('span', null, String(yr)));
+  const body = el('div', 'pp-pass-body');
+  const field = (l, v, s) => { const f = el('div', 'pp-field'); f.append(el('div', 'l', l), el('div', 'v', v)); const ss = el('div', 's'); fill(ss, s); f.appendChild(ss); return f; };
+  body.append(
+    field('Income per person', money(y.d, true), [lcuOn() ? c.cur + ' a month' : '2021 PPP $ a day', ' · range ' + money(y.lo, true) + '–' + money(y.hi, true)]),
+    field('Rank at home', ord(hp), ['range ' + ord(pctIn(c, y.lo)) + '–' + ord(pctIn(c, y.hi)) + ' ', badge(c, true)]),
+    field('Rank in the world', S.revealed ? ord(wp) : '?', S.revealed ? ['range ' + ord(worldPct(yr, y.lo)) + '–' + ord(worldPct(yr, y.hi)) + ', year ' + yr + (WY.get(yr).est === 'nowcast' ? ' (nowcast)' : '')] : [revealBtn()]),
+  );
+  // same income, other ladders
+  const sec1 = el('div', 'pp-pass-sec'); sec1.appendChild(el('h4', null, 'The same income on other ladders'));
+  const rich = CT.reduce((a, k) => (k.median > a.median ? k : a), CT[0]), poor = CT.reduce((a, k) => (k.median < a.median ? k : a), CT[0]);
+  const list = [c, BY.get(S.dest), CMP(), rich, poor].filter((k, i, arr) => k && arr.findIndex((z) => z.code === k.code) === i);
+  list.forEach((k) => {
+    const p = pctIn(k, y.d), r = el('div', 'pp-rungrow');
+    const nm = el('span', null, k.name + ' '); nm.appendChild(el('span', 'pp-badge ' + k.welfare, k.welfare === 'I' ? 'I' : 'C'));
+    const bar = el('div', 'bar'); const i = el('i', k.code === c.code ? 'you' : ''); i.style.width = Math.max(1, p) + '%'; bar.appendChild(i);
+    r.append(nm, bar, el('b', null, p >= 99.95 ? 'top' : ord(p)));
+    sec1.appendChild(r);
+  });
+  // 1% of your income in days of a bottom-decile income
+  const sec2 = el('div', 'pp-pass-sec');
+  const days = 0.01 * 365 * y.d / X.dm[0];
+  sec2.appendChild(el('h4', null, 'One hundredth of your income'));
+  const p = el('p'); p.style.margin = '0 0 4px';
+  fill(p, ['1% of your yearly income equals ', {b: days >= 10 ? Math.round(days) + ' days' : days >= 1 ? days.toFixed(1) + ' days' : Math.round(days * 24) + ' hours'}, ' of the average income of the poorest tenth in ' + X.name + ' (' + money(X.dm[0]) + ').']);
+  sec2.appendChild(p);
+  const strip = el('div', 'pp-days'); strip.setAttribute('aria-hidden', 'true');
+  const nd = Math.min(365, Math.round(days));
+  for (let i = 0; i < 365; i++) strip.appendChild(el('i', i < nd ? 'on' : ''));
+  sec2.appendChild(strip);
+  sec2.appendChild(el('div', 'dw-muted', 'Each square is one day of a year' + (days > 365 ? ': it fills more than a whole year (' + (days / 365).toFixed(1) + ' years).' : '.')));
+  const mrz = el('div', 'pp-mrz', ('P<' + c.code + '<<HOME<' + String(Math.round(hp)).padStart(2, '0') + '<<WORLD<' + (S.revealed ? String(Math.round(wp)).padStart(2, '0') : '<<') + '<<' + yr + '<<' + (c.welfare === 'I' ? 'INCOME' : 'CONSUMPTION') + '<' + c.svy + '<<<<<<<<<<').slice(0, 88));
+  mrz.setAttribute('aria-hidden', 'true');
+  host.append(top, body, sec1, sec2, mrz);
+  // headline
+  fill('h6', 'Your passport card: ' + ord(hp) + ' at home' + (S.revealed ? ', ' + ord(wp) + ' in the world' : ', and a world rank still to reveal'));
+  host.dataset.text = 'The Passport Premium (Charts & Chapters)\n' + c.name + ', ' + money(y.d) + ' per person\nRank at home: ' + ord(hp) + ' percentile (' + (c.welfare === 'I' ? 'income' : 'consumption') + ' survey ' + c.svy + ')\nRank in the world, ' + yr + ': ' + (S.revealed ? ord(wp) + ' percentile (range ' + ord(worldPct(yr, y.lo)) + '–' + ord(worldPct(yr, y.hi)) + ')' : 'not revealed yet') + '\n'
+    + list.filter((k) => k.code !== c.code).map((k) => 'Same income in ' + k.name + ': ' + ord(pctIn(k, y.d)) + ' percentile').join('\n')
+    + '\n1% of my income = ' + (days >= 1 ? days.toFixed(1) + ' days' : Math.round(days * 24) + ' hours') + ' of a poorest-tenth income in ' + X.name + '\nData: World Bank PIP (CC BY 4.0)';
+  $('#pp-days').value = X.code;
+}
+mod('*', (keys) => { if (keys.length === 1 && ['guess', 'dragP', 'mtMode', 'mtRegion', 'theil'].includes(keys[0])) return; drawCard(); });
+
+/* ============ wiring ============ */
+function initControls() {
+  // region legend + chips
+  const leg = $('[data-pp="reglegend"]');
+  REG_ORDER.forEach((r) => { const s = el('span'); const sw = el('i', 'dw-sw'); sw.style.background = regColor(r); s.append(sw, REG_SHORT[r]); leg.appendChild(s); });
+  const yl = el('span'); const yw = el('i', 'dw-sw'); yw.style.background = css('--pp-you'); yl.append(yw, 'Your country'); leg.appendChild(yl);
+  const cl = el('span'); const cw = el('i', 'dw-sw'); cw.style.background = css('--pp-cmp'); cl.append(cw, 'Comparison'); leg.appendChild(cl);
+  const ol = el('span', null, 'Faded: survey before 2010'); leg.appendChild(ol);
+  const rc = $('[data-pp="regchips"]');
+  const mk = (key, label, col) => { const b = el('button', 'dw-chip sm'); b.type = 'button'; b.dataset.reg = key; b.setAttribute('aria-pressed', String(key === S.mtRegion)); if (col) { const sw = el('i', 'dw-sw'); sw.style.background = col; b.appendChild(sw); } b.append(label); b.addEventListener('click', () => set({mtRegion: key})); rc.appendChild(b); };
+  const tiny = document.body.clientWidth < 560; mk('all', tiny ? 'All' : 'All regions'); REG_ORDER.forEach((r) => mk(r, tiny ? REG_TINY[r] : REG_SHORT[r], regColor(r)));
+  $$('[data-sort]').forEach((b) => b.addEventListener('click', () => set({sort: b.dataset.sort})));
+  $$('[data-incomeonly]').forEach((b) => b.addEventListener('click', () => set({incomeOnly: !S.incomeOnly})));
+  // guess
+  $('#pp-guess').addEventListener('input', (e) => set({guess: +e.target.value}));
+  $('#pp-reveal').addEventListener('click', () => set({revealed: !S.revealed}));
+  // rungs
+  const fillSel = (sel) => [...CT].sort((a, b) => a.name.localeCompare(b.name)).forEach((c) => { const o = el('option', null, c.name); o.value = c.code; sel.appendChild(o); });
+  fillSel($('#pp-cmp')); fillSel($('#pp-dest')); fillSel($('#pp-days'));
+  $('#pp-cmp').addEventListener('change', (e) => set({cmp: e.target.value}));
+  $$('[data-pair]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.pair === 'me') set({top: null}); else { const [a, c] = b.dataset.pair.split(','); set({top: a, cmp: c}); } }));
+  $('#pp-rung').addEventListener('input', (e) => set({dragP: +e.target.value}));
+  // mountain
+  const play = $('#pp-play');
+  const stop = () => { if (S.timer) { clearInterval(S.timer); S.timer = null; } S.playing = false; play.textContent = '▶ Play'; play.setAttribute('aria-label', 'Play the years ' + YEARS[0] + ' to ' + YEARS[1]); };
+  play.addEventListener('click', () => {
+    if (S.timer) { stop(); return; }
+    S.playing = true; play.textContent = '❚❚ Pause'; play.setAttribute('aria-label', 'Pause');
+    if (S.year >= LATEST) set({year: YEARS[0]});
+    S.timer = setInterval(() => { if (S.year >= YEARS[1]) { stop(); set({year: S.year}); return; } set({year: S.year + 1}); }, RM ? 900 : 420);
+  });
+  $('#pp-myear').addEventListener('input', (e) => { stop(); set({year: +e.target.value}); });
+  $$('[data-mt]').forEach((b) => b.addEventListener('click', () => set({mtMode: b.dataset.mt})));
+  // grid
+  $$('[data-dest]').forEach((b) => b.addEventListener('click', () => set({dest: b.dataset.dest})));
+  $('#pp-dest').addEventListener('change', (e) => set({dest: e.target.value}));
+  $$('[data-theil]').forEach((b) => b.addEventListener('click', () => set({theil: b.dataset.theil})));
+  // card
+  $('#pp-days').addEventListener('change', (e) => set({daysIn: e.target.value}));
+  $('#pp-copy').addEventListener('click', () => {
+    const t = $('#pp-card').dataset.text || '';
+    const done = (ok) => fill('copied', ok ? 'Copied.' : 'Select the card text to copy it.');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); else done(false);
+  });
+  if (navigator.share) { const sb = $('#pp-share'); sb.hidden = false; sb.addEventListener('click', () => navigator.share({title: 'The Passport Premium', text: $('#pp-card').dataset.text}).catch(() => {})); }
+  // facts in drawers
+  const nI = CT.filter((c) => c.welfare === 'I').length;
+  fill('survey-fact', 'On this page: ' + nI + ' countries measure income and ' + (CT.length - nI) + ' measure consumption, in their latest survey.');
+  fill('pip-fact', 'Data version ' + META.pip_version + ': ' + CT.length + ' countries with a survey on this page, latest surveys from ' + d3.min(CT, (c) => c.svy) + ' to ' + d3.max(CT, (c) => c.svy) + '.');
+  fill('pipver', META.pip_version);
+  const w0 = WY.get(YEARS[0]), wl = WY.get(LATEST);
+  fill('pov-fact', 'Share of the world below $3 a day: ' + pct0(w0.pip_h3) + ' in ' + YEARS[0] + ', ' + (wl.pip_h3 * 100).toFixed(1) + '% in ' + LATEST + ' (PIP).');
+  fill('maxdiff', d3.max([...WY.values()], (w) => Math.abs(w.h3 - w.pip_h3) * 100).toFixed(2));
+  fill('ncountries', String(CT.length)); fill('ncountries2', String(CT.length));
+  // resize
+  let lastW = document.body.clientWidth, rt = null;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(document.body.clientWidth - lastW) > 4) { lastW = document.body.clientWidth; stair.pos = new Map(); set({resize: Date.now()}); } }, 160); });
+}
+MODS.forEach((m) => { if (m.deps !== '*') m.deps.push('resize'); });
+
+dash.onData(() => {
+  if (window.ppStarted) return;
+  if (dash.data('countries').status !== 'ok') return;
+  window.ppStarted = true;
+  parse(); initColors();
+  S.year = LATEST;
+  const c = C(); S.income = exampleIncome(c); S.entry = c.conv ? 'lcu' : 'usd';
+  initBar(); initControls();
+  set({country: S.country});
+});
+}
+</script>
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>
