@@ -68,6 +68,7 @@
 .wr-bar{position:sticky;top:0;z-index:30;background:var(--wr-bar-bg);color:var(--wr-bar-ink);border-radius:14px;padding:8px 12px;box-shadow:0 8px 22px rgba(29,26,43,.22);display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .wr-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
 .wr-bar label{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.wr-opts label{min-height:40px}
 .wr-bar .lab{font-size:12px;opacity:.85;letter-spacing:.04em;text-transform:uppercase}
 .wr-bar select,.wr-bar input[type=number]{font:inherit;font-size:16px;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:#3A2C52;color:#fff;padding:0 8px}
 .wr-bar select{max-width:190px}
@@ -90,8 +91,8 @@
   .wr-bar .wr-row:first-child .lab{display:none}
   .wr-bar select{max-width:104px;min-width:0;padding:0 4px}
   .wr-bar label{min-width:0}
-  .wr-bar input[type=number]{width:4.7em;padding:0 2px}
-  .wr-step button{width:32px}
+  .wr-bar input[type=number]{width:3.7em;padding:0}
+  .wr-step button{width:40px}
   .wr-more{padding:0 9px;margin-left:auto}
 }
 
@@ -335,7 +336,7 @@
     <div class="dw-chips" role="group" aria-label="Vertical scale"><span class="lab">Scale</span><button type="button" class="dw-chip w3-scale" data-scale="own" aria-pressed="true">Each its own</button><button type="button" class="dw-chip w3-scale" data-scale="same" aria-pressed="false">One scale for all</button></div>
     <div class="wr-sm" id="w3-grid" role="img" aria-label="Eight small line charts, one per language"></div>
     <p class="dw-note" data-k="n3">—</p>
-    <p class="dw-try"><b>Try this:</b> pick <b>Revolution</b> and look at Russian around 1917 and Chinese in the 1960s and 70s; then <b>Coffee</b> and <b>Tea</b> with one scale for all.</p>
+    <p class="dw-try"><b>Try this:</b> pick <b>Revolution</b> and look at Russian around 1917 and at Chinese in the 1970s; then <b>Coffee</b> and <b>Tea</b> with one scale for all.</p>
     <p class="dw-take"><b>What it shows:</b> <span data-k="t3">—</span></p>
   </section>
 
@@ -389,7 +390,7 @@
   <details class="dw-foot" id="method">
     <summary>How this was made</summary>
     <p>We streamed Google’s version 3 (February 2020) 1-gram files for eight languages, 47 files and about 36 GB compressed, and kept only plain words made of the language’s own letters. Upper and lower case were added together; Google’s part-of-speech rows (such as <i>she_PRON</i>) are subsets of the plain word’s row, so they were not added again. Each year’s count was divided by Google’s total count of words for that language and year, as the Ngram Viewer does, and multiplied by a million.</p>
-    <p>The words we track are, for each language, the union of the most printed words in every 20-year period of its range, with the cut-off raised until the list reached its size (4,000 for English, 1,500 for German and French, 1,200 for Spanish and Chinese, 1,000 for Italian and Russian, 600 for Hebrew), plus the words used in Chapters 2, 3 and 6. Frequencies are stored in steps of 2% (rounding changes any value by at most 1%), and the page computes every number in the text from those files in your browser.</p>
+    <p>The words we track are, for each language, the union of the most printed words in every 20-year period of its range, with the cut-off raised until the list reached its size (4,000 for English, 2,000 for Chinese, 1,500 for German and French, 1,200 for Spanish, 1,000 for Italian and Russian, 600 for Hebrew), plus the words used in Chapters 2, 3 and 6. Frequencies are stored in steps of 2% (rounding changes any value by at most 1%), and the page computes every number in the text from those files in your browser.</p>
     <p>Chapter 4: a word’s frequency in your year divided by its average in the ten years before and the ten years after, leaving out the five years on each side; words below a tenth of the language’s list cut-off in that year, and two-letter abbreviations, are skipped. Chapter 5: the average of the last ten years of data compared with the word’s highest ten-year average up to twenty years before the end (or its lowest, for risers), with the 1950s, or with the five years around your birth year; rises from almost nothing are measured from 0.1 per million. “Likely scanning error” marks a word that turns into a much more common word when an f and an s are swapped and that faded by over 90%: the trace of an old long s (ſ) read as f.</p>
     <p>Smoothing averages each year with the chosen number of years on either side, as the Ngram Viewer does; headline numbers use the smoothing you choose, except Chapter 2’s answer, which uses single years.</p>
   </details>
@@ -410,7 +411,7 @@
       <section class="cc-term" data-k="spelling" hidden><h2 id="cc-h-spelling">Spelling changes</h2><p class="cc-txt">Many “fading words” are spellings that changed. The Académie française’s 1835 dictionary made “était” (for “étoit”) and “enfants” (for “enfans”) official. German dropped the “th” of words like Theil (Teil) in the 1901 reform, and the 1996 reform replaced “daß” with “dass”. Russian’s 1917–18 reform removed letters such as ѣ and і and the hard sign at the end of words (“онъ” became “он”).</p><p class="cc-fact" data-k="f_spell">—</p><p class="cc-src">Frequencies from the Google Books Ngram data, version 3.</p></section>
       <section class="cc-term" data-k="overrep" hidden><h2 id="cc-h-overrep">Over-represented</h2><p class="cc-txt">A word printed far more in one year than in the years around it. We divide its frequency in your year by its average over the ten years before and the ten years after, leaving out the five years on each side so a slow rise does not count. ×3 means three times as often as usual.</p><p class="cc-fact">Events leave the clearest marks: wars, epidemics, new technologies, elections.</p><p class="cc-src">Method used on this page.</p></section>
       <section class="cc-term" data-k="shehe" hidden><h2 id="cc-h-shehe">Why only English?</h2><p class="cc-txt">In German, “sie” means she, they and the polite you. In French, Russian and Hebrew the words for he and she also stand for things whose noun is grammatically masculine or feminine, and Italian “lei” is also the polite you. Chinese wrote 他 for everyone until 她 was coined around 1920. So a she-to-he ratio only reads cleanly in English here.</p><p class="cc-fact">Twenge, Campbell and Gentile found the same rise in American books from the 1960s on, using all pronoun forms.</p><p class="cc-src">Source: <a href="https://doi.org/10.1007/s11199-012-1203-x" target="_blank" rel="noopener">Twenge, Campbell &amp; Gentile (2012), Sex Roles 67:488–493</a></p></section>
-      <section class="cc-term" data-k="gaps" hidden><h2 id="cc-h-gaps">Too few books</h2><p class="cc-txt">Some languages have very few scanned books in some years, so one book can swing the numbers. We leave out Russian before 1840, Hebrew before 1850 and after 2011, Chinese before 1956 and after 2018, and Chinese years with fewer than 3 million words (1961, 1967, 1968, 1970 and 1971).</p><p class="cc-fact" data-k="f_gaps">—</p><p class="cc-src">Yearly totals from Google’s total-counts files.</p></section>
+      <section class="cc-term" data-k="gaps" hidden><h2 id="cc-h-gaps">Too few books</h2><p class="cc-txt">Some languages have very few scanned books in some years, so one book can swing the numbers. We leave out Russian before 1840 and Hebrew before 1850 and after 2011. Chinese is shown only from 1974 to 2009: before that the books are few and odd (single characters such as 佣, “servant”, make up a quarter of a percent of all words in the late 1950s), and after 2009 the corpus shrinks and swings.</p><p class="cc-fact" data-k="f_gaps">—</p><p class="cc-src">Yearly totals from Google’s total-counts files.</p></section>
       <section class="cc-term" data-k="culturomics" hidden><h2 id="cc-h-culturomics">Culturomics</h2><p class="cc-txt">In 2011 a team led by Jean-Baptiste Michel and Erez Lieberman Aiden, with Google Books, published word counts from millions of scanned books and called the study of culture through such counts “culturomics”. Their first corpus held about 5 million books, around 4% of all books ever printed by their estimate.</p><p class="cc-fact">The public Ngram Viewer grew out of that project.</p><p class="cc-src">Source: <a href="https://doi.org/10.1126/science.1199644" target="_blank" rel="noopener">Michel et al. (2011), Science 331:176–182</a></p></section>
       <section class="cc-term" data-k="share" hidden><h2 id="cc-h-share">Share of the two</h2><p class="cc-txt">The first word’s frequency divided by both words’ frequencies added together. 50% means equal; 75% means the first word was printed three times as often as the second. It shows who led when, even if one word is far rarer than the other.</p><p class="cc-fact">The share view uses the same smoothing as the lines.</p><p class="cc-src">Computed in your browser.</p></section>
       <section class="cc-term" data-k="hebrew" hidden><h2 id="cc-h-hebrew">Hebrew word forms</h2><p class="cc-txt">Hebrew attaches small words to the front of the next word: ה (the), ו (and), ב (in), ל (to). The corpus counts “המלחמה” (the war) as a different word from “מלחמה” (war), so a single form undercounts the idea. Older Hebrew books are also mostly religious texts, which is why biblical words lead the early years.</p><p class="cc-fact">Hebrew panels and lists show the bare form only.</p><p class="cc-src">Tokenisation as in the Google Books Ngram data.</p></section>
@@ -534,7 +535,7 @@
   WR.every = (v) => { if (!(v > 0)) return ''; const n = 1e6 / v; const r = n >= 100000 ? Math.round(n / 10000) * 10000 : n >= 10000 ? Math.round(n / 1000) * 1000 : n >= 1000 ? Math.round(n / 100) * 100 : Math.round(n); return 'about once every ' + WR.comma(r) + ' words'; };
   WR.q = (w) => '“' + w + '”';
   WR.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  WR.wspan = (w) => '<span class="wr-w" dir="auto">“' + WR.esc(w) + '”</span>';
+  WR.wspan = (w) => '<span class="wr-w">“<bdi>' + WR.esc(w) + '</bdi>”</span>';
   WR.setK = (k, html) => { document.querySelectorAll('[data-k="' + k + '"]').forEach((el) => { el.innerHTML = html; }); };
   WR.norm = (s) => String(s || '').normalize('NFC').trim().replace(/^["“”'‘’«»„]+|["“”'‘’«»„]+$/g, '').toLowerCase();
   // likely long-s scanning error (Latin-script languages only)
@@ -607,7 +608,7 @@
     const fmtY = opts.share ? (d) => d + '%' : (d) => d3.format('~s')(d);
     const ga = svg.select('.g-axis');
     ga.selectAll('text.yl').data(yt).join('text').attr('class', 'yl').attr('x', M.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(fmtY);
-    const step = W < 420 ? 50 : W < 760 ? 40 : 20;
+    const step = [10, 20, 25, 50, 100].find((st) => (x1 - x0) / st <= Math.max(3, (W - M.l - M.r) / 75)) || 100;
     const xt = d3.range(Math.ceil(x0 / step) * step, x1 + 1, step);
     ga.selectAll('text.xl').data(xt).join('text').attr('class', 'xl').attr('x', (d) => x(d)).attr('y', H - M.b + 17).attr('text-anchor', 'middle').text((d) => d);
     ga.selectAll('line.base').data([0]).join('line').attr('class', 'axis base').attr('x1', M.l).attr('x2', W - M.r).attr('y1', y(0)).attr('y2', y(0));
@@ -886,10 +887,11 @@
     let pi = -1, li = -1, mi = -1;
     for (let i = 0; i < s.length; i++) { if (isNaN(s[i])) continue; if (pi < 0 || s[i] > s[pi]) pi = i; if (mi < 0 || s[i] < s[mi]) mi = i; li = i; }
     const py = L.y0 + pi, ly = L.y0 + li, pv = s[pi], lv = s[li];
-    let h;
-    if (py >= ly - 2) h = q(S.word) + ' has never been printed more often than in ' + ly + ': ' + pm(lv) + ' times per million words';
-    else h = q(S.word) + ' peaked in ' + py + ' at ' + pm(pv) + ' per million words; by ' + ly + ' it was ' + Math.round((1 - lv / pv) * 100) + '% below that';
-    WR.setK('h1', '<span dir="auto">' + esc(h) + '</span>');
+    let rest;
+    if (py >= ly - 2) rest = ' has never been printed more often than in ' + ly + ': ' + pm(lv) + ' times per million words';
+    else rest = ' peaked in ' + py + ' at ' + pm(pv) + ' per million words; by ' + ly + ' it was ' + Math.round((1 - lv / pv) * 100) + '% below that';
+    const h = q(S.word) + rest;
+    WR.setK('h1', ws(S.word) + esc(rest));
     WR.setK('s1_smooth', S.smooth ? 'each year averaged with ' + S.smooth + (S.smooth === 1 ? ' year' : ' years') + ' either side (<b>Smoothing</b> in the bar)' : 'year by year with no smoothing');
     const bv = S.born >= L.y0 && S.born <= L.y1 ? s[S.born - L.y0] : NaN;
     let t = (isNaN(bv) ? 'Your birth year, ' + S.born + ', is outside the ' + L.name + ' years shown (' + L.y0 + '–' + L.y1 + ', without years that have too few books). ' : 'In ' + S.born + ', the year you were born, ' + ws(S.word) + ' appeared <b>' + pm(bv) + '</b> times per million words, ' + WR.every(bv) + '. ');
@@ -1053,7 +1055,7 @@
     }).join('');
     if (top.length) {
       const t0 = top[0];
-      WR.setK('h4', '<span dir="auto">' + esc('In ' + Y + ', ' + q(t0.w) + ' was printed ' + t0.r.toFixed(1) + ' times as often as in the years around it') + '</span>');
+      WR.setK('h4', 'In ' + Y + ', ' + ws(t0.w) + ' was printed ' + t0.r.toFixed(1) + ' times as often as in the years around it');
       const peakHere = top.filter((r) => { const v = L.cache[r.i]; let pi = 0; for (let t = 0; t < v.length; t++) if (v[t] > v[pi]) pi = t; return L.y0 + pi === Y; }).length;
       WR.setK('t4', 'The top three in ' + Y + ': ' + top.slice(0, 3).map((r) => ws(r.w) + ' (×' + r.r.toFixed(1) + ')').join(', ') + '. ' + (peakHere ? peakHere + ' of these ten words ' + (peakHere === 1 ? 'was' : 'were') + ' never printed more than in ' + Y + '.' : 'None of these ten peaked exactly in ' + Y + ': they stand out against the years around it.') + ' Over-represented means unusual for that moment, not common: most of these are still rare words.');
     } else { WR.setK('h4', 'No word stands out in ' + Y); WR.setK('t4', '—'); }
@@ -1084,7 +1086,7 @@
     const refShort = S.mode5 === 'peak' ? (S.dir5 === 'fell' ? 'in its best decade' : 'in its lowest decade') : S.mode5 === '1950' ? (ch.a === 1950 ? 'in the 1950s' : 'in ' + ch.a + '–' + ch.b) : 'around ' + (ch.a + 2);
     if (top.length) {
       const t = top[0];
-      WR.setK('h5', '<span dir="auto">' + esc(S.dir5 === 'fell' ? q(t.w) + ' is printed ' + fmtFall(t.r) + ' less than ' + refShort + ': the biggest fall among the ' + WR.comma(L.words.length) + ' ' + L.name + ' words we track' : q(t.w) + ' is printed ' + fmtRise(t.r).slice(1) + ' times as often as ' + refShort + ': the biggest rise among the ' + WR.comma(L.words.length) + ' ' + L.name + ' words we track') + '</span>');
+      WR.setK('h5', ws(t.w) + esc(S.dir5 === 'fell' ? ' is printed ' + fmtFall(t.r) + ' less than ' + refShort + ': the biggest fall among the ' + WR.comma(L.words.length) + ' ' + L.name + ' words we track' : ' is printed ' + fmtRise(t.r).slice(1) + ' times as often as ' + refShort + ': the biggest rise among the ' + WR.comma(L.words.length) + ' ' + L.name + ' words we track'));
       const flagged = top.filter((r) => WR.flagOCR(L, r.i) || WR.oldSpell(L, r.w)).length;
       WR.setK('t5', (S.dir5 === 'fell' ? 'Words fall out of print when the world moves on, when spelling changes, or when the mix of books changes. ' : 'Words rise with new things, new ideas and new kinds of books. ') + (flagged ? flagged + ' of these twelve ' + (flagged === 1 ? 'is' : 'are') + ' marked as an old spelling or a likely scanning error. ' : '') + 'The numbers compare shares of print, so a fall can also mean that other words took up more room.');
     } else { WR.setK('h5', 'No word changed enough to show'); WR.setK('t5', '—'); }
@@ -1135,14 +1137,16 @@
     for (let i = 0; i < L.n; i++) { if (isNaN(RA[i]) || isNaN(RB[i])) continue; const q2 = RA[i] / RB[i]; const s = q2 > 1.02 ? 1 : q2 < 1 / 1.02 ? -1 : 0; if (!s) continue; if (s !== last) { runs.push({ s, start: L.y0 + i }); last = s; } }
     const lead = runs.length ? runs[runs.length - 1] : null;
     const LW = lead && lead.s > 0 ? S.a : S.b, OW = lead && lead.s > 0 ? S.b : S.a;
-    let h6;
-    if (!lead) h6 = q(S.a) + ' and ' + q(S.b) + ' are printed equally often';
+    let h6, h6h;
+    if (!lead) { h6 = q(S.a) + ' and ' + q(S.b) + ' are printed equally often'; h6h = ws(S.a) + ' and ' + ws(S.b) + ' are printed equally often'; }
     else {
       let ties = 0; for (let yr = lead.start; yr <= L.y1; yr++) { const i = yr - L.y0; if (isNaN(RA[i]) || isNaN(RB[i])) continue; const q2 = RA[i] / RB[i]; if (q2 <= 1.02 && q2 >= 1 / 1.02) ties++; }
       const tail = ties ? ', apart from ' + ties + (ties === 1 ? ' year' : ' years') + ' when the two were level' : '';
-      h6 = runs.length === 1 ? q(LW) + ' has been printed more than ' + q(OW) + ' in every year from ' + L.y0 + ' to ' + L.y1 + tail : q(LW) + ' has been printed more than ' + q(OW) + ' every year since ' + lead.start + tail;
+      const mid = runs.length === 1 ? ' in every year from ' + L.y0 + ' to ' + L.y1 + tail : ' every year since ' + lead.start + tail;
+      h6 = q(LW) + ' has been printed more than ' + q(OW) + mid;
+      h6h = ws(LW) + ' has been printed more than ' + ws(OW) + esc(mid);
     }
-    WR.setK('h6', '<span dir="auto">' + esc(h6) + '</span>');
+    WR.setK('h6', h6h);
     const av = RA[L.n - 1], bv = RB[L.n - 1], rr = av > bv ? av / bv : bv / av;
     $('#w6-res').innerHTML = 'In ' + L.y1 + ': ' + ws(S.a) + ' <b>' + pm(av) + '</b>, ' + ws(S.b) + ' <b>' + pm(bv) + '</b> per million words' + (isFinite(rr) ? ' (' + ws(av > bv ? S.a : S.b) + ' ' + (rr < 1.05 ? 'about level' : rr.toFixed(1) + ' times as often') + ')' : '') + '. ' + (runs.length > 1 ? 'Year by year (without smoothing), the lead changed hands ' + (runs.length - 1) + (runs.length === 2 ? ' time' : ' times') + '; years when the two were within 2% of each other count as level.' : '');
     WR.setK('t6', runs.length > 1 ? 'Before ' + lead.start + ', ' + ws(OW) + ' led ' + (runs.length > 2 ? 'at times' : 'throughout') + '. Lines that cross tell a story of replacement; parallel lines often just reflect the mix of books.' : 'One word led all the way. Try the Share view to see whether the gap is closing.');

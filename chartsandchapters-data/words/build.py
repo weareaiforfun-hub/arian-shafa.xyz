@@ -35,7 +35,7 @@ RANGE = {'eng': (1800, 2019), 'ger': (1800, 2019), 'fre': (1800, 2019), 'spa': (
          'ita': (1800, 2019), 'rus': (1840, 2019), 'heb': (1850, 2011), 'chi_sim': (1974, 2009)}
 MIN_YEAR_TOKENS = 3_000_000
 N = json.loads(os.environ.get('WORDS_N', '{}')) or {
-    'eng': 4000, 'ger': 1500, 'fre': 1500, 'spa': 1200, 'ita': 1000, 'rus': 1000, 'heb': 600, 'chi_sim': 1200}
+    'eng': 4000, 'ger': 1500, 'fre': 1500, 'spa': 1200, 'ita': 1000, 'rus': 1000, 'heb': 600, 'chi_sim': 2000}
 SCRIPT = {'eng': 'LATIN', 'ger': 'LATIN', 'fre': 'LATIN', 'spa': 'LATIN', 'ita': 'LATIN',
           'rus': 'CYRILLIC', 'heb': 'HEBREW', 'chi_sim': 'CJK'}
 ONE_LETTER = {'eng': {'a', 'i'}, 'fre': {'a', 'à', 'y'}, 'spa': {'a', 'y', 'o', 'e', 'u'},

@@ -24,7 +24,7 @@
   /* chapter 3 share lines (validated pair) */
   --bd-spring:#1F8A70; --bd-late:#D9541E;
   /* chapter 3 latitude ramp, south (light) to north (dark), validated ordinal */
-  --bd-lat-lo:#B3A2E6; --bd-lat-hi:#3D2A7A;
+  --bd-lat-lo:#8B78D0; --bd-lat-hi:#3D2A7A;
   /* chapter 6 comparison country (validated against the warm pole) */
   --bd-cmp:#6A4CE2;
   --bd-font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
@@ -325,7 +325,7 @@
     <h3 class="dw-h3" data-k="h4b">Friday the 13th</h3>
     <p class="dw-sub">Babies born on each 13th compared with the same weekday a week before (the 6th) and a week after (the 20th), grouped by the weekday the 13th fell on. <button type="button" class="cc-t" data-term="f13" aria-haspopup="dialog" aria-expanded="false">How this comparison works</button>.</p>
     <div class="dw-fig sm" id="bd-f13" role="img" aria-label="Births on the 13th compared with the same weekday a week either side, by weekday"></div>
-    <p class="dw-try"><b>Try this:</b> tap <b>Holidays</b>: Christmas, New Year and the Fourth of July are the quietest days of the year. Then tap <b>The 13ths</b>.</p>
+    <p class="dw-try"><b>Try this:</b> tap <b>Holidays</b>: Christmas Day, New Year’s Day, Christmas Eve and the Fourth of July are the four quietest days of the year. Then tap <b>The 13ths</b>.</p>
     <p class="dw-take" data-k="t4">—</p>
   </section>
 
@@ -802,7 +802,7 @@
 
   BD.text(() => {
     const a = Math.round(BD.S60.sp), b = Math.round(BD.SNOW.sp);
-    BD.put('h3', 'The spring baby peak faded: ' + a + '% of years peaked in March–May in the 1960s, ' + b + '% in ' + BD.LATE10[0] + '–' + BD.LATE10[1]);
+    BD.put('h3', 'The spring baby peak faded: in ' + BD.LONG.length + ' countries with records since 1960, ' + a + '% of years peaked in March–May in the 1960s, ' + b + '% in ' + BD.LATE10[0] + '–' + BD.LATE10[1]);
     BD.put('h3b', 'Late summer took over: July–September peaks went from ' + Math.round(BD.S60.lt) + '% of years to ' + Math.round(BD.SNOW.lt) + '%');
     // latitude: average busiest month, north vs south, recent decade, countries with 10,000+ births
     const rec = BD.CT.filter((c) => c.lat != null && c.avg >= 10000);
@@ -978,7 +978,7 @@
     document.getElementById('bd-rank-res').innerHTML = u ? 'Your birthday, <b>' + BD.esc(BD.dname(S.m, S.d)) + '</b>' + (BD.holName(S.m, S.d) ? ' (' + BD.holName(S.m, S.d) + ')' : '') + ', ranks <b>#' + u.rank + ' of 366</b>: ' + BD.mf(u.i) + ' babies than on an average day like it.' + (u.n < 21 ? ' 29 February only exists in ' + u.n + ' of the 21 years, so its rank is rougher.' : '') + (Math.abs(u.i - 100) < 2 * u.se + 1 ? ' That is within the usual year-to-year wobble, so its exact rank could shift by dozens of places.' : '') : '—';
     const half = d3.median(BD.US, (r) => Math.abs(r.i - 100));
     const dow = BD.META.us_dow || [100, 100, 100, 100, 100, 100, 100];
-    BD.put('t4', '<b>What it shows:</b> mid-September dates fill the top of the list; the quietest days are holidays, when few births are <button type="button" class="cc-t" data-term="planned" aria-haspopup="dialog" aria-expanded="false">planned</button>. The weekday matters even more than the date: Saturdays had ' + BD.mf(dow[5], 0) + ' births than an average day and Sundays ' + BD.mf(dow[6], 0) + ', which is why this ranking compares like with like. Half of all dates are within ±' + half.toFixed(1) + '% of an average day, so in the middle of the list a few places up or down mean little.');
+    BD.put('t4', '<b>What it shows:</b> mid-September dates fill the top of the list; the quietest days are holidays and the days next to them, when few births are <button type="button" class="cc-t" data-term="planned" aria-haspopup="dialog" aria-expanded="false">planned</button>. The weekday matters even more than the date: Saturdays had ' + BD.mf(dow[5], 0) + ' births than an average day and Sundays ' + BD.mf(dow[6], 0) + ', which is why this ranking compares like with like. Half of all dates are within ±' + half.toFixed(1) + '% of an average day, so in the middle of the list a few places up or down mean little.');
     BD.put('h4b', 'Friday the 13th: ' + BD.mf(100 + BD.F13.fri, 1) + ' births than the Fridays a week either side; other 13ths ' + BD.mf(100 + BD.F13.oth, 1));
   });
 
@@ -1012,7 +1012,7 @@
     svg.append('line').attr('class', 'axis').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke-width', 1.5);
     const wide = x.bandwidth() > 40;
     svg.selectAll('rect.b').data(by).join('rect').attr('class', 'b').attr('x', (d) => x(d.w)).attr('width', x.bandwidth()).attr('rx', 3).attr('y', y(0)).attr('height', 0)
-      .attr('fill', (d) => (d.w === 5 ? BD.C.acc : BD.C.cool)).attr('opacity', (d) => (d.w === 5 ? 1 : 0.55))
+      .attr('fill', (d) => (d.w === 5 ? BD.C.acc : BD.C.cool)).attr('opacity', (d) => (d.w === 5 ? 1 : 0.85))
       .transition().duration(BD.DUR).attr('y', (d) => y(Math.max(0, d.v))).attr('height', (d) => Math.abs(y(d.v) - y(0)));
     svg.selectAll('text.w').data(by).join('text').attr('class', 'w').attr('x', (d) => x(d.w) + x.bandwidth() / 2).attr('y', HH - 8).attr('text-anchor', 'middle').style('font-weight', (d) => (d.w === 5 ? 700 : 400)).style('fill', (d) => (d.w === 5 ? BD.C.ink : null)).text((d) => (wide ? BD.WD[d.w - 1].slice(0, 3) : BD.WD[d.w - 1][0]));
     const f = by[4];
@@ -1085,7 +1085,7 @@
     const t = svg.transition().duration(BD.DUR);
     bars.selectAll('rect').data(d3.range(12).map((i) => ({ i, v: ix[i] })), (d) => d.i).join((en) => en.append('rect').attr('rx', 3).attr('y', y(100)).attr('height', 0))
       .attr('x', (d) => x(d.i)).attr('width', x.bandwidth()).attr('stroke', (d) => (d.i === sm ? BD.C.ink : 'none')).attr('stroke-width', 2.5).attr('stroke-dasharray', '4 2')
-      .transition(t).attr('y', (d) => y(Math.max(100, d.v))).attr('height', (d) => Math.max(1, Math.abs(y(d.v) - y(100)))).attr('fill', (d) => (d.v >= 100 ? BD.C.warm : BD.C.cool)).attr('opacity', (d) => (d.i === sm ? 1 : 0.7));
+      .transition(t).attr('y', (d) => y(Math.max(100, d.v))).attr('height', (d) => Math.max(1, Math.abs(y(d.v) - y(100)))).attr('fill', (d) => (d.v >= 100 ? BD.C.warm : BD.C.cool)).attr('opacity', (d) => (d.i === sm ? 1 : 0.85));
     lab.selectAll('*').remove();
     const v = ix[sm], bx = x(sm) + x.bandwidth() / 2;
     lab.append('text').attr('class', 'lbl').attr('x', Math.min(W - 50, Math.max(m.l + 40, bx))).attr('y', v >= 100 ? y(v) - 8 : y(v) + 16).attr('text-anchor', 'middle').text('Est. ' + BD.pp(v));

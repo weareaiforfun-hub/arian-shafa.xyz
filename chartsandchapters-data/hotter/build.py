@@ -56,6 +56,7 @@ def short(e):
 
 
 ents = sorted(vals, key=lambda e: (kind(e) != 'w', kind(e), short(e)))
+country_names = {e for e in vals if kind(e) == 'c'}
 small_list = []
 with open(os.path.join(OUT, 'annual.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f, lineterminator='\n')
@@ -70,7 +71,10 @@ with open(os.path.join(OUT, 'annual.csv'), 'w', newline='', encoding='utf-8') as
         sm = 0 if k != 'c' else (2 if a is None else 1 if a < SMALL_KM2 else 0)
         if sm:
             small_list.append(short(e) + ('' if sm == 1 else ' (no area)'))
-        w.writerow([code, short(e), k, sm] + [f2(vals[e][y]) for y in years])
+        nm = short(e)
+        if k == 'r' and nm in country_names:
+            nm += ' (continent)'  # NIAID "Australia" region would otherwise share the country's name
+        w.writerow([code, nm, k, sm] + [f2(vals[e][y]) for y in years])
 no_area = [e for e in ents if kind(e) == 'c' and ('XKX' if codes[e] == 'OWID_KOS' else codes[e]) not in area]
 
 # ---------------------------------------------------------------- monthly (ERA5 via OWID), countries + World only

@@ -175,6 +175,7 @@
 .sa-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
 .sa-card{border:1px solid var(--sa-line);border-radius:12px;padding:12px 14px;background:var(--sa-paper);min-width:0}
 .sa-card h3{font:700 22px/1.15 var(--sa-font-display);margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.sa-card-empty{align-self:start;border-style:dashed}
 .sa-card .meta{color:var(--sa-muted);margin:0 0 8px;font-size:13.5px}
 .sa-card table{width:100%;border-collapse:collapse;font-size:14px}
 .sa-card th{text-align:left;font-weight:600;color:var(--sa-muted);font-size:12px;padding:4px 4px 4px 0;border-bottom:1px solid var(--sa-line)}
@@ -187,9 +188,15 @@
 .sa-form label.sa-lab{display:block;width:100%}
 #sa-map{min-height:0}
 .sa-mapleg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--sa-muted);margin:6px 0 0}
-.sa-mapleg .ramp{width:180px;max-width:50vw;height:10px;border-radius:5px}
+.sa-mapleg .scale{display:inline-flex;flex-direction:column;gap:3px;width:min(260px,100%)}
+.sa-mapleg .ramp{display:block;width:100%;height:10px;border-radius:5px}
+.sa-mapleg .ends{display:flex;justify-content:space-between;gap:8px;font-size:12px;white-space:nowrap}
 .dw-foot{font-size:13px;color:var(--sa-muted)}
-.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot summary{cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border:1px solid var(--sa-line);border-radius:999px;background:var(--sa-panel);color:var(--sa-ink);font-weight:600;font-size:14px;list-style:none}
+.dw-foot summary::-webkit-details-marker{display:none}
+.dw-foot summary::before{content:'';width:0;height:0;border-left:6px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+.dw-foot[open] summary::before{transform:rotate(90deg)}
+.dw-foot summary:focus-visible{outline:2px solid var(--sa-acc);outline-offset:2px}
 .dw-foot p{max-width:80ch}
 .sa-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--sa-line);border-radius:999px;padding:1px 7px;color:var(--sa-muted);vertical-align:2px}
 </style>
@@ -306,7 +313,7 @@
   <section class="dw-card" id="guess">
     <p class="dw-step">Chapter 2 · Guess first</p>
     <h2 class="dw-h2" data-k="h2">—</h2>
-    <p class="dw-sub">How much higher than in 1995–2014 (<button type="button" class="cc-t" data-term="baseline" aria-haspopup="dialog" aria-expanded="false">the IPCC’s starting line</button>) will the sea stand at this coast in 2100? Drag the slider, then press Reveal to see the projection for all three emissions paths. Your guess is scored against the path chosen here and in the bar.</p>
+    <p class="dw-sub">How much higher than the 1995–2014 average, <button type="button" class="cc-t" data-term="baseline" aria-haspopup="dialog" aria-expanded="false">the IPCC’s starting line</button>, will the sea stand at this coast in 2100? Drag the slider, then press Reveal to see the projection for all three emissions paths. Your guess is scored against the path chosen here and in the bar.</p>
     <div class="dw-chips" role="group" aria-label="Score my guess against this emissions path"><span class="lab ph">Score against</span><button type="button" class="dw-chip sa-sspchip" data-ssp="1" aria-pressed="false"><i class="sw" style="background:var(--sa-s1)"></i>Low</button><button type="button" class="dw-chip sa-sspchip" data-ssp="2" aria-pressed="true"><i class="sw" style="background:var(--sa-s2)"></i>Middle</button><button type="button" class="dw-chip sa-sspchip" data-ssp="5" aria-pressed="false"><i class="sw" style="background:var(--sa-s5)"></i>High</button></div>
     <div class="sa-guessrow" id="sa-guessrow">
       <label for="sa-guess">My guess for 2100:</label>
@@ -902,9 +909,10 @@
   SA.text(() => {
     const p = SA.p(null, null, 't'), g = SA.g();
     const r = rateEnd(p[1]), r0 = SA.trOld.b, ratio = r / r0;
-    SA.put('h3', ratio >= 1.5
-      ? 'On ' + SA.pathName() + ', the sea at ' + SA.gn() + ' rises ' + (ratio >= 2 ? Math.round(ratio) + ' times' : d3.format('.1f')(ratio) + ' times') + ' as fast by 2100 as the world’s did in the 20th century'
-      : ratio > 0 ? 'On ' + SA.pathName() + ', the sea at ' + SA.gn() + ' rises no faster by 2100 than the world’s did in the 20th century'
+    const lead = 'By 2100, on ' + SA.pathName() + ', the sea at ' + SA.gn() + ' is rising ';
+    SA.put('h3', ratio >= 1.5 ? lead + (ratio >= 2 ? 'about ' + Math.round(ratio) : d3.format('.1f')(ratio)) + ' times as fast as the world’s did in the 20th century'
+      : ratio >= 0.75 ? lead + 'at about the pace the world’s did in the 20th century'
+      : ratio > 0 ? lead + 'more slowly than the world’s did in the 20th century'
       : 'At ' + SA.gn() + ', rising land outpaces the sea: on ' + SA.pathName() + ' the local level is still falling in 2100');
     const w = SA.gp(), oldP = SA.trOld.at(2100) - B, newP = SA.trNew.at(2100) - B;
     SA.put('t3', '<b>What it shows:</b> on ' + SA.pathName() + ', the middle line at ' + SA.gn() + ' climbs about <b>' + d3.format('.1f')(r) + ' mm a year</b> in 2080–2100, against <b>' + d3.format('.1f')(r0) + ' mm a year</b> for the world in 1900–1990 and ' + d3.format('.1f')(SA.trNew.b) + ' mm a year since 1993. ' +
@@ -1180,7 +1188,7 @@
     const above = v.filter((d) => d.v > SA.gp()[1][I]).length;
     SA.put('h6', 'Explore any coast: by 2100, from ' + SA.f(lo.v, { sign: true }) + ' to ' + SA.f(hi.v, { sign: true }) + ' across ' + d3.format(',')(v.length) + ' tide gauges');
     SA.put('t6', '<b>What it shows:</b> on ' + SA.pathName() + ', ' + above + ' of the ' + d3.format(',')(v.length) + ' gauges (' + Math.round(above / v.length * 100) + '%) end the century above the world average of ' + SA.f(SA.gp()[1][I], { sign: true }) + '. The lowest is ' + SA.esc(lo.g.label) + ' (' + SA.esc(lo.g.country) + '), where land rises; the highest is ' + SA.esc(hi.g.label) + ' (' + SA.esc(hi.g.country) + '), where it sinks' + (lo.g.country === 'Japan' && hi.g.country === 'Japan' ? ': both in an earthquake zone, where past ground movement is carried forward as a steady trend, so read them with care' : '') + '. The differences between coasts come from the land’s motion, ocean currents and the gravitational pull of shrinking ice sheets and glaciers, which the IPCC projects for each site.');
-    legEl.innerHTML = '<span>Sea level in 2100 compared with the world average (' + SA.f(SA.gp()[1][I], { sign: true }) + ', ' + SA.sName[S.ssp] + ' path):</span><span>' + SA.f(-500) + ' or less</span><span class="ramp" style="background:linear-gradient(90deg,var(--sa-div-lo),var(--sa-div-mid),var(--sa-div-hi))"></span><span>+' + SA.f(500) + ' or more</span><span>' + SA.legendDot('var(--sa-ink)', true) + ' your coast</span>' + (S.cmp != null ? '<span><svg width="14" height="14" aria-hidden="true"><path d="M7 1L13 7L7 13L1 7Z" fill="none" stroke="var(--sa-ink)" stroke-width="2"/></svg> compared</span>' : '');
+    legEl.innerHTML = '<span>Sea level in 2100 compared with the world average (' + SA.f(SA.gp()[1][I], { sign: true }) + ', ' + SA.sName[S.ssp] + ' path):</span><span class="scale"><span class="ramp" style="background:linear-gradient(90deg,var(--sa-div-lo),var(--sa-div-mid),var(--sa-div-hi))"></span><span class="ends"><span>' + SA.f(-500) + ' or less</span><span>same</span><span>+' + SA.f(500) + ' or more</span></span></span><span>' + SA.legendDot('var(--sa-ink)', true) + ' your coast</span>' + (S.cmp != null ? '<span><svg width="14" height="14" aria-hidden="true"><path d="M7 1L13 7L7 13L1 7Z" fill="none" stroke="var(--sa-ink)" stroke-width="2"/></svg> compared</span>' : '');
     // cards
     const card = (id, mk) => {
       const g = SA.g(id), rows = SA.SSP.map((s) => { const p = SA.p(id, s, 't'); const m = SA.ms(id, s, 500); return { s, p, m }; });
@@ -1191,7 +1199,7 @@
     };
     const mkA = '<svg class="sa-mk" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--sa-water)" stroke-width="2.5"/></svg>';
     const mkB = '<svg class="sa-mk" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1L13 7L7 13L1 7Z" fill="none" stroke="var(--sa-s2)" stroke-width="2.5"/></svg>';
-    cards.innerHTML = card(S.gid, mkA) + (S.cmp != null ? card(S.cmp, mkB) : '<div class="sa-card"><h3>Compare with another coast</h3><p class="meta">Search above, tap a ready-made pair, or tap <b>Swap</b> after choosing one. Until then the chart below compares your coast with the world average.</p></div>');
+    cards.innerHTML = card(S.gid, mkA) + (S.cmp != null ? card(S.cmp, mkB) : '<div class="sa-card sa-card-empty"><h3>Compare with another coast</h3><p class="meta">Search above, tap a ready-made pair, or tap <b>Swap</b> after choosing one. Until then the chart below compares your coast with the world average.</p></div>');
     cleg.innerHTML = '<span>' + SA.legendLine('var(--sa-water)', null, 22, 'var(--sa-water-soft)') + SA.gn() + '</span>' + (S.cmp != null ? '<span>' + SA.legendLine('var(--sa-s2)', '7 3', 22, 'var(--sa-s2-soft)') + SA.gn(S.cmp) + '</span>' : '<span>' + SA.legendLine('var(--sa-world)', '5 3', 22, 'var(--sa-world-soft)') + 'World average</span>') + '<span class="dw-muted">' + SA.sShort[S.ssp] + ' path, likely ranges</span>';
   });
 

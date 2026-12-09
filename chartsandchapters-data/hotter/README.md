@@ -34,13 +34,13 @@ python3 -I build.py $RAW ../chartsandchapters/hotter      # standard library onl
 
 | File | Size | What it holds |
 |---|---|---|
-| `annual.csv` | 110 KB | One row per entity, 213 rows: `code` (ISO3; `OWID_WRL` for the world; `XKX` for Kosovo, OWID's `OWID_KOS`; `R_…` for OWID's NIAID regions, which have no code), `name` (OWID's name with the “(NIAID)” tag removed), `kind` (`w` world, `c` country/territory, `r` continent region, `o` ocean/sea region), `small` (1 = less than 2,000 km² of land per the World Bank, 2 = no World Bank land area listed), then annual anomalies 1940…2025 in °C, rounded to 0.01. |
+| `annual.csv` | 110 KB | One row per entity, 213 rows: `code` (ISO3; `OWID_WRL` for the world; `XKX` for Kosovo, OWID's `OWID_KOS`; `R_…` for OWID's NIAID regions, which have no code), `name` (OWID's name with the “(NIAID)” tag removed; the NIAID “Australia” region becomes “Australia (continent)” so it can't be confused with the country), `kind` (`w` world, `c` country/territory, `r` continent region, `o` ocean/sea region), `small` (1 = less than 2,000 km² of land per the World Bank, 2 = no World Bank land area listed), then annual anomalies 1940…2025 in °C, rounded to 0.01. |
 | `monthly.csv` | 768 KB | Countries and the world only (195 entities): `code`, `year`, `m1`…`m12` = monthly anomaly in **tenths of a degree** as whole numbers (−12 = −1.2 °C), empty where not yet published (Nov–Dec 2026). |
 | `debilt.csv` | 9 KB | One row per year 1901–2026: `days` with a TX value, `c20`…`c36` = number of days with TX ≥ that many °C, `txmax` and `txmax_date` (hottest day, earliest date on ties), `jja_tx` (mean June–August TX, not used on the page). 2026 has 341 days (to 7 December). |
 | `map.json` | 131 KB | Natural Earth 110m outlines, coordinates rounded to 0.1°, Antarctica dropped; `c` = code matching `annual.csv` (empty if there is no series), `n` = Natural Earth name, `p` = MultiPolygon rings. |
 | `meta.json` | <1 KB | First/last ERA5 year and month, baseline, OWID update date, KNMI first/last day, small-country threshold, download date. |
 
-Total data shipped: **1,018,427 bytes**.
+Total data shipped: **1,018,439 bytes**.
 
 ## Checks against the brief (computed from the raw downloads)
 

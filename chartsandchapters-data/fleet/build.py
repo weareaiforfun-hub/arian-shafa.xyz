@@ -222,12 +222,12 @@ mp = {'lo': LO, 'step': STEP, 'years': YEARS, 'gears': GEARS, 'n': int(N), 'cell
       'zr': ''.join(out), 'layers': {str(y): layers[y] for y in YEARS}}
 with open(os.path.join(OUT, 'map.json'), 'w') as fh: json.dump(mp, fh, separators=(',', ':'))
 
-# ---------- flagmap.json (latest year, 1 degree, biggest 40 flags) ----------
+# ---------- flagmap.json (latest year, 1 degree, every named flag kept in flags.csv) ----------
 d = pd.read_csv(os.path.join(WORK, 'agg-2024-fc1.csv.gz'), keep_default_na=False)
 d['flag'] = d.flag.map(canon)
 d = d.groupby(['flag', 'cell1']).fh.sum().reset_index()
 top = d.groupby('flag').fh.sum().sort_values(ascending=False)
-top = [f for f in top.index if f != 'UNK'][:40]
+top = [f for f in top.index if f in keep and f not in ('UNK', 'XCN', 'OTH')]
 fm = {'year': 2024, 'flags': {}}
 for f in top:
     s = d[d.flag == f].sort_values('cell1')

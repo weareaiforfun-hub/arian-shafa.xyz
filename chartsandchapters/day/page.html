@@ -9,7 +9,7 @@
   --d-bar:rgba(255,255,255,.96);--d-shade:rgba(28,26,58,.18);--d-scrim:rgba(28,26,58,.34);
   --d-you:#1C1A3A;--d-other:#B3B1C9;--d-guess:#B4400E;--d-more:#B4400E;--d-less:#3D4AB8;
   /* the activity groups of the day chart (order validated for colour-vision deficiency as stacked neighbours) */
-  --a-sleep:#3D4AB8;--a-eat:#E8692A;--a-work:#1F8FD8;--a-commute:#C99A06;--a-home:#C2477E;--a-tv:#7A4FD0;--a-free:#0E9478;--a-unsp:#9A98AE;--a-rest:#D9D8E3;
+  --a-sleep:#3D4AB8;--a-eat:#E8692A;--a-work:#1F8FD8;--a-commute:#C99A06;--a-home:#C2477E;--a-tv:#7A4FD0;--a-free:#0B8469;--a-unsp:#9A98AE;--a-rest:#D9D8E3;
   --a-tv-l:rgba(122,79,208,.16);--a-tv-2:#8C8AA3;
   /* women and men */
   --s-f:#C8366B;--s-m:#2E6CA8;--s-t:#8C8AA3;
@@ -588,7 +588,7 @@
   DY.LAB = {sleep: 'Sleep & personal care', eat: 'Eating', work: 'Work & study', commute: 'Travel to work or school', home: 'Housework, care & trips', tv: 'TV & video', free: 'Social life & other free time', unsp: 'Diary-keeping & unspecified', rest: 'Other travel (no purpose given)'};
   DY.SHORT = {sleep: 'Sleep & care', eat: 'Eating', work: 'Work & study', commute: 'Commute', home: 'Home & care', tv: 'TV & video', free: 'Free time', unsp: 'Unspecified', rest: 'Other travel'};
   DY.COL = (k) => 'var(--a-' + k + ')';
-  DY.ONDARK = {sleep: 1, work: 1, home: 1, tv: 1, free: 1};
+  DY.ONDARK = {sleep: 1, home: 1, tv: 1, free: 1};
   DY.series = (geo, sex, wave = '2020') => {
     const c = DY.clock[wave] && DY.clock[wave][geo] && DY.clock[wave][geo][sex];
     if (!c || !c.sleep) return null;

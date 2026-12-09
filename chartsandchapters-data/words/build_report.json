@@ -151,17 +151,16 @@
   "merged_variants": 600
  },
  "chi_sim": {
-  "words": 1200,
-  "K": 909,
+  "words": 2000,
+  "K": 1768,
   "cut": [
-   144.43,
-   160.36,
-   169.34
+   63.0,
+   67.46
   ],
-  "size": 104144,
+  "size": 90621,
   "maxerr": 0.0101,
   "candidates": 36190,
   "missing_forced": [],
-  "merged_variants": 1200
+  "merged_variants": 2000
  }
 }

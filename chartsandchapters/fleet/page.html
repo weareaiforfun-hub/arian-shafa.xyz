@@ -841,7 +841,7 @@
   const res = document.getElementById('fl-guess-res'), rank = document.getElementById('fl-rank'), note = document.getElementById('fl-rank-note');
   picks.innerHTML = PICKS.map((c) => '<button type="button" class="dw-chip" data-pick="' + c + '" aria-pressed="false">' + FL.esc(FL.nm(c)) + '</button>').join('');
   picks.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (!b) return; S.pick2 = b.dataset.pick; FL.chips(picks, '[data-pick]', 'pick', S.pick2); rev.disabled = false; if (!S.revealed2) res.textContent = 'Now guess its share and press Reveal.'; else FL.refresh(['fl-rank']); });
-  g.addEventListener('input', () => { S.guess2 = +g.value; go.textContent = g.value + '%'; });
+  g.addEventListener('input', () => { S.guess2 = +g.value; go.textContent = g.value + '%'; if (S.revealed2) result(); });
   rev.addEventListener('click', () => { if (!S.pick2) return; S.revealed2 = true; FL.refresh(['fl-rank']); });
   document.querySelectorAll('[data-pv]').forEach((b) => b.addEventListener('click', () => { S.pv2 = b.dataset.pv === '1'; document.querySelectorAll('[data-pv]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); FL.refresh(['fl-rank']); }));
   const result = () => {
@@ -998,7 +998,7 @@
     const W = el.clientWidth;
     const lut = d ? new Map(d.ids.map((id, k) => [id, d.vals[k]])) : new Map();
     FL.drawMap(el, FL.VIEWS.world, [{ type: 'fill', ids: ownIds, color: FL.COL.zoneFill }].concat(d ? [{ type: 'cells', ids: d.ids, vals: d.vals, lo, hi }] : []).concat([{ type: 'outline', zv: own, color: FL.COL.zone, width: 1.3 }]),
-      { maxH: Math.round(W * 0.6), empty: d ? '' : 'The map covers the 40 biggest fleets of 2024. Pick one of them to see where it fished.', tip: (id) => {
+      { maxH: Math.round(W * 0.6), empty: d ? '' : 'No apparent fishing by this fleet was seen in 2024, so there is nothing to map.', tip: (id) => {
         const v = lut.get(id), zi = FL.cellZone(id);
         const where = zi === null ? 'Land square' : zi < 0 ? 'High seas' : FL.esc(FL.zname(zi)) + (FL.isOwn(f, zi) ? ' (own waters)' : '');
         return '<div class="t">' + FL.cellName(id) + '</div><div class="m">' + where + '</div><div>' + (v ? '≈ <b>' + FL.hrs(v) + '</b> by ' + FL.esc(FL.nm(f)) + '-flagged vessels, 2024' : 'None by this fleet in 2024') + '</div>';
@@ -1191,7 +1191,8 @@
   const table = document.getElementById('fl-table'), more = document.getElementById('fl-more'), csvB = document.getElementById('fl-csv'), tg = document.getElementById('fl-tgear');
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const POOL = FL.countries.map((c) => ({ c, n: norm(FL.nm(c)) }));
-  const search = (s) => { const t = norm(s); if (!t) return []; return POOL.filter((p) => p.n.includes(t) || p.c.toLowerCase() === t).sort((a, b) => (a.n.startsWith(t) ? 0 : 1) - (b.n.startsWith(t) ? 0 : 1) || a.n.localeCompare(b.n)).slice(0, 8); };
+  const search = (s) => { const t = norm(s); if (!t) return []; return POOL.filter((p) => p.n.includes(t) || p.c.toLowerCase() === t).sort((a, b) => rk(a, t) - rk(b, t) || a.n.localeCompare(b.n)).slice(0, 8); };
+  const rk = (p, t) => (p.c.toLowerCase() === t || p.n === t ? 0 : p.n.startsWith(t) ? 1 : 2);
   q.addEventListener('input', () => { S.q6 = q.value; const r = search(q.value); if (r.length === 1 || (r[0] && (r[0].n === norm(q.value) || r[0].c.toLowerCase() === norm(q.value)))) S.sel6 = r[0].c; FL.refresh(['fl-table']); });
   resEl.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { S.sel6 = b.dataset.c; FL.refresh(['fl-table']); } });
   tg.innerHTML = '<span class="lab">Hours column</span>' + ['all'].concat(FL.GEARS).map((g) => '<button type="button" class="dw-chip" data-g6="' + g + '" aria-pressed="' + (g === 'all') + '">' + FL.GEARN[g] + '</button>').join('');
