@@ -16,6 +16,14 @@ STORIES = [
  ('kilo','Life by the Kilo','The weight of life on Earth','#E9F0E1;--i:#1E2B1A;--a:#B4501A;--c:#F8FBF4;--e:#1E2B1A','Real data'),
  ('risk','Risk, Counted in People','Deaths in 30 European countries','#F2F4F7;--i:#1B2430;--a:#C2410C;--c:#FFFFFF;--e:#1B2430','Real data'),
  ('compute','The Compute Mountain','AI training compute, 1950–2026','#0E1116;--i:#E8ECF2;--a:#7CD4FF;--c:#171C24;--e:#2E3846','Real data'),
+ ('sea','The Sea at Your Door','Sea level, 1880–2150','#E4EDF0;--i:#0C2233;--a:#0A6B78;--c:#FFFFFF;--e:#0C2233','Real data'),
+ ('fleet','The Fleet Beyond the Horizon','Fishing fleets seen from space','#F3EFE4;--i:#10243A;--a:#B93C0E;--c:#FFFCF6;--e:#10243A','Real data'),
+ ('mama','Hotel Mama','Leaving home across Europe, 2000–2025','#F6EEE4;--i:#2A1E2C;--a:#A3361F;--c:#FFFCF8;--e:#2A1E2C','Real data'),
+ ('streets','The Streets Named After Men','Street names in 69 cities','#F3EFE6;--i:#14213D;--a:#1B3A6B;--c:#FFFDF8;--e:#14213D','Real data'),
+ ('hotter','Hotter Than the Year You Were Born','Warming by country since 1940','#F6F1E9;--i:#211A16;--a:#1D5C78;--c:#FFFCF7;--e:#211A16','Real data'),
+ ('day','24 Hours in Europe','A day in eleven countries','#F2F1F8;--i:#1C1A3A;--a:#B4400E;--c:#FFFFFF;--e:#1C1A3A','Real data'),
+ ('words','Words That Rose and Fell','Printed words in eight languages','#F3F0F7;--i:#1D1A2B;--a:#6B2FA0;--c:#FFFFFF;--e:#1D1A2B','Real data'),
+ ('birthday','The Birthday Calendar','Births by month and by day','#F6F1E9;--i:#1F2430;--a:#B3261E;--c:#FFFCF7;--e:#1F2430','Real data'),
 ]
 N = len(STORIES)
 esc = lambda s: html.escape(s, quote=True)
