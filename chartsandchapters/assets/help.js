@@ -258,4 +258,8 @@
   }
   window.ccHelpOpen = openHelp;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+
+  // Story menu: close the "all stories" list on Esc or a tap outside it.
+  document.addEventListener('click', function (e) { document.querySelectorAll('details.cc-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; document.querySelectorAll('details.cc-menu[open]').forEach(function (d) { d.removeAttribute('open'); var s = d.querySelector('summary'); if (s) s.focus(); }); });
 })();

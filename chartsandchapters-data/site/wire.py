@@ -1,0 +1,97 @@
+"""Wire every Charts & Chapters story into the site: compact story menu in each story header,
+home-page and 404 cards, sitemap and the offline file list. Re-run after adding a story."""
+import os, re, json, hashlib, html
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'chartsandchapters')
+ROOT = os.path.normpath(ROOT)
+
+# slug, nav title, kicker, card colours (--g bg, --i ink, --a accent, --c chip, --e edge), status
+STORIES = [
+ ('names','The Name a Product Killed',None,None,None),
+ ('sky','The Great Sky Rush',None,None,None),
+ ('winds','Logbook Winds',None,None,None),
+ ('tea','Tea or Cha','Words for tea in 230 languages','#F4EDE1;--i:#2B2118;--a:#B5442D;--c:#FFFAF2;--e:#2B2118','Real data'),
+ ('passport','The Passport Premium','Incomes in 172 countries','#14213D;--i:#F5F1E8;--a:#FF6B7F;--c:#1D2C4F;--e:#3B4E7A','Real data'),
+ ('air','The Air You Breathe','Dutch air, hour by hour, 2025','#EAF3F4;--i:#10282E;--a:#C2410C;--c:#FFFFFF;--e:#10282E','Real data'),
+ ('pension','Same Pension Age, Different Retirements','The pension age, Netherlands and Europe','#F6EFE6;--i:#2A2433;--a:#B45309;--c:#FFFDF9;--e:#2A2433','Real data'),
+ ('kilo','Life by the Kilo','The weight of life on Earth','#E9F0E1;--i:#1E2B1A;--a:#B4501A;--c:#F8FBF4;--e:#1E2B1A','Real data'),
+ ('risk','Risk, Counted in People','Deaths in 30 European countries','#F2F4F7;--i:#1B2430;--a:#C2410C;--c:#FFFFFF;--e:#1B2430','Real data'),
+ ('compute','The Compute Mountain','AI training compute, 1950–2026','#0E1116;--i:#E8ECF2;--a:#7CD4FF;--c:#171C24;--e:#2E3846','Real data'),
+]
+N = len(STORIES)
+esc = lambda s: html.escape(s, quote=True)
+
+def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
+def write(p, t): open(os.path.join(ROOT, p), 'w', encoding='utf-8').write(t)
+
+def chapters(slug):
+    pg = read(f'{slug}/page.html')
+    m = re.search(r'<nav class="dw-steps"[^>]*>(.*?)</nav>', pg, re.S)
+    if not m: return []
+    return [re.sub(r'<[^>]+>', '', re.sub(r'<i>.*?</i>', '', a)).strip() for a in re.findall(r'<a[^>]*>(.*?)</a>', m.group(1), re.S)]
+
+def meta(slug, prop):
+    m = re.search(r'<meta property="og:%s" content="([^"]*)"' % prop, read(f'{slug}/index.html'))
+    return html.unescape(m.group(1)) if m else ''
+
+# 1) compact story menu in every story header
+def nav_for(i):
+    slug, title = STORIES[i][0], STORIES[i][1]
+    prev_i, next_i = (i - 1) % N, (i + 1) % N
+    items = ''.join(
+        f'<li><a href="../{s}/"{" aria-current=\"page\"" if j == i else ""}><i>{j+1}</i>{esc(t)}</a></li>'
+        for j, (s, t, *_ ) in enumerate(STORIES))
+    return (f'<nav aria-label="Stories" class="cc-nav">'
+            f'<a class="cc-step" href="../{STORIES[prev_i][0]}/" rel="prev" aria-label="Previous story: {esc(STORIES[prev_i][1])}" title="Previous: {esc(STORIES[prev_i][1])}">‹</a>'
+            f'<details class="cc-menu"><summary>Story {i+1} of {N}<span class="cc-all"> · all stories</span></summary>'
+            f'<ol aria-label="All stories">{items}</ol></details>'
+            f'<a class="cc-step" href="../{STORIES[next_i][0]}/" rel="next" aria-label="Next story: {esc(STORIES[next_i][1])}" title="Next: {esc(STORIES[next_i][1])}">›</a></nav>')
+
+for i, st in enumerate(STORIES):
+    p = f'{st[0]}/index.html'; t = read(p)
+    t2, n = re.subn(r'<nav aria-label="Stories"[^>]*>.*?</nav>', nav_for(i), t, count=1, flags=re.S)
+    assert n == 1, p
+    write(p, t2)
+
+# 2) cards on the home page and the 404 page
+def card(i, prefix, with_chapters):
+    slug, title, kick, colours, status = STORIES[i]
+    ch = chapters(slug)
+    lst = ''.join(f'<li>{esc(c)}</li>' for c in ch)
+    return (f'    <a class="story" href="{prefix}{slug}/" style="--g:{colours}">\n'
+            f'      <span class="no">Story {i+1} · {len(ch)} chapters</span>\n'
+            f'      <span class="kick">{esc(kick)}</span>\n'
+            f'      <span class="t">{esc(title)}</span>\n'
+            f'      <span class="d">{esc(meta(slug, "description"))}</span>\n'
+            + (f'      <ol class="chap" aria-label="Chapters">{lst}</ol>\n' if with_chapters else '') +
+            f'      <span class="row"><span class="st">{status}</span><span class="go">Read the story <span aria-hidden="true">→</span></span></span>\n'
+            f'    </a>\n')
+
+for page, prefix, with_ch in (('index.html', '', True), ('404.html', '/', False)):
+    t = read(page)
+    t = re.sub(r'\n    <!-- new stories -->.*?<!-- /new stories -->', '', t, flags=re.S)
+    new = '\n    <!-- new stories -->\n' + ''.join(card(i, prefix, with_ch) for i in range(3, N)) + '    <!-- /new stories -->'
+    t, n = re.subn(r'(<section class="shelf" aria-label="Stories">.*?)(\n  </section>)', lambda m: m.group(1) + new + m.group(2), t, count=1, flags=re.S)
+    assert n == 1, page
+    write(page, t)
+
+# 3) sitemap
+urls = ['https://chartsandchapters.arian-shafa.xyz/'] + [f'https://chartsandchapters.arian-shafa.xyz/{s[0]}/' for s in STORIES]
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+
+# 4) offline list + new version from the content of every file
+files = []
+for d in ['assets'] + [s[0] for s in STORIES]:
+    for f in sorted(os.listdir(os.path.join(ROOT, d))):
+        if f.startswith('.'): continue
+        files.append(f'{d}/' if f == 'index.html' and d != 'assets' else f'{d}/{f}')
+files = sorted(set(files + ['./', 'manifest.webmanifest']))
+h = hashlib.sha1()
+for f in files:
+    p = os.path.join(ROOT, 'index.html' if f == './' else (f + 'index.html' if f.endswith('/') else f))
+    h.update(open(p, 'rb').read())
+sw = read('sw.js')
+sw = re.sub(r'const V = "[^"]*";', f'const V = "cc-{h.hexdigest()[:12]}";', sw)
+sw = re.sub(r'const ALL = \[.*?\];', 'const ALL = ' + json.dumps(files, ensure_ascii=False) + ';', sw, flags=re.S)
+write('sw.js', sw)
+print('stories', N, 'offline files', len(files))
