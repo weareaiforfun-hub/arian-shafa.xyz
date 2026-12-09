@@ -1,0 +1,114 @@
+m49,country,wals,basis,note
+156,China,mnd,wals,"Multilingual: Cantonese also says cha, but Min Nan (Hokkien) in Fujian says te"
+158,Taiwan,mnd,official,"Multilingual: Mandarin is official; Taiwanese Hokkien (Min Nan) says te"
+392,Japan,jpn,wals,
+410,South Korea,kor,wals,
+408,North Korea,kor,wals,
+496,Mongolia,kha,wals,
+704,Vietnam,vie,wals,"Multilingual: some minority languages (Chru, Cua, Hre) are coded te"
+764,Thailand,tha,wals,
+418,Laos,lao,wals,
+116,Cambodia,khm,wals,
+104,Myanmar,brm,wals,
+360,Indonesia,ind,wals,"Multilingual: Javanese, Sundanese and most other sampled languages also say te"
+608,Philippines,tag,wals,"Multilingual: Cebuano and Hiligaynon also say tsa"
+356,India,hin,wals,"Multilingual: Telugu and Badaga are coded te; most other sampled Indian languages say cha"
+50,Bangladesh,ben,wals,
+586,Pakistan,pan,wals,"Multilingual: Urdu, the national language, is not in the WALS sample; Punjabi, Sindhi, Pashto and Baluchi all say cha"
+524,Nepal,nep,wals,
+144,Sri Lanka,snh,wals,"Multilingual: Tamil is not in the WALS sample"
+462,Maldives,dhi,wals,
+4,Afghanistan,psh,wals,"Multilingual: Dari (Persian) also says cha"
+364,Iran,prs,wals,
+792,Turkey,tur,wals,"Multilingual: Kurmanji also says cha"
+31,Azerbaijan,aze,wals,
+268,Georgia,geo,wals,
+51,Armenia,arm,wals,
+398,Kazakhstan,kaz,wals,
+417,Kyrgyzstan,kgz,wals,
+762,Tajikistan,taj,wals,
+795,Turkmenistan,tkm,wals,
+860,Uzbekistan,uzb,wals,
+643,Russia,rus,wals,"Multilingual: dozens of sampled languages in Russia all say cha"
+804,Ukraine,ukr,wals,
+112,Belarus,blr,wals,
+498,Moldova,mol,wals,
+616,Poland,pol,wals,
+203,Czechia,cze,wals,
+703,Slovakia,svk,wals,
+705,Slovenia,slo,wals,
+191,Croatia,scr,wals,
+688,Serbia,scr,wals,
+70,Bosnia and Herzegovina,scr,wals,
+100,Bulgaria,bul,wals,
+8,Albania,alb,wals,
+300,Greece,grk,wals,
+348,Hungary,hun,wals,
+440,Lithuania,lit,wals,
+428,Latvia,lat,wals,
+233,Estonia,est,wals,
+246,Finland,fin,wals,"Multilingual: Swedish also says te"
+752,Sweden,swe,wals,
+578,Norway,nor,wals,
+208,Denmark,dsh,wals,
+352,Iceland,ice,wals,
+528,Netherlands,dut,wals,
+56,Belgium,dut,official,"Multilingual: Dutch and French both say te"
+442,Luxembourg,lux,wals,
+276,Germany,ger,wals,
+40,Austria,ger,wals,
+756,Switzerland,ger,wals,"Multilingual: French, Italian and Romansch also say te"
+250,France,fre,wals,"Multilingual: Breton and Occitan also say te; Basque in the south-west is coded cha"
+724,Spain,spa,wals,"Multilingual: Catalan and Asturian say te; Basque is coded cha"
+620,Portugal,por,wals,
+380,Italy,ita,wals,
+470,Malta,mlt,wals,
+826,United Kingdom,eng,wals,"Multilingual: Welsh also says te"
+372,Ireland,eng,wals,"Multilingual: Irish also says te"
+840,United States,eng,official,"English is the main language but WALS lists English only for Britain and Ireland"
+124,Canada,eng,official,"Multilingual: French also says te"
+36,Australia,eng,official,
+554,New Zealand,eng,official,"Multilingual: Maori also says te"
+376,Israel,heb,wals,
+818,Egypt,aeg,wals,
+231,Ethiopia,amh,wals,"Multilingual: Oromo and other sampled Ethiopian languages also say cha"
+706,Somalia,som,wals,
+404,Kenya,swa,official,"Multilingual: Swahili is the national language; Kikuyu and Luo also say cha; English (te) is also official"
+834,Tanzania,swa,wals,
+800,Uganda,lda,wals,"Multilingual: Luganda is the largest of many languages"
+646,Rwanda,kin,wals,
+454,Malawi,cic,wals,
+710,South Africa,zul,wals,"Multilingual: Zulu is the most common home language; Xhosa, Afrikaans, Sesotho and Tswana say te"
+72,Botswana,tsw,wals,
+426,Lesotho,ses,wals,
+450,Madagascar,mal,wals,
+174,Comoros,com,wals,
+566,Nigeria,hau,wals,"Multilingual: Hausa says cha-type shayi, but Yoruba and Kanuri are coded te"
+562,Niger,hau,wals,"Multilingual: Zarma uses its own word"
+466,Mali,bam,wals,
+686,Senegal,wlf,wals,
+768,Togo,ewe,wals,
+140,Central African Republic,san,wals,
+180,DR Congo,lin,wals,"Multilingual: Lingala is one of several national languages"
+178,Congo,lin,official,
+728,South Sudan,din,wals,
+600,Paraguay,gua,wals,"Multilingual: Spanish (te) is also official"
+740,Suriname,sra,wals,"Multilingual: Dutch (te) is the official language"
+76,Brazil,por,official,
+484,Mexico,spa,official,
+32,Argentina,spa,official,
+152,Chile,spa,official,
+604,Peru,spa,official,"Multilingual: Quechua (te) is also official"
+170,Colombia,spa,official,
+862,Venezuela,spa,official,
+218,Ecuador,spa,official,
+68,Bolivia,spa,official,
+858,Uruguay,spa,official,
+192,Cuba,spa,official,
+214,Dominican Republic,spa,official,
+320,Guatemala,spa,official,
+340,Honduras,spa,official,
+222,El Salvador,spa,official,
+558,Nicaragua,spa,official,
+188,Costa Rica,spa,official,
+591,Panama,spa,official,

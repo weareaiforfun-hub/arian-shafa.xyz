@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Air You Breathe · Charts &amp; Chapters</title>
+<meta name="description" content="Every hour of 2025 at 89 Dutch air-quality stations: rush hours, Sundays, fireworks and the wind write a rhythm into the air you breathe. Pick your station and read it hour by hour.">
+<meta name="theme-color" content="#F1F5F4">
+<meta property="og:title" content="The Air You Breathe">
+<meta property="og:description" content="Every hour of 2025 at 89 Dutch air-quality stations: rush hours, Sundays, fireworks and the wind write a rhythm into the air you breathe.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Charts &amp; Chapters">
+<link rel="canonical" href="https://chartsandchapters.arian-shafa.xyz/air/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Charts &amp; Chapters">
+<link rel="stylesheet" href="../assets/help.css">
+<style>
+/* Shell colours for this story (header, footer, help kit). Keep in step with the THEME block in page.html. */
+:root{--sh-paper:#F1F5F4;--sh-ink:#10222B;--sh-muted:#4A5E68;--sh-line:rgba(16,34,43,.16);--sh-acc:#0B6E79}
+html,body{margin:0;background:var(--sh-paper);color:var(--sh-ink)}
+body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.cc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px clamp(16px,3vw,40px);border-bottom:1px solid var(--sh-line);font-size:14px}
+.cc-bar a{color:inherit;text-decoration:none}
+.cc-bar .home{font-weight:800;letter-spacing:.01em}
+.cc-bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.cc-bar nav a{padding:6px 10px;border-radius:999px;border:1px solid var(--sh-line);min-height:20px}
+.cc-bar nav a[aria-current]{background:var(--sh-ink);color:var(--sh-paper);border-color:var(--sh-ink)}
+.cc-bar a:focus-visible,.cc-foot a:focus-visible{outline:2px solid var(--sh-acc);outline-offset:2px}
+.cc-load{padding:80px 24px;text-align:center;color:var(--sh-muted)}
+.cc-ready .cc-load{display:none}
+.cc-fail{padding:60px 24px;text-align:center}
+.cc-foot{padding:28px clamp(16px,3vw,40px) 48px;border-top:1px solid var(--sh-line);font-size:14px;color:var(--sh-muted);max-width:980px}
+.cc-foot h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;color:var(--sh-ink)}
+.cc-foot ul{margin:0 0 18px;padding-left:18px}
+.cc-foot li{margin-bottom:4px}
+.cc-foot a{color:inherit;text-underline-offset:2px}
+.cc-foot p{margin:0 0 10px}
+:root{--hp-paper:#FFFFFF;--hp-card:#F1F5F4;--hp-ink:#10222B;--hp-muted:#4A5E68;--hp-line:rgba(16,34,43,.18);--hp-acc:#0B6E79;--hp-on-acc:#FFFFFF;--hp-tint:rgba(16,34,43,.07);--hp-good:#0B7A4B}
+.cc-bar .cc-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="cc-bar"><a class="home" href="../">Charts &amp; Chapters</a><div class="cc-right"><nav aria-label="Stories"><a href="../names/">1 · The Name a Product Killed</a><a href="../sky/">2 · The Great Sky Rush</a><a href="../winds/">3 · Logbook Winds</a><a href="../tea/">4 · Tea or Cha</a><a href="../passport/">5 · The Passport Premium</a><a href="../air/" aria-current="page">6 · The Air You Breathe</a></nav><button type="button" class="help-button" aria-label="Help, tour and everything Charts &amp; Chapters can do" title="Help and tour (?)">?</button></div></header>
+<main>
+<div id="dash-root"><p class="cc-load">Loading a year of hourly air data…</p></div>
+<noscript><p class="cc-load">This story is interactive and needs JavaScript.</p></noscript>
+</main>
+<footer class="cc-foot">
+<h2>Sources</h2><ul>
+<li><a href="https://data.rivm.nl/data/luchtmeetnet/">RIVM and partner networks (Luchtmeetnet): validated hourly NO₂ and PM₂.₅, 2025; annual statistics 1990–2025; station metadata</a>. Validated (“vastgesteld”) data, except the hours of 1 January 2026, which are provisional. Listed as CC BY 4.0 on data.overheid.nl (not checked on RIVM’s own pages, which call the data a free service).</li>
+<li><a href="https://www.daggegevens.knmi.nl/klimatologie/daggegevens">KNMI daily weather station data</a>: daily vector-mean wind direction and daily mean wind speed. Listed as CC BY 4.0 on data.overheid.nl (not checked on KNMI’s pages).</li>
+<li><a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_11_52/default/table">Eurostat, Premature deaths due to exposure to fine particulate matter (sdg_11_52)</a>, from European Environment Agency estimates, 2005–2023. Eurostat reuse policy (CC BY 4.0).</li>
+<li><a href="https://ourworldindata.org/grapher/outdoor-air-pollution-exposure">Our World in Data, Exposure to outdoor air pollution</a>: population-weighted PM₂.₅ by country, 1998–2024, from <a href="https://www.satpm.org/v5-gl-06">SatPM v5-gl-06, Washington University in St. Louis</a> (CC BY 4.0). Continents: Our World in Data (CC BY 4.0).</li>
+<li>Yardsticks: <a href="https://www.who.int/publications/i/item/9789240034228">WHO global air quality guidelines (2021)</a> and <a href="https://eur-lex.europa.eu/eli/dir/2024/2881/oj">Directive (EU) 2024/2881</a> (limit values from 2030).</li>
+<li>Map outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).</li>
+</ul>
+<h2>Notes</h2><ul>
+<li>A station measures the air at one spot. Your street can be cleaner or dirtier; PM₂.₅ is mostly regional, NO₂ is mostly local.</li>
+<li>Hourly values are shown in Dutch local time (summer time from 30 March to 26 October 2025) and rounded to whole µg/m³.</li>
+<li>Wind is a daily average from the nearest full KNMI weather station: KNMI’s hourly download returned no data when this story was built.</li>
+<li>Patterns in the data go with traffic, weather and fireworks; they do not on their own prove what caused them.</li>
+</ul>
+<p><b>Independent and non-commercial.</b> Not affiliated with, or endorsed by, any company or organisation named in these stories. Company and product names are used only to identify them.</p><p><b>Privacy.</b> No cookies, no tracking, and nothing loaded from other websites.</p><p><b>Corrections.</b> Errors are fixed and listed on the <a href="../#corrections">home page</a> with the date. Charts drawn with <a href="https://d3js.org">D3</a> (<a href="../assets/D3-LICENSE.txt">ISC licence</a>). A project from <a href="https://arian-shafa.xyz">arian-shafa.xyz</a>.</p>
+</footer>
+<script src="../assets/d3.min.js"></script>
+<script src="../assets/runtime.js"></script>
+<script>window.CC_HELP = {"page": "story", "home": "../", "name": "Charts & Chapters", "whatTitle": "The Air You Breathe", "whatBody": "Every hour of 2025 at 89 Dutch air-quality stations. Rush hours, Sundays, fireworks and the wind write a rhythm into the air. Pick a station and follow it through six chapters, from one street to the whole world. Part of Charts & Chapters: free data stories, told in chapters.", "tryThree": [["Pick your station.", "The bar that follows you down the page holds your station, the pollutant and the yardstick. Every chart follows it."], ["Guess first.", "In Chapter 2, drag the Sunday-morning dot to where you think it sits, then reveal the real line."], ["Tap a wind sector.", "In Chapter 4, a tap on the pollution rose filters the breathing clock to days with that wind."]], "features": [{"group": "Read the story", "title": "Chapters", "body": "The chapter bar near the top jumps to any chapter. Each chapter is built around one chart.", "target": ".dw-steps"}, {"group": "Read the story", "title": "Your station, pollutant and yardstick", "body": "This bar stays at the top of the screen. Change the station, switch between PM2.5 and NO2, or between the WHO guideline and the EU 2030 limit, and every chart follows.", "target": ".aq-you"}, {"group": "Read the story", "title": "Dotted words explain themselves", "body": "Tap or click any word with a dotted underline. A panel opens with what it means, one key fact and its source; on a phone it slides up from the bottom. Close it with ×, Esc or a tap outside.", "target": ".dw .cc-t", "demo": true}, {"group": "Read the story", "title": "Read exact values", "body": "Hover over a chart, or tap it on a phone, to see the exact number for any hour, sector or station.", "target": "#clock .aq-fig"}, {"group": "Play with the data", "title": "The breathing clock", "body": "Every hour of the year at your station: 24 hour-spokes, one ring per week, January in the middle. Switch to a grid on a small screen, or split weekdays from weekends.", "target": "#clock .aq-fig"}, {"group": "Play with the data", "title": "Guess Sunday morning", "body": "Drag the dot (or use the two sliders) to guess how clean Sunday morning is, then press Reveal.", "target": "#sunday .aq-guess"}, {"group": "Play with the data", "title": "Fireworks night", "body": "Pick a New Year’s Eve and sort the stations by their peak or by how fast the smoke cleared.", "target": "#nye .aq-ctl"}, {"group": "Play with the data", "title": "Wind filter", "body": "Tap a sector of the pollution rose to filter the breathing clock in Chapter 1 to days with that wind.", "target": "#wind .aq-fig"}, {"group": "Play with the data", "title": "Walk calculator", "body": "Pick a city, a route and a departure time to see how much NO2 or PM2.5 a 30-minute walk adds up to.", "target": "#street .aq-walk"}, {"group": "Play with the data", "title": "Zoom out", "body": "Switch between the Netherlands since 1990, Europe and the world, and look up deaths linked to PM2.5 in any European country.", "target": "#longrun .aq-ctl"}, {"group": "Around the site", "title": "Other stories", "body": "The bar at the top switches between stories; Charts & Chapters takes you home.", "target": ".cc-bar nav"}, {"group": "Around the site", "title": "Sources and notes", "body": "Every story lists its sources and what to keep in mind at the foot of the page.", "target": ".cc-foot"}, {"group": "Around the site", "title": "Add to home screen, read offline", "body": "Put Charts & Chapters on your phone or computer like an app. It opens full screen, and every story works without internet. The steps for your device are under What is this?", "action": "home"}]};</script>
+<script src="../assets/help.js"></script>
+<script>ccMount({"page": "page.html", "data": {"stations": "stations.csv", "hourly": "hourly2025.json", "wind": "wind2025.json", "nye": "nye.csv", "nyewind": "nyewind.csv", "longrun": "longrun.csv", "world": "world_pm25.csv", "deaths": "deaths.csv", "nl": "nl.json"}});</script>
+</body>
+</html>

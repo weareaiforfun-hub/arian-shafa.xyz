@@ -1,0 +1,1450 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* =====================================================================
+   THEME TOKENS: every colour and font of this story lives here.
+   Restyle the story by editing this block only.
+   ===================================================================== */
+#dash-root{--dash-gutter:0}
+.dw.tc{
+  --tc-paper:#F7F2E8;        /* page background */
+  --tc-panel:#FFFDF8;        /* cards */
+  --tc-ink:#1F2420;          /* main text */
+  --tc-muted:#5B5F57;        /* secondary text */
+  --tc-line:#D9D1C1;         /* hairlines, borders */
+  --tc-grid:#ECE5D6;         /* chart gridlines */
+  --tc-cha:#B5452B;          /* words from cha */
+  --tc-te:#1E6FB5;           /* words from te */
+  --tc-other:#8A8577;        /* languages with their own word */
+  --tc-you:#E0A100;          /* "your language" halo (always with an ink outline) */
+  --tc-grown:#3D7F3A;        /* tea grown */
+  --tc-drunk:#8E5BB8;        /* tea drunk */
+  --tc-land:#E8E0CE;         /* map land */
+  --tc-sea:#F1EEE6;          /* map sea */
+  --tc-none:#F3EFE6;         /* map: no data */
+  --tc-chip-on:#1F2420;      /* pressed chip background */
+  --tc-chip-on-ink:#FFFDF8;  /* pressed chip text */
+  --tc-focus:#1E6FB5;        /* keyboard focus ring */
+  --tc-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --tc-sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --tc-radius:14px;
+  /* the explain drawer and runtime tokens, mapped onto the theme */
+  --color-fg:var(--tc-ink);--color-fg-muted:var(--tc-muted);--color-bg:var(--tc-paper);--color-panel:var(--tc-panel);--color-border-line:var(--tc-line);
+  --font-anthropic-sans:var(--tc-sans);--font-anthropic-serif:var(--tc-serif);
+  --cc-scrim:rgba(31,36,32,.32);--cc-acc:var(--tc-cha);--cc-hl:rgba(181,69,43,.12);--cc-dot:var(--tc-cha);--cc-edge:var(--tc-ink);--cc-ring:var(--tc-focus);
+  background:var(--tc-paper);color:var(--tc-ink);color-scheme:light;
+}
+</style>
+<style>
+.dw{display:grid;gap:22px;font-family:var(--tc-sans);padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box;position:relative;max-width:1180px;margin:0 auto}
+.dw *{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--tc-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--tc-ink)}
+.dw-title{font:400 clamp(40px,7vw,76px)/1 var(--tc-serif);letter-spacing:-.02em;margin:6px 0 12px}
+.dw-title .c{color:var(--tc-cha);font-style:italic}.dw-title .t{color:var(--tc-te);font-style:italic}
+.dw-dek{font-size:clamp(17px,1.8vw,20px);line-height:1.5;max-width:66ch;margin:0}
+.dw-num,.n{font-variant-numeric:tabular-nums}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.dw-about>div{background:var(--tc-panel);border:1px solid var(--tc-line);border-radius:var(--tc-radius);padding:14px 18px}
+.dw-about h3{font-size:14px;margin:0 0 4px}
+.dw-about p{margin:0;font-size:14px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.dw-steps>span{color:var(--tc-muted)}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid var(--tc-line);border-radius:999px;color:var(--tc-ink);text-decoration:none;background:var(--tc-panel)}
+.dw-steps a:hover{border-color:var(--tc-ink)}
+.dw-steps a i{font-style:normal;color:var(--tc-muted)}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.dw-kpi{background:var(--tc-panel);border:1px solid var(--tc-line);border-radius:var(--tc-radius);padding:14px 16px;border-top:5px solid var(--k,var(--tc-ink))}
+.dw-kpi-l{font-size:13px;color:var(--tc-muted)}
+.dw-kpi-v{font:400 clamp(32px,4vw,44px)/1.1 var(--tc-serif);margin:4px 0;font-variant-numeric:tabular-nums}
+.dw-kpi-s{font-size:13px;color:var(--tc-muted)}
+.dw-card{background:var(--tc-panel);border:1px solid var(--tc-line);border-radius:var(--tc-radius);padding:clamp(16px,2.4vw,28px);min-width:0;scroll-margin-top:120px}
+.dw-step{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tc-muted);margin:0 0 6px}
+.dw-h2{font:400 clamp(24px,3vw,34px)/1.15 var(--tc-serif);margin:0 0 8px;letter-spacing:-.01em}
+.dw-sub{color:var(--tc-muted);margin:0 0 14px;max-width:74ch}
+.dw-take{margin:14px 0 0;font-size:15px;line-height:1.55;max-width:78ch}
+.tc-try{margin:12px 0 0;font-size:15px;max-width:78ch}
+.tc-try b,.dw-take b{font-weight:700}
+.dw-result{font-size:16px;margin:8px 0;min-height:1.5em}
+.tc-note{font-size:13px;color:var(--tc-muted);margin:8px 0 0;max-width:78ch}
+.tc-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--tc-line);background:var(--tc-panel);color:var(--tc-ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tc-chip.sm{min-height:40px;padding:0 11px;font-size:13px}
+.tc-chip[aria-pressed=true]{background:var(--tc-chip-on);color:var(--tc-chip-on-ink);border-color:var(--tc-chip-on)}
+.dw-btn{background:var(--tc-ink);color:var(--tc-panel);border-color:var(--tc-ink);font-weight:700}
+.dw-btn[disabled]{opacity:.45;cursor:default}
+.tc-chip:focus-visible,.dw-btn:focus-visible,.dw select:focus-visible,.dw input:focus-visible,.dw-steps a:focus-visible,.tc-table tbody tr:focus-visible,.tc-table th button:focus-visible{outline:2px solid var(--tc-focus);outline-offset:2px}
+.tc-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px}
+.tc-filters .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tc-filters .lab{font-size:12px;color:var(--tc-muted);margin-right:2px}
+.dw select,.tc-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1.5px solid var(--tc-line);border-radius:10px;background:var(--tc-panel);color:var(--tc-ink);max-width:100%}
+.tc-fig{position:relative;width:100%;min-height:120px}
+.tc-svg{display:block;overflow:visible;touch-action:manipulation}
+.tc-svg text{font-size:12px;fill:var(--tc-muted);font-family:var(--tc-sans)}
+.tc-svg .lbl{fill:var(--tc-ink);paint-order:stroke;stroke:var(--tc-panel);stroke-width:4px;stroke-linejoin:round}
+.tc-svg .grid{stroke:var(--tc-grid)}
+.tc-tip{position:absolute;z-index:5;pointer-events:none;background:var(--tc-panel);border:1.5px solid var(--tc-ink);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:260px}
+.tc-tip.pin{pointer-events:auto}
+.tc-tip b{font-variant-numeric:tabular-nums}
+.tc-tip .w{font:italic 18px/1.2 var(--tc-serif)}
+.tc-tip button{margin-top:6px;font:inherit;font-size:13px;min-height:40px;padding:0 10px;border-radius:999px;border:1.5px solid var(--tc-ink);background:var(--tc-ink);color:var(--tc-panel);cursor:pointer}
+.tc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--tc-muted);margin:8px 0 0}
+.tc-legend span{display:inline-flex;align-items:center;gap:6px}
+.tc-legend svg{overflow:visible}
+.tc-badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;color:#fff;background:var(--tc-other);vertical-align:middle}
+.tc-badge.cha{background:var(--tc-cha)}.tc-badge.te{background:var(--tc-te)}
+/* sticky "you" bar */
+.tc-you{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;background:rgba(255,253,248,.96);border:1.5px solid var(--tc-ink);border-radius:var(--tc-radius);box-shadow:0 4px 14px rgba(31,36,32,.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tc-you .lab{font-size:12px;color:var(--tc-muted)}
+.tc-you-lang{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
+.tc-you-lang select{flex:1 1 auto;min-width:0;width:100%}
+.tc-you-word{font:italic 20px/1.1 var(--tc-serif);white-space:nowrap}
+.tc-you-word .tc-badge{font-style:normal;margin-left:6px}
+.tc-year{display:flex;align-items:center;gap:8px;flex:1 1 300px}
+.tc-year input{flex:1 1 120px;accent-color:var(--tc-ink);min-height:40px}
+.tc-year output{font:400 20px/1 var(--tc-serif);min-width:2.6em;font-variant-numeric:tabular-nums}
+.tc-year[data-mode=off] input,.tc-year[data-mode=off] output,.tc-year[data-mode=off] .tc-yplay{display:none}
+.tc-year[data-mode=off] .tc-yhint{display:inline}
+.tc-year[data-mode=off] label{display:none}
+.tc-yhint{display:none;font-size:12px;color:var(--tc-muted)}
+@media (max-width:640px){
+  .tc-you{padding:8px 10px;gap:6px 10px;border-radius:12px}
+  .tc-you-lang .lab{display:none}
+  .tc-you-word{font-size:17px}
+  .tc-year{flex-basis:100%}
+  .tc-year[data-mode=off]{display:none}
+  .tc-card{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 10px}
+  .tc-card .hd{flex:1 1 90px;min-width:0}
+  .tc-card h3{font-size:19px}
+  .tc-card .where{margin:0}
+  .tc-card .opts{flex:0 0 auto}
+  .tc-card .opts button{min-width:0;flex:0 0 auto;padding:0 11px}
+  .tc-card .ans{flex-basis:100%;margin:2px 0 0}
+}
+/* chapter 1 */
+.tc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 10px}
+.tc-card{border:1.5px solid var(--tc-line);border-radius:12px;padding:10px 12px;background:var(--tc-paper)}
+.tc-card h3{margin:0;font:400 22px/1.2 var(--tc-serif)}
+.tc-card .where{margin:0 0 8px;font-size:12px;color:var(--tc-muted)}
+.tc-card .opts{display:flex;gap:6px;flex-wrap:wrap}
+.tc-card .opts button{flex:1 1 0;min-width:52px}
+.tc-card .ans{margin:8px 0 0;font-size:14px}
+.tc-card .ans .w{font:italic 20px/1.2 var(--tc-serif)}
+.tc-card.right{border-color:var(--tc-grown)}.tc-card.wrong{border-color:var(--tc-cha)}
+.tc-mapbox{position:relative;width:100%;background:var(--tc-sea);border-radius:12px;overflow:hidden}
+.tc-stage{display:flex;align-items:center;gap:8px;flex:1 1 240px}
+.tc-stage input{flex:1 1 auto;accent-color:var(--tc-ink);min-height:40px}
+.tc-caption{margin:6px 0 8px;font-size:15px;min-height:3em}
+.tc-caption b{font-weight:700}
+.tc-counts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:0 0 8px}
+.tc-counts b{font:400 22px/1 var(--tc-serif);font-variant-numeric:tabular-nums}
+.tc-route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tc-route.land{stroke-dasharray:5 4}
+.tc-route.cha{stroke:var(--tc-cha)}.tc-route.te{stroke:var(--tc-te)}
+.tc-dot{stroke:var(--tc-panel);stroke-width:1.2;transition:opacity .35s}
+.tc-dot.cha{fill:var(--tc-cha)}.tc-dot.te{fill:var(--tc-te)}.tc-dot.other{fill:none;stroke:var(--tc-other);stroke-width:1.6}
+.tc-dot.off{opacity:0}
+.tc-dot.pending{fill:var(--tc-panel);stroke:var(--tc-muted);stroke-width:1.2}
+.tc-dot.dim{opacity:.13}
+.tc-you-ring{fill:none;stroke:var(--tc-ink);stroke-width:2}
+.tc-you-halo{fill:var(--tc-you);opacity:.45;transform-box:fill-box;transform-origin:center;animation:tc-pulse 1.8s ease-out infinite}
+@keyframes tc-pulse{0%{transform:scale(.6);opacity:.7}80%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tc-you-halo{animation:none;opacity:.5}.tc-dot{transition:none}}
+.tc-reach{fill:var(--tc-te);fill-opacity:.07;stroke:var(--tc-te);stroke-dasharray:3 3}
+.tc-flow{fill:none;stroke:var(--tc-te);stroke-linecap:round;transition:stroke-width .25s,opacity .25s}
+.tc-ship{fill:var(--tc-ink);stroke:var(--tc-panel);stroke-width:1}
+.tc-port circle{fill:var(--tc-panel);stroke:var(--tc-ink);stroke-width:1.5}
+.tc-msg{position:absolute;inset:auto 10px 10px 10px;background:var(--tc-panel);border:1.5px solid var(--tc-ink);border-radius:10px;padding:8px 10px;font-size:14px}
+/* chapter 4 */
+.tc-rib{mix-blend-mode:multiply;transition:opacity .2s}
+.tc-dim .tc-rib{opacity:.12}
+.tc-dim .tc-rib.hl{opacity:1}
+/* chapter 5 */
+.tc-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.tc-two{grid-template-columns:1fr}}
+.tc-sub3{font-size:14px;font-weight:700;margin:0 0 6px}
+/* chapter 6 */
+.tc-me{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:0 0 18px}
+.tc-me>div{border:1.5px solid var(--tc-ink);border-radius:var(--tc-radius);padding:14px 16px;background:var(--tc-paper)}
+.tc-me .big{display:block;font:italic 400 clamp(44px,7vw,64px)/1.05 var(--tc-serif);margin:2px 0 6px;overflow-wrap:anywhere}
+.tc-me p{margin:6px 0;font-size:15px}
+.tc-me .lab{font-size:12px;color:var(--tc-muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.tc-bars{display:grid;gap:6px;margin-top:8px}
+.tc-bars div{display:grid;grid-template-columns:8.5em 1fr;align-items:center;gap:8px;font-size:13px}
+.tc-bars i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--tc-drunk);min-width:2px}
+.tc-bars span.v{font-variant-numeric:tabular-nums;font-size:13px;margin-left:6px;white-space:nowrap}
+.tc-lookup{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:0 0 10px}
+.tc-lookup label{display:grid;gap:4px;font-size:12px;color:var(--tc-muted)}
+.tc-scroll{overflow-x:auto;max-width:100%}
+.tc-table{width:100%;border-collapse:collapse;font-size:14px}
+.tc-table th{text-align:left;font-size:12px;color:var(--tc-muted);font-weight:700;padding:0;border-bottom:1.5px solid var(--tc-ink);white-space:nowrap}
+.tc-table th button{font:inherit;background:none;border:0;color:inherit;padding:8px 6px;min-height:40px;cursor:pointer;text-align:left}
+.tc-table th button[aria-sort]::after{content:" ↕";opacity:.5}
+.tc-table td{padding:7px 6px;border-bottom:1px solid var(--tc-line);vertical-align:middle}
+.tc-table tbody tr{cursor:pointer}
+.tc-table tbody tr:hover{background:rgba(31,36,32,.04)}
+.tc-table tr.me{background:rgba(224,161,0,.18)}
+.tc-table .w{font:italic 17px/1.2 var(--tc-serif)}
+.tc-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:640px){.tc-table .hide-s{display:none}}
+.dw-foot{font-size:13px;color:var(--tc-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<style>
+/* Explain drawer: dotted-underline terms, side drawer on desktop, bottom sheet on phone (same pattern as the other stories). */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--color-panel);color:var(--color-fg);border-left:2px solid var(--cc-edge,var(--color-fg));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--font-anthropic-sans);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:400 26px/1 var(--font-anthropic-sans);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:400 32px/1.15 var(--font-anthropic-serif);margin:4px 0 14px;color:var(--color-fg)}
+.cc-txt{font-size:17px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--color-fg))}
+.cc-src{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--color-border-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--color-border-line);background:transparent;color:var(--color-fg);font:600 14px/1.2 var(--font-anthropic-sans);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--color-fg)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--color-fg));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--color-border-line);margin:2px auto 10px}
+  .cc-term h2{font-size:27px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+
+<div class="dw tc">
+  <header id="top">
+    <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 4 · Words for tea in 230 languages, and the trade that carried them</p>
+    <h1 class="dw-title">Tea or <span class="c">Cha</span></h1>
+    <p class="dw-dek">Almost every language calls tea either <button type="button" class="cc-t" data-term="cha" aria-haspopup="dialog" aria-expanded="false">cha</button> or <button type="button" class="cc-t" data-term="te" aria-haspopup="dialog" aria-expanded="false">te</button>, and the choice records how tea reached it. Of <b class="dw-num" data-k="n_all">230</b> languages in a world sample, <b class="dw-num" data-k="n_cha">—</b> say cha, a word that mostly travelled overland by caravan, and <b class="dw-num" data-k="n_te">—</b> say te, the word Dutch ships picked up in Hokkien-speaking ports. The same trail runs through coffee, sugar and pepper, through today’s tea map, and ends at your own word and your own cup.</p>
+  </header>
+
+  <section class="dw-about" aria-label="About the data">
+    <div><h3>What’s counted</h3><p>The words for tea in <b data-k="n_all">230</b> languages from the <button type="button" class="cc-t" data-term="wals" aria-haspopup="dialog" aria-expanded="false">World Atlas of Language Structures</button>; borrowed words in 41 languages from the <button type="button" class="cc-t" data-term="wold" aria-haspopup="dialog" aria-expanded="false">World Loanword Database</button>; <b data-k="n_voy">—</b> Dutch East India Company voyages; and FAO tea production and supply for about 180 countries.</p></div>
+    <div><h3>What’s left out</h3><p>WALS is a sample, not every language: there is no Malay, Urdu or Tamil, Romanian appears as Moldavian, and Arabic only as Egyptian Arabic. The routes on the maps are <button type="button" class="cc-t" data-term="schematic" aria-haspopup="dialog" aria-expanded="false">schematic</button> drawings, not documented paths. FAO’s tea includes <button type="button" class="cc-t" data-term="mate" aria-haspopup="dialog" aria-expanded="false">yerba mate</button>.</p></div>
+    <div><h3>Where it comes from</h3><p>Linguists’ open databases (both CC BY 4.0), the Huygens Institute’s table of every VOC voyage from 1595 to 1795, FAOSTAT, and Natural Earth maps. Sources and notes are listed at the foot of the page.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#spread"><i>1</i>Two words</a><a href="#coast"><i>2</i>Coast and interior</a><a href="#ships"><i>3</i>The ships</a><a href="#words"><i>4</i>Coffee, sugar, pepper</a><a href="#cups"><i>5</i>Grown and drunk</a><a href="#you"><i>6</i>Your word, your cup</a></nav>
+
+  <div class="dw-kpis">
+    <div class="dw-kpi" style="--k:var(--tc-cha)"><div class="dw-kpi-l">Languages that say cha</div><div class="dw-kpi-v" data-k="n_cha">—</div><div class="dw-kpi-s">chai, çay, chá, čaj… <span data-k="p_cha"></span></div></div>
+    <div class="dw-kpi" style="--k:var(--tc-te)"><div class="dw-kpi-l">Languages that say te</div><div class="dw-kpi-v" data-k="n_te">—</div><div class="dw-kpi-s">tea, thé, Tee, teh… <span data-k="p_te"></span></div></div>
+    <div class="dw-kpi" style="--k:var(--tc-other)"><div class="dw-kpi-l">Languages with their own word</div><div class="dw-kpi-v" data-k="n_other">—</div><div class="dw-kpi-s">such as Polish herbata</div></div>
+    <div class="dw-kpi"><div class="dw-kpi-l">Dutch ships that sailed for Asia, 1595–1795</div><div class="dw-kpi-v" data-k="n_out">—</div><div class="dw-kpi-s"><span data-k="n_home">—</span> made the voyage home</div></div>
+  </div>
+
+  <div class="tc-you" role="region" aria-label="Your choices. They carry through every chapter">
+    <label class="tc-you-lang"><span class="lab">Your language</span><select id="tc-lang" aria-label="Your language"></select></label>
+    <span class="tc-you-word" data-k="youword" aria-live="polite"></span>
+    <div class="grp" role="group" aria-label="Route layer: which routes and languages the maps show" style="display:flex;align-items:center;gap:5px">
+      <span class="lab">Routes</span>
+      <button type="button" class="tc-chip sm" data-layer="both" aria-pressed="true">Both</button><button type="button" class="tc-chip sm" data-layer="land" aria-pressed="false">Land</button><button type="button" class="tc-chip sm" data-layer="sea" aria-pressed="false">Sea</button>
+    </div>
+    <div class="tc-year" data-mode="off">
+      <label class="lab" for="tc-year">Year</label>
+      <input type="range" id="tc-year" min="1595" max="1795" step="1" value="1733" aria-label="Year">
+      <output id="tc-year-out" for="tc-year">—</output>
+      <button type="button" class="tc-chip sm tc-yplay" aria-label="Play through the years">▶ Play</button>
+      <span class="tc-yhint">Year slider: chapters 3 and 5</span>
+    </div>
+  </div>
+
+  <!-- ============ CHAPTER 1 ============ -->
+  <section class="dw-card" id="spread">
+    <p class="dw-step">Chapter 1 · Guess first</p>
+    <h2 class="dw-h2">Two words won the world: <span data-k="n_cha">—</span> languages say cha, <span data-k="n_te">—</span> say te</h2>
+    <p class="dw-sub">Before the map fills in: for each language, is its word for tea from <b>cha</b>, from <b>te</b>, or neither? Then press Reveal and watch the words travel. Each dot is one language, placed where WALS puts it; the lines are <button type="button" class="cc-t" data-term="schematic" aria-haspopup="dialog" aria-expanded="false">schematic routes</button> (dashed for caravans, solid for ships) drawn to illustrate the story, not documented paths.</p>
+    <div class="tc-cards" role="group" aria-label="Five languages to guess"></div>
+    <div class="tc-filters">
+      <button type="button" class="dw-btn" id="tc-reveal">Reveal and play</button>
+      <p class="dw-result" id="tc-gres" aria-live="polite" style="margin:0">Pick an answer for each language, or just press Reveal.</p>
+    </div>
+    <div class="tc-filters">
+      <button type="button" class="tc-chip" id="tc-play1" aria-label="Play the spread of the words">▶ Play</button>
+      <label class="tc-stage"><span class="lab" style="font-size:12px;color:var(--tc-muted)">Stage</span><input type="range" id="tc-stage" min="0" max="1000" value="0" aria-label="Animation stage: drag to scrub through the routes"></label>
+      <div class="grp" role="group" aria-label="Map view"><span class="lab">View</span><button type="button" class="tc-chip sm" data-view="world" aria-pressed="true">World</button><button type="button" class="tc-chip sm" data-view="europe" aria-pressed="false">Europe</button><button type="button" class="tc-chip sm" data-view="asia" aria-pressed="false">Asia</button><button type="button" class="tc-chip sm" data-view="africa" aria-pressed="false">Africa</button><button type="button" class="tc-chip sm" data-view="americas" aria-pressed="false">Americas</button><button type="button" class="tc-chip sm" data-view="pacific" aria-pressed="false">Pacific</button></div>
+    </div>
+    <div class="tc-counts" aria-live="off"><span><b data-k="c1_cha">0</b> cha</span><span><b data-k="c1_te">0</b> te</span><span><b data-k="c1_other">0</b> own word</span><span class="tc-note" data-k="c1_layer" style="margin:0"></span></div>
+    <p class="tc-caption" id="tc-cap" aria-live="polite">Press Reveal or Play to start.</p>
+    <div class="tc-mapbox" id="tc-map1"></div>
+    <div class="tc-legend" aria-hidden="true">
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--tc-cha)"/></svg>Language that says cha</span>
+      <span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="var(--tc-te)"/></svg>says te</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="var(--tc-other)" stroke-width="1.8"/></svg>own word</span>
+      <span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--tc-ink)" stroke-dasharray="5 4" stroke-width="1.6"/></svg>caravan route (schematic)</span>
+      <span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--tc-ink)" stroke-width="1.6"/></svg>sea route (schematic)</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="var(--tc-you)" opacity=".5"/><circle cx="7" cy="7" r="4" fill="none" stroke="var(--tc-ink)" stroke-width="2"/></svg>your language</span>
+    </div>
+    <p class="tc-try"><b>Try this:</b> switch the route layer at the top to Land, then Sea. Overland routes carry almost only cha; sea routes carry te, apart from the Portuguese ships from Macao. Tap any dot to read its word, or make it your language.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="take1">—</span> Each language lights up when the first drawn route of its own word type reaches it: that is a drawing rule, so the order is a story, not evidence. The words themselves are the data.</p>
+  </section>
+
+  <!-- ============ CHAPTER 2 ============ -->
+  <section class="dw-card" id="coast">
+    <p class="dw-step">Chapter 2 · Coast and interior</p>
+    <h2 class="dw-h2">Coasts say te, the interior says cha: half the te languages sit within <span data-k="med_te">—</span> km of the sea, half the cha languages more than <span data-k="med_cha">—</span> km inland</h2>
+    <p class="dw-sub">Every language as one dot, placed by its <button type="button" class="cc-t" data-term="coast" aria-haspopup="dialog" aria-expanded="false">distance to the nearest sea coast</button>, in three rows by word type. The black tick in each row is the median: half the languages are left of it. Filter by part of the world or language family, or sort by longitude to see the east–west pattern instead. Hover or tap a dot for its word.</p>
+    <div class="tc-filters">
+      <div class="grp" role="group" aria-label="Part of the world"><span class="lab">Area</span><button type="button" class="tc-chip sm" data-area="all" aria-pressed="true">All</button><button type="button" class="tc-chip sm" data-area="Eurasia" aria-pressed="false">Eurasia</button><button type="button" class="tc-chip sm" data-area="Africa" aria-pressed="false">Africa</button><button type="button" class="tc-chip sm" data-area="Papunesia" aria-pressed="false">Papunesia</button><button type="button" class="tc-chip sm" data-area="Americas" aria-pressed="false">Americas</button><button type="button" class="tc-chip sm" data-area="Australia" aria-pressed="false">Australia</button></div>
+      <label class="grp"><span class="lab">Family</span><select id="tc-fam" aria-label="Language family"></select></label>
+      <div class="grp" role="group" aria-label="Place the dots by"><span class="lab">Place by</span><button type="button" class="tc-chip sm" data-sort="coast" aria-pressed="true">Distance to the sea</button><button type="button" class="tc-chip sm" data-sort="lon" aria-pressed="false">Longitude</button></div>
+    </div>
+    <p class="dw-result" data-k="c2_note" aria-live="polite">—</p>
+    <div class="tc-fig" id="tc-swarm"></div>
+    <p class="tc-note" data-k="c2_port"></p>
+    <p class="tc-try"><b>Try this:</b> find the Portuguese exception: a coastal language that says <i>chá</i>, because the Portuguese, the first Europeans to import tea, traded through Macao, where Cantonese says cha. <button type="button" class="tc-chip sm" id="tc-findpor">Point to Portuguese</button> Then pick a port in Chapter 3 and come back: the languages within 1,500 km of it are ringed here.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="take2">—</span> The pattern is strong but not a law: Swahili and Japanese are cha on the coast, Hungarian and Lingala are te far inland. Distance is measured from one point per language, so it is rough for big language areas.</p>
+  </section>
+
+  <!-- ============ CHAPTER 3 ============ -->
+  <section class="dw-card" id="ships">
+    <p class="dw-step">Chapter 3 · The ships that carried te</p>
+    <h2 class="dw-h2">The <button type="button" class="cc-t" data-term="voc" aria-haspopup="dialog" aria-expanded="false">Dutch East India Company</button> sent <span data-k="n_out">—</span> ships to Asia, most to Batavia, and from <span data-k="canton1">—</span> some sailed home straight from Canton</h2>
+    <p class="dw-sub">Every voyage between the Netherlands and Asia from 1595 to 1795, from the Huygens Institute’s <i>Dutch-Asiatic Shipping</i>. Line width shows the voyages in the ten years up to the chosen year; the lines are schematic sea routes via the Cape. The strip below counts voyages per year. Press Play, or drag the year in the bar at the top.</p>
+    <div class="tc-filters">
+      <button type="button" class="tc-chip" id="tc-play3" aria-label="Play the voyages year by year">▶ Play 1595–1795</button>
+      <div class="grp" role="group" aria-label="Port"><span class="lab">Port</span><button type="button" class="tc-chip sm" data-port="all" aria-pressed="true">All</button><button type="button" class="tc-chip sm" data-port="Batavia" aria-pressed="false">Batavia</button><button type="button" class="tc-chip sm" data-port="Canton" aria-pressed="false"><span>Canton</span></button><button type="button" class="tc-chip sm" data-port="Ceylon" aria-pressed="false">Ceylon</button><button type="button" class="tc-chip sm" data-port="Cape" aria-pressed="false">Cape</button><button type="button" class="tc-chip sm" data-port="Bengal" aria-pressed="false">Bengal</button></div>
+      <div class="grp" role="group" aria-label="Direction"><span class="lab">Direction</span><button type="button" class="tc-chip sm" data-dir="o" aria-pressed="true">Outward</button><button type="button" class="tc-chip sm" data-dir="h" aria-pressed="false">Homeward</button></div>
+    </div>
+    <p class="dw-result" data-k="c3_note" aria-live="polite">—</p>
+    <div class="tc-mapbox" id="tc-map3"></div>
+    <div class="tc-fig" id="tc-strip" style="min-height:110px;margin-top:8px"></div>
+    <div class="tc-legend" aria-hidden="true">
+      <span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--tc-te)" stroke-width="4" stroke-linecap="round"/></svg>voyages, last 10 years (schematic route)</span>
+      <span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="var(--tc-ink)"/></svg>ships sailing this year</span>
+      <span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="var(--tc-te)" opacity=".5"/></svg><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--tc-cha)" opacity=".5"/></svg>languages, faint</span>
+    </div>
+    <p class="tc-try"><b>Try this:</b> pick <b>Canton</b> and <b>Homeward</b>, then press Play: the direct return voyages from <button type="button" class="cc-t" data-term="canton" aria-haspopup="dialog" aria-expanded="false">Canton</button> only begin in the 18th century. Then scroll back to Chapter 2 to see which languages lie within reach of the port.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="take3">—</span> The voyages show where Dutch ships went, not what they carried: the table does not list tea cargoes. Tea became common in Europe in the 17th century (WALS, Dahl), while Dutch sailings kept growing into the 1720s and 1730s.</p>
+  </section>
+
+  <!-- ============ CHAPTER 4 ============ -->
+  <section class="dw-card" id="words">
+    <p class="dw-step">Chapter 4 · Other traded words</p>
+    <h2 class="dw-h2" data-k="h4">Tea isn’t alone: coffee, sugar and pepper carry their trade routes too</h2>
+    <p class="dw-sub">In the <button type="button" class="cc-t" data-term="wold" aria-haspopup="dialog" aria-expanded="false">World Loanword Database</button>, linguists traced where each word came from in 41 languages. Each ribbon is one word: it runs from the language it was borrowed from (left) to the language that borrowed it (right). Ribbons cross because the borrowers on the right are grouped by part of the world. Pick a word; switch to “All words” to add the <button type="button" class="cc-t" data-term="borrowed" aria-haspopup="dialog" aria-expanded="false">less certain cases</button> and the native words.</p>
+    <div class="tc-filters">
+      <div class="grp" role="group" aria-label="Word"><span class="lab">Word</span><button type="button" class="tc-chip sm" data-word="tea" aria-pressed="true">tea</button><button type="button" class="tc-chip sm" data-word="coffee" aria-pressed="false">coffee</button><button type="button" class="tc-chip sm" data-word="sugar" aria-pressed="false">sugar</button><button type="button" class="tc-chip sm" data-word="pepper" aria-pressed="false">pepper</button><button type="button" class="tc-chip sm" data-word="potato" aria-pressed="false">potato</button><button type="button" class="tc-chip sm" data-word="maize" aria-pressed="false">maize</button><button type="button" class="tc-chip sm" data-word="tobacco" aria-pressed="false">tobacco</button><button type="button" class="tc-chip sm" data-word="banana" aria-pressed="false">banana</button></div>
+      <div class="grp" role="group" aria-label="Which words"><span class="lab">Show</span><button type="button" class="tc-chip sm" data-clear="1" aria-pressed="true">Clearly borrowed</button><button type="button" class="tc-chip sm" data-clear="0" aria-pressed="false">All words</button></div>
+    </div>
+    <p class="dw-result" data-k="c4_note" aria-live="polite">—</p>
+    <p class="tc-note" data-k="c4_you" style="margin:0 0 8px"></p>
+    <div class="tc-fig" id="tc-flows"></div>
+    <div class="tc-legend" aria-hidden="true">
+      <span><svg width="22" height="10"><rect width="22" height="10" rx="2" fill="var(--tc-ink)" opacity=".42"/></svg>clearly borrowed</span>
+      <span><svg width="22" height="10"><rect width="22" height="10" rx="2" fill="var(--tc-ink)" opacity=".2"/></svg>probably, perhaps or barely borrowed</span>
+      <span><svg width="22" height="10"><rect width="22" height="10" rx="2" fill="var(--tc-other)" opacity=".25"/></svg>native word, or source not given</span>
+    </div>
+    <p class="tc-try"><b>Try this:</b> pick <b>coffee</b> and tap the source languages on the left. Spanish café runs to the Americas, Turkish kahve to Dutch and Romanian, Arabic qahwa to Swahili and Hausa. Then pick <b>pepper</b>: its words lean on Latin and Chinese instead.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="take4">—</span> WOLD records the language a word was borrowed from directly, not where it began, so Spanish counts for coffee rather than Arabic. Its 41 languages were chosen to cover the world’s regions, not to represent who drinks what, and only <span data-k="n_wold_wals">14</span> of them are also in the tea map.</p>
+  </section>
+
+  <!-- ============ CHAPTER 5 ============ -->
+  <section class="dw-card" id="cups">
+    <p class="dw-step">Chapter 5 · Grown and drunk</p>
+    <h2 class="dw-h2">Tea is grown in a few places and drunk everywhere: in <span data-k="c5_year">—</span>, <span data-k="c5_grow">—</span> countries grew tea, but <span data-k="c5_drink">—</span> had it to drink</h2>
+    <p class="dw-sub">Each row is a country: the green square is tea grown, the purple dot tea available to drink (<button type="button" class="cc-t" data-term="fbs" aria-haspopup="dialog" aria-expanded="false">food supply</button>), both in dry made tea. The scale is logarithmic: each gridline is ten times the last. The map colours each country by its <button type="button" class="cc-t" data-term="crosswalk" aria-haspopup="dialog" aria-expanded="false">main language’s</button> word for tea. Tap a row or a country to make it yours in Chapter 6.</p>
+    <div class="tc-filters">
+      <button type="button" class="tc-chip" id="tc-play5" aria-label="Play through the years 1961 to 2013">▶ Play 1961–2013</button>
+      <div class="grp" role="group" aria-label="Rank countries by"><span class="lab">Top 12</span><button type="button" class="tc-chip sm" data-rank="grown" aria-pressed="true">growers</button><button type="button" class="tc-chip sm" data-rank="drunk" aria-pressed="false">drinkers</button></div>
+      <div class="grp" role="group" aria-label="Units"><span class="lab">Units</span><button type="button" class="tc-chip sm" data-unit="kg" aria-pressed="true">kg per person</button><button type="button" class="tc-chip sm" data-unit="kt" aria-pressed="false">thousand tonnes</button></div>
+    </div>
+    <p class="dw-result" data-k="c5_note" aria-live="polite">—</p>
+    <div class="tc-two">
+      <div><p class="tc-sub3">Grown vs drunk, <span data-k="c5_year">—</span></p><div class="tc-fig" id="tc-dumb"></div>
+        <div class="tc-legend" aria-hidden="true"><span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="var(--tc-grown)"/></svg>grown</span><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--tc-drunk)"/></svg>drunk (food supply)</span><span><svg width="12" height="12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="var(--tc-grown)" stroke-width="1.5"/></svg>grows none</span></div></div>
+      <div><p class="tc-sub3">Each country’s main word for tea</p><div class="tc-mapbox" id="tc-map5"></div>
+        <div class="tc-legend" aria-hidden="true"><span><i class="tc-badge cha">cha</i></span><span><i class="tc-badge te">te</i></span><span><i class="tc-badge">own word</i></span><span><svg width="14" height="10"><rect width="14" height="10" fill="var(--tc-none)" stroke="var(--tc-line)"/></svg>no main language in our list</span><span><svg width="14" height="10"><rect width="14" height="10" fill="var(--tc-cha)" opacity=".78"/><path d="M0 10L10 0M5 10L14 1" stroke="#FFFDF8" stroke-width="2"/></svg>hatched: FAO figure mostly yerba mate</span></div></div>
+    </div>
+    <p class="tc-note" data-k="c5_fresh"></p>
+    <p class="tc-try"><b>Try this:</b> switch to <b>drinkers</b> and press Play: watch Turkey climb into the list and up it, while Britain and Ireland drift down. Then switch back to <b>growers</b> and to <b>thousand tonnes</b>, and watch Kenya, which grew a fifteenth of Sri Lanka’s tea in 1961, end up well ahead of it.</p>
+    <p class="dw-take"><b>What it shows:</b> <span data-k="take5">—</span> Food supply is tea available to drink (production plus imports minus exports and other uses), not tea actually drunk. Argentina, Brazil, Paraguay and Uruguay are left out of the rankings and counts because FAO counts <button type="button" class="cc-t" data-term="mate" aria-haspopup="dialog" aria-expanded="false">yerba mate</button> as tea. The chapter stops in 2013 for a reason in the <button type="button" class="cc-t" data-term="fresh" aria-haspopup="dialog" aria-expanded="false">FAO data</button>.</p>
+  </section>
+
+  <!-- ============ CHAPTER 6 ============ -->
+  <section class="dw-card" id="you">
+    <p class="dw-step">Chapter 6 · Your word, your cup</p>
+    <h2 class="dw-h2">What do you call it, and how much do you drink?</h2>
+    <p class="dw-sub">Your language from the bar at the top, the route its word most likely travelled, and how much tea your country had per person compared with the world. Change the country here, or tap one in Chapter 5. Below, look up any of the 230 languages.</p>
+    <div class="tc-me" aria-live="polite">
+      <div><span class="lab">Your word</span><span class="big" data-k="me_word">—</span><p data-k="me_line">—</p><p class="tc-note" data-k="me_wold"></p></div>
+      <div><span class="lab">How it travelled</span><p data-k="me_route">—</p><p class="tc-note">Routes are <button type="button" class="cc-t" data-term="schematic" aria-haspopup="dialog" aria-expanded="false">schematic</button>: the first drawn line of the same word type to pass near the language, not a documented path.</p></div>
+      <div><span class="lab">Your cup</span>
+        <p style="margin:6px 0"><label>Country <select id="tc-country" aria-label="Your country"></select></label></p>
+        <p data-k="me_cup">—</p>
+        <div class="tc-bars" id="tc-cupbars"></div>
+        <p class="tc-note" data-k="me_note"></p></div>
+    </div>
+    <div class="tc-lookup">
+      <label>Search 230 languages<input class="tc-in" id="tc-q" type="search" placeholder="Language, word, family, country" autocomplete="off" spellcheck="false" style="width:17em"></label>
+      <div class="grp" role="group" aria-label="Word type" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="tc-chip sm" data-ty="all" aria-pressed="true">All</button><button type="button" class="tc-chip sm" data-ty="cha" aria-pressed="false">cha</button><button type="button" class="tc-chip sm" data-ty="te" aria-pressed="false">te</button><button type="button" class="tc-chip sm" data-ty="other" aria-pressed="false">own word</button></div>
+      <button type="button" class="tc-chip sm" id="tc-outdrink">Sort by tea per person</button>
+    </div>
+    <p class="tc-note" data-k="c6_count" aria-live="polite" style="margin:0 0 6px"></p>
+    <div class="tc-scroll"><table class="tc-table">
+      <caption class="sr">All 230 languages in the WALS tea map. Select a row to make it your language.</caption>
+      <thead><tr><th><button type="button" data-sort="name" aria-sort="none">Language</button></th><th><button type="button" data-sort="word" aria-sort="none">Word</button></th><th><button type="button" data-sort="type" aria-sort="none">Type</button></th><th class="hide-s"><button type="button" data-sort="family" aria-sort="none">Family</button></th><th class="hide-s"><button type="button" data-sort="coast" aria-sort="none">Km to sea</button></th><th><button type="button" data-sort="country" aria-sort="none">Country</button></th><th><button type="button" data-sort="kg" aria-sort="none">Tea kg/person, <span data-k="c5_year">—</span></button></th></tr></thead>
+      <tbody id="tc-rows"></tbody>
+    </table></div>
+    <p><button type="button" class="tc-chip sm" id="tc-more">Show all</button></p>
+    <p class="tc-try"><b>Try this:</b> find a cha country that out-drinks a te country. Sort by tea per person: Turkey (çay) out-drinks Britain (tea), and Russia (čaj) out-drinks the Netherlands (thee).</p>
+    <p class="dw-take"><b>What it shows:</b> the word you use is a trace of trade, but not a forecast of your cup: cha and te countries sit on both sides of the world median. The country figure is for the whole country, and many countries speak several languages.</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Words and word types are WALS feature 138A (Dahl), unchanged, including two codings that look odd: WALS lists Lesser Antillean French Creole’s word as “te” but codes it cha, and codes Basque “dute” as cha. Distance to the coast is the great-circle distance from each WALS point to the nearest point of Natural Earth’s 1:10m coastline, leaving out the Caspian Sea. Routes are hand-drawn polylines through historical places; each cha or te language is attached to the first route of its own type to reach it, among the routes passing within 150 km of its nearest one (languages more than 1,200 km from any route appear at the end). Voyages are counted from the Huygens <i>Dutch-Asiatic Shipping</i> table by year of departure (outward) or of departure from Asia (homeward); port names are grouped (Batavia includes Jacatra; Ceylon includes Colombo, Galle and Negombo; Coromandel includes Pulicat, Masulipatnam, Negapatnam and Tuticorin). WOLD forms are matched to sources through its borrowings table, immediate source only. FAO figures are the Food Balance Sheets (old methodology, 1961–2013) for “Tea (including mate)”: production and food supply in made-tea weight; the 2024 snapshot uses FAO’s crop table, which reports fresh tea leaves. Country main languages are a hand-made list of <span data-k="n_cw">—</span> countries. The scripts that build every file are kept with the site’s source.</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-cha">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="cha" hidden><h2 id="cc-h-cha">cha</h2><p class="cc-txt">Most Chinese varieties, like Mandarin chá and Cantonese chàh, say cha. Words that come from it, like Hindi chāy, Persian chay, Turkish çay, Russian čaj and Portuguese chá, are what WALS calls “words derived from Sinitic cha”. Languages that got tea overland, rather than from the Dutch, tend to use them.</p><p class="cc-fact"><span data-k="n_cha">—</span> of the 230 languages in the WALS sample</p><p class="cc-src">Source: <a href="https://wals.info/chapter/138" target="_blank" rel="noopener">Östen Dahl, “Tea”, WALS Online, chapter 138</a></p></section>
+      <section class="cc-term" data-k="te" hidden><h2 id="cc-h-te">te</h2><p class="cc-txt">Min Nan Chinese (Hokkien), spoken in Fujian and Taiwan, says te. Dutch traders, the main importers of tea into Europe, had their main contacts in Amoy (Xiamen) in Fujian, so Dutch adopted thee, and that form spread to most of Europe: tea, thé, Tee, té. English later changed its vowel to [ti:], which is why Yoruba says tii.</p><p class="cc-fact"><span data-k="n_te">—</span> of the 230 languages in the WALS sample</p><p class="cc-src">Source: <a href="https://wals.info/chapter/138" target="_blank" rel="noopener">Östen Dahl, “Tea”, WALS Online, chapter 138</a></p></section>
+      <section class="cc-term" data-k="wals" hidden><h2 id="cc-h-wals">World Atlas of Language Structures</h2><p class="cc-txt">WALS is an open database of features of the world’s languages, compiled by 55 authors. Chapter 138, by Östen Dahl, maps the source of the word for tea in a sample of languages. The sample was chosen for the atlas, not for tea, so some big languages are missing and some small ones are in.</p><p class="cc-fact">230 languages: <span data-k="n_cha">—</span> cha, <span data-k="n_te">—</span> te, <span data-k="n_other">—</span> other</p><p class="cc-src">Source: <a href="https://wals.info/chapter/138" target="_blank" rel="noopener">Dryer &amp; Haspelmath (eds.) 2013, WALS Online</a> · CC BY 4.0</p></section>
+      <section class="cc-term" data-k="wold" hidden><h2 id="cc-h-wold">World Loanword Database</h2><p class="cc-txt">WOLD lists the words for about 1,800 meanings in 41 languages from every continent, and for each word, experts judged whether it was borrowed and from which language. Tea, coffee, sugar and pepper are among the meanings.</p><p class="cc-fact">Tea has a word in 38 of the 41 languages; coffee 39; sugar 41; pepper 34</p><p class="cc-src">Source: <a href="https://wold.clld.org" target="_blank" rel="noopener">Haspelmath &amp; Tadmor (eds.) 2009, World Loanword Database</a> · CC BY 4.0</p></section>
+      <section class="cc-term" data-k="borrowed" hidden><h2 id="cc-h-borrowed">Clearly borrowed</h2><p class="cc-txt">WOLD rates every word on a five-step scale: 1 clearly borrowed, 2 probably borrowed, 3 perhaps borrowed, 4 very little evidence for borrowing, 5 no evidence for borrowing. “Clearly borrowed” shows only step 1; “All words” shows every step, with native words on the left as their own group.</p><p class="cc-fact">For tea, <span data-k="wold_tea_clear">—</span> of the words are clearly borrowed</p><p class="cc-src">Source: <a href="https://wold.clld.org" target="_blank" rel="noopener">World Loanword Database</a></p></section>
+      <section class="cc-term" data-k="schematic" hidden><h2 id="cc-h-schematic">Schematic routes</h2><p class="cc-txt">The lines on the maps are drawings, not records. They pass through real trading places and follow the broad story in the WALS chapter: cha overland from China and by Portuguese ships from Macao, te by sea from Amoy with the Dutch, then onwards with European empires. Each language dot lights up when the first line of its own word type to pass near it gets there. The order of the animation is a rough sequence, not a set of dates.</p><p class="cc-fact">Dahl: tea reached Japan around 800 CE; the Portuguese imported it in the 16th century; it became common in Europe in the 17th</p><p class="cc-src">Source: <a href="https://wals.info/chapter/138" target="_blank" rel="noopener">WALS chapter 138</a>; routes drawn by Charts &amp; Chapters</p></section>
+      <section class="cc-term" data-k="coast" hidden><h2 id="cc-h-coast">Distance to the coast</h2><p class="cc-txt">The straight-line distance from the point WALS gives for a language to the nearest sea coast, using Natural Earth’s detailed 1:10m coastline. The Caspian is left out, because it is a lake with no way to the ocean. One point stands for a whole language area, so for big languages the number is rough.</p><p class="cc-fact">Median: te languages <span data-k="med_te">—</span> km, cha languages <span data-k="med_cha">—</span> km, own words <span data-k="med_other">—</span> km</p><p class="cc-src">Source: computed from <a href="https://wals.info/chapter/138" target="_blank" rel="noopener">WALS</a> points and the <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> coastline</p></section>
+      <section class="cc-term" data-k="voc" hidden><h2 id="cc-h-voc">Dutch East India Company (VOC)</h2><p class="cc-txt">The Verenigde Oostindische Compagnie, founded in 1602, held the Dutch monopoly on trade with Asia for nearly two centuries. <i>Dutch-Asiatic Shipping</i> lists every voyage between the Netherlands and Asia from 1595 to 1795, including those of the smaller companies that came before the VOC.</p><p class="cc-fact"><span data-k="n_out">—</span> outward and <span data-k="n_home">—</span> homeward voyages in the table</p><p class="cc-src">Source: <a href="https://resources.huygens.knaw.nl/das" target="_blank" rel="noopener">Bruijn, Gaastra &amp; Schöffer, Dutch-Asiatic Shipping, Huygens Institute</a>. Used with attribution; reuse terms requested from the Huygens Institute. Only yearly counts per port and direction are used.</p></section>
+      <section class="cc-term" data-k="canton" hidden><h2 id="cc-h-canton">Canton (Guangzhou)</h2><p class="cc-txt">Canton, today Guangzhou, was the port where European companies traded for tea in China. The VOC table calls it simply “China”. Amoy (Xiamen), whose Hokkien word te the Dutch adopted, lies further up the same coast.</p><p class="cc-fact">Homeward voyages from China in the table: <span data-k="n_canton_h">—</span>, the first in <span data-k="canton1">—</span></p><p class="cc-src">Source: <a href="https://resources.huygens.knaw.nl/das" target="_blank" rel="noopener">Dutch-Asiatic Shipping, Huygens Institute</a></p></section>
+      <section class="cc-term" data-k="fbs" hidden><h2 id="cc-h-fbs">Food supply</h2><p class="cc-txt">FAO’s food balance sheets add up what a country grows and imports, take away exports, stock changes and non-food uses, and divide by the population. The result is tea available to drink per person per year, measured as dry made tea. It is not a survey of what people drink, and waste is not taken out.</p><p class="cc-fact">World median in <span data-k="c5_year">—</span>: <span data-k="med_kg">—</span> kg per person per year (<span data-k="n_kg">—</span> countries)</p><p class="cc-src">Source: <a href="https://www.fao.org/faostat/en/#data/FBSH" target="_blank" rel="noopener">FAOSTAT Food Balances (old methodology)</a> · CC BY 4.0</p></section>
+      <section class="cc-term" data-k="mate" hidden><h2 id="cc-h-mate">Tea (including mate)</h2><p class="cc-txt">FAO counts yerba mate, a South American infusion, in the same item as tea. That inflates the figures for Argentina, Uruguay and Paraguay, where mate is the everyday drink, and for Brazil, which grows and drinks a lot of it (Brazil’s 517 thousand tonnes of “tea” grown in 2013 is mostly mate). These four are left out of the rankings, the counts and the world median, and hatched on the map. Chile, Lebanon and Syria also drink some mate, so their figures, marked †, may be a little high.</p><p class="cc-fact">Paraguay: <span data-k="pry_kg">—</span> kg per person in <span data-k="c5_year">—</span>, far above any tea country</p><p class="cc-src">Source: <a href="https://www.fao.org/faostat/en/#data/FBSH" target="_blank" rel="noopener">FAOSTAT Food Balances</a></p></section>
+      <section class="cc-term" data-k="fresh" hidden><h2 id="cc-h-fresh">Why the chapter stops in 2013</h2><p class="cc-txt">FAO’s current crop table measures tea as fresh leaves from 1991, but as dry made tea before that, so its series jumps about fourfold in 1991. Its new food balance sheets, from 2010, then mix the two for tea-growing countries. This story uses the older food balance sheets, which use made tea throughout and end in 2013.</p><p class="cc-fact">India in the crop table: <span data-k="ind_jump">—</span></p><p class="cc-src">Source: computed from <a href="https://www.fao.org/faostat/en/#data/QCL" target="_blank" rel="noopener">FAOSTAT QCL</a> and <a href="https://www.fao.org/faostat/en/#data/FBSH" target="_blank" rel="noopener">FBSH</a> bulk files</p></section>
+      <section class="cc-term" data-k="crosswalk" hidden><h2 id="cc-h-crosswalk">Main language</h2><p class="cc-txt">To colour countries by word, each country gets one main language from the WALS sample: the official or most widely spoken one. Many countries speak several languages that disagree. In India, Hindi says chāy but Telugu says tea; in Nigeria, Hausa says shayi but Yoruba says tii. Countries whose main language is not in the WALS sample, like most Arabic-speaking countries, stay blank.</p><p class="cc-fact"><span data-k="n_cw">—</span> countries in the list, <span data-k="n_cw_multi">—</span> flagged as multilingual</p><p class="cc-src">Source: list made by Charts &amp; Chapters from WALS country codes and official languages</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="cha">cha</button><button type="button" class="cc-chip" data-term="te">te</button><button type="button" class="cc-chip" data-term="wals">WALS</button><button type="button" class="cc-chip" data-term="wold">WOLD</button><button type="button" class="cc-chip" data-term="borrowed">Clearly borrowed</button><button type="button" class="cc-chip" data-term="schematic">Schematic routes</button><button type="button" class="cc-chip" data-term="coast">Distance to the coast</button><button type="button" class="cc-chip" data-term="voc">VOC</button><button type="button" class="cc-chip" data-term="canton">Canton</button><button type="button" class="cc-chip" data-term="fbs">Food supply</button><button type="button" class="cc-chip" data-term="mate">Mate</button><button type="button" class="cc-chip" data-term="fresh">Why 2013</button><button type="button" class="cc-chip" data-term="crosswalk">Main language</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+  // ---------- core: state, pub/sub, helpers ----------
+  const TC = window.TC = {};
+  TC.RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = TC.S = {lang: 'eng', layer: 'both', yearV: 1733, yearF: 2013, yearMode: 'off', port: 'all', dir: 'o', country: null,
+    view: 'world', area: 'all', fam: 'all', sort: 'coast', word: 'tea', clear: true, unit: 'kg', rank: 'grown', guessed: false};
+  const subs = [];
+  TC.on = (keys, fn) => subs.push({keys: keys.split(/\s+/), fn});
+  TC.set = (patch) => {
+    const ch = Object.keys(patch).filter((k) => S[k] !== patch[k]);
+    if (!ch.length) return;
+    Object.assign(S, patch);
+    subs.forEach((s) => { if (s.keys.some((k) => ch.includes(k))) s.fn(ch); });
+  };
+  TC.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  TC.fmt = d3.format(',');
+  TC.fill = (k, v) => document.querySelectorAll('[data-k="' + k + '"]').forEach((e) => { e.textContent = v; });
+  TC.TL = {cha: 'cha', te: 'te', other: 'own word'};
+  TC.badge = (t) => '<i class="tc-badge ' + t + '">' + TC.TL[t] + '</i>';
+  TC.kg = (v) => v == null ? '—' : (v >= 10 ? d3.format('.0f')(v) : v >= 1 ? d3.format('.2~f')(v) : d3.format('.2~f')(v));
+  // symbol paths: cha circle, te diamond, other ring (shape as well as colour)
+  TC.sym = (type, r) => type === 'te' ? 'M0,' + (-r * 1.25) + 'L' + (r * 1.25) + ',0L0,' + (r * 1.25) + 'L' + (-r * 1.25) + ',0Z'
+    : 'M' + (-r) + ',0a' + r + ',' + r + ' 0 1,0 ' + (2 * r) + ',0a' + r + ',' + r + ' 0 1,0 ' + (-2 * r) + ',0Z';
+  // a tooltip living inside a positioned host
+  TC.tip = (host) => {
+    const el = document.createElement('div'); el.className = 'tc-tip'; el.hidden = true; host.appendChild(el);
+    const api = {el, pinned: false,
+      show(html, x, y, pin) {
+        el.innerHTML = html; el.hidden = false; el.classList.toggle('pin', !!pin); api.pinned = !!pin;
+        const W = host.clientWidth, w = el.offsetWidth, h = el.offsetHeight;
+        let left = x + 12; if (left + w > W - 4) left = Math.max(4, x - w - 12);
+        let top = y - h - 10; if (top < 4) top = Math.min(y + 14, Math.max(4, host.clientHeight - h - 4));
+        el.style.left = left + 'px'; el.style.top = top + 'px';
+      },
+      hide() { el.hidden = true; api.pinned = false; }};
+    return api;
+  };
+  // TopoJSON (quantized) to GeoJSON features, no library needed
+  TC.topo = (topo, name) => {
+    const T = topo.transform;
+    const arcs = topo.arcs.map((a) => { let x = 0, y = 0; return a.map((p) => { x += p[0]; y += p[1]; return [x * T.scale[0] + T.translate[0], y * T.scale[1] + T.translate[1]]; }); });
+    const arc = (i) => (i < 0 ? arcs[~i].slice().reverse() : arcs[i]);
+    const ring = (r) => { const out = []; r.forEach((i, k) => { const a = arc(i); out.push(...(k ? a.slice(1) : a)); }); return out; };
+    return topo.objects[name].geometries.map((g) => ({type: 'Feature', id: g.id, properties: g.properties || {},
+      geometry: g.type === 'Polygon' ? {type: 'Polygon', coordinates: g.arcs.map(ring)} : g.type === 'MultiPolygon' ? {type: 'MultiPolygon', coordinates: g.arcs.map((p) => p.map(ring))} : null}))
+      .filter((f) => f.geometry);
+  };
+  TC.proj = () => d3.geoNaturalEarth1().rotate([-10, 0]).precision(0.4);
+  TC.fitBox = (p, box, W, H, pad) => p.fitExtent([[pad, pad], [W - pad, H - pad]], {type: 'MultiPoint', coordinates: [[box[0], box[1]], [box[2], box[1]], [box[0], box[3]], [box[2], box[3]], [(box[0] + box[2]) / 2, box[1]], [(box[0] + box[2]) / 2, box[3]]]});
+  // "your language" marker: amber pulse with an ink ring and a label
+  TC.youMark = (g, x, y, label, W) => {
+    g.selectAll('*').remove();
+    if (x == null || isNaN(x)) return;
+    g.append('circle').attr('class', 'tc-you-halo').attr('cx', x).attr('cy', y).attr('r', 9);
+    g.append('circle').attr('class', 'tc-you-ring').attr('cx', x).attr('cy', y).attr('r', 6.5);
+    if (label) {
+      const right = x < W - 110;
+      g.append('text').attr('class', 'lbl').attr('x', x + (right ? 10 : -10)).attr('y', y - 9).attr('text-anchor', right ? 'start' : 'end').style('font-weight', 700).text(label);
+    }
+  };
+  // chip groups that write one state key
+  TC.chips = (root, attr, key, parse) => {
+    const btns = [...root.querySelectorAll('[data-' + attr + ']')];
+    const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', String((parse ? parse(b.dataset[attr]) : b.dataset[attr]) === S[key])));
+    btns.forEach((b) => b.addEventListener('click', (e) => { if (e.target.closest('.cc-t')) return; TC.set({[key]: parse ? parse(b.dataset[attr]) : b.dataset[attr]}); }));
+    TC.on(key, sync); sync();
+  };
+  // re-render on real width changes only
+  const resizers = [];
+  TC.onResize = (fn) => resizers.push(fn);
+  let lastW = 0, rt = 0;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const w = document.documentElement.clientWidth; if (w !== lastW) { lastW = w; resizers.forEach((f) => f()); } }, 150); });
+  lastW = document.documentElement.clientWidth;
+  // hide a pinned tooltip on any outside tap
+  TC.tips = [];
+  document.addEventListener('pointerdown', (e) => { TC.tips.forEach((t) => { if (!t.el.hidden && !t.el.contains(e.target) && !e.target.closest('svg')) t.hide(); }); });
+}
+</script>
+
+<script>
+{
+  // ---------- data ----------
+  const TC = window.TC;
+  TC.loadData = () => {
+    const num = (v) => (v == null || v === '' ? null : +v);
+    TC.L = dash.data('langs').data.map((r) => ({id: r.id, name: r.name, word: r.word || '(not given)', type: r.type, lat: +r.lat, lon: +r.lon, family: r.family, genus: r.genus,
+      area: r.area, countries: r.countries || '', main: num(r.main), coast: +r.coast, route: r.route, rt: num(r.rt), rdist: num(r.rdist), wold: r.wold}));
+    TC.LBY = new Map(TC.L.map((l) => [l.id, l]));
+    TC.R = dash.data('routes').data;
+    TC.RBY = new Map(TC.R.map((r) => [r.id, r]));
+    TC.R.forEach((r) => { // densify along great circles for partial drawing
+      const pts = [r.pts[0]], cum = [0];
+      for (let i = 1; i < r.pts.length; i++) {
+        const a = r.pts[i - 1], b = r.pts[i], d = d3.geoDistance(a, b), n = Math.max(1, Math.ceil(d / (Math.PI / 180)));
+        const ip = d3.geoInterpolate(a, b);
+        for (let k = 1; k <= n; k++) { pts.push(ip(k / n)); cum.push(cum[cum.length - 1] + d / n); }
+      }
+      const tot = cum[cum.length - 1];
+      r.dense = pts; r.cum = cum.map((c) => c / tot);
+    });
+    TC.L.forEach((l) => {
+      const r = l.route ? TC.RBY.get(l.route) : null;
+      l.mode = r ? r.mode : null;
+      l.arr = r ? r.t0 + (r.t1 - r.t0) * l.rt : l.type === 'other' ? 1.0 : 0.985;
+    });
+    TC.V = dash.data('voyages').data.map((r) => ({year: +r.year, dir: r.dir, port: r.port, n: +r.n}));
+    const W = dash.data('wold').data;
+    TC.WL = new Map(W.langs.map((a) => [a[0], {id: a[0], name: a[1], area: a[2]}]));
+    TC.WF = W.forms.map((a) => ({lang: a[0], concept: a[1], form: a[2], borrowed: a[3], src: a[4], srcWord: a[5], certain: a[6]}));
+    TC.C = new Map(dash.data('countries').data.map((r) => [+r.m49, {m49: +r.m49, name: r.name, wals: r.wals, basis: r.basis, mate: +(r.mate || 0), note: r.note || ''}]));
+    TC.F = new Map();
+    dash.data('fao').data.forEach((r) => {
+      const m = +r.m49; if (!TC.F.has(m)) TC.F.set(m, new Map());
+      TC.F.get(m).set(+r.year, {p: num(r.prod_kt), f: num(r.food_kt), k: num(r.kg), pop: num(r.pop_k)});
+    });
+    TC.fresh = dash.data('fresh').data.map((r) => ({m49: +r.m49, year: +r.year, t: +r.tonnes}));
+    TC.world = TC.topo(dash.data('world').data, 'countries').filter((f) => f.id !== '010');
+    TC.worldFC = {type: 'FeatureCollection', features: TC.world};
+    TC.langOfCountry = (m) => { const c = TC.C.get(m); return c && c.wals ? TC.LBY.get(c.wals) : null; };
+    TC.fao = (m, y) => { const s = TC.F.get(m); return s ? s.get(y) : null; };
+    TC.cname = (m) => (TC.C.get(m) || {}).name || String(m);
+  };
+}
+</script>
+
+<script>
+{
+  // ---------- headline numbers, the sticky bar, year control ----------
+  const TC = window.TC, S = TC.S;
+  TC.initNumbers = () => {
+    const L = TC.L, by = d3.rollup(L, (v) => v.length, (l) => l.type);
+    TC.fill('n_all', L.length); TC.fill('n_cha', by.get('cha')); TC.fill('n_te', by.get('te')); TC.fill('n_other', by.get('other'));
+    TC.fill('p_cha', '(' + Math.round(by.get('cha') / L.length * 100) + '%)'); TC.fill('p_te', '(' + Math.round(by.get('te') / L.length * 100) + '%)');
+    const med = (t) => d3.median(L.filter((l) => l.type === t), (l) => l.coast);
+    TC.fill('med_te', TC.fmt(Math.round(med('te')))); TC.fill('med_cha', TC.fmt(Math.round(med('cha')))); TC.fill('med_other', TC.fmt(Math.round(med('other'))));
+    const out = d3.sum(TC.V.filter((v) => v.dir === 'o'), (v) => v.n), home = d3.sum(TC.V.filter((v) => v.dir === 'h'), (v) => v.n);
+    TC.fill('n_out', TC.fmt(out)); TC.fill('n_home', TC.fmt(home)); TC.fill('n_voy', TC.fmt(out + home));
+    const ch = TC.V.filter((v) => v.port === 'Canton' && v.dir === 'h');
+    TC.fill('canton1', d3.min(ch, (v) => v.year)); TC.fill('n_canton_h', d3.sum(ch, (v) => v.n));
+    TC.fill('n_wold_wals', L.filter((l) => l.wold).length);
+    const tea = TC.WF.filter((f) => f.concept === 'tea');
+    TC.fill('wold_tea_clear', tea.filter((f) => f.borrowed === 1).length + ' of ' + tea.length);
+    const cw = [...TC.C.values()].filter((c) => c.wals);
+    TC.fill('n_cw', cw.length); TC.fill('n_cw_multi', cw.filter((c) => /^Multilingual/.test(c.note)).length);
+    // FAO: India's crop-table jump in 1991 (fresh leaves) is described in the drawer from the balance-sheet series
+    const ind = TC.F.get(356);
+    if (ind) TC.fill('ind_jump', 'balance sheets give ' + TC.fmt(Math.round(ind.get(1990).p)) + ' thousand tonnes of made tea in 1990 and ' + TC.fmt(Math.round(ind.get(1991).p)) + ' in 1991; the crop table jumps to about 4.35 times that from 1991');
+    const take1 = 'Cha forms fill the overland heart of Eurasia, from Korea to the Balkans and down into East Africa; te forms ring the coasts of Western Europe and South-East Asia, then follow European ships to Africa, the Americas and the Pacific. ' + by.get('other') + ' languages kept or made their own word.';
+    TC.fill('take1', take1);
+  };
+
+  // language guess from the browser's language setting, never sent anywhere
+  const NAV = {en: 'eng', nl: 'dut', de: 'ger', fr: 'fre', es: 'spa', pt: 'por', it: 'ita', ru: 'rus', pl: 'pol', tr: 'tur', ja: 'jpn', zh: 'mnd', ko: 'kor', hi: 'hin', ar: 'aeg',
+    fa: 'prs', sv: 'swe', da: 'dsh', nb: 'nor', nn: 'nor', no: 'nor', fi: 'fin', hu: 'hun', cs: 'cze', sk: 'svk', uk: 'ukr', id: 'ind', vi: 'vie', th: 'tha', he: 'heb', el: 'grk',
+    sw: 'swa', bg: 'bul', ca: 'ctl', et: 'est', lv: 'lat', lt: 'lit', ka: 'geo', hy: 'arm', az: 'aze', kk: 'kaz', uz: 'uzb', bn: 'ben', ne: 'nep', si: 'snh', km: 'khm', lo: 'lao',
+    my: 'brm', mn: 'kha', tl: 'tag', fil: 'tag', jv: 'jav', su: 'sun', mg: 'mal', yo: 'yor', ha: 'hau', zu: 'zul', xh: 'xho', af: 'afr', am: 'amh', so: 'som', eu: 'bsq', cy: 'wel',
+    ga: 'iri', is: 'ice', mt: 'mlt', sl: 'slo', sr: 'scr', hr: 'scr', bs: 'scr', sq: 'alb', ro: 'mol', be: 'blr', tg: 'taj', ky: 'kgz', tk: 'tkm', ps: 'psh', pa: 'pan', gu: 'guj',
+    mr: 'mhi', ml: 'mym', te: 'tel', or: 'oya', as: 'ass', ta: null, ur: null, ms: null};
+  TC.guessLang = () => {
+    for (const l of (navigator.languages || [navigator.language || 'en'])) {
+      const k = String(l).toLowerCase().split('-')[0];
+      if (NAV[k] && TC.LBY.has(NAV[k])) return NAV[k];
+    }
+    return 'eng';
+  };
+
+  TC.initBar = () => {
+    const sel = document.getElementById('tc-lang');
+    sel.innerHTML = TC.L.slice().sort((a, b) => a.name.localeCompare(b.name)).map((l) => '<option value="' + l.id + '">' + TC.esc(l.name) + ' · ' + TC.esc(l.word) + '</option>').join('');
+    sel.value = S.lang;
+    sel.addEventListener('change', () => TC.set({lang: sel.value}));
+    const word = () => { const l = TC.LBY.get(S.lang); sel.value = S.lang; document.querySelector('[data-k="youword"]').innerHTML = TC.esc(l.word) + TC.badge(l.type); };
+    TC.on('lang', word); word();
+    TC.chips(document.querySelector('.tc-you'), 'layer', 'layer');
+
+    // one year slider whose range follows the chapter in view
+    const box = document.querySelector('.tc-year'), inp = document.getElementById('tc-year'), out = document.getElementById('tc-year-out'), pb = box.querySelector('.tc-yplay');
+    const R = {v: [1595, 1795, 'yearV'], f: [1961, 2013, 'yearF']};
+    const syncYear = () => {
+      box.dataset.mode = S.yearMode;
+      if (S.yearMode === 'off') return;
+      const [a, b, k] = R[S.yearMode];
+      inp.min = a; inp.max = b; inp.value = S[k]; out.textContent = S[k];
+      inp.setAttribute('aria-label', S.yearMode === 'v' ? 'Year of the voyages, chapter 3' : 'Year of the FAO tea figures, chapter 5');
+    };
+    inp.addEventListener('input', () => { if (S.yearMode !== 'off') TC.set({[R[S.yearMode][2]]: +inp.value}); });
+    pb.addEventListener('click', () => { if (S.yearMode !== 'off') TC.togglePlay(S.yearMode); });
+    TC.on('yearMode yearV yearF', syncYear); syncYear();
+
+    // which chapter is in view decides the slider's range
+    const ratio = {ships: 0, cups: 0};
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { ratio[e.target.id] = e.isIntersecting ? e.intersectionRect.height / Math.max(1, innerHeight) : 0; });
+      const m = ratio.ships > 0.2 && ratio.ships >= ratio.cups ? 'v' : ratio.cups > 0.2 ? 'f' : 'off';
+      TC.set({yearMode: m});
+    }, {threshold: [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8, 1]});
+    ['ships', 'cups'].forEach((id) => io.observe(document.getElementById(id)));
+  };
+
+  // year playback shared by the sticky bar and the chapter Play buttons
+  const P = {timer: 0, mode: null};
+  const btns = () => [document.querySelector('.tc-yplay'), document.getElementById('tc-play3'), document.getElementById('tc-play5')];
+  const label = () => btns().forEach((b, i) => {
+    if (!b) return;
+    const on = P.timer && (i === 0 || (i === 1 && P.mode === 'v') || (i === 2 && P.mode === 'f'));
+    b.textContent = on ? '❚❚ Pause' : i === 0 ? '▶ Play' : i === 1 ? '▶ Play 1595–1795' : '▶ Play 1961–2013';
+  });
+  TC.stopPlay = () => { clearInterval(P.timer); P.timer = 0; label(); };
+  TC.togglePlay = (mode) => {
+    if (P.timer && P.mode === mode) { TC.stopPlay(); return; }
+    TC.stopPlay();
+    const k = mode === 'v' ? 'yearV' : 'yearF', a = mode === 'v' ? 1595 : 1961, b = mode === 'v' ? 1795 : 2013;
+    if (S[k] >= b) TC.set({[k]: a});
+    P.mode = mode;
+    P.timer = setInterval(() => { if (S[k] >= b) { TC.stopPlay(); return; } TC.set({[k]: S[k] + 1}); }, mode === 'v' ? 110 : 330);
+    label();
+  };
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 1: guess cards and the animated map ----------
+  const TC = window.TC, S = TC.S;
+  const CARDS = [['swa', 'East Africa'], ['ind', 'Indonesia'], ['pol', 'Poland'], ['hin', 'India'], ['spa', 'Spain and Latin America']];
+  const VIEWS = {world: [-169, -52, 189, 76], europe: [-12, 34, 45, 66], asia: [60, -10, 150, 56], africa: [-20, -36, 52, 37], americas: [-130, -56, -32, 64], pacific: [110, -45, 210, 25]};
+  const G = {}; // guesses
+  const A = {t: 0, playing: false, raf: 0, last: 0, started: false};
+  let M = null; // map handles
+
+  TC.initGuess = () => {
+    const box = document.querySelector('#spread .tc-cards');
+    box.innerHTML = CARDS.map(([id, where]) => {
+      const l = TC.LBY.get(id);
+      return '<div class="tc-card" data-id="' + id + '"><div class="hd"><h3>' + TC.esc(l.name) + '</h3><p class="where">' + where + '</p></div><div class="opts" role="group" aria-label="' + TC.esc(l.name) + ': cha, te or neither">' +
+        ['cha', 'te', 'other'].map((t) => '<button type="button" class="tc-chip sm" data-g="' + t + '" aria-pressed="false">' + (t === 'other' ? 'neither' : t) + '</button>').join('') + '</div><p class="ans" hidden></p></div>';
+    }).join('');
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-g]'); if (!b || S.guessed) return;
+      const card = b.closest('.tc-card'); G[card.dataset.id] = b.dataset.g;
+      card.querySelectorAll('[data-g]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const n = Object.keys(G).length;
+      document.getElementById('tc-gres').textContent = n < CARDS.length ? n + ' of ' + CARDS.length + ' answered.' : 'All five answered. Press Reveal.';
+    });
+    document.getElementById('tc-reveal').addEventListener('click', reveal);
+  };
+  const reveal = () => {
+    if (!S.guessed) {
+      let right = 0, tried = 0;
+      document.querySelectorAll('#spread .tc-card').forEach((card) => {
+        const l = TC.LBY.get(card.dataset.id), g = G[l.id], ok = g === l.type;
+        if (g) { tried++; if (ok) right++; }
+        card.classList.add(g ? (ok ? 'right' : 'wrong') : 'skip');
+        const a = card.querySelector('.ans'); a.hidden = false;
+        a.innerHTML = '<span class="w">' + TC.esc(l.word) + '</span> ' + TC.badge(l.type) + '<br>' + (g ? (ok ? '✓ You said ' : '✗ You said ') + (g === 'other' ? 'neither' : g) : 'No guess') +
+          (l.id === 'pol' ? '. WALS codes Polish herbata as “other”: neither cha nor te.' : l.id === 'swa' ? '. WOLD traces chai to Arabic šāy.' : l.id === 'ind' ? '. WOLD traces téh to Hokkien tê.' : l.id === 'spa' ? '. The te form spread through Western Europe from Dutch.' : '. A cha word, like Persian čaj and Turkish çay.');
+        card.querySelectorAll('[data-g]').forEach((x) => { x.disabled = true; });
+      });
+      document.getElementById('tc-gres').textContent = tried ? 'You got ' + right + ' of ' + CARDS.length + ' right.' + (right === 5 ? ' A tea scholar.' : right >= 3 ? ' Not bad.' : ' The map explains the surprises.') : 'Here are the answers. Watch where each word came from.';
+      TC.set({guessed: true});
+    }
+    play(true);
+  };
+
+  // ----- the map -----
+  const dotR = () => (M && M.W < 560 ? 3.2 : 4);
+  TC.drawMap1 = () => {
+    const host = document.getElementById('tc-map1');
+    host.replaceChildren();
+    const W = host.clientWidth, H = Math.round(W * (W < 560 ? 0.56 : 0.47));
+    const svg = d3.select(host).append('svg').attr('class', 'tc-svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'World map of 230 languages coloured by their word for tea, with schematic trade routes');
+    const proj = TC.proj();
+    const path = d3.geoPath(proj);
+    M = {host, W, H, svg, proj, path, tip: TC.tip(host)}; TC.tips.push(M.tip);
+    M.land = svg.append('path').attr('fill', 'var(--tc-land)').attr('stroke', 'var(--tc-panel)').attr('stroke-width', 0.5);
+    M.gR = svg.append('g'); M.gW = svg.append('g'); M.gH = svg.append('g'); M.gD = svg.append('g'); M.gY = svg.append('g');
+    M.routes = M.gR.selectAll('path').data(TC.R).join('path').attr('class', (r) => 'tc-route ' + r.mode + ' ' + r.word).attr('stroke-width', 1.4).attr('opacity', 0.55);
+    M.wakes = M.gW.selectAll('path').data(TC.R.filter((r) => r.mode === 'sea')).join('path').attr('class', (r) => 'tc-route ' + r.word).attr('stroke-width', 2.6).attr('opacity', 0.95);
+    M.heads = M.gH.selectAll('circle').data(TC.R).join('circle').attr('r', 3.2).attr('fill', (r) => 'var(--tc-' + r.word + ')').attr('stroke', 'var(--tc-panel)').attr('opacity', 0);
+    M.dots = M.gD.selectAll('path').data(TC.L, (l) => l.id).join('path');
+    setView(S.view, false);
+    // nearest-dot hover and tap
+    const pick = (ev) => {
+      const [mx, my] = d3.pointer(ev, svg.node());
+      let best = null, bd = 22 * 22;
+      TC.L.forEach((l) => { if (!visible(l) || (!S.guessed && A.t === 0)) return; const p = l._xy; if (!p) return; const d = (p[0] - mx) ** 2 + (p[1] - my) ** 2; if (d < bd) { bd = d; best = l; } });
+      return best;
+    };
+    const info = (l, pin) => {
+      const r = l.route ? TC.RBY.get(l.route) : null;
+      M.tip.show('<b>' + TC.esc(l.name) + '</b> ' + TC.badge(l.type) + '<br><span class="w">' + TC.esc(l.word) + '</span><br>' + TC.esc(l.family) + ' · ' + TC.esc(l.area) +
+        (r ? '<br>Route: ' + TC.esc(r.name) + ' (' + r.mode + ', schematic)' : '') + (pin && l.id !== S.lang ? '<br><button type="button" data-mk="' + l.id + '">Make this my language</button>' : ''), l._xy[0], l._xy[1], pin);
+    };
+    svg.on('pointermove', (ev) => { if (M.tip.pinned || ev.pointerType === 'touch') return; const l = pick(ev); if (l) info(l, false); else M.tip.hide(); })
+      .on('pointerleave', () => { if (!M.tip.pinned) M.tip.hide(); })
+      .on('click', (ev) => { const l = pick(ev); if (l) info(l, true); else M.tip.hide(); });
+    M.tip.el.addEventListener('click', (e) => { const b = e.target.closest('[data-mk]'); if (b) { TC.set({lang: b.dataset.mk}); M.tip.hide(); } });
+  };
+  const visible = (l) => S.layer === 'both' || l.mode === S.layer;
+  const routeOn = (r) => S.layer === 'both' || r.mode === S.layer;
+
+  const setView = (v, animate) => {
+    const {proj, W, H} = M;
+    const target = TC.proj();
+    TC.fitBox(target, VIEWS[v] || VIEWS.world, W, H, v === 'world' ? 4 : 10);
+    const s1 = target.scale(), t1 = target.translate();
+    if (!animate || TC.RM) { proj.scale(s1).translate(t1); geom(); return; }
+    const s0 = proj.scale(), t0 = proj.translate();
+    const it = d3.interpolate([s0, t0[0], t0[1]], [s1, t1[0], t1[1]]);
+    d3.select(M.svg.node()).transition().duration(750).ease(d3.easeCubicInOut).tween('view', () => (k) => { const a = it(k); proj.scale(a[0]).translate([a[1], a[2]]); geom(); });
+  };
+
+  // partial route geometry up to fraction f
+  const partial = (r, f0, f1) => {
+    if (f1 <= 0 || f1 <= f0) return null;
+    const out = [];
+    const at = (f) => { let i = d3.bisectLeft(r.cum, f); if (i <= 0) return r.dense[0]; if (i >= r.cum.length) return r.dense[r.dense.length - 1]; const a = r.cum[i - 1], b = r.cum[i]; return d3.geoInterpolate(r.dense[i - 1], r.dense[i])((f - a) / (b - a || 1)); };
+    out.push(at(f0));
+    for (let i = 0; i < r.dense.length; i++) if (r.cum[i] > f0 && r.cum[i] < f1) out.push(r.dense[i]);
+    out.push(at(f1));
+    return {type: 'LineString', coordinates: out};
+  };
+  const frac = (r) => Math.max(0, Math.min(1, (A.t - r.t0) / (r.t1 - r.t0)));
+
+  // full geometry (projection change)
+  const geom = () => {
+    M.land.attr('d', M.path(TC.worldFC));
+    TC.L.forEach((l) => { const p = M.proj([l.lon, l.lat]); l._xy = p; });
+    M.dots.attr('transform', (l) => 'translate(' + l._xy[0].toFixed(1) + ',' + l._xy[1].toFixed(1) + ')');
+    M.pend = null;
+    progress(true);
+    you();
+  };
+  const you = () => { const l = TC.LBY.get(S.lang); const p = M.proj([l.lon, l.lat]); TC.youMark(M.gY, p[0], p[1], l.name + ' · ' + l.word, M.W); };
+
+  // per-frame update for the animation stage A.t
+  let lastCap = '';
+  const progress = (force) => {
+    const pending = !S.guessed && A.t === 0;
+    M.routes.attr('d', (r) => { const f = frac(r); return f > 0 && routeOn(r) ? M.path(partial(r, 0, f)) : null; });
+    M.wakes.attr('d', (r) => { const f = frac(r); return f > 0 && f < 1 && routeOn(r) ? M.path(partial(r, Math.max(0, f - 0.14), f)) : null; });
+    M.heads.attr('opacity', (r) => { const f = frac(r); return f > 0 && f < 1 && routeOn(r) ? 1 : 0; })
+      .attr('cx', (r) => { const f = frac(r); if (!(f > 0 && f < 1)) return -99; const g = partial(r, 0, f); r._h = M.proj(g.coordinates[g.coordinates.length - 1]); return r._h[0]; })
+      .attr('cy', (r) => (r._h && frac(r) > 0 && frac(r) < 1 ? r._h[1] : -99));
+    if (M.pend !== pending) { // before the reveal every dot is the same hollow circle, so shapes don't give the answer away
+      M.pend = pending; const r = dotR();
+      M.dots.attr('d', (l) => (pending ? TC.sym('cha', r * 0.9) : TC.sym(l.type, l.type === 'other' ? r * 0.85 : r)));
+    }
+    const cnt = {cha: 0, te: 0, other: 0};
+    M.dots.attr('class', (l) => {
+      if (pending) return 'tc-dot pending' + (visible(l) ? '' : ' dim');
+      const on = A.t >= l.arr - 1e-9 && visible(l);
+      if (on) cnt[l.type]++;
+      return 'tc-dot ' + l.type + (on ? '' : ' off');
+    });
+    TC.fill('c1_cha', cnt.cha); TC.fill('c1_te', cnt.te); TC.fill('c1_other', cnt.other);
+    // caption: the latest route that is drawing
+    let cap;
+    if (pending) cap = 'Press Reveal or Play to start. The hollow dots are the 230 languages, still hiding their words.';
+    else if (A.t >= 1) cap = '<b>All ' + (cnt.cha + cnt.te + cnt.other) + ' languages shown.</b> Tap a dot for its word, or drag the stage slider back.';
+    else {
+      const act = TC.R.filter((r) => routeOn(r) && A.t >= r.t0 && A.t < r.t1).sort((a, b) => b.t0 - a.t0)[0];
+      cap = act ? '<b>' + TC.esc(act.name) + '</b> (' + (act.mode === 'land' ? 'overland' : 'by sea') + ', ' + act.word + '): ' + TC.esc(act.desc) : 'Between routes…';
+    }
+    if (cap !== lastCap || force) { document.getElementById('tc-cap').innerHTML = cap; lastCap = cap; }
+    document.getElementById('tc-stage').value = Math.round(A.t * 1000);
+  };
+
+  const tick = (now) => {
+    if (!A.playing) return;
+    const dt = Math.min(64, now - (A.last || now)); A.last = now;
+    A.t = Math.min(1, A.t + dt / 18000);
+    progress();
+    if (A.t >= 1) { stop(); return; }
+    A.raf = requestAnimationFrame(tick);
+  };
+  const playBtn = () => { document.getElementById('tc-play1').textContent = A.playing ? '❚❚ Pause' : A.t >= 1 ? '↺ Replay' : '▶ Play'; };
+  const stop = () => { A.playing = false; cancelAnimationFrame(A.raf); playBtn(); };
+  const play = (fromStart) => {
+    if (fromStart || A.t >= 1) A.t = 0.0001;
+    if (TC.RM) { A.t = 1; progress(true); playBtn(); return; }
+    A.playing = true; A.last = 0; playBtn(); A.raf = requestAnimationFrame(tick);
+  };
+  TC.initMap1 = () => {
+    TC.drawMap1();
+    document.getElementById('tc-play1').addEventListener('click', () => { if (A.playing) stop(); else play(false); });
+    document.getElementById('tc-stage').addEventListener('input', (e) => { stop(); A.t = Math.max(0.0001, +e.target.value / 1000); progress(); });
+    TC.chips(document.getElementById('spread'), 'view', 'view');
+    TC.on('view', () => setView(S.view, true));
+    TC.on('layer', () => {
+      progress(true);
+      const n = TC.L.filter(visible).length;
+      TC.fill('c1_layer', S.layer === 'both' ? '' : 'Showing ' + n + ' languages whose word arrives on a schematic ' + (S.layer === 'land' ? 'overland' : 'sea') + ' route.');
+    });
+    TC.on('lang', () => { if (M) you(); });
+    TC.on('guessed', () => progress(true));
+    TC.onResize(() => { TC.drawMap1(); });
+  };
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 2: beeswarm by distance to the coast ----------
+  const TC = window.TC, S = TC.S;
+  const ROWS = ['cha', 'te', 'other'], REACH = 1500;
+  const PORTS = {Batavia: [106.82, -6.13], Bantam: [106.15, -6.02], Ceylon: [79.85, 6.93], Canton: [113.25, 23.1], Bengal: [88.39, 22.9], Coromandel: [80.3, 13.4], 'Malabar & Surat': [72.83, 21.17], Cape: [18.42, -33.92]};
+  TC.PORTS = PORTS;
+  let B = null, prev = new Map(), flashId = null;
+  const match = (l) => (S.area === 'all' || (S.area === 'Americas' ? /America/.test(l.area) : l.area === S.area)) && (S.fam === 'all' || l.family === S.fam) && (S.layer === 'both' || l.mode === S.layer);
+  const near = (l) => S.port !== 'all' && PORTS[S.port] && d3.geoDistance([l.lon, l.lat], PORTS[S.port]) * 6371 <= REACH;
+
+  TC.initSwarm = () => {
+    const fams = d3.rollups(TC.L, (v) => v.length, (l) => l.family).sort((a, b) => b[1] - a[1]);
+    const sel = document.getElementById('tc-fam');
+    sel.innerHTML = '<option value="all">All families</option>' + fams.map(([f, n]) => '<option value="' + TC.esc(f) + '">' + TC.esc(f) + ' (' + n + ')</option>').join('');
+    sel.addEventListener('change', () => TC.set({fam: sel.value}));
+    const sec = document.getElementById('coast');
+    TC.chips(sec, 'area', 'area'); TC.chips(sec, 'sort', 'sort');
+    document.getElementById('tc-findpor').addEventListener('click', () => {
+      TC.set({area: 'all', fam: 'all'}); sel.value = 'all'; flashId = 'por'; draw(true);
+      document.getElementById('tc-swarm').scrollIntoView({block: 'center', behavior: TC.RM ? 'auto' : 'smooth'});
+      const l = TC.LBY.get('por'); if (B && l._s) B.tip.show('<b>Portuguese</b> ' + TC.badge('cha') + '<br><span class="w">chá</span><br>' + l.coast + ' km from the sea, yet cha: the Portuguese traded via Macao.', l._s[0], l._s[1], false);
+      setTimeout(() => { flashId = null; }, 2500);
+    });
+    TC.on('area fam layer port lang', () => draw(false));
+    TC.on('sort', () => draw(true));
+    TC.onResize(() => { prev = new Map(); draw(true); });
+    draw(true);
+  };
+
+  const draw = (relayout) => {
+    const host = document.getElementById('tc-swarm');
+    const W = host.clientWidth, small = W < 560, r = small ? 3.6 : 4.4, rowH = small ? 104 : 112;
+    const m = {l: small ? 8 : 64, r: 12, t: 14, b: 30};
+    const H = m.t + ROWS.length * rowH + m.b;
+    const cmax = Math.ceil(d3.max(TC.L, (l) => l.coast) / 500) * 500;
+    const x = S.sort === 'coast' ? d3.scaleLinear([0, cmax], [m.l, W - m.r]) : d3.scaleLinear([-180, 180], [m.l, W - m.r]);
+    const val = (l) => (S.sort === 'coast' ? l.coast : l.lon);
+    const rowY = (t) => m.t + ROWS.indexOf(t) * rowH + rowH / 2;
+    if (!B || B.W !== W || relayout) {
+      host.replaceChildren();
+      const svg = d3.select(host).append('svg').attr('class', 'tc-svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', 'Languages placed by distance to the coast in three rows: cha, te and own word');
+      B = {W, H, svg, tip: TC.tip(host)}; TC.tips.push(B.tip);
+      B.gA = svg.append('g'); B.gM = svg.append('g'); B.gD = svg.append('g'); B.gL = svg.append('g'); B.gY = svg.append('g');
+      // layout: beeswarm per row
+      const nodes = TC.L.map((l) => ({l, x: x(val(l)), y: rowY(l.type) + (Math.random() - 0.5) * 6, tx: x(val(l)), ty: rowY(l.type)}));
+      const sim = d3.forceSimulation(nodes).force('x', d3.forceX((d) => d.tx).strength(0.9)).force('y', d3.forceY((d) => d.ty).strength(0.07))
+        .force('c', d3.forceCollide(r + 0.7)).stop();
+      for (let i = 0; i < 180; i++) sim.tick();
+      nodes.forEach((n) => { n.y = Math.max(rowY(n.l.type) - rowH / 2 + r + 2, Math.min(rowY(n.l.type) + rowH / 2 - r - 2, n.y)); n.l._s = [n.x, n.y]; });
+      B.nodes = nodes;
+      // axis and rows
+      const ticks = S.sort === 'coast' ? d3.range(0, cmax + 1, 500) : [-180, -120, -60, 0, 60, 120, 180];
+      B.gA.selectAll('line').data(ticks).join('line').attr('class', 'grid').attr('x1', x).attr('x2', x).attr('y1', m.t).attr('y2', H - m.b);
+      B.gA.selectAll('text.t').data(ticks).join('text').attr('class', 't').attr('x', x).attr('y', H - 10).attr('text-anchor', (d, i) => (i === 0 ? 'start' : i === ticks.length - 1 ? 'end' : 'middle'))
+        .text((d, i) => (S.sort === 'coast' ? TC.fmt(d) + (i === ticks.length - 1 ? ' km' : '') : (d === 0 ? '0°' : Math.abs(d) + '°' + (d < 0 ? 'W' : 'E'))));
+      B.gA.selectAll('text.r').data(ROWS).join('text').attr('class', 'r lbl').attr('x', small ? m.l : m.l - 8).attr('y', (t) => rowY(t) - rowH / 2 + 12)
+        .attr('text-anchor', small ? 'start' : 'end').style('font-weight', 700).style('fill', (t) => 'var(--tc-' + t + ')').text((t) => TC.TL[t]);
+      B.gA.selectAll('line.sep').data(ROWS.slice(1)).join('line').attr('class', 'sep grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => rowY(t) - rowH / 2).attr('y2', (t) => rowY(t) - rowH / 2);
+      B.svg.on('pointermove', (ev) => { if (ev.pointerType === 'touch') return; hover(ev, false); }).on('click', (ev) => hover(ev, true)).on('pointerleave', () => { if (!B.tip.pinned) B.tip.hide(); });
+      B.x = x; B.rowY = rowY; B.rowH = rowH; B.m = m; B.r = r;
+    }
+    // dots (transition from previous positions)
+    const dots = B.gD.selectAll('path').data(B.nodes, (n) => n.l.id).join('path')
+      .attr('d', (n) => TC.sym(n.l.type, n.l.type === 'other' ? B.r * 0.85 : B.r)).attr('class', (n) => 'tc-dot ' + n.l.type + (match(n.l) ? '' : ' dim'))
+      .attr('stroke', (n) => (near(n.l) && match(n.l) ? 'var(--tc-ink)' : null)).attr('stroke-width', (n) => (near(n.l) && match(n.l) ? 2 : null));
+    dots.each(function (n) {
+      const p = prev.get(n.l.id), sel = d3.select(this);
+      if (p && !TC.RM && (p[0] !== n.x || p[1] !== n.y)) sel.attr('transform', 'translate(' + p[0] + ',' + p[1] + ')').transition().duration(650).attr('transform', 'translate(' + n.x + ',' + n.y + ')');
+      else sel.attr('transform', 'translate(' + n.x + ',' + n.y + ')');
+      prev.set(n.l.id, [n.x, n.y]);
+    });
+    // medians of the matching languages
+    const shown = TC.L.filter(match);
+    const meds = ROWS.map((t) => ({t, v: d3.median(shown.filter((l) => l.type === t), (l) => (S.sort === 'coast' ? l.coast : l.lon)), n: shown.filter((l) => l.type === t).length}));
+    B.gM.selectAll('g').data(meds, (d) => d.t).join((e) => { const g = e.append('g'); g.append('line'); g.append('text'); return g; })
+      .each(function (d) {
+        const g = d3.select(this), on = d.v != null && d.n >= 3, y0 = B.rowY(d.t) - B.rowH / 2 + 4, y1 = B.rowY(d.t) + B.rowH / 2 - 4;
+        g.style('display', on ? null : 'none'); if (!on) return;
+        const xx = B.x(d.v);
+        g.select('line').attr('x1', xx).attr('x2', xx).attr('y1', y0).attr('y2', y1).attr('stroke', 'var(--tc-ink)').attr('stroke-width', 2.5);
+        g.select('text').attr('class', 'lbl').attr('x', xx + (xx > W - 140 ? -6 : 6)).attr('y', y1 - 2).attr('text-anchor', xx > W - 140 ? 'end' : 'start')
+          .text('median ' + (S.sort === 'coast' ? TC.fmt(Math.round(d.v)) + ' km' : Math.round(Math.abs(d.v)) + '°' + (d.v < 0 ? 'W' : 'E')));
+      });
+    // labels: Portuguese, a few telling exceptions, and the user's language
+    const LAB = ['por', 'swa', 'jpn', 'hun', 'lin', 'kaz'].filter((id) => id !== S.lang && match(TC.LBY.get(id)));
+    const lab = B.gL.selectAll('g').data(LAB.map((id) => TC.LBY.get(id)), (l) => l.id).join((e) => { const g = e.append('g'); g.append('line'); g.append('text'); return g; });
+    const OFF = {por: -1, jpn: -2, swa: 1, hun: 1, lin: -1, kaz: 1};
+    lab.each(function (l) {
+      const g = d3.select(this), p = l._s, lv = OFF[l.id] || -1, up = lv < 0, dy = lv * 15 + (up ? -2 : 3);
+      g.select('line').attr('x1', p[0]).attr('y1', p[1]).attr('x2', p[0]).attr('y2', p[1] + dy * 0.6).attr('stroke', 'var(--tc-ink)').attr('stroke-width', 1);
+      g.select('text').attr('class', 'lbl').attr('x', p[0]).attr('y', p[1] + dy + (up ? 0 : 4)).attr('text-anchor', p[0] < 60 ? 'start' : p[0] > W - 60 ? 'end' : 'middle')
+        .style('font-weight', l.id === flashId ? 800 : 600).style('font-size', l.id === flashId ? '15px' : null).text(l.name);
+    });
+    const me = TC.LBY.get(S.lang);
+    TC.youMark(B.gY, me._s[0], me._s[1], me.name, W);
+    // notes
+    const tm = meds.find((d) => d.t === 'te'), cm = meds.find((d) => d.t === 'cha');
+    TC.fill('c2_note', shown.length + ' of 230 languages shown. ' + (S.sort === 'coast' && tm.n >= 3 && cm.n >= 3 ? 'Median distance to the sea: te ' + TC.fmt(Math.round(tm.v)) + ' km (' + tm.n + ' languages), cha ' + TC.fmt(Math.round(cm.v)) + ' km (' + cm.n + ').' : S.sort === 'coast' ? 'Too few languages in a row for a median.' : 'Sorted west to east: cha dominates the middle of Eurasia.'));
+    const nr = TC.L.filter((l) => near(l));
+    TC.fill('c2_port', S.port === 'all' ? 'Pick a port in Chapter 3 to ring the languages within 1,500 km of it.' : nr.length + ' languages lie within 1,500 km of ' + S.port + ' (ringed): ' + nr.filter((l) => l.type === 'cha').length + ' cha, ' + nr.filter((l) => l.type === 'te').length + ' te, ' + nr.filter((l) => l.type === 'other').length + ' own word.');
+    const all = (t) => d3.median(TC.L.filter((l) => l.type === t), (l) => l.coast);
+    TC.fill('take2', 'Across all 230 languages, the median te language sits ' + TC.fmt(Math.round(all('te'))) + ' km from the sea and the median cha language ' + TC.fmt(Math.round(all('cha'))) + ' km: te mostly arrived by ship, cha mostly overland.');
+  };
+  const hover = (ev, pin) => {
+    const [mx, my] = d3.pointer(ev, B.svg.node());
+    let best = null, bd = 18 * 18;
+    B.nodes.forEach((n) => { if (!match(n.l)) return; const d = (n.x - mx) ** 2 + (n.y - my) ** 2; if (d < bd) { bd = d; best = n; } });
+    if (!best) { B.tip.hide(); return; }
+    const l = best.l;
+    B.tip.show('<b>' + TC.esc(l.name) + '</b> ' + TC.badge(l.type) + '<br><span class="w">' + TC.esc(l.word) + '</span><br><b>' + TC.fmt(l.coast) + ' km</b> from the sea · ' + TC.esc(l.family) +
+      (pin && l.id !== S.lang ? '<br><button type="button" data-mk="' + l.id + '">Make this my language</button>' : ''), best.x, best.y, pin);
+    if (pin) B.tip.el.onclick = (e) => { const b = e.target.closest('[data-mk]'); if (b) { TC.set({lang: b.dataset.mk}); B.tip.hide(); } };
+  };
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 3: Dutch East India Company voyages ----------
+  const TC = window.TC, S = TC.S;
+  const NL = [4.8, 53.05];
+  const VIA = {
+    out: [[1.5, 51.0], [-5.5, 49.0], [-16, 36], [-24, 12], [-24, -8], [-12, -28], [18.42, -35.2]],
+    east: [[40, -40], [75, -37], [100, -22]],
+  };
+  const PATHS = {
+    Cape: [], // ends at the Cape
+    Batavia: [...VIA.east, [105.8, -5.9], [106.82, -6.13]],
+    Bantam: [...VIA.east, [105.6, -5.8], [106.15, -6.02]],
+    Canton: [...VIA.east, [105.8, -5.9], [107.5, 0], [110, 8], [113.25, 21.5], [113.25, 23.1]],
+    Ceylon: [[45, -35], [70, -20], [79.5, 3], [79.85, 6.93]],
+    Coromandel: [[45, -35], [70, -20], [82, 4], [81.5, 9], [80.3, 13.4]],
+    Bengal: [[45, -35], [70, -20], [84, 5], [87.5, 16], [88.39, 22.9]],
+    'Malabar & Surat': [[45, -33], [60, -15], [66, 8], [72.83, 21.17]],
+  };
+  const PORTS = Object.keys(PATHS);
+  let K = null;
+  const win = (port, dir, y) => d3.sum(TC.V.filter((v) => v.port === port && v.dir === dir && v.year > y - 10 && v.year <= y), (v) => v.n);
+  TC.initShips = () => {
+    const sec = document.getElementById('ships');
+    TC.chips(sec, 'port', 'port'); TC.chips(sec, 'dir', 'dir');
+    document.getElementById('tc-play3').addEventListener('click', () => TC.togglePlay('v'));
+    // window maximum for the line-width scale
+    let mx = 1; for (let y = 1595; y <= 1795; y += 5) ['o', 'h'].forEach((d) => PORTS.forEach((p) => { mx = Math.max(mx, win(p, d, y)); }));
+    TC.shipMax = mx;
+    TC.on('yearV', (ch) => update(true));
+    TC.on('port dir layer', () => { update(false); strip(); });
+    TC.on('lang', () => { if (K) you(); });
+    TC.onResize(() => { build(); strip(); });
+    build(); strip();
+  };
+  const build = () => {
+    const host = document.getElementById('tc-map3');
+    host.replaceChildren();
+    const W = host.clientWidth, H = Math.round(W * (W < 560 ? 0.78 : 0.52));
+    const proj = TC.fitBox(TC.proj(), [-28, -44, 125, 58], W, H, 6), path = d3.geoPath(proj);
+    const svg = d3.select(host).append('svg').attr('class', 'tc-svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Map of schematic sea routes from the Netherlands to Asian ports, sized by Dutch East India Company voyages');
+    svg.append('path').attr('d', path(TC.worldFC)).attr('fill', 'var(--tc-land)').attr('stroke', 'var(--tc-panel)').attr('stroke-width', 0.5);
+    K = {W, H, svg, proj, path, tip: TC.tip(host)}; TC.tips.push(K.tip);
+    K.gReach = svg.append('path').attr('class', 'tc-reach');
+    // faint language dots: the data behind chapter 1, for context
+    K.gL = svg.append('g').attr('opacity', 0.38);
+    K.gL.selectAll('path').data(TC.L).join('path').attr('class', (l) => 'tc-dot ' + l.type)
+      .attr('transform', (l) => { const p = proj([l.lon, l.lat]); return 'translate(' + p[0] + ',' + p[1] + ')'; }).attr('d', (l) => TC.sym(l.type, 2.6));
+    K.routes = PORTS.map((p) => {
+      const coords = [NL, ...VIA.out, ...PATHS[p]];
+      const ls = {type: 'LineString', coordinates: coords};
+      return {port: p, el: svg.append('path').attr('class', 'tc-flow').attr('d', path(ls)).node()};
+    });
+    K.gS = svg.append('g');
+    K.gP = svg.append('g').attr('class', 'tc-port');
+    const pts = [['Netherlands', NL], ...PORTS.map((p) => [p, TC.PORTS[p]])];
+    const pg = K.gP.selectAll('g').data(pts).join('g').attr('transform', (d) => { const q = proj(d[1]); return 'translate(' + q[0] + ',' + q[1] + ')'; });
+    pg.append('circle').attr('r', 3.5);
+    const short = W < 560;
+    const leftLab = (d) => d[0] === 'Bantam' || d[0] === 'Malabar & Surat' || d[0] === 'Cape' || proj(d[1])[0] > W - 70;
+    pg.filter((d) => !short || ['Netherlands', 'Batavia', 'Canton', 'Ceylon', 'Cape'].includes(d[0])).append('text').attr('class', 'lbl')
+      .attr('x', (d) => (leftLab(d) ? -6 : 6)).attr('y', (d) => (d[0] === 'Bantam' || d[0] === 'Batavia' || d[0] === 'Netherlands' ? 13 : -5))
+      .attr('text-anchor', (d) => (leftLab(d) ? 'end' : 'start')).style('font-weight', 700).text((d) => (d[0] === 'Canton' ? 'Canton' : d[0]));
+    K.gY = svg.append('g');
+    K.msg = document.createElement('p'); K.msg.className = 'tc-msg'; K.msg.hidden = true; host.appendChild(K.msg);
+    svg.on('pointermove', (ev) => { if (ev.pointerType !== 'touch') hov(ev); }).on('click', hov).on('pointerleave', () => K.tip.hide());
+    you(); update(false);
+  };
+  const hov = (ev) => {
+    const [mx, my] = d3.pointer(ev, K.svg.node());
+    let best = null, bd = 26 * 26;
+    PORTS.forEach((p) => { const q = K.proj(TC.PORTS[p]); const d = (q[0] - mx) ** 2 + (q[1] - my) ** 2; if (d < bd) { bd = d; best = [p, q]; } });
+    if (!best) { K.tip.hide(); return; }
+    const p = best[0], y = S.yearV;
+    const n = (d) => d3.sum(TC.V.filter((v) => v.port === p && v.dir === d), (v) => v.n);
+    K.tip.show('<b>' + p + (p === 'Canton' ? ' (“China” in the table)' : '') + '</b><br>' + y + ': <b>' + yearN(p, S.dir, y) + '</b> ' + (S.dir === 'o' ? 'outward' : 'homeward') + '<br>' + (y - 9) + '–' + y + ': <b>' + win(p, S.dir, y) + '</b><br>All years: <b>' + TC.fmt(n('o')) + '</b> out, <b>' + TC.fmt(n('h')) + '</b> home', best[1][0], best[1][1], false);
+  };
+  const yearN = (p, d, y) => d3.sum(TC.V.filter((v) => v.port === p && v.dir === d && v.year === y), (v) => v.n);
+  const you = () => { const l = TC.LBY.get(S.lang); const p = K.proj([l.lon, l.lat]); TC.youMark(K.gY, p[0], p[1], l.name, K.W); };
+  const update = (ships) => {
+    if (!K) return;
+    const y = S.yearV, sea = S.layer !== 'land';
+    const w = d3.scaleSqrt([0, TC.shipMax], [0, K.W < 560 ? 9 : 14]);
+    K.routes.forEach((r) => {
+      const n = win(r.port, S.dir, y), sel = S.port === 'all' || S.port === r.port;
+      d3.select(r.el).attr('stroke-width', n ? Math.max(1.2, w(n)) : 0).attr('opacity', !sea ? 0.08 : sel ? 0.85 : 0.18);
+    });
+    K.msg.hidden = sea; K.msg.textContent = 'The Dutch East India Company sailed only by sea. Switch the route layer at the top to Sea or Both.';
+    if (S.port !== 'all' && TC.PORTS[S.port]) K.gReach.attr('d', K.path(d3.geoCircle().center(TC.PORTS[S.port]).radius(1500 / 6371 * 180 / Math.PI)())); else K.gReach.attr('d', null);
+    // ships under way this year
+    if (ships && sea && !TC.RM) {
+      K.routes.forEach((r) => {
+        if (S.port !== 'all' && S.port !== r.port) return;
+        const n = Math.min(10, yearN(r.port, S.dir, y)), L = r.el.getTotalLength();
+        for (let i = 0; i < n; i++) {
+          const c = K.gS.append('circle').attr('class', 'tc-ship').attr('r', 2.6);
+          c.transition().delay(i * 40).duration(1000).ease(d3.easeLinear).attrTween('transform', () => (k) => { const p = r.el.getPointAtLength((S.dir === 'o' ? k : 1 - k) * L); return 'translate(' + p.x + ',' + p.y + ')'; }).remove();
+        }
+      });
+    }
+    // readout
+    const tot = d3.sum(PORTS.concat(['Other', 'Unknown']), (p) => yearN(p, S.dir, y));
+    const parts = PORTS.map((p) => [p, yearN(p, S.dir, y)]).filter((d) => d[1]).sort((a, b) => b[1] - a[1]).slice(0, 4).map((d) => d[0] + ' ' + d[1]).join(', ');
+    TC.fill('c3_note', y + ': ' + tot + ' ' + (tot === 1 ? 'voyage' : 'voyages') + ' ' + (S.dir === 'o' ? 'left the Netherlands for Asia' : 'left Asia for home') + (parts ? ' (' + parts + ')' : '') + '.' + (S.port !== 'all' ? ' ' + S.port + ', ' + (y - 9) + '–' + y + ': ' + win(S.port, S.dir, y) + '.' : ''));
+    if (K.cursor) K.cursor(y);
+  };
+  // bar strip: voyages per year
+  const strip = () => {
+    const host = document.getElementById('tc-strip');
+    host.replaceChildren();
+    const W = host.clientWidth, H = 110, m = {l: 30, r: 6, t: 18, b: 20};
+    const ys = d3.range(1595, 1796);
+    const tot = new Map(ys.map((y) => [y, 0])), sel = new Map(ys.map((y) => [y, 0]));
+    TC.V.forEach((v) => { if (v.dir !== S.dir || !tot.has(v.year)) return; tot.set(v.year, tot.get(v.year) + v.n); if (S.port !== 'all' && v.port === S.port) sel.set(v.year, sel.get(v.year) + v.n); });
+    const x = d3.scaleBand(ys, [m.l, W - m.r]).padding(0.1), y = d3.scaleLinear([0, d3.max([...tot.values()]) || 1], [H - m.b, m.t]).nice();
+    const svg = d3.select(host).append('svg').attr('class', 'tc-svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Voyages per year, 1595 to 1795, ' + (S.dir === 'o' ? 'outward' : 'homeward'));
+    const tip = TC.tip(host); TC.tips.push(tip);
+    svg.append('rect').attr('x', x(1600)).attr('width', x(1699) + x.bandwidth() - x(1600)).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'var(--tc-grid)');
+    svg.append('text').attr('x', x(1601)).attr('y', 12).text(W < 560 ? '1600s: tea common in Europe' : '17th century: tea becomes common in Europe (Dahl, WALS)');
+    y.ticks(3).forEach((t) => { svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)); svg.append('text').attr('x', m.l - 4).attr('y', y(t)).attr('dy', '.32em').attr('text-anchor', 'end').text(t); });
+    svg.append('g').selectAll('rect').data(ys).join('rect').attr('x', (d) => x(d)).attr('width', x.bandwidth()).attr('y', (d) => y(tot.get(d))).attr('height', (d) => y(0) - y(tot.get(d)))
+      .attr('fill', S.port === 'all' ? 'var(--tc-te)' : 'var(--tc-other)').attr('opacity', S.port === 'all' ? 0.8 : 0.45);
+    if (S.port !== 'all') svg.append('g').selectAll('rect').data(ys).join('rect').attr('x', (d) => x(d)).attr('width', x.bandwidth()).attr('y', (d) => y(sel.get(d))).attr('height', (d) => y(0) - y(sel.get(d))).attr('fill', 'var(--tc-te)');
+    [1600, 1650, 1700, 1750, 1795].forEach((t) => svg.append('text').attr('x', x(t) + x.bandwidth() / 2).attr('y', H - 5).attr('text-anchor', t === 1795 ? 'end' : 'middle').text(t));
+    const c1 = d3.min(TC.V.filter((v) => v.port === 'Canton' && v.dir === 'h'), (v) => v.year);
+    svg.append('line').attr('x1', x(c1)).attr('x2', x(c1)).attr('y1', m.t - 4).attr('y2', H - m.b).attr('stroke', 'var(--tc-ink)').attr('stroke-dasharray', '3 3');
+    const cl = svg.append('text').attr('class', 'lbl').attr('x', x(c1) + 4).attr('y', m.t + 8).text(c1 + ': first ship home from Canton');
+    if (x(c1) + 4 + cl.node().getComputedTextLength() > W) cl.attr('x', x(c1) - 4).attr('text-anchor', 'end');
+    const cur = svg.append('line').attr('stroke', 'var(--tc-ink)').attr('stroke-width', 2).attr('y1', m.t - 6).attr('y2', H - m.b);
+    K.cursor = (yy) => cur.attr('x1', x(yy) + x.bandwidth() / 2).attr('x2', x(yy) + x.bandwidth() / 2);
+    K.cursor(S.yearV);
+    const at = (ev) => { const [mx] = d3.pointer(ev, svg.node()); const i = Math.max(0, Math.min(ys.length - 1, Math.floor((mx - m.l) / x.step()))); return ys[i]; };
+    svg.on('pointermove', (ev) => { const yy = at(ev); tip.show(yy + ': <b>' + tot.get(yy) + '</b> ' + (S.dir === 'o' ? 'outward' : 'homeward') + (S.port !== 'all' ? ', <b>' + sel.get(yy) + '</b> ' + S.port : '') + '<br>Tap to go to this year', x(yy), m.t + 10, false); })
+      .on('pointerleave', () => tip.hide())
+      .on('click', (ev) => { TC.stopPlay(); TC.set({yearV: at(ev)}); });
+    const peak = d3.greatest(d3.rollups(TC.V.filter((v) => v.dir === 'o'), (v) => d3.sum(v, (d) => d.n), (v) => Math.floor(v.year / 10) * 10), (d) => d[1]);
+    const bat = d3.sum(TC.V.filter((v) => v.dir === 'o' && v.port === 'Batavia'), (v) => v.n), out = d3.sum(TC.V.filter((v) => v.dir === 'o'), (v) => v.n);
+    TC.fill('take3', 'Outward sailings peaked in the ' + peak[0] + 's, at ' + peak[1] + ' ships in the decade; ' + Math.round(bat / out * 100) + '% of all outward voyages were bound for Batavia (today Jakarta), the company’s Asian hub. Dahl notes that the Amoy word also took hold in the former Dutch colonies: Indonesian and Javanese say teh.');
+  };
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 4: who lent the words (donor to borrower ribbons) ----------
+  const TC = window.TC, S = TC.S;
+  const NATIVE = 'Native word', NOSRC = 'Source not given';
+  const REG = ['Africa', 'Eurasia', 'Papunesia', 'Australia', 'North America', 'South America'];
+  const reg = (r) => TC.WL.get(r.lang).area;
+  const lname = (r) => TC.WL.get(r.lang).name;
+  TC.initWords = () => {
+    const sec = document.getElementById('words');
+    TC.chips(sec, 'word', 'word'); TC.chips(sec, 'clear', 'clear', (v) => v === '1');
+    TC.on('word clear lang', draw);
+    TC.onResize(draw);
+    // headline and takeaway, computed from the borrowings
+    const clear = TC.WF.filter((x) => x.borrowed === 1 && x.src);
+    const by = d3.rollups(clear, (v) => v.length, (x) => x.src).sort((a, b) => b[1] - a[1]);
+    const [a, b] = by;
+    const teaBy = d3.rollups(clear.filter((x) => x.concept === 'tea'), (v) => v.length, (x) => x.src).sort((p, q) => q[1] - p[1]);
+    const same = teaBy[0][0] === a[0] && teaBy[1][0] === b[0];
+    TC.fill('h4', 'Tea isn’t alone: ' + a[0] + ' and ' + b[0] + ' lent ' + (a[1] + b[1]) + ' of the ' + clear.length + ' clearly borrowed words for eight traded goods' + (same ? ', just as they lent the most words for tea' : ''));
+    const top = (c) => { const g = d3.rollups(clear.filter((x) => x.concept === c), (v) => v.length, (x) => x.src); const mx = d3.max(g, (d) => d[1]); const t = g.filter((d) => d[1] === mx).map((d) => d[0]); return [t.length > 1 ? t.join(' and ') + ' (tied)' : t[0], mx]; };
+    const regs = (src) => d3.rollups(clear.filter((x) => x.src === src), (v) => v.length, (x) => TC.WL.get(x.lang).area).sort((p, q) => q[1] - p[1]).map((d) => d[0]);
+    TC.fill('take4', a[0] + ' passed its words mostly to ' + regs(a[0]).slice(0, 2).join(' and ') + ', ' + b[0] + ' to ' + regs(b[0])[0] + '. The top source for coffee is ' + top('coffee')[0] + ', for potato ' + top('potato')[0] + ', for pepper ' + top('pepper')[0] + '.');
+    draw();
+  };
+  const draw = () => {
+    const host = document.getElementById('tc-flows');
+    host.replaceChildren();
+    const all = TC.WF.filter((f) => f.concept === S.word);
+    const rows = all.filter((f) => !S.clear || f.borrowed === 1).map((f) => ({...f, donor: f.borrowed === 5 ? NATIVE : f.src || NOSRC}));
+    const langsWith = new Set(all.map((f) => f.lang)).size, clearN = all.filter((f) => f.borrowed === 1).length;
+    if (!rows.length) { host.textContent = 'No words to show.'; return; }
+    const dc = d3.rollups(rows, (v) => v.length, (r) => r.donor).sort((a, b) => (a[0] === NATIVE) - (b[0] === NATIVE) || (a[0] === NOSRC) - (b[0] === NOSRC) || b[1] - a[1] || a[0].localeCompare(b[0]));
+    const order = new Map(dc.map((d, i) => [d[0], i]));
+    const W = host.clientWidth, small = W < 560, u = small ? 15 : 17, gap = 5;
+    const lw = small ? 96 : 160, rw = small ? 120 : 220, x0 = lw + 4, x1 = W - rw - 4;
+    // right: borrowers grouped by part of the world, then by donor, then by name
+    rows.sort((a, b) => REG.indexOf(reg(a)) - REG.indexOf(reg(b)) || order.get(a.donor) - order.get(b.donor) || lname(a).localeCompare(lname(b)));
+    let ry = 2; const heads = [];
+    REG.forEach((g) => { const rs = rows.filter((r) => reg(r) === g); if (!rs.length) return; heads.push({g, y: ry}); ry += u; rs.forEach((r) => { r.ry = ry; ry += u; }); ry += gap; });
+    // left: donors stacked; inside each donor the slots follow the borrowers' order, so a donor's ribbons fan out without tangling
+    let ly = 2 + u; const dpos = new Map();
+    dc.forEach(([d, n]) => { dpos.set(d, {y: ly, n}); rows.filter((r) => r.donor === d).sort((p, q) => p.ry - q.ry).forEach((r, k) => { r.ly = ly + k * u; }); ly += n * u + gap; });
+    const H = Math.max(ly, ry) + 4;
+    const me = TC.LBY.get(S.lang), meW = me.wold;
+    const svg = d3.select(host).append('svg').attr('class', 'tc-svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Ribbons from the languages that lent the word ' + S.word + ' (left) to the languages that borrowed it (right), grouped by part of the world');
+    const tip = TC.tip(host); TC.tips.push(tip);
+    const grey = (r) => r.donor === NATIVE || r.donor === NOSRC;
+    svg.append('text').attr('x', x0 - 10).attr('y', u / 2 + 1).attr('dy', '.35em').attr('text-anchor', 'end').style('font-weight', 700).text('From');
+    const rib = svg.append('g').selectAll('path').data(rows).join('path').attr('class', 'tc-rib')
+      .attr('d', (r) => { const a = r.ly, b = r.ry, h = u - 2, cx = (x0 + x1) / 2; return 'M' + x0 + ',' + a + 'C' + cx + ',' + a + ' ' + cx + ',' + b + ' ' + x1 + ',' + b + 'L' + x1 + ',' + (b + h) + 'C' + cx + ',' + (b + h) + ' ' + cx + ',' + (a + h) + ' ' + x0 + ',' + (a + h) + 'Z'; })
+      .attr('fill', (r) => (grey(r) ? 'var(--tc-other)' : 'var(--tc-ink)')).attr('opacity', (r) => (grey(r) ? 0.25 : r.borrowed === 1 ? 0.42 : 0.2))
+      .attr('stroke', (r) => (r.lang === meW ? 'var(--tc-you)' : null)).attr('stroke-width', (r) => (r.lang === meW ? 2.5 : null));
+    // donors (left)
+    const dg = svg.append('g').selectAll('g').data(dc).join('g').attr('transform', ([d]) => 'translate(0,' + dpos.get(d).y + ')').style('cursor', 'pointer');
+    dg.append('rect').attr('x', 0).attr('width', x0).attr('height', ([, n]) => n * u).attr('fill', 'transparent');
+    dg.append('rect').attr('x', x0 - 5).attr('width', 5).attr('height', ([, n]) => n * u - 2).attr('rx', 2).attr('fill', ([d]) => (d === NATIVE || d === NOSRC ? 'var(--tc-other)' : 'var(--tc-ink)'));
+    dg.append('text').attr('x', x0 - 10).attr('y', u / 2).attr('dy', '.35em').attr('text-anchor', 'end').style('fill', 'var(--tc-ink)').style('font-weight', 600)
+      .text(([d, n]) => { const lim = small ? 11 : 20; return (d.length > lim ? d.slice(0, lim - 1) + '…' : d) + ' ' + n; });
+    // region headers and borrowers (right)
+    svg.append('g').selectAll('text').data(heads).join('text').attr('x', x1 + 6).attr('y', (h) => h.y + u / 2 + 1).attr('dy', '.35em')
+      .style('font-weight', 700).style('font-size', '11px').style('letter-spacing', '.08em').text((h) => h.g.toUpperCase());
+    const rl = svg.append('g').selectAll('text').data(rows).join('text').attr('x', x1 + 6).attr('y', (r) => r.ry + u / 2 - 1).attr('dy', '.32em')
+      .style('fill', 'var(--tc-ink)').style('font-weight', (r) => (r.lang === meW ? 800 : 400))
+      .text((r) => { const t = lname(r).replace(/([a-z])([A-Z])/g, '$1 $2') + ' · ' + r.form.replace(/_/g, ' '); const lim = small ? 18 : 30; return t.length > lim ? t.slice(0, lim - 1) + '…' : t; });
+    const hl = (fn) => { svg.classed('tc-dim', !!fn); rib.classed('hl', (r) => !!fn && fn(r)); };
+    const BL = ['', 'clearly borrowed', 'probably borrowed', 'perhaps borrowed', 'very little evidence of borrowing', 'no evidence of borrowing'];
+    const say = (r, ev, pin) => {
+      const [mx, my] = d3.pointer(ev, host);
+      tip.show('<b>' + TC.esc(lname(r).replace(/([a-z])([A-Z])/g, '$1 $2')) + '</b> <span class="w">' + TC.esc(r.form.replace(/_/g, ' ')) + '</span><br>' + (r.src ? '← ' + TC.esc(r.src) + (r.srcWord ? ' <span class="w">' + TC.esc(r.srcWord) + '</span>' : '') + '<br>' : '') + (BL[r.borrowed] || ''), mx, my, pin);
+    };
+    const donorTip = (ev, d, n, pin) => { hl((q) => q.donor === d); const [mx, my] = d3.pointer(ev, host); tip.show('<b>' + TC.esc(d) + '</b>: ' + n + ' ' + (n === 1 ? 'word' : 'words') + ' for ' + S.word, mx, my, pin); };
+    rib.on('pointermove', (ev, r) => { hl((q) => q === r); say(r, ev, false); }).on('click', (ev, r) => { hl((q) => q === r); say(r, ev, true); });
+    rl.on('pointermove', (ev, r) => { hl((q) => q.lang === r.lang); say(r, ev, false); }).on('click', (ev, r) => { hl((q) => q.lang === r.lang); say(r, ev, true); });
+    dg.on('pointermove', (ev, [d, n]) => donorTip(ev, d, n, false)).on('click', (ev, [d, n]) => donorTip(ev, d, n, true));
+    svg.on('pointerleave', () => { hl(null); if (!tip.pinned) tip.hide(); });
+    // notes
+    const real = dc.filter(([d]) => d !== NATIVE && d !== NOSRC), topN = real.length ? real[0][1] : 0, topDs = real.filter((d) => d[1] === topN).map((d) => d[0]);
+    TC.fill('c4_note', S.word[0].toUpperCase() + S.word.slice(1) + ': a word in ' + langsWith + ' of 41 languages; ' + clearN + ' of ' + all.length + ' words are clearly borrowed.' + (topN ? ' Most common source' + (S.clear ? '' : ' in this view') + ': ' + topDs.join(' and ') + ' (' + topN + (topDs.length > 1 ? ' each' : '') + ').' : ''));
+    if (meW) {
+      const mine = all.filter((f) => f.lang === meW);
+      TC.fill('c4_you', 'Your language, ' + me.name + ', is in WOLD: ' + (mine.length ? mine.map((f) => f.form + (f.src ? ' (from ' + f.src + (f.srcWord ? ' ' + f.srcWord : '') + ')' : f.borrowed === 5 ? ' (native)' : '')).join('; ') + (mine.some((f) => S.clear && f.borrowed !== 1) ? '. Switch to All words to see it' : '. It is outlined in amber') : 'no word for ' + S.word) + '.');
+    } else TC.fill('c4_you', me.name + ' is not among WOLD’s 41 languages. Those also in the tea map: ' + TC.L.filter((l) => l.wold).map((l) => l.name).join(', ') + '.');
+  };
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 5: grown vs drunk, and the main-language map ----------
+  const TC = window.TC, S = TC.S;
+  let D = null, MP = null;
+  const val = (m, y) => {
+    const r = TC.fao(m, y); if (!r) return null;
+    if (S.unit === 'kg') return {g: r.p == null ? 0 : r.pop ? r.p * 1000 / r.pop : null, d: r.k};
+    return {g: r.p == null ? 0 : r.p, d: r.f};
+  };
+  const mate = (m) => (TC.C.get(m) || {}).mate === 2;   // figures mostly yerba mate: left out of rankings and counts
+  const mate1 = (m) => (TC.C.get(m) || {}).mate === 1;  // some mate: kept, marked †
+  TC.mate = mate;
+  TC.initCups = () => {
+    const sec = document.getElementById('cups');
+    TC.chips(sec, 'rank', 'rank'); TC.chips(sec, 'unit', 'unit');
+    document.getElementById('tc-play5').addEventListener('click', () => TC.togglePlay('f'));
+    TC.on('yearF', () => { dumb(); paint(); notes(); });
+    TC.on('rank unit', () => { dumb(); notes(); });
+    TC.on('country lang', () => { dumb(); paint(); });
+    TC.onResize(() => { D = null; dumb(); map(); });
+    map(); dumb(); notes();
+    // latest production snapshot (fresh leaves, one unit within the year)
+    const w = TC.fresh.find((r) => r.m49 === 0), top = TC.fresh.filter((r) => r.m49 !== 0).slice(0, 4);
+    TC.fill('c5_fresh', 'Latest production figures (FAO, ' + w.year + ', fresh tea leaves, which weigh about four times as much as dry tea): ' + top.map((r) => TC.cname(r.m49) + ' ' + Math.round(r.t / w.t * 100) + '%').join(', ') + ' of the world’s ' + d3.format('.1f')(w.t / 1e6) + ' million tonnes.');
+  };
+  TC.myCountry = () => S.country || TC.LBY.get(S.lang).main;
+  const notes = () => {
+    const y = S.yearF;
+    const ms = [...TC.F.keys()].filter((m) => TC.fao(m, y) && !mate(m));
+    const grow = ms.filter((m) => (TC.fao(m, y).p || 0) > 0).length, drink = ms.filter((m) => (TC.fao(m, y).k || 0) > 0).length;
+    TC.fill('c5_year', y); TC.fill('c5_grow', grow); TC.fill('c5_drink', drink);
+    const ks = ms.filter((m) => TC.fao(m, y).k != null).map((m) => TC.fao(m, y).k);
+    TC.fill('med_kg', TC.kg(d3.median(ks))); TC.fill('n_kg', ks.length);
+    const pry = TC.fao(600, y); TC.fill('pry_kg', pry && pry.k != null ? TC.kg(pry.k) : '—');
+    const prod = ms.map((m) => [m, TC.fao(m, y).p || 0]).sort((a, b) => b[1] - a[1]), tot = d3.sum(prod, (d) => d[1]);
+    const top5 = d3.sum(prod.slice(0, 5), (d) => d[1]);
+    TC.fill('c5_note', y + ': the top five growers (' + prod.slice(0, 5).map((d) => TC.cname(d[0])).join(', ') + ') grew ' + Math.round(top5 / tot * 100) + '% of the world’s ' + d3.format('.2f')(tot / 1000) + ' million tonnes of made tea (not counting Argentina, Brazil and Paraguay, whose “tea” is mostly yerba mate). Median tea available per person: ' + TC.kg(d3.median(ks)) + ' kg a year.');
+    const t13 = 2013, g13 = [...TC.F.keys()].filter((m) => !mate(m) && TC.fao(m, t13) && (TC.fao(m, t13).p || 0) > 0).length;
+    const turk = TC.F.get(792), uk = TC.F.get(826);
+    TC.fill('take5', 'In ' + t13 + ' FAO recorded tea grown in only ' + g13 + ' countries. Turkey went from ' + TC.kg(turk.get(1961).k) + ' kg per person in 1961 to ' + TC.kg(turk.get(t13).k) + ' kg in ' + t13 + ', while the United Kingdom fell from ' + TC.kg(uk.get(1961).k) + ' to ' + TC.kg(uk.get(t13).k) + ' kg.');
+  };
+  const dumb = () => {
+    const host = document.getElementById('tc-dumb');
+    const y = S.yearF, W = host.clientWidth, small = W < 560;
+    const ms = [...TC.F.keys()].filter((m) => val(m, y));
+    let list = ms.map((m) => ({m, ...val(m, y)})).filter((d) => !mate(d.m) && (S.rank === 'grown' ? d.g > 0 : d.d > 0));
+    list.sort((a, b) => (S.rank === 'grown' ? b.g - a.g : b.d - a.d));
+    list = list.slice(0, 12);
+    const mine = TC.myCountry();
+    if (mine && !list.find((d) => d.m === mine) && val(mine, y)) list.push({m: mine, ...val(mine, y), extra: true});
+    const rowH = 26, m = {l: small ? 104 : 140, r: 16, t: 8, b: 26}, H = m.t + list.length * rowH + m.b;
+    const lo = S.unit === 'kg' ? 0.01 : 0.1;
+    const hi = Math.max(10, d3.max(list, (d) => Math.max(d.g || 0, d.d || 0)) * 1.2);
+    const x = d3.scaleLog([lo, hi], [m.l, W - m.r]).clamp(true);
+    if (!D || D.W !== W) {
+      host.replaceChildren();
+      const svg = d3.select(host).append('svg').attr('class', 'tc-svg').attr('width', W).attr('role', 'img');
+      D = {W, svg, gA: svg.append('g'), gR: svg.append('g'), tip: TC.tip(host)}; TC.tips.push(D.tip);
+    }
+    D.svg.attr('height', H).attr('aria-label', 'Tea grown and drunk in ' + y + ', top 12 ' + (S.rank === 'grown' ? 'growers' : 'drinkers'));
+    const ticks = x.ticks().filter((t) => Math.abs(Math.log10(t) - Math.round(Math.log10(t))) < 1e-9);
+    D.gA.selectAll('line').data(ticks).join('line').attr('class', 'grid').attr('x1', x).attr('x2', x).attr('y1', m.t).attr('y2', H - m.b);
+    D.gA.selectAll('text').data(ticks).join('text').attr('x', x).attr('y', H - 8).attr('text-anchor', 'middle').text((t) => d3.format('~g')(t) + (t === ticks[ticks.length - 1] ? (S.unit === 'kg' ? ' kg' : ' kt') : ''));
+    const dur = TC.RM ? 0 : 280;
+    const rows = D.gR.selectAll('g.row').data(list, (d) => d.m).join((e) => {
+      const g = e.append('g').attr('class', 'row').attr('transform', (d, i) => 'translate(0,' + (m.t + i * rowH + rowH / 2) + ')').attr('opacity', 0);
+      g.append('rect').attr('class', 'hit').attr('x', 0).attr('y', -rowH / 2).attr('height', rowH).attr('fill', 'transparent');
+      g.append('text').attr('class', 'nm').attr('x', m.l - 10).attr('dy', '.32em').attr('text-anchor', 'end');
+      g.append('line').attr('class', 'bar').attr('stroke', 'var(--tc-line)').attr('stroke-width', 3);
+      g.append('rect').attr('class', 'gr').attr('width', 10).attr('height', 10).attr('y', -5);
+      g.append('circle').attr('class', 'dr').attr('r', 5.5).attr('fill', 'var(--tc-drunk)');
+      return g;
+    }, (u) => u, (x2) => x2.remove()).style('cursor', 'pointer');
+    rows.transition().duration(dur).attr('transform', (d, i) => 'translate(0,' + (m.t + i * rowH + rowH / 2) + ')').attr('opacity', 1);
+    rows.select('.hit').attr('width', W);
+    rows.select('.nm').style('fill', 'var(--tc-ink)').style('font-weight', (d) => (d.m === mine ? 800 : 400))
+      .text((d) => { const l = TC.langOfCountry(d.m); const n = TC.cname(d.m); const s = (small && n.length > 13 ? n.slice(0, 12) + '…' : n); return s + (mate(d.m) ? ' (mate)' : mate1(d.m) ? ' †' : '') + (l ? (l.type === 'cha' ? ' ●' : l.type === 'te' ? ' ◆' : ' ○') : ''); });
+    rows.select('.nm').each(function (d) { const l = TC.langOfCountry(d.m); d3.select(this).attr('aria-label', TC.cname(d.m) + (l ? ', says ' + l.type : '')); });
+    const gx = (d) => (d.g > 0 ? x(d.g) : m.l), dx = (d) => (d.d > 0 ? x(d.d) : m.l);
+    rows.select('.bar').transition().duration(dur).attr('x1', gx).attr('x2', dx);
+    rows.select('.gr').transition().duration(dur).attr('x', (d) => gx(d) - 5).attr('fill', (d) => (d.g > 0 ? 'var(--tc-grown)' : 'var(--tc-panel)')).attr('stroke', 'var(--tc-grown)').attr('stroke-width', 1.5);
+    rows.select('.dr').transition().duration(dur).attr('cx', dx).attr('opacity', (d) => (d.d > 0 ? 1 : 0));
+    const u = S.unit === 'kg' ? ' kg per person' : ' thousand tonnes', f = (v) => (v == null ? 'no data' : S.unit === 'kg' ? TC.kg(v) : TC.fmt(Math.round(v)));
+    rows.on('pointermove', (ev, d) => { if (ev.pointerType === 'touch') return; const [mx, my] = d3.pointer(ev, host); D.tip.show('<b>' + TC.esc(TC.cname(d.m)) + '</b>, ' + y + '<br>Grown: <b>' + (d.g > 0 ? f(d.g) + u : 'none') + '</b><br>Drunk: <b>' + f(d.d) + (d.d != null ? u : '') + '</b>' + (mate(d.m) ? '<br>Mostly yerba mate: not ranked' : mate1(d.m) ? '<br>† includes some yerba mate' : ''), mx, my, false); })
+      .on('pointerleave', () => D.tip.hide())
+      .on('click', (ev, d) => { TC.set({country: d.m}); const [mx, my] = d3.pointer(ev, host); D.tip.show('<b>' + TC.esc(TC.cname(d.m)) + '</b> is now your country in Chapter 6.<br>Grown: <b>' + (d.g > 0 ? f(d.g) + u : 'none') + '</b> · Drunk: <b>' + f(d.d) + '</b>', mx, my, false); });
+  };
+  const map = () => {
+    const host = document.getElementById('tc-map5');
+    host.replaceChildren();
+    const W = host.clientWidth, H = Math.round(W * 0.56);
+    const proj = TC.proj().fitExtent([[2, 2], [W - 2, H - 2]], {type: 'Sphere'}), path = d3.geoPath(proj);
+    const svg = d3.select(host).append('svg').attr('class', 'tc-svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'World map: each country coloured by its main language’s word for tea');
+    MP = {svg, tip: TC.tip(host)}; TC.tips.push(MP.tip);
+    svg.append('defs').html('<pattern id="tc-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#FFFDF8" stroke-width="2"/></pattern>');
+    MP.c = svg.append('g').selectAll('path').data(TC.world).join('path').attr('d', path).attr('stroke', 'var(--tc-panel)').attr('stroke-width', 0.5).style('cursor', 'pointer');
+    svg.append('g').attr('pointer-events', 'none').selectAll('path').data(TC.world.filter((f) => mate(+f.id))).join('path').attr('d', path).attr('fill', 'url(#tc-hatch)');
+    const info = (ev, f, pin) => {
+      const m = +f.id, l = TC.langOfCountry(m), r = TC.fao(m, S.yearF), c = TC.C.get(m);
+      const [mx, my] = d3.pointer(ev, host);
+      MP.tip.show('<b>' + TC.esc(TC.cname(m) || f.properties.name) + '</b>' + (l ? '<br>' + TC.esc(l.name) + ': <span class="w">' + TC.esc(l.word) + '</span> ' + TC.badge(l.type) : '<br>No main language in our list') +
+        (r ? '<br>' + S.yearF + ': <b>' + TC.kg(r.k) + '</b> kg per person' + (r.p ? ', grew <b>' + TC.fmt(Math.round(r.p)) + '</b> kt' : '') : '<br>No FAO figure for ' + S.yearF) + (c && c.note ? '<br><i>' + TC.esc(c.note) + '</i>' : '') + (mate(m) ? '<br>FAO’s figure is mostly yerba mate' : mate1(m) ? '<br>† includes some yerba mate' : '') + (pin ? '<br>Now your country in Chapter 6.' : ''), mx, my, false);
+    };
+    MP.c.on('pointermove', (ev, f) => { if (ev.pointerType !== 'touch') info(ev, f, false); }).on('pointerleave', () => MP.tip.hide())
+      .on('click', (ev, f) => { if (TC.fao(+f.id, S.yearF) || TC.C.has(+f.id)) { TC.set({country: +f.id}); info(ev, f, true); } });
+    paint();
+  };
+  const paint = () => {
+    if (!MP) return;
+    const mine = TC.myCountry();
+    MP.c.attr('fill', (f) => { const l = TC.langOfCountry(+f.id); return l ? 'var(--tc-' + l.type + ')' : 'var(--tc-none)'; })
+      .attr('fill-opacity', (f) => (TC.langOfCountry(+f.id) ? 0.78 : 1))
+      .attr('stroke', (f) => (+f.id === mine ? 'var(--tc-ink)' : 'var(--tc-panel)')).attr('stroke-width', (f) => (+f.id === mine ? 2.2 : 0.5));
+    MP.c.filter((f) => +f.id === mine).raise();
+  };
+}
+</script>
+
+<script>
+{
+  // ---------- Chapter 6: your word, your cup, and the lookup table ----------
+  const TC = window.TC, S = TC.S;
+  const T = {q: '', ty: 'all', sort: 'name', dir: 1, all: false};
+  TC.initYou = () => {
+    const sel = document.getElementById('tc-country');
+    const ms = [...TC.F.keys()].filter((m) => [...TC.F.get(m).keys()].includes(2013) || TC.C.get(m)).sort((a, b) => TC.cname(a).localeCompare(TC.cname(b)));
+    sel.innerHTML = '<option value="">From my language</option>' + ms.map((m) => '<option value="' + m + '">' + TC.esc(TC.cname(m)) + '</option>').join('');
+    sel.addEventListener('change', () => TC.set({country: sel.value ? +sel.value : null}));
+    TC.on('lang country yearF', card);
+    TC.on('lang yearF', rows);
+    const q = document.getElementById('tc-q');
+    q.addEventListener('input', () => { T.q = q.value.trim().toLowerCase(); rows(); });
+    document.querySelectorAll('#you [data-ty]').forEach((b) => b.addEventListener('click', () => { T.ty = b.dataset.ty; document.querySelectorAll('#you [data-ty]').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); rows(); }));
+    document.querySelectorAll('#you th [data-sort]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.sort; T.dir = T.sort === k ? -T.dir : (k === 'kg' || k === 'coast' ? -1 : 1); T.sort = k; rows(); }));
+    document.getElementById('tc-outdrink').addEventListener('click', () => { T.sort = 'kg'; T.dir = -1; T.all = true; rows(); document.querySelector('#you .tc-scroll').scrollIntoView({block: 'nearest', behavior: TC.RM ? 'auto' : 'smooth'}); });
+    document.getElementById('tc-more').addEventListener('click', () => { T.all = !T.all; rows(); });
+    const tb = document.getElementById('tc-rows');
+    const pickRow = (tr) => { if (tr && tr.dataset.id) TC.set({lang: tr.dataset.id, country: null}); };
+    tb.addEventListener('click', (e) => pickRow(e.target.closest('tr')));
+    tb.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickRow(e.target.closest('tr')); } });
+    card(); rows();
+  };
+  const card = () => {
+    const l = TC.LBY.get(S.lang), y = S.yearF;
+    document.getElementById('tc-country').value = S.country || '';
+    TC.fill('me_word', l.word);
+    document.querySelector('[data-k="me_line"]').innerHTML = TC.esc(l.name) + ' (' + TC.esc(l.family) + ', ' + TC.esc(l.area) + ') ' + TC.badge(l.type) +
+      (l.type === 'cha' ? ' A word from Sinitic cha, ' : l.type === 'te' ? ' A word from Min Nan te, ' : ' Not from cha or te: ') + (l.type === 'other' ? 'one of ' + TC.L.filter((x) => x.type === 'other').length + ' languages with their own word.' : 'like ' + TC.L.filter((x) => x.type === l.type).length + ' of the 230 languages.');
+    const wf = l.wold ? TC.WF.filter((f) => f.lang === l.wold && f.concept === 'tea') : [];
+    TC.fill('me_wold', l.wold ? (wf.length ? 'WOLD: ' + wf.map((f) => f.form + (f.src ? ', borrowed from ' + f.src + (f.srcWord ? ' ' + f.srcWord : '') : f.borrowed === 5 ? ', native' : '')).join('; ') + '.' : 'WOLD lists no word for tea in this language.') : '');
+    const r = l.route ? TC.RBY.get(l.route) : null;
+    TC.fill('me_route', r ? r.name + ' (' + (r.mode === 'land' ? 'overland' : 'by sea') + '). ' + r.desc + ' The line passes ' + TC.fmt(l.rdist) + ' km from where WALS places ' + l.name + '.' :
+      l.type === 'other' ? l.name + ' uses its own word, so no route is drawn for it.' : 'No drawn route of its type passes within 1,200 km of ' + l.name + ', so the map shows it at the very end.');
+    // the cup
+    const m = TC.myCountry(), c = TC.C.get(m), f = m != null ? TC.fao(m, y) : null;
+    const ks = [...TC.F.keys()].filter((k) => TC.fao(k, y) && TC.fao(k, y).k != null && !((TC.C.get(k) || {}).mate === 2)).map((k) => [k, TC.fao(k, y).k]).sort((a, b) => b[1] - a[1]);
+    const med = d3.median(ks, (d) => d[1]), top = ks[0];
+    const box = document.getElementById('tc-cupbars');
+    if (f && f.k != null) {
+      const rank = ks.findIndex((d) => d[0] === m) + 1;
+      TC.fill('me_cup', TC.cname(m) + ', ' + y + ': ' + TC.kg(f.k) + ' kg of tea per person, about ' + Math.round(f.k * 1000 / 365 * 10) / 10 + ' g a day' + (rank ? ', ' + (rank === 1 ? 'the most' : 'number ' + rank) + ' of ' + ks.length + ' countries' : '') + '. ' + (f.k > med ? 'That is ' + d3.format('.1f')(f.k / med) + ' times the world median.' : f.k < med ? 'That is below the world median.' : 'Exactly the median.'));
+      const mx = Math.max(top[1], f.k);
+      const bar = (label, v) => '<div><span>' + TC.esc(label) + '</span><span><i style="width:' + Math.max(1, v / mx * 72) + '%;display:inline-block;vertical-align:middle"></i><span class="v">' + TC.kg(v) + ' kg</span></span></div>';
+      box.innerHTML = bar(TC.cname(m), f.k) + bar('World median', med) + bar(TC.cname(top[0]) + ' (most)', top[1]);
+      box.querySelectorAll('i').forEach((i, k) => { i.style.background = k === 0 ? 'var(--tc-drunk)' : 'var(--tc-other)'; });
+    } else {
+      TC.fill('me_cup', (m != null ? TC.cname(m) : 'This language’s country') + ': no FAO tea figure for ' + y + '. Pick another country above.');
+      box.innerHTML = '';
+    }
+    const cl = TC.langOfCountry(m);
+    TC.fill('me_note', (c && c.mate === 2 ? 'This figure includes yerba mate. ' : '') + (cl && cl.id !== l.id ? TC.cname(m) + '’s main language in our list is ' + cl.name + ' (' + cl.word + '). ' : '') + (c && c.note ? c.note + '. ' : '') + 'Grams a day assume the yearly supply is spread evenly; a tea bag holds roughly 2 g.');
+  };
+  const rowsData = () => {
+    const y = S.yearF;
+    return TC.L.map((l) => { const f = l.main != null ? TC.fao(l.main, y) : null; return {l, country: l.main != null ? TC.cname(l.main) : '', kg: f && f.k != null && (TC.C.get(l.main) || {}).mate !== 2 ? f.k : null}; });
+  };
+  const rows = () => {
+    const tb = document.getElementById('tc-rows');
+    let d = rowsData().filter((r) => (T.ty === 'all' || r.l.type === T.ty) && (!T.q || [r.l.name, r.l.word, r.l.family, r.l.genus, r.country, r.l.area].join(' ').toLowerCase().includes(T.q)));
+    const key = {name: (r) => r.l.name, word: (r) => r.l.word, type: (r) => r.l.type, family: (r) => r.l.family, coast: (r) => r.l.coast, country: (r) => r.country, kg: (r) => r.kg};
+    d.sort((a, b) => { const x = key[T.sort](a), y = key[T.sort](b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * T.dir; });
+    document.querySelectorAll('#you th [data-sort]').forEach((b) => b.setAttribute('aria-sort', b.dataset.sort === T.sort ? (T.dir > 0 ? 'ascending' : 'descending') : 'none'));
+    const n = d.length, show = T.all ? d : d.slice(0, 15);
+    tb.innerHTML = show.map((r) => '<tr tabindex="0" data-id="' + r.l.id + '"' + (r.l.id === S.lang ? ' class="me" aria-current="true"' : '') + '><td>' + TC.esc(r.l.name) + '</td><td class="w">' + TC.esc(r.l.word) + '</td><td>' + TC.badge(r.l.type) + '</td><td class="hide-s">' + TC.esc(r.l.family) + '</td><td class="hide-s num">' + TC.fmt(r.l.coast) + '</td><td>' + TC.esc(r.country) + '</td><td class="num">' + (r.kg == null ? '—' : TC.kg(r.kg)) + '</td></tr>').join('') ||
+      '<tr><td colspan="7">No language matches. Try a shorter search.</td></tr>';
+    TC.fill('c6_count', n + ' of 230 languages match' + (T.all || n <= 15 ? '.' : '; showing 15.') + ' Select a row to make it your language.');
+    const mb = document.getElementById('tc-more'); mb.hidden = n <= 15; mb.textContent = T.all ? 'Show fewer' : 'Show all ' + n;
+  };
+}
+</script>
+
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>
+
+<script>
+{
+  // ---------- start once the data is in ----------
+  dash.onData(() => {
+    if (window.__tcStarted) return;
+    window.__tcStarted = true;
+    const TC = window.TC;
+    const need = ['langs', 'routes', 'voyages', 'wold', 'fao', 'fresh', 'countries', 'world'];
+    if (need.some((k) => dash.data(k).status !== 'ok')) { document.querySelector('.dw.tc').insertAdjacentHTML('afterbegin', '<p class="dw-result">Some data failed to load. Please refresh the page.</p>'); return; }
+    TC.loadData();
+    TC.S.lang = TC.guessLang();
+    TC.initNumbers();
+    TC.initBar();
+    TC.initGuess();
+    TC.initMap1();
+    TC.initSwarm();
+    TC.initShips();
+    TC.initWords();
+    TC.initCups();
+    TC.initYou();
+  });
+}
+</script>

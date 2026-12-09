@@ -1,0 +1,1509 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* ======================================================================
+   THEME · The Air You Breathe. Every colour and font of this story lives here.
+   Restyle by changing these values only (the shell colours are in index.html).
+   ====================================================================== */
+.dw.aq{
+  --aq-paper:#F1F5F4;            /* page */
+  --aq-card:#FFFFFF;             /* cards, chart surface */
+  --aq-ink:#10222B;              /* text */
+  --aq-muted:#4A5E68;            /* secondary text, axis labels */
+  --aq-line:#CFDADB;             /* borders */
+  --aq-grid:#E4EBEB;             /* gridlines */
+  --aq-axis:#A9B7B9;             /* baselines */
+  --aq-acc:#0B6E79;              /* accent: buttons, selected chips, links */
+  --aq-on-acc:#FFFFFF;
+  --aq-acc-soft:rgba(11,110,121,.10);
+  --aq-you:#D48A00;              /* "your station" highlight */
+  --aq-you-soft:rgba(212,138,0,.16);
+  --aq-missing:#E9EEEE;          /* no data */
+  /* concentration scale: well below the yardstick (cool) -> at it (grey) -> far above (warm) */
+  --aq-lo3:#0F4A96; --aq-lo2:#338CED; --aq-lo1:#B6D5F8; --aq-mid:#E6E9E9;
+  --aq-hi1:#F9C7AE; --aq-hi2:#F0794A; --aq-hi3:#C42F2B; --aq-hi4:#5E0F16;
+  /* series (validated categorical slots 1-3, fixed order) */
+  --aq-s1:#257DE0; --aq-s2:#F47230; --aq-s3:#00A383; --aq-s4:#6A4CE2;
+  /* station types (shape also differs) */
+  --aq-bg:var(--aq-s1); --aq-traffic:var(--aq-s2); --aq-ind:var(--aq-s3);
+  /* day types */
+  --aq-wd:var(--aq-s1); --aq-sat:var(--aq-s2); --aq-sun:var(--aq-s3);
+  /* wind-speed classes, ordinal (calm = darkest) */
+  --aq-w0:#0E3D7E; --aq-w1:#2370CD; --aq-w2:#519CED; --aq-w3:#84B9F3;
+  /* fonts */
+  --aq-font:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --aq-font-head:'Avenir Next','Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  /* map onto the shared runtime tokens */
+  --color-fg:var(--aq-ink);--color-fg-muted:var(--aq-muted);--color-bg:var(--aq-paper);--color-panel:var(--aq-card);--color-border-line:var(--aq-line);
+  --cds-chart-grid:var(--aq-grid);--cds-chart-reference:var(--aq-muted);--cds-text-secondary:var(--aq-muted);--cds-surface-popover:var(--aq-card);--cds-border:var(--aq-line);
+  --cds-shadow-popover:0 6px 22px rgba(16,34,43,.18);--cds-radius:14px;--font-anthropic-sans:var(--aq-font);--font-anthropic-serif:var(--aq-font-head);
+  --cc-scrim:rgba(16,34,43,.32);--cc-acc:var(--aq-acc);--cc-hl:var(--aq-acc-soft);--cc-dot:var(--aq-acc);--cc-edge:var(--aq-acc);--cc-ring:var(--aq-acc);
+  background:var(--aq-paper);color:var(--aq-ink);color-scheme:light;
+}
+/* ====================== end of THEME ====================== */
+</style>
+<style>
+#dash-root{--dash-gutter:0}
+.dw{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;font-family:var(--aq-font);color:var(--aq-ink);padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box;position:relative}
+.dw *{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--aq-muted);margin:0}
+.dw-brand b{color:var(--aq-ink);font-weight:700}
+.dw-title{font-family:var(--aq-font-head);font-weight:700;font-size:clamp(34px,5.4vw,60px);line-height:1.02;letter-spacing:-.025em;margin:8px 0 12px}
+.dw-dek{font-size:clamp(17px,1.7vw,20px);line-height:1.5;max-width:66ch;margin:0}
+.dw-dek b{font-variant-numeric:tabular-nums}
+.aq-status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--aq-line);background:var(--aq-card);color:var(--aq-ink);white-space:nowrap}
+.aq-status i{width:8px;height:8px;border-radius:50%;background:var(--aq-acc);display:inline-block}
+.aq-head-status{margin-top:14px}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.dw-about>div{background:var(--aq-card);border:1px solid var(--aq-line);border-radius:var(--cds-radius);padding:14px 18px}
+.dw-about h3{font-size:14px;margin:0 0 4px}
+.dw-about p{margin:0;font-size:14px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.dw-steps>span{color:var(--aq-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid var(--aq-line);border-radius:999px;color:var(--aq-ink);text-decoration:none;background:var(--aq-card)}
+.dw-steps a:hover{border-color:var(--aq-ink)}
+.dw-steps a i{font-style:normal;color:var(--aq-acc);font-weight:700}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.dw-card{background:var(--aq-card);border:1px solid var(--aq-line);border-radius:var(--cds-radius);padding:clamp(16px,2.4vw,26px);min-width:0}
+.dw-kpi-l{font-size:13px;color:var(--aq-muted)}
+.dw-kpi-v{font-family:var(--aq-font-head);font-weight:700;font-size:clamp(30px,3.6vw,42px);line-height:1.1;margin:6px 0 4px}
+.dw-kpi-s{font-size:13px;color:var(--aq-muted)}
+.dw-step{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--aq-acc);margin:0 0 6px}
+.dw-h2{font-family:var(--aq-font-head);font-size:clamp(22px,2.5vw,29px);font-weight:700;line-height:1.15;letter-spacing:-.012em;margin:0 0 8px}
+.dw-sub{color:var(--aq-muted);margin:0 0 16px;max-width:74ch}
+.dw-take{margin:16px 0 0;font-size:15px;line-height:1.55;max-width:78ch}
+.dw-try{margin:12px 0 0;font-size:14.5px;line-height:1.5;padding:10px 14px;border-radius:10px;background:var(--aq-acc-soft);max-width:78ch}
+.dw-take b,.dw-try b{font-weight:700}
+.dw-muted{color:var(--aq-muted)}
+.dw-foot{font-size:13px;color:var(--aq-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:80ch}
+/* controls */
+.aq-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px}
+.aq-grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.aq-lab{font-size:12.5px;color:var(--aq-muted);margin-right:2px}
+.dw-chip,.dw-btn,.aq-seg button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--aq-line);background:var(--aq-card);color:var(--aq-ink);cursor:pointer;touch-action:manipulation}
+.dw-chip:hover,.aq-seg button:hover{border-color:var(--aq-ink)}
+.dw-chip[aria-pressed=true]{background:var(--aq-ink);color:var(--aq-card);border-color:var(--aq-ink)}
+.dw-chip.sm{min-height:40px;padding:0 11px;font-size:13px}
+.dw-btn{border-radius:10px;background:var(--aq-acc);color:var(--aq-on-acc);border-color:var(--aq-acc);font-weight:700;padding:0 18px}
+.dw-btn.ghost{background:var(--aq-card);color:var(--aq-acc)}
+.dw-btn:disabled{opacity:.5;cursor:default}
+.aq-seg{display:inline-flex;border:1px solid var(--aq-line);border-radius:999px;padding:2px;background:var(--aq-card)}
+.aq-seg button{border:0;min-height:40px;padding:0 12px;font-size:13.5px;font-weight:600;background:transparent}
+.aq-seg button[aria-pressed=true]{background:var(--aq-ink);color:var(--aq-card)}
+.dw .dw-chip:focus-visible,.dw .dw-btn:focus-visible,.dw .aq-seg button:focus-visible,.dw input:focus-visible,.dw select:focus-visible,.dw svg:focus-visible,.dw-steps a:focus-visible,.aq-you button:focus-visible,.aq-pick button:focus-visible{outline:2px solid var(--aq-acc);outline-offset:2px}
+.dw select,.dw .aq-in{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--aq-line);border-radius:10px;background:var(--aq-card);color:var(--aq-ink);max-width:100%}
+.dw input[type=range]{accent-color:var(--aq-acc);min-height:40px;flex:1 1 160px;min-width:0}
+/* figures */
+.aq-fig{position:relative;width:100%;min-height:120px}
+.aq-svg{display:block;overflow:visible;max-width:100%}
+.aq-svg text{font-size:12px;fill:var(--aq-muted);font-family:var(--aq-font)}
+.aq-svg .t-ink{fill:var(--aq-ink)}
+.aq-svg .t-b{font-weight:700}
+.aq-svg .grid{stroke:var(--aq-grid);stroke-width:1;fill:none}
+.aq-svg .axis{stroke:var(--aq-axis);stroke-width:1}
+.aq-svg .ref{stroke:var(--aq-ink);stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.aq-svg .halo{paint-order:stroke;stroke:var(--aq-card);stroke-width:4px;stroke-linejoin:round}
+.aq-tip{position:absolute;pointer-events:none;background:var(--aq-card);border:1px solid var(--aq-line);box-shadow:var(--cds-shadow-popover);border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;z-index:5;max-width:min(280px,80vw)}
+.aq-tip b{font-variant-numeric:tabular-nums}
+.aq-tip[hidden]{display:none}
+.dw [hidden]{display:none!important}
+.dw-chip[aria-pressed=true] .dw-muted{color:inherit;opacity:.8}
+.aq-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12.5px;color:var(--aq-muted);margin:10px 0 0}
+.aq-legend span{display:inline-flex;align-items:center;gap:6px}
+.aq-sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.aq-line-sw{width:18px;height:3px;border-radius:2px;display:inline-block}
+.aq-banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border-radius:10px;border:1px dashed var(--aq-acc);background:var(--aq-acc-soft);font-size:14px;margin:0 0 12px}
+.aq-banner[hidden]{display:none}
+.aq-note{font-size:13px;color:var(--aq-muted);margin:8px 0 0}
+.aq-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;align-items:start}
+.aq-h3{font-size:15px;font-weight:700;margin:0 0 6px}
+/* sticky "you" bar */
+.aq-you{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px clamp(10px,2vw,16px);margin:0 calc(-1 * clamp(4px,1vw,10px));background:rgba(241,245,244,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--aq-line);border-radius:14px;box-shadow:0 4px 16px rgba(16,34,43,.08)}
+.aq-you .aq-stbtn{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--aq-line);border-radius:12px;background:var(--aq-card);color:var(--aq-ink);font:inherit;text-align:left;cursor:pointer}
+.aq-stbtn .nm{flex:0 1 auto;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.aq-stbtn .ty{font-size:12.5px;color:var(--aq-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.aq-stbtn .chev{margin-left:auto;color:var(--aq-muted);flex:none}
+.aq-stbtn .kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--aq-muted);flex:none}
+.aq-you .aq-status{flex:none}
+.aq-you .aq-yl{font-size:11px;color:var(--aq-muted);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){
+  .aq-you{gap:6px;padding:6px 8px;border-radius:12px}
+  .aq-you .aq-stbtn{flex:1 1 100%;min-height:40px;padding:2px 10px}
+  .aq-stbtn .kicker,.aq-you .aq-yl,.aq-you .aq-status{display:none}
+  .aq-you .aq-seg button{min-height:40px;padding:0 10px;font-size:13px;white-space:nowrap}
+  .aq-nx{display:none}
+  .aq-icons>div:last-child{grid-column:1/-1}
+  .aq-you .aq-seg{flex:1 1 auto;justify-content:stretch}
+  .aq-you .aq-seg button{flex:1}
+}
+@media (max-width:640px){.aq-yseg-wrap,.aq-pseg-wrap{flex:1 1 40%;display:flex}}
+/* station picker (dialog) */
+.aq-pick[hidden]{display:none}
+.aq-pick{position:fixed;inset:0;z-index:60}
+.aq-pick .scrim{position:absolute;inset:0;background:rgba(16,34,43,.32)}
+.aq-pick .panel{position:absolute;top:0;right:0;bottom:0;width:min(520px,96vw);background:var(--aq-card);color:var(--aq-ink);overflow:auto;overscroll-behavior:contain;padding:18px 20px 28px;box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--aq-font)}
+.aq-pick .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.aq-pick h2{font-family:var(--aq-font-head);font-size:24px;margin:0}
+.aq-pick .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--aq-line);background:transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--aq-ink)}
+.aq-pick .aq-in{width:100%}
+.aq-pick .map{margin:12px 0}
+.aq-pick ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.aq-pick li button{width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.aq-pick li button:hover{border-color:var(--aq-line)}
+.aq-pick li button[aria-current=true]{background:var(--aq-you-soft);border-color:var(--aq-you)}
+.aq-pick li .meta{font-size:12.5px;color:var(--aq-muted)}
+.aq-pick li .v{margin-left:auto;font-size:12.5px;color:var(--aq-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.aq-pick .panel{top:auto;left:0;right:0;width:auto;max-height:88vh;border-radius:20px 20px 0 0;padding:12px 16px 24px}}
+/* type marks */
+.aq-tm{display:inline-block;width:11px;height:11px;flex:none}
+.aq-tm.background{border-radius:50%;background:var(--aq-bg)}
+.aq-tm.traffic{background:var(--aq-traffic);border-radius:2px}
+.aq-tm.industrial{background:var(--aq-ind);clip-path:polygon(50% 0,100% 100%,0 100%)}
+/* chapter 2 guess */
+.aq-guess{display:grid;gap:10px}
+.aq-guessrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.aq-guessrow label{display:flex;align-items:center;gap:10px;flex:1 1 260px;font-size:14px}
+.aq-guessrow output{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.6em}
+.aq-result{font-size:16px;min-height:2.6em;margin:4px 0 0}
+.aq-counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.aq-counter{border:1px solid var(--aq-line);border-radius:12px;padding:10px 12px;background:var(--aq-card)}
+.aq-counter .n{font-family:var(--aq-font-head);font-size:26px;font-weight:700;line-height:1.1}
+.aq-counter .l{font-size:12.5px;color:var(--aq-muted)}
+.aq-counter .l i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.aq-handle{cursor:grab;touch-action:none}
+.aq-handle:active{cursor:grabbing}
+/* walk */
+.aq-walk{display:grid;gap:12px;border-top:1px solid var(--aq-line);padding-top:18px;margin-top:22px}
+.aq-dose{display:grid;gap:8px}
+.aq-dose .row{display:grid;grid-template-columns:7.5em 1fr 5.5em;align-items:center;gap:10px;font-size:14px}
+.aq-dose .bar{height:22px;border-radius:0 4px 4px 0;background:var(--aq-grid);position:relative;overflow:hidden}
+.aq-dose .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;transition:width .5s ease}
+.aq-dose .row.on{font-weight:700}
+.aq-dose .val{font-variant-numeric:tabular-nums;text-align:right}
+/* icon arrays */
+.aq-icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.aq-iarr{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:200px}
+.aq-iarr i{aspect-ratio:1;border-radius:2px;background:var(--aq-grid)}
+.aq-iarr i.on{background:var(--aq-hi3)}
+.aq-icons h4{margin:0 0 4px;font-size:14px}
+.aq-icons p{margin:6px 0 0;font-size:13px;color:var(--aq-muted)}
+.aq-do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
+.aq-do li{border:1px solid var(--aq-line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;background:var(--aq-card)}
+.aq-do b{display:block;margin-bottom:2px}
+.aq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.aq-dose .bar i{transition:none}}
+@media (max-width:640px){.dw{gap:22px}.aq-counters{gap:6px}.aq-counter{padding:8px}.aq-counter .n{font-size:21px}.aq-dose .row{grid-template-columns:6.2em 1fr 4.8em}}
+</style>
+<style>
+/* Explain drawer (Pattern C, as in the other stories): dotted-underline terms, side drawer on desktop, bottom sheet on phone. */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:70}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--aq-card);color:var(--aq-ink);border-left:2px solid var(--cc-edge,var(--aq-ink));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px rgba(0,0,0,.18);font-family:var(--aq-font);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--aq-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--aq-line);background:transparent;color:var(--aq-ink);font:400 26px/1 var(--aq-font);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:700 28px/1.15 var(--aq-font-head);margin:4px 0 14px;color:var(--aq-ink)}
+.cc-txt{font-size:16.5px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--aq-ink))}
+.cc-src{font-size:12.5px;color:var(--aq-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--aq-line)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--aq-line);background:transparent;color:var(--aq-ink);font:600 14px/1.2 var(--aq-font);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--aq-ink)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--aq-ink));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--aq-line);margin:2px auto 10px}
+  .cc-term h2{font-size:24px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}}
+</style>
+<div class="dw aq" id="aq-root">
+  <header id="top">
+    <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 6 · Dutch air, hour by hour, 2025</p>
+    <h1 class="dw-title">The Air You Breathe</h1>
+    <p class="dw-dek">Every hour of 2025 at <b id="d-nst">—</b> Dutch air-quality stations. The air has a rhythm that people make: rush hours, quiet Sundays, one night of fireworks. The wind and a single street can change your share. Pick your station, then zoom out to Europe and the world.</p>
+    <p class="aq-head-status"><span class="aq-status" title="All hourly numbers on this page are RIVM's validated data for this year"><i aria-hidden="true"></i><span class="aq-status-t">Validated data, year 2025</span></span> <button type="button" class="cc-t" data-term="validated" aria-haspopup="dialog" aria-expanded="false">What “validated” means</button></p>
+  </header>
+
+  <section class="dw-about" id="about" aria-label="About the data">
+    <div><h3>What's measured</h3><p>Two pollutants, every hour, at official monitoring stations: <button type="button" class="cc-t" data-term="no2" aria-haspopup="dialog" aria-expanded="false">nitrogen dioxide (NO₂)</button>, mostly from traffic, and <button type="button" class="cc-t" data-term="pm25" aria-haspopup="dialog" aria-expanded="false">fine particles (PM₂.₅)</button>, which travel far. Both in <button type="button" class="cc-t" data-term="ugm3" aria-haspopup="dialog" aria-expanded="false">µg/m³</button>.</p></div>
+    <div><h3>What's left out</h3><p>Stations with less than three quarters of the year measured. Hours are rounded to whole µg/m³ and shown in Dutch <button type="button" class="cc-t" data-term="localtime" aria-haspopup="dialog" aria-expanded="false">local time</button>. A station is one spot: your own street may differ, especially for NO₂.</p></div>
+    <div><h3>Where it comes from</h3><p><button type="button" class="cc-t" data-term="rivm" aria-haspopup="dialog" aria-expanded="false">RIVM and the regional networks</button> (Luchtmeetnet) for the air, KNMI for the wind, the European Environment Agency via Eurostat for health, and satellite estimates for the world. All files ship with this page.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#clock"><i>1</i>The breathing clock</a><a href="#sunday"><i>2</i>Guess Sunday</a><a href="#nye"><i>3</i>Fireworks night</a><a href="#wind"><i>4</i>The wind</a><a href="#street"><i>5</i>Your street</a><a href="#longrun"><i>6</i>Then and now</a></nav>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card"><div class="dw-kpi-l">PM₂.₅ stations above the WHO guideline, 2025</div><div class="dw-kpi-v" id="k1">—</div><div class="dw-kpi-s">Annual mean above <span id="k1g">5</span> µg/m³. None is above the EU 2030 limit of 10 in <span id="k1e">—</span>.</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">NO₂ at 08:00, Sunday vs weekday</div><div class="dw-kpi-v" id="k2">—</div><div class="dw-kpi-s">Median over <span id="k2n">—</span> traffic stations: Sunday morning air without the rush hour</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">Worst PM₂.₅ hour, New Year 2025</div><div class="dw-kpi-v" id="k3">—</div><div class="dw-kpi-s" id="k3s">—</div></div>
+    <div class="dw-card"><div class="dw-kpi-l">EU deaths linked to PM₂.₅, 2023 vs 2005</div><div class="dw-kpi-v" id="k4">—</div><div class="dw-kpi-s" id="k4s">—</div></div>
+  </div>
+
+  <div class="aq-you" role="region" aria-label="Your station, pollutant and yardstick: every chart follows these">
+    <button type="button" class="aq-stbtn" id="aq-stbtn" aria-haspopup="dialog" aria-label="Change your station"><span class="kicker">Your station</span><span class="aq-tm" id="aq-sttm" aria-hidden="true"></span><span class="nm" id="aq-stname">—</span><span class="ty" id="aq-sttype"></span><span class="chev" aria-hidden="true">▾</span></button>
+    <span class="aq-pseg-wrap"><span class="aq-yl" aria-hidden="true">Pollutant&nbsp;</span><span class="aq-seg" role="group" aria-label="Pollutant"><button type="button" data-pol="NO2" aria-pressed="true">NO₂</button><button type="button" data-pol="PM25" aria-pressed="false">PM₂.₅</button></span></span>
+    <span class="aq-yseg-wrap"><span class="aq-yl" aria-hidden="true">Yardstick&nbsp;</span><span class="aq-seg" role="group" aria-label="Yardstick"><button type="button" data-yard="WHO" aria-pressed="true">WHO<span class="aq-nx"> 2021</span></button><button type="button" data-yard="EU" aria-pressed="false">EU<span class="aq-nx"> 2030</span></button></span></span>
+    <span class="aq-status" title="Hourly data on this page: RIVM validated data for 2025"><i aria-hidden="true"></i>Validated · 2025</span>
+  </div>
+
+  <div class="aq-pick" id="aq-pick" hidden>
+    <div class="scrim" data-pick-close></div>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="aq-pick-h">
+      <div class="top"><h2 id="aq-pick-h">Pick your station</h2><button type="button" class="x" data-pick-close aria-label="Close station picker">×</button></div>
+      <p class="dw-muted" style="margin:0 0 10px;font-size:14px">Search by town or street, tap a dot on the map, or start from a typical station. <span id="aq-pick-cnt"></span></p>
+      <input class="aq-in" id="aq-search" type="search" placeholder="Town or station, e.g. Utrecht" autocomplete="off" spellcheck="false" aria-label="Search stations by town or name">
+      <div class="aq-ctl" style="margin:10px 0 0" role="group" aria-label="Typical stations"><button type="button" class="dw-chip sm" data-preset="traffic">A busy road</button><button type="button" class="dw-chip sm" data-preset="urban">City background</button><button type="button" class="dw-chip sm" data-preset="rural">Countryside</button></div>
+      <div class="map aq-fig" id="aq-map"></div>
+      <div class="aq-legend" style="margin:0"><span><i class="aq-tm traffic"></i>Traffic</span><span><i class="aq-tm background"></i>Background</span><span><i class="aq-tm industrial"></i>Industrial</span><span>Hollow: no <span class="aq-polname">NO₂</span> here</span></div>
+      <ul id="aq-list" aria-label="Stations"></ul>
+    </div>
+  </div>
+
+  <section class="dw-card" id="clock">
+    <p class="dw-step">Chapter 1 · The breathing clock</p>
+    <h2 class="dw-h2">Your air has a heartbeat: two spikes a day, five days a week</h2>
+    <p class="dw-sub">Every hour of 2025 at your station. Each of the 24 spokes is an hour of the day, midnight at the top, running clockwise. Each ring is one week: January in the middle, December on the outside. Grey means close to the <button type="button" class="cc-t" data-term="yardstick" aria-haspopup="dialog" aria-expanded="false">yardstick</button>, blue below it, red above it. Hover or tap for the exact value.</p>
+    <div class="aq-ctl">
+      <div class="aq-grp" role="group" aria-label="Typical stations"><span class="aq-lab">Try</span><button type="button" class="dw-chip sm" data-preset="traffic">Busy road</button><button type="button" class="dw-chip sm" data-preset="urban">City background</button><button type="button" class="dw-chip sm" data-preset="rural">Countryside</button></div>
+      <div class="aq-grp"><span class="aq-seg" role="group" aria-label="Chart layout"><button type="button" data-view="clock" aria-pressed="true">Clock</button><button type="button" data-view="grid" aria-pressed="false">Grid</button></span><span class="aq-seg" role="group" aria-label="Weekdays and weekends"><button type="button" data-split="0" aria-pressed="true">All days</button><button type="button" data-split="1" aria-pressed="false">Split week/end</button></span></div>
+    </div>
+    <div class="aq-banner" id="c1-banner" hidden><span id="c1-banner-t"></span><button type="button" class="dw-chip sm" id="c1-clear">Show all days</button></div>
+    <div class="aq-fig" id="c1-fig"></div>
+    <div id="c1-legend"></div>
+    <p class="aq-sr" aria-live="polite" id="c1-live"></p>
+    <p class="dw-try"><b>Try this:</b> switch to <b>Countryside</b> and watch the rush-hour spokes fade, then switch the pollutant to PM₂.₅: the pattern turns into winter bands, because fine particles blow in from far away.</p>
+    <p class="dw-take" id="c1-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <section class="dw-card" id="sunday">
+    <p class="dw-step">Chapter 2 · Guess first</p>
+    <h2 class="dw-h2" id="c2-h">Sunday is the cleanest day of the week</h2>
+    <p class="dw-sub">The blue line is a typical <b>weekday</b> at your station: the <button type="button" class="cc-t" data-term="median" aria-haspopup="dialog" aria-expanded="false">median</button> of every Monday-to-Friday hour of 2025, with the middle half of days shaded. Where does <b>Sunday</b> sit? Drag the dot, or use the sliders: pick an hour and how clean you think Sunday is then. Then press Reveal.</p>
+    <div class="aq-guess">
+      <div class="aq-fig" id="c2-fig"></div>
+      <div class="aq-guessrow">
+        <label for="c2-hour">Hour <input type="range" id="c2-hour" min="0" max="23" step="1" value="8" aria-label="Hour of your Sunday guess"><output id="c2-hour-o" for="c2-hour">08:00</output></label>
+        <label for="c2-val">Level <input type="range" id="c2-val" min="0" max="60" step="0.5" value="20" aria-label="Your guessed level in micrograms per cubic metre"><output id="c2-val-o" for="c2-val">—</output></label>
+        <button type="button" class="dw-btn" id="c2-reveal">Reveal Sunday</button>
+      </div>
+      <p class="aq-result" id="c2-result" aria-live="polite">The dot starts at Sunday 08:00, at the weekday level. Is Sunday cleaner, and by how much?</p>
+      <div class="aq-counters" id="c2-counters" hidden></div>
+    </div>
+    <p class="dw-try"><b>Try this:</b> after the reveal, switch to a <b>Busy road</b> station and back to PM₂.₅. The Sunday dip is deep for NO₂ and shallow for fine particles. Your guessed hour becomes the departure time of the walk in Chapter 5.</p>
+    <p class="dw-take" id="c2-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <section class="dw-card" id="nye">
+    <p class="dw-step">Chapter 3 · Fireworks night</p>
+    <h2 class="dw-h2" id="c3-h">New Year's Eve: one night's worst hour beats the rest of the year</h2>
+    <p class="dw-sub">Hourly <span class="aq-polname">NO₂</span> from 18:00 on 31 December to 06:00 on 1 January, one strip per station. The dashed line is midnight. Pick a year; the wind below each year is the daily mean at KNMI's weather stations, because <button type="button" class="cc-t" data-term="wind" aria-haspopup="dialog" aria-expanded="false">calm air keeps the smoke</button> in place.</p>
+    <div class="aq-ctl">
+      <div class="aq-grp" role="group" aria-label="New Year's Eve" id="c3-years"></div>
+      <div class="aq-grp"><span class="aq-lab">Sort by</span><span class="aq-seg" role="group" aria-label="Sort stations"><button type="button" data-nsort="peak" aria-pressed="true">Peak height</button><button type="button" data-nsort="clear" aria-pressed="false">Clear-out time</button></span><button type="button" class="dw-chip sm" id="c3-all" aria-pressed="false">Show all stations</button></div>
+    </div>
+    <p class="aq-note" id="c3-yearnote" style="margin:-4px 0 10px"></p>
+    <div class="aq-fig" id="c3-fig"></div>
+    <p class="dw-try"><b>Try this:</b> find the calmest-wind year and compare it with a windy one. Then look at <b>2020→21</b> and <b>2021→22</b>, the two <button type="button" class="cc-t" data-term="fwban" aria-haspopup="dialog" aria-expanded="false">years with a fireworks ban</button>.</p>
+    <p class="dw-take" id="c3-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <section class="dw-card" id="wind">
+    <p class="dw-step">Chapter 4 · The wind</p>
+    <h2 class="dw-h2" id="c4-h">The wind decides who pays: east winds bring the dirtiest days</h2>
+    <p class="dw-sub">A <button type="button" class="cc-t" data-term="rose" aria-haspopup="dialog" aria-expanded="false">pollution rose</button> for your station: each bar points to where the wind came from, and its length is the average <span class="aq-polname">NO₂</span> on days with that wind. The shades split it by wind speed. Wind is the daily mean at the nearest KNMI station, <b id="c4-knmi">—</b>. <b>Tap a sector</b> to filter the breathing clock in Chapter 1 to those days.</p>
+    <div class="aq-ctl">
+      <div class="aq-grp" role="group" aria-label="Season"><span class="aq-lab">Season</span><button type="button" class="dw-chip sm" data-season="all" aria-pressed="true">All year</button><button type="button" class="dw-chip sm" data-season="win" aria-pressed="false">Winter</button><button type="button" class="dw-chip sm" data-season="spr" aria-pressed="false">Spring</button><button type="button" class="dw-chip sm" data-season="sum" aria-pressed="false">Summer</button><button type="button" class="dw-chip sm" data-season="aut" aria-pressed="false">Autumn</button></div>
+      <label class="aq-grp" for="c4-wmax" style="flex:1 1 260px"><span class="aq-lab">Days with wind up to</span><input type="range" id="c4-wmax" min="1" max="12" step="0.5" value="12"><output id="c4-wmax-o" for="c4-wmax">any speed</output></label>
+    </div>
+    <div class="aq-fig" id="c4-fig"></div>
+    <div class="aq-legend" id="c4-legend"></div>
+    <div class="aq-banner" id="c4-banner" hidden><span id="c4-banner-t"></span><a class="dw-chip sm" href="#clock" style="display:inline-flex;align-items:center;text-decoration:none">See it on the clock ↑</a><button type="button" class="dw-chip sm" id="c4-clear">Clear</button></div>
+    <p class="dw-try"><b>Try this:</b> pick <b>Winter</b> and drag the wind slider down to 3 m/s: calm winter days are the dirtiest of all. Then tap the east sector and look at the clock.</p>
+    <p class="dw-take" id="c4-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <section class="dw-card" id="street">
+    <p class="dw-step">Chapter 5 · Your street</p>
+    <h2 class="dw-h2" id="c5-h">The side street is a different city</h2>
+    <p class="dw-sub">Each row is a real <button type="button" class="cc-t" data-term="pairs" aria-haspopup="dialog" aria-expanded="false">pair of stations in the same town</button>: one beside a busy road, one in the background (a park or a quiet street), with their 2025 annual means of <span class="aq-polname">NO₂</span>. The grey line is the gap.</p>
+    <div class="aq-fig" id="c5-fig"></div>
+    <div class="aq-legend"><span><i class="aq-tm traffic"></i>Busy road (traffic station)</span><span><i class="aq-tm background"></i>Background in the same town</span><span><i class="aq-line-sw" style="background:var(--aq-ink)"></i>Dashed: yardstick</span></div>
+    <div class="aq-walk">
+      <h3 class="aq-h3">A 30-minute walk: what adds up?</h3>
+      <p class="dw-muted" style="margin:0;font-size:14px">Your <button type="button" class="cc-t" data-term="dose" aria-haspopup="dialog" aria-expanded="false">exposure</button> is the concentration times the time you spend in it (µg/m³ × hours), using the typical value at each hour of 2025 at the pair of stations.</p>
+      <div class="aq-ctl" style="margin:0">
+        <div class="aq-grp" role="group" aria-label="City" id="c5-cities"></div>
+        <select id="c5-pair" aria-label="Pair of stations"></select>
+      </div>
+      <div class="aq-ctl" style="margin:0">
+        <span class="aq-seg" role="group" aria-label="Route"><button type="button" data-route="busy" aria-pressed="true">Busy road</button><button type="button" data-route="side" aria-pressed="false">Side street</button></span>
+        <span class="aq-seg" role="group" aria-label="Day"><button type="button" data-wday="0" aria-pressed="true">Weekday</button><button type="button" data-wday="1" aria-pressed="false">Saturday</button><button type="button" data-wday="2" aria-pressed="false">Sunday</button></span>
+      </div>
+      <label class="aq-grp" for="c5-dep" style="width:100%"><span class="aq-lab">Leave at</span><input type="range" id="c5-dep" min="0" max="47" step="1" value="16" aria-label="Departure time, in half hours"><output id="c5-dep-o" for="c5-dep" style="font-weight:700;min-width:3.4em">08:00</output></label>
+      <div class="aq-dose" id="c5-dose" aria-live="polite"></div>
+      <div class="aq-fig" id="c5-curve"></div>
+      <p class="aq-note" id="c5-note"></p>
+    </div>
+    <p class="dw-try"><b>Try this:</b> pick Amsterdam, leave at 08:00 on a weekday, then slide to 10:30. Compare that with switching to the side street. Then do the same with PM₂.₅.</p>
+    <p class="dw-take" id="c5-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <section class="dw-card" id="longrun">
+    <p class="dw-step">Chapter 6 · Then and now</p>
+    <h2 class="dw-h2" id="c6-h">Cleaner than your parents' air, still not clean</h2>
+    <p class="dw-sub" id="c6-sub">—</p>
+    <div class="aq-ctl">
+      <span class="aq-seg" role="group" aria-label="Scale"><button type="button" data-scale="NL" aria-pressed="true">Netherlands since 1990</button><button type="button" data-scale="EU" aria-pressed="false">Europe</button><button type="button" data-scale="WORLD" aria-pressed="false">World</button></span>
+      <label class="aq-grp" id="c6-yearwrap" for="c6-year" hidden style="flex:1 1 220px"><span class="aq-lab">Year</span><input type="range" id="c6-year" min="1998" max="2024" step="1" value="2024"><output id="c6-year-o" for="c6-year" style="font-weight:700">2024</output><button type="button" class="dw-chip sm" id="c6-play" aria-pressed="false">▶ Play</button></label>
+    </div>
+    <p class="aq-banner" id="c6-banner" hidden></p>
+    <div class="aq-fig" id="c6-fig"></div>
+    <div class="aq-legend" id="c6-legend"></div>
+    <div style="border-top:1px solid var(--aq-line);margin-top:22px;padding-top:18px">
+      <h3 class="aq-h3">Deaths linked to PM₂.₅, then and now</h3>
+      <p class="dw-muted" style="margin:0 0 10px;font-size:14px">Each square is one death per 100,000 residents in a year that the <button type="button" class="cc-t" data-term="deaths" aria-haspopup="dialog" aria-expanded="false">European Environment Agency attributes</button> to PM₂.₅ above the WHO guideline. Pick a country.</p>
+      <div class="aq-ctl"><select id="c6-geo" aria-label="Country for the health figures"></select></div>
+      <div class="aq-icons" id="c6-icons" aria-live="polite"></div>
+    </div>
+    <h3 class="aq-h3" style="margin-top:24px">What you can do</h3>
+    <ul class="aq-do">
+      <li><b>Check the forecast</b>Luchtmeetnet and many weather apps forecast smog days. Calm winter days with an east wind are the usual suspects (Chapter 4).</li>
+      <li><b>Pick the side street</b>For NO₂ a quieter route lowers what you breathe more than anything else you choose on a walk (Chapter 5).</li>
+      <li><b>Time your exercise</b>Run or cycle away from the morning rush; early afternoon is often the cleanest time of day (Chapter 2).</li>
+      <li><b>Mind fire and fireworks</b>Wood stoves and fireworks add fine particles right where people live (Chapter 3).</li>
+    </ul>
+    <p class="dw-try"><b>Try this:</b> switch to <b>World</b> and find your own station's dot among the countries, then press Play on <b>Europe</b> to watch the continent clean up since 1998.</p>
+    <p class="dw-take" id="c6-take"><b>What it shows:</b> —</p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Hourly NO₂ and PM₂.₅ for 2025 come from RIVM's validated (“vastgesteld”) files, published in July 2026, for every station with at least 75% of the year's hours. RIVM stamps each hour in UTC+1 (Dutch winter time) all year; this page converts to local time, so in summer the clock shifts by an hour. Values are rounded to whole µg/m³ for the hourly charts; annual means are RIVM's own. Each week-ring of the clock averages the 7 days of that week (the last ring has 8 days). Weekday/Saturday/Sunday profiles use medians of all days of that type; public holidays count as the weekday they fell on. Wind: KNMI's hourly download returned no data when this was built, so the wind is the daily vector-mean direction (DDVEC) and daily mean speed (FG) at the nearest full KNMI weather station, joined to the air station's daily mean for the same UTC day (days with at least 18 measured hours). New Year strips: validated data for every night except the hours after midnight on 1 January 2026, which are RIVM's provisional data. Long-run lines: RIVM's validated annual statistics, only years flagged as having enough valid data; national lines are medians over the stations measuring that year, so the set of stations changes over time. Europe and world: population-weighted PM₂.₅ by country from satellite-based estimates (SatPM), not station measurements. Health: EEA estimates via Eurostat. The data-preparation scripts and their README are in the site's repository.</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-no2">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="no2" hidden><h2 id="cc-h-no2">Nitrogen dioxide (NO₂)</h2><p class="cc-txt">A gas made when fuel burns hot, above all in vehicle engines. It is strongest right beside traffic and fades within tens to hundreds of metres, so it maps rush hours and busy streets. It irritates the airways and is linked to asthma.</p><p class="cc-fact">WHO 2021 guideline: 10 µg/m³ as an annual mean, 25 µg/m³ as a 24-hour mean</p><p class="cc-src">Source: <a href="https://www.who.int/publications/i/item/9789240034228" target="_blank" rel="noopener">WHO global air quality guidelines (2021)</a></p></section>
+      <section class="cc-term" data-k="pm25" hidden><h2 id="cc-h-pm25">Fine particles (PM₂.₅)</h2><p class="cc-txt">Particles smaller than 2.5 thousandths of a millimetre: soot, smoke, and droplets formed from farm ammonia, industry and traffic gases. They stay in the air for days and travel hundreds of kilometres, so most PM₂.₅ you breathe was made somewhere else. They reach deep into the lungs and the blood.</p><p class="cc-fact">WHO 2021 guideline: 5 µg/m³ as an annual mean, 15 µg/m³ as a 24-hour mean</p><p class="cc-src">Source: <a href="https://www.who.int/publications/i/item/9789240034228" target="_blank" rel="noopener">WHO global air quality guidelines (2021)</a></p></section>
+      <section class="cc-term" data-k="ugm3" hidden><h2 id="cc-h-ugm3">µg/m³</h2><p class="cc-txt">Micrograms per cubic metre: how many millionths of a gram of a pollutant float in one cubic metre of air. A cubic metre is roughly what an adult breathes in two to three hours at rest.</p><p class="cc-fact">All values on this page are in µg/m³</p><p class="cc-src">Source: unit used by RIVM and in EU law</p></section>
+      <section class="cc-term" data-k="yardstick" hidden><h2 id="cc-h-yardstick">Guideline or legal limit?</h2><p class="cc-txt">The WHO guideline is a health recommendation: the level below which the evidence shows the least harm. It is not law. The EU limit values are law: from 2030 member states must keep annual means at or below them. They are twice as loose as the WHO guideline. On the clock, cells are coloured against the annual level, so a single hour above it is not a breach: it shows when the air is dirtier than the yearly level the yardstick aims for.</p><p class="cc-fact">Annual: WHO 2021 · PM₂.₅ 5, NO₂ 10 µg/m³. EU from 2030 · PM₂.₅ 10, NO₂ 20 µg/m³. 24 hours: WHO · PM₂.₅ 15, NO₂ 25; EU 2030 · PM₂.₅ 25, NO₂ 50 µg/m³ (may be exceeded on 18 days a year)</p><p class="cc-src">Sources: <a href="https://www.who.int/publications/i/item/9789240034228" target="_blank" rel="noopener">WHO (2021)</a>; <a href="https://eur-lex.europa.eu/eli/dir/2024/2881/oj" target="_blank" rel="noopener">Directive (EU) 2024/2881, Annex I</a></p></section>
+      <section class="cc-term" data-k="validated" hidden><h2 id="cc-h-validated">Validated data</h2><p class="cc-txt">Measuring networks first publish hourly values straight from the instruments. After the year ends they check and correct them (calibrations, faulty hours) and publish the result as validated (“vastgesteld”) data. This page uses only those validated files, frozen as a snapshot, so the numbers will not change under you. A live layer with the last 48 hours may come later; it would be marked as provisional.</p><p class="cc-fact">Exception: the hours after midnight on 1 January 2026 (Chapter 3) are provisional, because validated 2026 data is not out yet</p><p class="cc-src">Source: <a href="https://data.rivm.nl/data/luchtmeetnet/readme.pdf" target="_blank" rel="noopener">RIVM Luchtmeetnet readme</a></p></section>
+      <section class="cc-term" data-k="localtime" hidden><h2 id="cc-h-localtime">Local time</h2><p class="cc-txt">RIVM stamps every measurement in UTC+1, Dutch winter time, all year round. People live by the clock on the wall, so this page moves summer hours one hour later: a value stamped 07:00 in July is shown at 08:00. Without this, the summer rush hour would look an hour early.</p><p class="cc-fact">Summer time in 2025: 30 March to 26 October</p><p class="cc-src">Source: <a href="https://data.rivm.nl/data/luchtmeetnet/readme.pdf" target="_blank" rel="noopener">RIVM readme (time zone of the files)</a></p></section>
+      <section class="cc-term" data-k="rivm" hidden><h2 id="cc-h-rivm">Luchtmeetnet</h2><p class="cc-txt">The Dutch air-quality monitoring network: RIVM's national network plus regional networks in Amsterdam, Rotterdam (DCMR), North Holland, West Brabant, Gelderland and South Limburg. Each station is classed by what it is meant to measure: traffic (beside a busy road), industrial, or background (away from direct sources), in a city or in the countryside.</p><p class="cc-fact" id="cc-nst">—</p><p class="cc-src">Source: <a href="https://data.rivm.nl/data/luchtmeetnet/" target="_blank" rel="noopener">data.rivm.nl/data/luchtmeetnet</a></p></section>
+      <section class="cc-term" data-k="median" hidden><h2 id="cc-h-median">Median and the middle half</h2><p class="cc-txt">The median is the middle value: half of all Mondays-to-Fridays at 08:00 were cleaner, half dirtier. It ignores a few extreme days, so it shows a typical day. The shaded band holds the middle half of days (25th to 75th percentile).</p><p class="cc-fact">About 260 weekdays, 52 Saturdays and 52 Sundays in 2025 feed each hour</p><p class="cc-src">Calculated from RIVM validated hourly data</p></section>
+      <section class="cc-term" data-k="mixing" hidden><h2 id="cc-h-mixing">Why the afternoon is cleaner</h2><p class="cc-txt">At night and in the early morning the air near the ground is often still and shallow, so exhaust stays close to where it is made. As the sun warms the ground, the air mixes upwards through a deep layer and the same pollution is spread through far more air. In the evening the layer collapses again, which is one reason NO₂ climbs after sunset.</p><p class="cc-fact">On this page this is the likely explanation for the timing; the data shows the timing, not the mechanism</p><p class="cc-src">Background: <a href="https://www.knmi.nl/kennis-en-datacentrum/uitleg/grenslaag" target="_blank" rel="noopener">KNMI on the boundary layer</a></p></section>
+      <section class="cc-term" data-k="wind" hidden><h2 id="cc-h-wind">Daily wind</h2><p class="cc-txt">Wind dilutes and carries pollution away. This page uses KNMI's daily vector-mean wind direction and daily mean speed from the nearest full KNMI weather station, because KNMI's hourly download returned no data when this story was built. A day's wind can turn, so a daily direction is only a rough guide to where an hour's air came from.</p><p class="cc-fact">Days are counted 00:00–24:00 UTC, as KNMI does</p><p class="cc-src">Source: <a href="https://www.daggegevens.knmi.nl/klimatologie/daggegevens" target="_blank" rel="noopener">KNMI daily data (DDVEC, FG)</a></p></section>
+      <section class="cc-term" data-k="fwban" hidden><h2 id="cc-h-fwban">The fireworks ban years</h2><p class="cc-txt">For the turns of the year 2020→21 and 2021→22 the Dutch government banned the sale and lighting of consumer fireworks, to keep pressure off hospitals during the COVID-19 pandemic. Illegal fireworks were still set off. Compare the peaks of those nights with the others.</p><p class="cc-fact">The peaks on this page are measured, not modelled; wind and weather differ between years too</p><p class="cc-src">Source: <a href="https://www.rijksoverheid.nl/onderwerpen/vuurwerk" target="_blank" rel="noopener">Rijksoverheid, fireworks</a></p></section>
+      <section class="cc-term" data-k="provisional" hidden><h2 id="cc-h-provisional">Provisional hours</h2><p class="cc-txt">The validated 2026 files are not published yet. For the night of 2025→26, the hours up to midnight are validated; the hours after midnight are RIVM's provisional data, which can still change when it is checked.</p><p class="cc-fact">RIVM reported a provisional PM₂.₅ peak of 530 µg/m³ in Veldhoven at New Year 2026; compare with the strips here</p><p class="cc-src">Sources: <a href="https://data.rivm.nl/data/luchtmeetnet/Actueel-jaar/" target="_blank" rel="noopener">RIVM Actueel-jaar files</a>; <a href="https://www.rivm.nl/nieuws/2026-begint-met-korte-tijd-smog-door-vuurwerk" target="_blank" rel="noopener">RIVM news</a></p></section>
+      <section class="cc-term" data-k="rose" hidden><h2 id="cc-h-rose">Pollution rose</h2><p class="cc-txt">Like a wind rose, but each bar's length is the average pollution on the days the wind came from that direction, not how often it did. A long bar points towards sources upwind: a motorway, a port, or a whole continent. Each shade is the share of that average contributed by days of one wind-speed class, so the shades add up to the bar.</p><p class="cc-fact">Calm or variable days (KNMI direction 0) are left out of the bars and counted in the middle</p><p class="cc-src">Calculated from RIVM and KNMI data</p></section>
+      <section class="cc-term" data-k="pairs" hidden><h2 id="cc-h-pairs">Station pairs</h2><p class="cc-txt">For every traffic station we take the nearest background station in the same town (city or suburban, not countryside) that measures the same pollutant. Pairs are real: both stations exist and both are listed by the networks. The background station stands for a side street or a park, not a specific street next to the busy one.</p><p class="cc-fact" id="cc-pairs-fact">—</p><p class="cc-src">Station types from <a href="https://data.rivm.nl/data/luchtmeetnet/Metadata/" target="_blank" rel="noopener">RIVM metadata</a></p></section>
+      <section class="cc-term" data-k="dose" hidden><h2 id="cc-h-dose">Exposure (µg/m³ × hours)</h2><p class="cc-txt">How much pollution you meet is roughly the concentration times the time you spend in it. Thirty minutes at 30 µg/m³ is 15 µg/m³·h; the same walk at 20 is 10. How much you actually inhale also depends on how hard you breathe, which this page leaves out.</p><p class="cc-fact">Uses the mean of each hour of the day for 2025 at the two stations; a walk starting at :30 spans two hours</p><p class="cc-src">Calculated from RIVM validated hourly data</p></section>
+      <section class="cc-term" data-k="satpm" hidden><h2 id="cc-h-satpm">Population-weighted PM₂.₅</h2><p class="cc-txt">For countries without dense station networks, researchers combine satellite observations, a chemical model and ground stations into a PM₂.₅ map, then average it over where people live. It is an estimate, not a measurement, and it differs from any single station.</p><p class="cc-fact">SatPM v5-gl-06, Washington University in St. Louis, 1998–2024</p><p class="cc-src">Source: <a href="https://ourworldindata.org/grapher/outdoor-air-pollution-exposure" target="_blank" rel="noopener">Our World in Data</a>; <a href="https://www.satpm.org/v5-gl-06" target="_blank" rel="noopener">SatPM</a></p></section>
+      <section class="cc-term" data-k="deaths" hidden><h2 id="cc-h-deaths">Deaths attributed to PM₂.₅</h2><p class="cc-txt">The EEA estimates how many deaths in each country would not have happened that year if PM₂.₅ had been at the WHO guideline level. These are statistical estimates from exposure and risk studies, not counted death certificates.</p><p class="cc-fact">EEA: “In 2022, 239,000 deaths in the EU could be attributed to exposure to PM₂.₅ concentrations above the WHO guideline … 45% fewer than in 2005.” Eurostat's later figures on this page differ slightly</p><p class="cc-src">Sources: <a href="https://www.eea.europa.eu/en/analysis/publications/harm-to-human-health-from-air-pollution-2024" target="_blank" rel="noopener">EEA, Harm to human health from air pollution (2024)</a>; <a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_11_52/default/table" target="_blank" rel="noopener">Eurostat sdg_11_52</a></p></section>
+      <section class="cc-term" data-k="longrun" hidden><h2 id="cc-h-longrun">The national lines</h2><p class="cc-txt">Each national line is the median of all stations of one kind that had a complete enough year. Stations open and close, so part of a change can come from the station set. PM₂.₅ has only been measured widely since about 2010.</p><p class="cc-fact" id="cc-longrun-fact">—</p><p class="cc-src">Source: <a href="https://data.rivm.nl/data/luchtmeetnet/Vastgesteld-jaar/Statistieken/" target="_blank" rel="noopener">RIVM validated annual statistics</a></p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="no2">NO₂</button><button type="button" class="cc-chip" data-term="pm25">PM₂.₅</button><button type="button" class="cc-chip" data-term="ugm3">µg/m³</button><button type="button" class="cc-chip" data-term="yardstick">Guideline or legal limit?</button><button type="button" class="cc-chip" data-term="validated">Validated data</button><button type="button" class="cc-chip" data-term="localtime">Local time</button><button type="button" class="cc-chip" data-term="rivm">Luchtmeetnet</button><button type="button" class="cc-chip" data-term="median">Median</button><button type="button" class="cc-chip" data-term="mixing">Why the afternoon is cleaner</button><button type="button" class="cc-chip" data-term="wind">Daily wind</button><button type="button" class="cc-chip" data-term="fwban">Fireworks ban</button><button type="button" class="cc-chip" data-term="provisional">Provisional hours</button><button type="button" class="cc-chip" data-term="rose">Pollution rose</button><button type="button" class="cc-chip" data-term="pairs">Station pairs</button><button type="button" class="cc-chip" data-term="dose">Exposure</button><button type="button" class="cc-chip" data-term="satpm">Population-weighted PM₂.₅</button><button type="button" class="cc-chip" data-term="deaths">Deaths attributed to PM₂.₅</button><button type="button" class="cc-chip" data-term="longrun">The national lines</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- core: data, time, state ----------
+  const AQ = window.AQ = {};
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  AQ.$ = $; AQ.$$ = $$;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  AQ.dur = (ms) => (RM.matches ? 0 : ms);
+  AQ.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  AQ.css = (n) => getComputedStyle($('#aq-root')).getPropertyValue(n).trim();
+
+  AQ.YARD = {
+    WHO: {name: 'WHO 2021 guideline', short: 'WHO guideline', NO2: {y: 10, d: 25}, PM25: {y: 5, d: 15}},
+    EU: {name: 'EU 2030 limit', short: 'EU 2030 limit', NO2: {y: 20, d: 50}, PM25: {y: 10, d: 25}},
+  };
+  AQ.POL = {NO2: 'NO₂', PM25: 'PM₂.₅'};
+  AQ.SECT = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+  AQ.SECT_LONG = ['north', 'north-north-east', 'north-east', 'east-north-east', 'east', 'east-south-east', 'south-east', 'south-south-east', 'south', 'south-south-west', 'south-west', 'west-south-west', 'west', 'west-north-west', 'north-west', 'north-north-west'];
+  AQ.DAYS = ['Weekdays', 'Saturdays', 'Sundays'];
+  AQ.hh = (h) => String(Math.floor(h) % 24).padStart(2, '0') + ':' + (h % 1 ? '30' : '00');
+  AQ.f0 = (v) => (v == null || isNaN(v) ? '—' : d3.format(',.0f')(v));
+  AQ.f1 = (v) => (v == null || isNaN(v) ? '—' : d3.format(',.1f')(v));
+  AQ.fv = (v) => (v == null || isNaN(v) ? '—' : Math.abs(v) < 9.95 ? d3.format('.1f')(v) : d3.format(',.0f')(v));
+  AQ.pct = (r) => (r >= 0 ? '+' : '−') + Math.round(Math.abs(r * 100)) + '%';
+  AQ.median = (a) => d3.median(a);
+
+  const typeLabel = (s) => s.type === 'traffic' ? (s.area === 'rural' ? 'traffic · motorway' : 'traffic · city') : s.type === 'industrial' ? 'industrial · ' + (s.area === 'rural' ? 'countryside' : 'city') : 'background · ' + (s.area === 'rural' ? 'countryside' : s.area === 'suburban' ? 'suburb' : 'city');
+  AQ.typeLabel = typeLabel;
+
+  // stations
+  const H = dash.data('hourly').data, N = H.n;
+  const ST = dash.data('stations').data.map((r) => ({id: r.id, name: r.name, place: r.place, lat: +r.lat, lon: +r.lon, type: r.type, area: r.area, net: r.net,
+    knmi: String(r.knmi), knmiKm: +r.knmi_km, NO2: r.no2_mean == null ? null : +r.no2_mean, PM25: r.pm25_mean == null ? null : +r.pm25_mean}));
+  AQ.ST = ST; AQ.byId = new Map(ST.map((s) => [s.id, s]));
+  AQ.has = (id, pol) => !!(H.s[id] && H.s[id][pol]);
+  AQ.short = (s) => { const p = s.place, n = s.name; if (n.toLowerCase().startsWith(p.toLowerCase())) { const t = n.slice(p.length).replace(/^[\s-]+/, ''); if (t) return t; } return n; };
+
+  // hourly decoding: 1 char per hour, see build_hourly.py
+  const LUT = new Int16Array(128); for (let k = 0; k < H.alph.length; k++) LUT[H.alph.charCodeAt(k)] = k;
+  const ESC = H.esc.charCodeAt(0), MISS = H.miss.charCodeAt(0), OFF = H.offset;
+  const decode = (s) => {
+    const out = new Float32Array(N); let i = 0, j = 0;
+    while (i < s.length && j < N) {
+      const c = s.charCodeAt(i);
+      if (c === MISS) { out[j++] = NaN; i++; }
+      else if (c === ESC) { out[j++] = LUT[s.charCodeAt(i + 1)] * 90 + LUT[s.charCodeAt(i + 2)] - OFF; i += 3; }
+      else { out[j++] = LUT[c] - OFF; i++; }
+    }
+    return out;
+  };
+  const cache = new Map();
+  AQ.series = (id, pol) => { const k = id + pol; if (!cache.has(k)) cache.set(k, AQ.has(id, pol) ? decode(H.s[id][pol]) : null); return cache.get(k); };
+
+  // time index: i = hours since 2025-01-01 00:00 UTC+1; local = UTC+1 (+1 h in summer time)
+  const T0 = Date.UTC(H.year - 1, 11, 31, 23), D0 = Date.UTC(H.year, 0, 1), dst0 = H.dst[0], dst1 = H.dst[1];
+  const T = AQ.T = {lh: new Uint8Array(N), dow: new Uint8Array(N), dtype: new Uint8Array(N), doy: new Uint16Array(N), ring: new Uint8Array(N), mon: new Uint8Array(N), uday: new Int16Array(N)};
+  for (let i = 0; i < N; i++) {
+    const ut = T0 + i * 36e5, loc = new Date(ut + (i >= dst0 && i < dst1 ? 2 : 1) * 36e5);
+    T.lh[i] = loc.getUTCHours();
+    const dw = (loc.getUTCDay() + 6) % 7; T.dow[i] = dw; T.dtype[i] = dw < 5 ? 0 : dw === 5 ? 1 : 2;
+    const doy = Math.round((Date.UTC(loc.getUTCFullYear(), loc.getUTCMonth(), loc.getUTCDate()) - D0) / 864e5);
+    T.doy[i] = doy; T.ring[i] = Math.min(51, Math.floor(doy / 7)); T.mon[i] = loc.getUTCMonth();
+    T.uday[i] = Math.floor((ut - D0) / 864e5);
+  }
+  AQ.N = N; AQ.YEAR = H.year;
+  AQ.dayDate = (d) => new Date(D0 + d * 864e5);
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  AQ.MON = MON;
+  AQ.dstr = (d) => { const x = AQ.dayDate(d); return x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; };
+  AQ.ringLabel = (r) => { const a = r * 7, b = r === 51 ? 364 : r * 7 + 6; return AQ.dstr(a) + '–' + AQ.dstr(b); };
+
+  // daily means per UTC day (KNMI days are 00-24 UT); need >= 18 measured hours
+  const dcache = new Map();
+  AQ.daily = (id, pol) => {
+    const k = id + pol; if (dcache.has(k)) return dcache.get(k);
+    const v = AQ.series(id, pol), out = new Float32Array(365).fill(NaN);
+    if (v) for (let d = 0; d < 365; d++) { let s = 0, c = 0; for (let i = 24 * d + 1; i <= 24 * d + 24 && i < N; i++) { const x = v[i]; if (x === x) { s += x; c++; } } if (c >= 18) out[d] = s / c; }
+    dcache.set(k, out); return out;
+  };
+
+  // per day-type and hour: quantiles of the hourly values
+  const pcache = new Map();
+  AQ.profile = (id, pol) => {
+    const k = id + pol; if (pcache.has(k)) return pcache.get(k);
+    const v = AQ.series(id, pol); if (!v) return null;
+    const b = [0, 1, 2].map(() => d3.range(24).map(() => []));
+    for (let i = 0; i < N; i++) { const x = v[i]; if (x === x) b[T.dtype[i]][T.lh[i]].push(x); }
+    const out = b.map((rows) => rows.map((a) => { a.sort(d3.ascending); return {p25: d3.quantileSorted(a, 0.25), p50: d3.quantileSorted(a, 0.5), p75: d3.quantileSorted(a, 0.75), mean: d3.mean(a), n: a.length}; }));
+    pcache.set(k, out); return out;
+  };
+  // average number of hours per day above a level, by day type (days with >= 18 measured hours)
+  AQ.hoursAbove = (id, pol, th) => {
+    const v = AQ.series(id, pol); if (!v) return null;
+    const cnt = new Float32Array(366), val = new Uint8Array(366), ty = new Uint8Array(366);
+    for (let i = 0; i < N; i++) { const x = v[i]; const d = T.doy[i]; ty[d] = T.dtype[i]; if (x === x) { val[d]++; if (x > th) cnt[d]++; } }
+    return [0, 1, 2].map((t) => { let s = 0, n = 0; for (let d = 0; d < 365; d++) if (ty[d] === t && val[d] >= 18) { s += cnt[d] * 24 / val[d]; n++; } return n ? s / n : NaN; });
+  };
+
+  // wind
+  const W = dash.data('wind').data.st;
+  AQ.W = W;
+  AQ.sectorOfDay = (knmi, d) => { const w = W[knmi]; if (!w || d < 0 || d > 364) return -1; const dd = w.dd[d]; if (dd < 0) return -1; if (dd === 0 || dd > 360) return -2; return Math.round(dd / 22.5) % 16; };
+
+  // ---------- colour scale against the yardstick ----------
+  let scale = null;
+  AQ.colorScale = () => {
+    if (!scale) scale = d3.scaleLinear().domain([-2, -1.333, -0.667, 0, 0.75, 1.5, 2.25, 3])
+      .range(['--aq-lo3', '--aq-lo2', '--aq-lo1', '--aq-mid', '--aq-hi1', '--aq-hi2', '--aq-hi3', '--aq-hi4'].map(AQ.css)).interpolate(d3.interpolateLab).clamp(true);
+    return scale;
+  };
+  AQ.color = (v, y) => (v == null || isNaN(v) ? AQ.css('--aq-missing') : AQ.colorScale()(Math.log2(Math.max(v, 0.1) / y)));
+  AQ.legend = (el, y) => {
+    el.replaceChildren();
+    const W_ = Math.min(420, Math.max(240, el.clientWidth || 300)), Hh = 46, m = 14;
+    const svg = d3.select(el).append('svg').attr('class', 'aq-svg').attr('width', W_).attr('height', Hh).attr('role', 'img')
+      .attr('aria-label', 'Colour scale: grey at the yardstick of ' + y + ' µg/m³, blue below, red above, darkest at eight times the yardstick');
+    const id = 'aqg' + Math.random().toString(36).slice(2, 7);
+    const g = svg.append('defs').append('linearGradient').attr('id', id);
+    d3.range(0, 1.0001, 0.05).forEach((t) => g.append('stop').attr('offset', t).attr('stop-color', AQ.colorScale()(-2 + 5 * t)));
+    const x = d3.scaleLinear().domain([-2, 3]).range([m, W_ - m]);
+    svg.append('rect').attr('x', m).attr('y', 4).attr('width', W_ - 2 * m).attr('height', 12).attr('rx', 3).attr('fill', `url(#${id})`);
+    [[-2, '¼×'], [-1, '½×'], [0, ''], [1, '2×'], [2, '4×'], [3, '8×']].forEach(([t, lab]) => {
+      svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 16).attr('y2', 21).attr('class', 'axis');
+      svg.append('text').attr('x', x(t)).attr('y', 32).attr('text-anchor', t === -2 ? 'start' : t === 3 ? 'end' : 'middle').text(AQ.fv(y * Math.pow(2, t)) + (t === 0 ? '' : ''));
+      svg.append('text').attr('x', x(t)).attr('y', 44).attr('text-anchor', t === -2 ? 'start' : t === 3 ? 'end' : 'middle').attr('class', t === 0 ? 't-ink t-b' : '').text(t === 0 ? 'yardstick' : lab);
+    });
+  };
+
+  // ---------- tooltip helper ----------
+  AQ.tip = (host) => {
+    let t = host.querySelector(':scope > .aq-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'aq-tip'; t.hidden = true; host.appendChild(t); }
+    return {
+      show(html, x, y) {
+        t.innerHTML = html; t.hidden = false; t.style.left = '0px'; t.style.top = '0px';
+        const W_ = host.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+        let left = x + 14; if (left + tw > W_) left = x - tw - 14; if (left < 0) left = Math.max(0, Math.min(W_ - tw, x - tw / 2));
+        let top = y - th - 12; if (top < 0) top = y + 16;
+        t.style.left = left + 'px'; t.style.top = top + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  };
+
+  // ---------- state + pub/sub ----------
+  let saved = null; try { saved = localStorage.getItem('cc-air-station'); } catch (e) { /* storage blocked */ }
+  const both = (s) => AQ.has(s.id, 'NO2') && AQ.has(s.id, 'PM25');
+  const pickPreset = (kind) => {
+    const c = ST.filter(both);
+    if (kind === 'traffic') return c.filter((s) => s.type === 'traffic').sort((a, b) => b.NO2 - a.NO2)[0];
+    if (kind === 'rural') return c.filter((s) => s.type === 'background' && s.area === 'rural').sort((a, b) => a.NO2 - b.NO2)[0];
+    const u = c.filter((s) => s.type === 'background' && s.area === 'urban').sort((a, b) => a.NO2 - b.NO2);
+    return u[Math.floor(u.length / 2)];
+  };
+  AQ.PRESET = {traffic: pickPreset('traffic'), urban: pickPreset('urban'), rural: pickPreset('rural')};
+  const def = AQ.byId.get(saved) || AQ.byId.get('NL10643') || AQ.PRESET.urban;
+  const S = AQ.S = {station: def.id, pol: 'NO2', yard: 'WHO', view: 'clock', split: false, sector: null, season: 'all', wmax: 12,
+    nyeYear: 2024, nyeSort: 'peak', nyeAll: false, guess: {hour: 8, val: null, revealed: false}, walk: {city: null, pair: null, route: 'busy', day: 0, dep: 16, touched: false},
+    scale: 'NL', wyear: 2024, geo: 'NL'};
+  const subs = [];
+  AQ.on = (keys, fn) => subs.push({keys, fn});
+  AQ.set = (patch) => {
+    Object.assign(S, patch); const ks = Object.keys(patch);
+    subs.forEach((s) => { if (s.keys === '*' || s.keys.some((k) => ks.includes(k))) { try { s.fn(); } catch (e) { console.error('[air]', e); } } });
+  };
+  AQ.yv = () => AQ.YARD[S.yard][S.pol].y;
+  AQ.dv = () => AQ.YARD[S.yard][S.pol].d;
+  // the station used for the current pollutant: yours, or the nearest one that measures it
+  const dist = (a, b) => { const k = Math.cos((a.lat + b.lat) / 2 * Math.PI / 180); return Math.hypot(a.lat - b.lat, (a.lon - b.lon) * k) * 111.2; };
+  AQ.dist = dist;
+  AQ.cur = (pol) => {
+    pol = pol || S.pol; const me = AQ.byId.get(S.station);
+    if (AQ.has(me.id, pol)) return me;
+    return ST.filter((s) => AQ.has(s.id, pol)).sort((a, b) => dist(a, me) - dist(b, me))[0];
+  };
+})();
+</script>
+<script>
+(() => {
+  // ---------- sticky bar + station picker ----------
+  const {$, $$, S} = AQ;
+  const bar = () => {
+    const me = AQ.byId.get(S.station), cur = AQ.cur();
+    $('#aq-stname').textContent = me.name;
+    $('#aq-sttm').className = 'aq-tm ' + me.type;
+    $('#aq-sttype').textContent = cur.id === me.id ? AQ.typeLabel(me) : AQ.POL[S.pol] + ' from ' + AQ.short(cur) + ' (' + Math.round(AQ.dist(me, cur)) + ' km)';
+    $('#aq-stbtn').setAttribute('aria-label', 'Your station: ' + me.name + ', ' + AQ.typeLabel(me) + (cur.id === me.id ? '' : '. It does not measure ' + AQ.POL[S.pol] + '; showing ' + cur.name) + '. Change station');
+    $$('[data-pol]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pol === S.pol)));
+    $$('[data-yard]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.yard === S.yard)));
+    $$('.aq-polname').forEach((e) => { e.textContent = AQ.POL[S.pol]; });
+  };
+  AQ.on(['station', 'pol', 'yard'], bar);
+  $$('[data-pol]').forEach((b) => b.addEventListener('click', () => AQ.set({pol: b.dataset.pol})));
+  $$('[data-yard]').forEach((b) => b.addEventListener('click', () => AQ.set({yard: b.dataset.yard})));
+  AQ.choose = (id) => { try { localStorage.setItem('cc-air-station', id); } catch (e) { /* ignore */ } AQ.set({station: id, sector: null}); };
+  $$('[data-preset]').forEach((b) => b.addEventListener('click', () => { AQ.choose(AQ.PRESET[b.dataset.preset].id); if (b.closest('#aq-pick')) close(); }));
+  AQ.on(['station'], () => $$('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(AQ.PRESET[b.dataset.preset].id === S.station))));
+
+  // picker dialog
+  const X = $('#aq-pick'), P = X.querySelector('.panel'); let back = null;
+  const open = () => { back = document.activeElement; X.hidden = false; document.documentElement.style.overflow = 'hidden'; $('#aq-search').value = ''; list(); map(); setTimeout(() => $('#aq-search').focus({preventScroll: true}), 30); };
+  const close = () => { if (X.hidden) return; X.hidden = true; document.documentElement.style.overflow = ''; if (back) back.focus({preventScroll: true}); };
+  $('#aq-stbtn').addEventListener('click', open);
+  X.addEventListener('click', (e) => { if (e.target.closest('[data-pick-close]')) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (X.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'Tab') { const f = [...P.querySelectorAll('button,input,[tabindex="0"]')].filter((n) => n.offsetParent); const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  });
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const matches = () => { const q = norm($('#aq-search').value.trim()); return AQ.ST.filter((s) => !q || norm(s.name + ' ' + s.place).includes(q)); };
+  const list = () => {
+    const ul = $('#aq-list'), m = matches().sort((a, b) => a.place.localeCompare(b.place) || a.name.localeCompare(b.name));
+    $('#aq-pick-cnt').textContent = m.length + ' of ' + AQ.ST.length + ' stations.';
+    ul.replaceChildren(...m.map((s) => {
+      const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-current', String(s.id === S.station));
+      const v = s[S.pol];
+      b.innerHTML = `<i class="aq-tm ${s.type}" aria-hidden="true"></i><span><span>${AQ.esc(s.name)}</span><br><span class="meta">${AQ.esc(AQ.typeLabel(s))}</span></span><span class="v">${v == null ? 'no ' + AQ.POL[S.pol] : AQ.POL[S.pol] + ' ' + AQ.f1(v)}</span>`;
+      b.addEventListener('click', () => { AQ.choose(s.id); close(); });
+      li.appendChild(b); return li;
+    }));
+    if (!m.length) { const li = document.createElement('li'); li.className = 'dw-muted'; li.textContent = 'No station matches. Try a nearby town or clear the search.'; ul.appendChild(li); }
+  };
+  $('#aq-search').addEventListener('input', () => { list(); map(); });
+  const map = () => {
+    const el = $('#aq-map'); el.replaceChildren();
+    const W_ = Math.min(el.clientWidth || 300, 460), H_ = Math.round(W_ * 1.08);
+    const nl = dash.data('nl').data;
+    const proj = d3.geoMercator().fitSize([W_ - 8, H_ - 8], nl), path = d3.geoPath(proj);
+    const svg = d3.select(el).append('svg').attr('class', 'aq-svg').attr('width', W_).attr('height', H_).attr('role', 'group').attr('aria-label', 'Map of the stations in the Netherlands');
+    svg.append('path').attr('d', path(nl)).attr('fill', AQ.css('--aq-paper')).attr('stroke', AQ.css('--aq-line')).attr('transform', 'translate(4,4)');
+    const g = svg.append('g').attr('transform', 'translate(4,4)');
+    const shown = new Set(matches().map((s) => s.id));
+    const sym = {background: d3.symbolCircle, traffic: d3.symbolSquare, industrial: d3.symbolTriangle};
+    const tip = AQ.tip(el);
+    AQ.ST.slice().sort((a, b) => (a.id === S.station) - (b.id === S.station)).forEach((s) => {
+      const [x, y] = proj([s.lon, s.lat]), on = shown.has(s.id), me = s.id === S.station, has = AQ.has(s.id, S.pol);
+      const col = AQ.css(s.type === 'traffic' ? '--aq-traffic' : s.type === 'industrial' ? '--aq-ind' : '--aq-bg');
+      const n = g.append('g').attr('transform', `translate(${x},${y})`).attr('tabindex', 0).attr('role', 'button').style('cursor', 'pointer')
+        .attr('aria-label', s.name + ', ' + AQ.typeLabel(s) + (has ? '' : ', no ' + AQ.POL[S.pol])).style('opacity', on ? 1 : 0.18);
+      n.append('circle').attr('r', 12).attr('fill', 'transparent');
+      if (me) n.append('circle').attr('r', 10).attr('fill', 'none').attr('stroke', AQ.css('--aq-you')).attr('stroke-width', 3);
+      n.append('path').attr('d', d3.symbol(sym[s.type], me ? 90 : 46)()).attr('fill', has ? col : AQ.css('--aq-card')).attr('stroke', has ? AQ.css('--aq-card') : col).attr('stroke-width', has ? 1 : 1.8);
+      const pick = () => { AQ.choose(s.id); close(); };
+      n.on('click', pick).on('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } })
+        .on('pointerenter focus', () => tip.show(`<b>${AQ.esc(s.name)}</b><br>${AQ.esc(AQ.typeLabel(s))}`, x + 4, y + 4)).on('pointerleave blur', () => tip.hide());
+    });
+  };
+  AQ.on(['station', 'pol'], () => { if (!X.hidden) { list(); map(); } });
+})();
+</script>
+
+<script>
+(() => {
+  // ---------- Chapter 1: the breathing clock ----------
+  const {$, $$, S, T} = AQ;
+  const el = $('#c1-fig');
+  let built = null; // {key, panels:[{svg, cells, ...}]}
+  let focusCell = {r: 0, h: 8};
+
+  const matFor = (v, f) => {
+    const s = new Float64Array(1248), c = new Uint16Array(1248);
+    for (let i = 0; i < AQ.N; i++) { if (f && !f(i)) continue; const x = v[i]; if (x !== x) continue; const k = T.ring[i] * 24 + T.lh[i]; s[k] += x; c[k]++; }
+    const m = new Float32Array(1248); for (let k = 0; k < 1248; k++) m[k] = c[k] ? s[k] / c[k] : NaN;
+    return {m, c};
+  };
+  AQ.matFor = matFor;
+  const sectorFilter = () => {
+    if (S.sector == null) return null;
+    const k = AQ.cur().knmi;
+    return (i) => AQ.sectorOfDay(k, T.uday[i]) === S.sector;
+  };
+  const panelsSpec = () => {
+    const sf = sectorFilter();
+    const base = S.split ? [{lab: 'Monday to Friday', f: (i) => T.dtype[i] === 0}, {lab: 'Saturday and Sunday', f: (i) => T.dtype[i] > 0}] : [{lab: null, f: null}];
+    return base.map((p) => ({lab: p.lab, f: sf && p.f ? (i) => p.f(i) && sf(i) : sf || p.f}));
+  };
+  const MONTH_RING = AQ.MON.map((_, m) => Math.floor(Math.round((Date.UTC(AQ.YEAR, m, 1) - Date.UTC(AQ.YEAR, 0, 1)) / 864e5) / 7));
+
+  const build = (W) => {
+    el.replaceChildren();
+    const specs = panelsSpec(), two = specs.length === 2, side = two && W >= 620;
+    const panels = specs.map((sp, pi) => {
+      const wrap = document.createElement('div');
+      wrap.style.display = side ? 'inline-block' : 'block'; wrap.style.width = side ? 'calc(50% - 8px)' : '100%'; wrap.style.verticalAlign = 'top';
+      if (side && pi === 0) wrap.style.marginRight = '16px';
+      el.appendChild(wrap);
+      const PW = side ? (W - 16) / 2 : W;
+      if (sp.lab) { const h = document.createElement('p'); h.className = 'aq-h3'; h.style.textAlign = S.view === 'clock' ? 'center' : 'left'; h.textContent = sp.lab; wrap.appendChild(h); }
+      const host = document.createElement('div'); host.style.position = 'relative'; wrap.appendChild(host);
+      return S.view === 'clock' ? buildClock(host, Math.min(PW, two && !side ? 460 : 560), pi) : buildGrid(host, PW, pi);
+    });
+    return {panels};
+  };
+
+  const cellsData = d3.range(1248).map((k) => ({k, r: Math.floor(k / 24), h: k % 24}));
+  const buildClock = (host, size, pi) => {
+    const pad = 22, R = size / 2 - pad, r0 = R * 0.2, rw = (R - r0) / 52, cx = size / 2, cy = size / 2;
+    const svg = d3.select(host).append('svg').attr('class', 'aq-svg').attr('width', size).attr('height', size).attr('tabindex', 0)
+      .style('display', 'block').style('margin', '0 auto').style('touch-action', 'pan-y');
+    const g = svg.append('g').attr('transform', `translate(${cx},${cy})`);
+    const arc = d3.arc();
+    const A = Math.PI * 2 / 24;
+    const cells = g.append('g').selectAll('path').data(cellsData).join('path')
+      .attr('d', (d) => arc({innerRadius: r0 + d.r * rw, outerRadius: r0 + (d.r + 1) * rw + 0.35, startAngle: d.h * A, endAngle: (d.h + 1) * A + 0.004}))
+      .attr('fill', AQ.css('--aq-missing'));
+    // hour labels
+    [0, 3, 6, 9, 12, 15, 18, 21].forEach((h) => {
+      const a = (h + 0.5) * A - Math.PI / 2;
+      g.append('text').attr('x', Math.cos(a) * (R + 12)).attr('y', Math.sin(a) * (R + 12)).attr('dy', '0.35em').attr('text-anchor', 'middle').attr('class', h === 0 ? 't-ink t-b' : '').text(AQ.hh(h).slice(0, 2));
+    });
+    // month marks along the midnight spoke
+    [[0, 'Jan'], [3, 'Apr'], [6, 'Jul'], [9, 'Oct']].forEach(([m, lab]) => {
+      const rr = r0 + MONTH_RING[m] * rw;
+      g.append('circle').attr('r', rr).attr('fill', 'none').attr('stroke', AQ.css('--aq-card')).attr('stroke-width', 0.8).attr('opacity', 0.9).attr('pointer-events', 'none');
+      if (m) g.append('text').attr('x', -3).attr('y', -rr - 1).attr('text-anchor', 'end').attr('class', 't-ink halo').style('font-size', '10.5px').attr('pointer-events', 'none').text(lab);
+    });
+    g.append('text').attr('x', -3).attr('y', -R - 1).attr('text-anchor', 'end').attr('class', 't-ink halo').style('font-size', '10.5px').text('Dec');
+    const center = g.append('g').attr('pointer-events', 'none');
+    const hl = g.append('path').attr('fill', 'none').attr('stroke', AQ.css('--aq-ink')).attr('stroke-width', 1.5).attr('pointer-events', 'none').style('opacity', 0);
+    const locate = (ev) => {
+      const [x, y] = d3.pointer(ev, g.node()); const rr = Math.hypot(x, y);
+      if (rr < r0 || rr > R) return null;
+      let a = Math.atan2(x, -y); if (a < 0) a += Math.PI * 2;
+      return {r: Math.min(51, Math.floor((rr - r0) / rw)), h: Math.floor(a / A) % 24};
+    };
+    const place = (c) => { const a = (c.h + 0.5) * A - Math.PI / 2, rr = r0 + (c.r + 0.5) * rw; return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]; };
+    const outline = (c) => arc({innerRadius: r0 + c.r * rw, outerRadius: r0 + (c.r + 1) * rw, startAngle: c.h * A, endAngle: (c.h + 1) * A});
+    return {kind: 'clock', svg, cells, center, hl, locate, place, outline, size, host, pi, r0};
+  };
+  const buildGrid = (host, W, pi) => {
+    const ml = 34, mt = 18, cw = (W - ml - 4) / 24, ch = W < 500 ? 6 : 7, Hh = mt + ch * 52 + 4;
+    const svg = d3.select(host).append('svg').attr('class', 'aq-svg').attr('width', W).attr('height', Hh).attr('tabindex', 0).style('display', 'block').style('touch-action', 'pan-y');
+    const g = svg.append('g').attr('transform', `translate(${ml},${mt})`);
+    const cells = g.append('g').selectAll('rect').data(cellsData).join('rect')
+      .attr('x', (d) => d.h * cw).attr('y', (d) => d.r * ch).attr('width', cw + 0.3).attr('height', ch + 0.3).attr('fill', AQ.css('--aq-missing'));
+    [0, 6, 12, 18, 23].forEach((h) => g.append('text').attr('x', (h + 0.5) * cw).attr('y', -6).attr('text-anchor', 'middle').text(AQ.hh(h).slice(0, 2)));
+    AQ.MON.forEach((m, i) => { if (i % 2 === 0) g.append('text').attr('x', -6).attr('y', (MONTH_RING[i] + 0.5) * ch).attr('dy', '0.35em').attr('text-anchor', 'end').text(m); });
+    const hl = g.append('rect').attr('fill', 'none').attr('stroke', AQ.css('--aq-ink')).attr('stroke-width', 1.5).attr('pointer-events', 'none').style('opacity', 0);
+    const locate = (ev) => { const [x, y] = d3.pointer(ev, g.node()); if (x < 0 || y < 0 || x >= cw * 24 || y >= ch * 52) return null; return {r: Math.floor(y / ch), h: Math.floor(x / cw)}; };
+    const place = (c) => [ml + (c.h + 0.5) * cw, mt + (c.r + 0.5) * ch];
+    return {kind: 'grid', svg, cells, hl, locate, place, cw, ch, host, pi, rect: true};
+  };
+
+  const tipHtml = (st, c, v, cnt, lab) => {
+    const y = AQ.yv(), yd = AQ.YARD[S.yard];
+    if (v !== v) return `<b>Week of ${AQ.ringLabel(c.r)}</b>, ${AQ.hh(c.h)}–${AQ.hh(c.h + 1)}<br>No measurements${S.sector != null ? ' on days with this wind' : ''}`;
+    return `<b>Week of ${AQ.ringLabel(c.r)}</b>${lab ? ' · ' + lab : ''}<br>${AQ.hh(c.h)}–${AQ.hh(c.h + 1)}: <b>${AQ.fv(v)} µg/m³</b> ${AQ.POL[S.pol]}<br>${(v / y).toFixed(1)}× the ${yd.short} (${y})<br><span class="dw-muted">mean of ${cnt} hour${cnt === 1 ? '' : 's'}</span>`;
+  };
+
+  const render = () => {
+    const st = AQ.cur(), v = AQ.series(st.id, S.pol), y = AQ.yv();
+    const W = Math.max(260, el.clientWidth);
+    const key = [W, S.view, S.split, S.sector != null].join('|');
+    if (!built || built.key !== key) { built = build(W); built.key = key; }
+    const specs = panelsSpec();
+    const dur = AQ.dur(450);
+    built.panels.forEach((P, pi) => {
+      const {m, c} = matFor(v, specs[pi].f);
+      P.m = m; P.c = c;
+      P.cells.transition().duration(dur).attr('fill', (d) => AQ.color(m[d.k], y));
+      if (P.center) {
+        P.center.selectAll('*').remove();
+        let s = 0, n = 0; for (let k = 0; k < 1248; k++) if (m[k] === m[k]) { s += m[k] * c[k]; n += c[k]; }
+        const mean = n ? s / n : NaN;
+        P.center.append('text').attr('y', -10).attr('text-anchor', 'middle').attr('class', 't-ink').style('font-size', '11px').text(AQ.POL[S.pol]);
+        P.center.append('text').attr('y', 9).attr('text-anchor', 'middle').attr('class', 't-ink t-b').style('font-size', P.size < 330 ? '14px' : '17px').text(AQ.fv(mean));
+        P.center.append('text').attr('y', 22).attr('text-anchor', 'middle').style('font-size', P.size < 330 ? '9px' : '10px').text(S.sector != null || specs[pi].f ? 'mean' : (P.size < 330 ? 'mean' : 'year mean'));
+      }
+      const tip = AQ.tip(P.host), lab = specs[pi].lab;
+      const show = (cc, fromKey) => {
+        if (!cc) { tip.hide(); P.hl.style('opacity', 0); return; }
+        const vv = P.m[cc.r * 24 + cc.h], [px, py] = P.place(cc);
+        tip.show(tipHtml(st, cc, vv, P.c[cc.r * 24 + cc.h], lab), px, py);
+        if (P.rect) P.hl.attr('x', cc.h * P.cw).attr('y', cc.r * P.ch).attr('width', P.cw).attr('height', P.ch).style('opacity', 1);
+        else P.hl.attr('d', P.outline(cc)).style('opacity', 1);
+        if (fromKey) $('#c1-live').textContent = `Week of ${AQ.ringLabel(cc.r)}, ${AQ.hh(cc.h)}: ${vv === vv ? AQ.fv(vv) + ' µg/m³' : 'no data'}`;
+      };
+      P.svg.on('pointermove pointerdown', (ev) => show(P.locate(ev))).on('pointerleave', () => show(null))
+        .on('keydown', (ev) => {
+          const k = ev.key; if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(k)) return; ev.preventDefault();
+          const rect = P.kind === 'grid';
+          if (k === 'ArrowLeft') focusCell.h = (focusCell.h + 23) % 24; if (k === 'ArrowRight') focusCell.h = (focusCell.h + 1) % 24;
+          if (k === (rect ? 'ArrowDown' : 'ArrowUp')) focusCell.r = Math.min(51, focusCell.r + 1); if (k === (rect ? 'ArrowUp' : 'ArrowDown')) focusCell.r = Math.max(0, focusCell.r - 1);
+          show(focusCell, true);
+        }).on('focus', () => show(focusCell, true)).on('blur', () => show(null));
+      P.svg.attr('aria-label', `Breathing clock of ${AQ.POL[S.pol]} at ${st.name}${lab ? ', ' + lab : ''}: 24 hours by 52 weeks. Use the arrow keys to read cells.`);
+    });
+    AQ.legend($('#c1-legend'), y);
+    $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === S.view)));
+    $$('[data-split]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.split === (S.split ? '1' : '0'))));
+    // banner for the wind filter
+    const bn = $('#c1-banner');
+    if (S.sector != null) {
+      const k = st.knmi; let nd = 0; for (let d = 0; d < 365; d++) if (AQ.sectorOfDay(k, d) === S.sector) nd++;
+      $('#c1-banner-t').innerHTML = `Showing only the <b>${nd} days</b> when the daily wind at ${AQ.esc(AQ.W[k].name)} came from the <b>${AQ.SECT_LONG[S.sector]}</b> (${AQ.SECT[S.sector]}), picked in Chapter 4. Blank cells: no such day that week.`;
+      bn.hidden = false;
+    } else bn.hidden = true;
+    take(st, v, y);
+  };
+
+  const take = (st, v, y) => {
+    const p = AQ.profile(st.id, S.pol); if (!p) return;
+    const wd = p[0].map((q) => q.p50), su = p[2].map((q) => q.p50);
+    const mh = d3.range(5, 11).reduce((a, h) => (wd[h] > wd[a] ? h : a), 5), eh = d3.range(16, 24).reduce((a, h) => (wd[h] > wd[a] ? h : a), 16);
+    let above = 0, n = 0, win = [0, 0], sum = [0, 0];
+    for (let i = 0; i < AQ.N; i++) { const x = v[i]; if (x !== x) continue; n++; if (x > y) above++; const mo = T.mon[i]; if (mo === 11 || mo <= 1) { win[0] += x; win[1]++; } if (mo >= 5 && mo <= 7) { sum[0] += x; sum[1]++; } }
+    const ws = (win[0] / win[1]) / (sum[0] / sum[1]);
+    const yd = AQ.YARD[S.yard];
+    const tail = S.pol === 'NO2' ? 'NO₂ comes from exhaust nearby, so it keeps the traffic’s time: two rush hours on weekdays, flatter weekends, and a stronger pattern in winter, when the air mixes less.' : 'Fine particles are mostly regional: they follow the weather and the season more than the clock, so the clock shows bands of dirty weeks rather than rush-hour spokes.';
+    $('#c1-take').innerHTML = `<b>What it shows:</b> At ${AQ.esc(st.name)}, the typical weekday peaks at <b>${AQ.hh(mh)}</b> (${AQ.fv(wd[mh])} µg/m³, median) and again at <b>${AQ.hh(eh)}</b> (${AQ.fv(wd[eh])}); on Sundays the ${AQ.hh(mh)} level is ${AQ.fv(su[mh])}. Winter (Dec–Feb) averaged <b>${ws.toFixed(1)}×</b> the summer level (Jun–Aug). <b>${Math.round(above / n * 100)}%</b> of the year's hours were above the ${yd.short} level of ${y} µg/m³. ${tail}`;
+  };
+
+  $$('[data-view]').forEach((b) => b.addEventListener('click', () => AQ.set({view: b.dataset.view})));
+  $$('[data-split]').forEach((b) => b.addEventListener('click', () => AQ.set({split: b.dataset.split === '1'})));
+  $('#c1-clear').addEventListener('click', () => AQ.set({sector: null}));
+  AQ.on(['station', 'pol', 'yard', 'view', 'split', 'sector', 'resize'], render);
+  if (el.clientWidth < 300) S.view = 'grid'; // phones under ~350 px get the linear grid; 375–390 px phones keep the clock
+  AQ.render1 = render;
+})();
+</script>
+<script>
+(() => {
+  // ---------- Chapter 2: guess Sunday ----------
+  const {$, $$, S} = AQ;
+  const el = $('#c2-fig'), hourIn = $('#c2-hour'), valIn = $('#c2-val');
+  let drawn = null;
+
+  // nationwide: where is the cleanest hour of the week? (cached per pollutant)
+  const nat = {};
+  AQ.national = (pol) => {
+    if (nat[pol]) return nat[pol];
+    const rows = AQ.ST.filter((s) => AQ.has(s.id, pol)).map((s) => {
+      const p = AQ.profile(s.id, pol); let best = {t: 0, h: 0, v: Infinity};
+      p.forEach((row, t) => row.forEach((q, h) => { if (q.p50 < best.v) best = {t, h, v: q.p50}; }));
+      const sunMin = d3.range(24).reduce((a, h) => (p[2][h].p50 < p[2][a].p50 ? h : a), 0);
+      return {s, best, sunMin, r8: p[2][8].p50 / p[0][8].p50};
+    });
+    const sun = rows.filter((r) => r.best.t === 2);
+    const hours = d3.rollups(sun, (v) => v.length, (r) => r.best.h).sort((a, b) => b[1] - a[1]);
+    nat[pol] = {rows, n: rows.length, sun: sun.length, modeHour: hours.length ? hours[0][0] : null,
+      trafficR8: d3.median(rows.filter((r) => r.s.type === 'traffic'), (r) => r.r8), nTraffic: rows.filter((r) => r.s.type === 'traffic').length};
+    return nat[pol];
+  };
+
+  const headline = () => {
+    const n = AQ.national(S.pol), h = n.modeHour;
+    $('#c2-h').innerHTML = `The cleanest hour of the week falls on a Sunday at <b>${n.sun} of ${n.n}</b> ${AQ.POL[S.pol]} stations, mostly around ${AQ.hh(h)}${h >= 10 ? ', not at dawn' : ''}`;
+  };
+
+  const render = () => {
+    const st = AQ.cur(), p = AQ.profile(st.id, S.pol), y = AQ.yv(), G = S.guess;
+    const wd = p[0], sa = p[1], su = p[2];
+    const W = Math.max(280, el.clientWidth), Hh = W < 500 ? 250 : 300, m = {t: 18, r: 14, b: 28, l: 36};
+    const ymax = Math.max(d3.max(wd, (q) => q.p75), G.revealed ? d3.max(su, (q) => q.p75) : 0, G.val || 0, y) * 1.12;
+    valIn.max = Math.ceil(ymax); valIn.step = ymax > 40 ? 1 : 0.5;
+    if (G.val == null) G.val = Math.round(wd[G.hour].p50 * 2) / 2;
+    const x = d3.scaleLinear().domain([0, 23]).range([m.l, W - m.r]), yy = d3.scaleLinear().domain([0, ymax]).nice().range([Hh - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('class', 'aq-svg').attr('width', W).attr('height', Hh).attr('role', 'img')
+      .attr('aria-label', `${AQ.POL[S.pol]} by hour at ${st.name}: weekday median${G.revealed ? ', Saturday and Sunday medians' : ' and your Sunday guess'}`);
+    const g = svg.append('g');
+    yy.ticks(5).forEach((t) => { g.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yy(t)).attr('y2', yy(t)); g.append('text').attr('x', m.l - 6).attr('y', yy(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t); });
+    [0, 3, 6, 9, 12, 15, 18, 21].filter((h) => W > 420 || h % 6 === 0).forEach((h) => g.append('text').attr('x', x(h)).attr('y', Hh - 8).attr('text-anchor', 'middle').text(AQ.hh(h)));
+    g.append('line').attr('class', 'ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yy(y)).attr('y2', yy(y));
+    g.append('text').attr('x', m.l + 4).attr('y', yy(y) - 5).attr('class', 't-ink halo').style('font-size', '11px').text((W < 500 ? S.yard : AQ.YARD[S.yard].short) + ', annual ' + y);
+    g.append('text').attr('x', m.l - 6).attr('y', 8).attr('text-anchor', 'end').style('font-size', '10.5px').text('µg/m³');
+    const line = d3.line().x((q, h) => x(h)).y((q) => yy(q.p50)).curve(d3.curveMonotoneX);
+    const band = d3.area().x((q, h) => x(h)).y0((q) => yy(q.p25)).y1((q) => yy(q.p75)).curve(d3.curveMonotoneX);
+    const C = {wd: AQ.css('--aq-wd'), sa: AQ.css('--aq-sat'), su: AQ.css('--aq-sun'), you: AQ.css('--aq-you'), ink: AQ.css('--aq-ink')};
+    g.append('path').attr('d', band(wd)).attr('fill', C.wd).attr('opacity', 0.14);
+    g.append('path').attr('d', line(wd)).attr('fill', 'none').attr('stroke', C.wd).attr('stroke-width', 2.5);
+    const lab = (txt, h, q, col, dy) => g.append('text').attr('x', x(h) + 6).attr('y', yy(q) + (dy || 0)).attr('class', 't-ink halo t-b').style('fill', col).text(txt);
+    lab('Weekdays', 23, wd[23].p50, C.wd, -6).attr('text-anchor', 'end').attr('x', x(23));
+    if (G.revealed) {
+      g.append('path').attr('d', band(su)).attr('fill', C.su).attr('opacity', 0.12);
+      [[sa, C.sa, 'Saturdays', 1.8, '5 3'], [su, C.su, 'Sundays', 2.6, null]].forEach(([q, col, name, w, dash]) => {
+        const pth = g.append('path').attr('d', line(q)).attr('fill', 'none').attr('stroke', col).attr('stroke-width', w).attr('stroke-dasharray', dash);
+        if (!drawn && AQ.dur(1) && !dash) { const L = pth.node().getTotalLength(); pth.attr('stroke-dasharray', L + ' ' + L).attr('stroke-dashoffset', L).transition().duration(1100).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0); }
+      });
+      drawn = true;
+      const mn = d3.range(24).reduce((a, h) => (su[h].p50 < su[a].p50 ? h : a), 0);
+      g.append('circle').attr('cx', x(mn)).attr('cy', yy(su[mn].p50)).attr('r', 4.5).attr('fill', C.su).attr('stroke', AQ.css('--aq-card')).attr('stroke-width', 2);
+      g.append('text').attr('x', x(mn)).attr('y', yy(su[mn].p50) + 18).attr('text-anchor', 'middle').attr('class', 't-ink halo').text('Sunday low ' + AQ.hh(mn));
+      // actual vs guess at the guessed hour
+      g.append('line').attr('x1', x(G.hour)).attr('x2', x(G.hour)).attr('y1', yy(G.val)).attr('y2', yy(su[G.hour].p50)).attr('stroke', C.ink).attr('stroke-width', 1).attr('stroke-dasharray', '2 2');
+      g.append('circle').attr('cx', x(G.hour)).attr('cy', yy(su[G.hour].p50)).attr('r', 5).attr('fill', C.su).attr('stroke', AQ.css('--aq-card')).attr('stroke-width', 2);
+    }
+    el.insertAdjacentHTML('beforeend', `<div class="aq-legend" style="margin-top:6px"><span><i class="aq-line-sw" style="background:${C.wd}"></i>Weekdays (band: middle half of days)</span>` + (G.revealed ? `<span><i class="aq-line-sw" style="background:repeating-linear-gradient(90deg,${C.sa} 0 5px,transparent 5px 8px)"></i>Saturdays</span><span><i class="aq-line-sw" style="background:${C.su}"></i>Sundays</span>` : '') + `<span><i class="aq-sw" style="background:${C.you};border-radius:50%"></i>Your guess</span><span><i class="aq-line-sw" style="background:repeating-linear-gradient(90deg,${C.ink} 0 4px,transparent 4px 7px)"></i>${AQ.YARD[S.yard].short}</span></div>`);
+    // the guess handle
+    const hg = g.append('g').attr('class', 'aq-handle').attr('transform', `translate(${x(G.hour)},${yy(G.val)})`);
+    hg.append('circle').attr('r', 22).attr('fill', 'transparent');
+    hg.append('circle').attr('r', 8).attr('fill', C.you).attr('stroke', C.ink).attr('stroke-width', 2);
+    hg.append('text').attr('y', -14).attr('text-anchor', 'middle').attr('class', 't-ink halo t-b').text(G.revealed ? 'Your guess' : 'Sunday ' + AQ.hh(G.hour) + '?');
+    if (!G.revealed) {
+      hg.on('pointerdown', (ev) => {
+        ev.preventDefault(); hg.node().setPointerCapture(ev.pointerId);
+        const mv = (e) => { const [px, py] = d3.pointer(e, svg.node()); G.hour = Math.max(0, Math.min(23, Math.round(x.invert(px)))); G.val = Math.max(0, Math.round(yy.invert(py) * 2) / 2);
+          hg.attr('transform', `translate(${x(G.hour)},${yy(G.val)})`); hg.select('text').text('Sunday ' + AQ.hh(G.hour) + '?'); sync(); };
+        const up = () => { hg.on('pointermove', null).on('pointerup', null).on('pointercancel', null); AQ.set({guess: G}); };
+        hg.on('pointermove', mv).on('pointerup', up).on('pointercancel', up);
+      });
+    }
+    // tooltip
+    const tip = AQ.tip(el);
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', Hh - m.b).attr('fill', 'transparent').lower()
+      .on('pointermove', (ev) => { const h = Math.max(0, Math.min(23, Math.round(x.invert(d3.pointer(ev)[0]))));
+        tip.show(`<b>${AQ.hh(h)}–${AQ.hh(h + 1)}</b><br>Weekdays: <b>${AQ.fv(wd[h].p50)}</b> (middle half ${AQ.fv(wd[h].p25)}–${AQ.fv(wd[h].p75)})` + (G.revealed ? `<br>Saturdays: <b>${AQ.fv(sa[h].p50)}</b><br>Sundays: <b>${AQ.fv(su[h].p50)}</b>` : '') + ' µg/m³', x(h), yy(wd[h].p50)); })
+      .on('pointerleave', () => tip.hide());
+    g.raise();
+    sync();
+    result(st, p, y);
+  };
+  const sync = () => { const G = S.guess; hourIn.value = G.hour; valIn.value = G.val; $('#c2-hour-o').textContent = AQ.hh(G.hour); $('#c2-val-o').textContent = AQ.fv(G.val) + ' µg/m³'; };
+  const result = (st, p, y) => {
+    const G = S.guess, out = $('#c2-result'), cnt = $('#c2-counters'), btn = $('#c2-reveal');
+    btn.textContent = G.revealed ? 'Guess again' : 'Reveal Sunday';
+    const su = p[2], wd = p[0];
+    const best = (() => { let b = {t: 0, h: 0, v: Infinity}; p.forEach((row, t) => row.forEach((q, h) => { if (q.p50 < b.v) b = {t, h, v: q.p50}; })); return b; })();
+    const sunMin = d3.range(24).reduce((a, h) => (su[h].p50 < su[a].p50 ? h : a), 0);
+    if (!G.revealed) {
+      out.textContent = `Your guess: Sunday ${AQ.hh(G.hour)} at ${AQ.fv(G.val)} µg/m³. On weekdays that hour is ${AQ.fv(wd[G.hour].p50)}.`;
+      cnt.hidden = true;
+    } else {
+      const act = su[G.hour].p50, off = G.val - act;
+      const verdict = Math.abs(off) <= Math.max(1, act * 0.1) ? 'Spot on, within 10%.' : `You were ${AQ.fv(Math.abs(off))} µg/m³ too ${off > 0 ? 'high' : 'low'}.`;
+      out.innerHTML = `Sunday ${AQ.hh(G.hour)} was <b>${AQ.fv(act)} µg/m³</b> (median), against ${AQ.fv(wd[G.hour].p50)} on weekdays. You guessed ${AQ.fv(G.val)}. ${verdict} Sunday's cleanest hour was <b>${AQ.hh(sunMin)}</b> (${AQ.fv(su[sunMin].p50)}).`;
+      const ha = AQ.hoursAbove(st.id, S.pol, y), C = ['--aq-wd', '--aq-sat', '--aq-sun'];
+      cnt.innerHTML = ha.map((v, t) => `<div class="aq-counter"><div class="n">${v.toFixed(1)} h</div><div class="l"><i style="background:var(${C[t]})"></i>${AQ.DAYS[t]}: hours a day above ${y} µg/m³</div></div>`).join('');
+      cnt.hidden = false;
+    }
+    const days = ['weekday', 'Saturday', 'Sunday'];
+    $('#c2-take').innerHTML = `<b>What it shows:</b> At ${AQ.esc(st.name)}, Sunday 08:00 sits at ${AQ.fv(su[8].p50)} µg/m³ against ${AQ.fv(wd[8].p50)} on weekdays (${AQ.pct(su[8].p50 / wd[8].p50 - 1)}). The cleanest hour of the whole week is ${days[best.t]} ${AQ.hh(best.h)} (${AQ.fv(best.v)}). People make the rhythm: no commute, no morning peak. The cleanest hours come in the early afternoon, when the air <span style="white-space:nowrap"><button type="button" class="cc-t" data-term="mixing" aria-haspopup="dialog" aria-expanded="false">mixes highest</button>.</span>`;
+  };
+  hourIn.addEventListener('input', () => { S.guess.hour = +hourIn.value; AQ.set({guess: S.guess}); });
+  valIn.addEventListener('input', () => { S.guess.val = +valIn.value; AQ.set({guess: S.guess}); });
+  $('#c2-reveal').addEventListener('click', () => { const G = S.guess; if (G.revealed) { G.revealed = false; drawn = null; } else G.revealed = true; AQ.set({guess: G}); });
+  AQ.on(['station', 'pol'], () => { S.guess.revealed = false; S.guess.val = null; drawn = null; });
+  AQ.on(['station', 'pol', 'yard', 'guess', 'resize'], render);
+  AQ.on(['pol'], headline);
+  AQ.render2 = () => { headline(); render(); };
+})();
+</script>
+
+<script>
+(() => {
+  // ---------- Chapter 3: New Year's Eve ----------
+  const {$, $$, S} = AQ;
+  const el = $('#c3-fig');
+  const HRS = [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6];
+  const rows = dash.data('nye').data.map((r) => ({y: +r.y, id: r.id, pol: r.pol, st: r.st, v: r.v.split(' ').map((x) => (x === '' ? NaN : +x))}));
+  rows.forEach((r) => { let pk = -Infinity, pi = -1; r.v.forEach((x, i) => { if (x > pk) { pk = x; pi = i; } }); r.peak = pk; r.pi = pi; });
+  const wind = new Map(dash.data('nyewind').data.map((r) => [r.y + '|' + r.knmi, {a: r.fg31 == null ? NaN : r.fg31 / 10, b: r.fg01 == null ? NaN : r.fg01 / 10}]));
+  const YEARS = [...new Set(rows.map((r) => r.y))].sort();
+  const usedKnmi = [...new Set(AQ.ST.map((s) => s.knmi))];
+  const natWind = (y) => d3.median(usedKnmi, (k) => { const w = wind.get(y + '|' + k); return w ? (w.a + w.b) / 2 : NaN; });
+  const yl = (y) => y + '→' + String(y + 1).slice(2);
+  AQ.nyeRows = rows;
+
+  // chips
+  const box = $('#c3-years');
+  box.innerHTML = '<span class="aq-lab">Night</span>' + YEARS.map((y) => `<button type="button" class="dw-chip sm" data-ny="${y}" aria-pressed="false">${yl(y)}${y === 2025 ? '*' : ''} <span class="dw-muted" style="font-size:12px">· ${natWind(y).toFixed(1)} m/s</span></button>`).join('');
+  $$('[data-ny]').forEach((b) => b.addEventListener('click', () => AQ.set({nyeYear: +b.dataset.ny})));
+  $('#c3-yearnote').addEventListener('click', (e) => { if (e.target.closest('[data-c3pm]')) AQ.set({pol: 'PM25'}); });
+  $$('[data-nsort]').forEach((b) => b.addEventListener('click', () => AQ.set({nyeSort: b.dataset.nsort})));
+  $('#c3-all').addEventListener('click', () => AQ.set({nyeAll: !S.nyeAll}));
+
+  const clearOut = (r, th) => { if (r.pi < 0) return Infinity; for (let i = r.pi + 1; i < r.v.length; i++) if (r.v[i] < th) return i - r.pi; return Infinity; };
+
+  const headline = () => {
+    // 2025 data: the dirtiest hour of the year at each PM2.5 station, on New Year's night or not?
+    let n = 0, m = 0;
+    AQ.ST.forEach((s) => { const v = AQ.series(s.id, 'PM25'); if (!v) return; m++; let bi = 0; for (let i = 1; i < AQ.N; i++) if (v[i] > v[bi]) bi = i; if (bi <= 6 || bi >= AQ.N - 6) n++; });
+    $('#c3-h').innerHTML = `New Year's Eve: at <b>${n} of ${m}</b> PM₂.₅ stations, the dirtiest hour of 2025 came on fireworks night`;
+    AQ.nyeShare = {n, m};
+  };
+
+  const render = () => {
+    const y = S.nyeYear, pol = S.pol, th = AQ.dv(), me = AQ.cur();
+    $$('[data-ny]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.ny === y)));
+    $$('[data-nsort]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.nsort === S.nyeSort)));
+    $('#c3-all').setAttribute('aria-pressed', String(S.nyeAll));
+    let R = rows.filter((r) => r.y === y && r.pol === pol).map((r) => ({...r, s: AQ.byId.get(r.id), co: clearOut(r, th)}));
+    const total = R.length;
+    R.sort(S.nyeSort === 'peak' ? (a, b) => b.peak - a.peak : (a, b) => a.co - b.co || b.peak - a.peak);
+    let shown = S.nyeAll ? R : R.slice(0, 12);
+    const mine = R.find((r) => r.id === me.id);
+    if (mine && !shown.includes(mine)) shown = shown.concat([mine]);
+    $('#c3-all').textContent = S.nyeAll ? 'Show top 12' : `Show all ${total} stations`;
+    const med = d3.median(R, (r) => r.peak);
+    $('#c3-yearnote').innerHTML = `${yl(y)}: ${total} stations measured ${AQ.POL[pol]}. Median peak <b>${AQ.f0(med)} µg/m³</b>; wind on 31 Dec–1 Jan (median of KNMI stations) <b>${natWind(y).toFixed(1)} m/s</b>.` +
+      (y === 2025 ? ` *Hours after midnight are <button type="button" class="cc-t" data-term="provisional" aria-haspopup="dialog" aria-expanded="false">provisional</button>; fewer stations report them.` : '') +
+      (pol === 'NO2' ? ` Fireworks are mostly a particle story: <button type="button" class="dw-chip sm" data-c3pm>Show PM₂.₅</button>` : '') +
+      (y === 2020 || y === 2021 ? ` A <button type="button" class="cc-t" data-term="fwban" aria-haspopup="dialog" aria-expanded="false">fireworks ban</button> year.` : '');
+    el.replaceChildren();
+    if (!shown.length) { el.textContent = 'No station measured this pollutant on that night.'; return; }
+    const W = Math.max(280, el.clientWidth), narrow = W < 560, lw = narrow ? 118 : 230, rw = 44, rh = narrow ? 30 : 26, top = 26 + rh * 1.6;
+    const Hh = top + shown.length * rh + 26;
+    const x = d3.scaleLinear().domain([0, 12]).range([lw, W - rw]);
+    const ymax = d3.max(shown, (r) => r.peak) || 1;
+    const amp = d3.scaleLinear().domain([0, ymax]).range([0, rh * 2.6]);
+    const svg = d3.select(el).append('svg').attr('class', 'aq-svg').attr('width', W).attr('height', Hh).attr('role', 'img')
+      .attr('aria-label', `${AQ.POL[pol]} from 18:00 on 31 December to 06:00 on 1 January, ${yl(y)}, one strip per station, sorted by ${S.nyeSort === 'peak' ? 'peak' : 'clear-out time'}. Highest: ${R[0] ? R[0].s.name + ' ' + AQ.f0(R[0].peak) : '—'} µg/m³.`);
+    const g = svg.append('g');
+    (narrow ? [0, 6, 12] : [0, 3, 6, 9, 12]).forEach((i) => g.append('text').attr('x', x(i)).attr('y', 14).attr('text-anchor', i === 12 ? 'end' : 'middle').attr('class', i === 6 ? 't-ink t-b' : '').text(AQ.hh(HRS[i])));
+    g.append('line').attr('class', 'ref').attr('x1', x(6)).attr('x2', x(6)).attr('y1', 20).attr('y2', Hh - 20);
+    g.append('text').attr('x', W).attr('y', 14).attr('text-anchor', 'end').text('peak');
+    const area = d3.area().defined((d) => d === d).x((d, i) => x(i)).y0(0).y1((d) => -amp(Math.max(0, d))).curve(d3.curveMonotoneX);
+    const C = {fill: AQ.css('--aq-hi2'), line: AQ.css('--aq-hi3'), you: AQ.css('--aq-you'), card: AQ.css('--aq-card'), ink: AQ.css('--aq-ink')};
+    const tip = AQ.tip(el);
+    shown.forEach((r, k) => {
+      const base = top + (k + 1) * rh, isMe = r.id === me.id;
+      const row = g.append('g').attr('transform', `translate(0,${base})`);
+      row.append('line').attr('class', 'axis').attr('x1', lw).attr('x2', W - rw).attr('y1', 0).attr('y2', 0);
+      const p = row.append('path').attr('d', area(r.v)).attr('fill', isMe ? C.you : C.fill).attr('fill-opacity', isMe ? 0.75 : 0.5).attr('stroke', isMe ? C.ink : C.line).attr('stroke-width', isMe ? 1.6 : 1).attr('stroke-linejoin', 'round');
+      if (AQ.dur(1)) p.attr('transform', 'scale(1,0)').transition().duration(600).delay(k * 25).attr('transform', 'scale(1,1)');
+      const nm = r.s ? (narrow ? AQ.short(r.s) : r.s.name) : r.id;
+      const t = row.append('text').attr('x', lw - 8).attr('y', -5).attr('text-anchor', 'end').attr('class', isMe ? 't-ink t-b' : 't-ink').text(nm.length > (narrow ? 16 : 30) ? nm.slice(0, narrow ? 15 : 29) + '…' : nm);
+      if (narrow && r.s) row.append('text').attr('x', lw - 8).attr('y', 8).attr('text-anchor', 'end').style('font-size', '10px').text(r.s.place.length > 16 ? r.s.place.slice(0, 15) + '…' : r.s.place);
+      row.append('text').attr('x', W).attr('y', -5).attr('text-anchor', 'end').attr('class', 't-ink t-b').text(AQ.f0(r.peak));
+      row.append('rect').attr('x', 0).attr('y', -rh).attr('width', W).attr('height', rh).attr('fill', 'transparent')
+        .on('pointermove pointerdown', (ev) => {
+          const i = Math.max(0, Math.min(12, Math.round(x.invert(d3.pointer(ev, row.node())[0])))); const w = r.s ? wind.get(y + '|' + r.s.knmi) : null;
+          tip.show(`<b>${AQ.esc(r.s ? r.s.name : r.id)}</b><br>${i < 6 ? '31 Dec' : '1 Jan'} ${AQ.hh(HRS[i])}–${AQ.hh(HRS[i] + 1)}: <b>${isNaN(r.v[i]) ? 'no data' : AQ.f0(r.v[i]) + ' µg/m³'}</b><br>Peak ${AQ.f0(r.peak)} at ${AQ.hh(HRS[r.pi])} · back under ${th} ${r.co === Infinity ? 'not by 06:00' : 'after ' + r.co + ' h'}` + (w ? `<br>Wind (KNMI ${AQ.esc(AQ.W[r.s.knmi] ? AQ.W[r.s.knmi].name : r.s.knmi)}): ${isNaN(w.a) ? '—' : w.a.toFixed(1)} / ${isNaN(w.b) ? '—' : w.b.toFixed(1)} m/s` : ''), x(i), base - rh);
+        }).on('pointerleave', () => tip.hide());
+    });
+    g.append('text').attr('x', lw).attr('y', Hh - 4).style('font-size', '11px').text(S.nyeSort === 'peak' ? 'Sorted by the highest hour' : `Sorted by hours from the peak until back under ${th} µg/m³ (${AQ.YARD[S.yard].short}, 24-hour)`);
+    // take
+    const top1 = R.slice().sort((a, b) => b.peak - a.peak)[0];
+    let mineTxt = '';
+    if (mine) {
+      const ann = me[pol];
+      mineTxt = ` At your station (${AQ.esc(me.name)}) the peak was <b>${AQ.f0(mine.peak)} µg/m³</b> at ${AQ.hh(HRS[mine.pi])}` + (ann ? `, ${(mine.peak / ann).toFixed(1)}× its 2025 annual mean` : '') + `, and it was ${mine.co === Infinity ? 'still above ' + th + ' at 06:00' : 'back under ' + th + ' after ' + mine.co + ' h'}.`;
+    } else mineTxt = ` Your station has no ${AQ.POL[pol]} for this night.`;
+    const peaks = YEARS.map((yy) => ({y: yy, m: d3.median(rows.filter((r) => r.y === yy && r.pol === pol), (r) => r.peak), w: natWind(yy)}));
+    const calm = peaks.slice().sort((a, b) => a.w - b.w)[0], windy = peaks.slice().sort((a, b) => b.w - a.w)[0];
+    $('#c3-take').innerHTML = `<b>What it shows:</b> In ${yl(y)} the highest hour was <b>${AQ.f0(top1.peak)} µg/m³</b> at ${AQ.esc(top1.s ? top1.s.name : top1.id)}, ${AQ.hh(HRS[top1.pi])}–${AQ.hh(HRS[top1.pi] + 1)}.${mineTxt} The calmest night in this set was ${yl(calm.y)} (${calm.w.toFixed(1)} m/s, median peak ${AQ.f0(calm.m)}); the windiest ${yl(windy.y)} (${windy.w.toFixed(1)} m/s, median peak ${AQ.f0(windy.m)}). ${pol === 'NO2' ? 'NO₂ barely reacts: fireworks are mostly a particle problem.' : 'Peaks come within an hour of midnight and fade within hours; wind and the amount of fireworks both play a part.'}`;
+  };
+  AQ.on(['nyeYear', 'nyeSort', 'nyeAll', 'pol', 'yard', 'station', 'resize'], render);
+  AQ.render3 = () => { headline(); render(); };
+  AQ.nyeData = {rows, YEARS, natWind};
+})();
+</script>
+<script>
+(() => {
+  // ---------- Chapter 4: pollution rose ----------
+  const {$, $$, S} = AQ;
+  const el = $('#c4-fig');
+  const SEAS = {all: null, win: [11, 0, 1], spr: [2, 3, 4], sum: [5, 6, 7], aut: [8, 9, 10]};
+  const CLS = [[0, 20, 'under 2 m/s'], [20, 40, '2–4 m/s'], [40, 60, '4–6 m/s'], [60, 1e9, '6 m/s or more']];
+  const monthOf = (d) => AQ.dayDate(d).getUTCMonth();
+  const rose = (st, pol, season, wmax) => {
+    const dm = AQ.daily(st.id, pol), w = AQ.W[st.knmi], ms = SEAS[season];
+    const sec = d3.range(16).map(() => ({n: 0, sum: 0, cls: [0, 0, 0, 0], cn: [0, 0, 0, 0]})), calm = {n: 0, sum: 0};
+    let used = 0;
+    for (let d = 0; d < 365; d++) {
+      const v = dm[d], fg = w.fg[d], dd = w.dd[d];
+      if (v !== v || fg < 0 || dd < 0) continue;
+      if (ms && !ms.includes(monthOf(d))) continue;
+      if (wmax < 12 && fg > wmax * 10) continue;
+      used++;
+      if (dd === 0 || dd > 360) { calm.n++; calm.sum += v; continue; }
+      const s = Math.round(dd / 22.5) % 16, c = CLS.findIndex((q) => fg >= q[0] && fg < q[1]);
+      sec[s].n++; sec[s].sum += v; sec[s].cls[c] += v; sec[s].cn[c]++;
+    }
+    sec.forEach((q) => { q.mean = q.n ? q.sum / q.n : NaN; q.seg = q.cls.map((x) => (q.n ? x / q.n : 0)); });
+    return {sec, calm, used};
+  };
+  AQ.rose = rose;
+
+  // nationwide: which sector brings the dirtiest days?
+  const nat = {};
+  const national = (pol) => {
+    if (nat[pol]) return nat[pol];
+    const tops = AQ.ST.filter((s) => AQ.has(s.id, pol)).map((s) => { const r = rose(s, pol, 'all', 12); return d3.range(16).filter((k) => r.sec[k].n >= 5).reduce((a, k) => (r.sec[k].mean > r.sec[a].mean ? k : a), 4); });
+    nat[pol] = {n: tops.filter((k) => k >= 3 && k <= 7).length, m: tops.length};
+    return nat[pol];
+  };
+  const headline = () => { const n = national(S.pol); $('#c4-h').innerHTML = `The wind decides who pays: at <b>${n.n} of ${n.m}</b> ${AQ.POL[S.pol]} stations the dirtiest days blow in from the east or south-east`; };
+
+  const render = () => {
+    const st = AQ.cur(), pol = S.pol, y = AQ.yv(), w = AQ.W[st.knmi];
+    $('#c4-knmi').textContent = `${w.name}, ${AQ.f0(st.knmiKm)} km away`;
+    $$('[data-season]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.season === S.season)));
+    $('#c4-wmax').value = S.wmax; $('#c4-wmax-o').textContent = S.wmax >= 12 ? 'any speed' : S.wmax + ' m/s';
+    const R = rose(st, pol, S.season, S.wmax);
+    const W = Math.max(280, el.clientWidth), size = Math.min(W, 480), cx = size / 2, cy = size / 2, Rr = size / 2 - 28, r0 = Rr * 0.16;
+    const maxv = d3.max(R.sec, (q) => (q.n >= 2 ? q.mean : 0)) || 1;
+    const r = d3.scaleLinear().domain([0, Math.max(maxv, y) * 1.05]).nice().range([r0, Rr]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('class', 'aq-svg').attr('width', size).attr('height', size).style('display', 'block').style('margin', '0 auto')
+      .attr('role', 'group').attr('aria-label', `Pollution rose of ${AQ.POL[pol]} at ${st.name}: average on days by wind direction. Each sector is a button that filters the breathing clock.`);
+    const g = svg.append('g').attr('transform', `translate(${cx},${cy})`);
+    r.ticks(4).filter((t) => t > 0).forEach((t) => { g.append('circle').attr('class', 'grid').attr('r', r(t)); g.append('text').attr('x', 3).attr('y', -r(t) - 2).style('font-size', '10.5px').text(t); });
+    [['N', 0], ['E', 4], ['S', 8], ['W', 12]].forEach(([t, k]) => { const a = k * Math.PI / 8 - Math.PI / 2; g.append('text').attr('x', Math.cos(a) * (Rr + 14)).attr('y', Math.sin(a) * (Rr + 14)).attr('dy', '0.35em').attr('text-anchor', 'middle').attr('class', 't-ink t-b').text(t); });
+    const A = Math.PI * 2 / 16, arc = d3.arc(), cols = ['--aq-w0', '--aq-w1', '--aq-w2', '--aq-w3'].map(AQ.css);
+    const tip = AQ.tip(el);
+    R.sec.forEach((q, k) => {
+      const a0 = k * A - A / 2 + 0.035, a1 = k * A + A / 2 - 0.035;
+      const sg = g.append('g').attr('tabindex', 0).attr('role', 'button').attr('aria-pressed', String(S.sector === k)).style('cursor', 'pointer')
+        .attr('aria-label', `Wind from the ${AQ.SECT_LONG[k]}: ${q.n} days, average ${AQ.fv(q.mean)} µg/m³`);
+      sg.append('path').attr('d', arc({innerRadius: r0, outerRadius: Rr, startAngle: a0, endAngle: a1})).attr('fill', S.sector === k ? AQ.css('--aq-you-soft') : 'transparent');
+      let acc = 0;
+      q.seg.forEach((v, c) => {
+        if (!v) return;
+        const ri = r(acc), ro = r(acc + v); acc += v;
+        const p = sg.append('path').attr('fill', cols[c]).attr('stroke', AQ.css('--aq-card')).attr('stroke-width', 1);
+        const d = arc({innerRadius: ri, outerRadius: ro, startAngle: a0, endAngle: a1});
+        if (AQ.dur(1)) { const ii = d3.interpolate(r0, ri), io = d3.interpolate(r0, ro); p.attr('d', arc({innerRadius: r0, outerRadius: r0 + 0.01, startAngle: a0, endAngle: a1})).transition().duration(500).attrTween('d', () => (t) => arc({innerRadius: ii(t), outerRadius: Math.max(ii(t) + 0.01, io(t)), startAngle: a0, endAngle: a1})); } else p.attr('d', d);
+      });
+      if (S.sector === k) sg.append('path').attr('d', arc({innerRadius: r0, outerRadius: Math.max(r(acc), r0 + 4), startAngle: a0, endAngle: a1})).attr('fill', 'none').attr('stroke', AQ.css('--aq-ink')).attr('stroke-width', 2);
+      const html = () => `<b>Wind from the ${AQ.SECT_LONG[k]}</b> (${AQ.SECT[k]})<br>${q.n} day${q.n === 1 ? '' : 's'} · average <b>${AQ.fv(q.mean)} µg/m³</b>` + q.cn.map((n, c) => (n ? `<br><span class="aq-sw" style="background:${cols[c]}"></span> ${CLS[c][2]}: ${n} d, ${AQ.fv(q.cls[c] / n)}` : '')).join('') + `<br><span class="dw-muted">${S.sector === k ? 'Tap again to clear the filter' : 'Tap to filter the clock'}</span>`;
+      const pos = () => { const a = k * A - Math.PI / 2, rr = r(acc || 0) + 6; return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]; };
+      sg.on('pointermove', () => { const [px, py] = pos(); tip.show(html(), px, py); }).on('pointerleave', () => tip.hide())
+        .on('focus', () => { const [px, py] = pos(); tip.show(html(), px, py); }).on('blur', () => tip.hide())
+        .on('click', () => AQ.set({sector: S.sector === k ? null : k}))
+        .on('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); AQ.set({sector: S.sector === k ? null : k}); } });
+    });
+    g.append('circle').attr('class', 'ref').attr('r', r(y)).attr('fill', 'none').style('pointer-events', 'none');
+    { g.append('text').attr('x', Math.cos(Math.PI * 0.75) * r(y) - 4).attr('y', Math.sin(Math.PI * 0.75) * r(y) + 14).attr('text-anchor', 'end').attr('class', 't-ink halo t-b').style('font-size', '11px').style('pointer-events', 'none').text((size < 400 ? S.yard : AQ.YARD[S.yard].short) + ' ' + y); }
+    g.append('circle').attr('r', r0 - 1).attr('fill', AQ.css('--aq-card')).attr('stroke', AQ.css('--aq-line'));
+    g.append('text').attr('y', -2).attr('text-anchor', 'middle').attr('class', 't-ink t-b').style('font-size', '12px').text(R.calm.n ? AQ.fv(R.calm.sum / R.calm.n) : '');
+    g.append('text').attr('y', 11).attr('text-anchor', 'middle').style('font-size', '9.5px').text(`calm ${R.calm.n} d`);
+    $('#c4-legend').innerHTML = CLS.map((c, i) => `<span><i class="aq-sw" style="background:var(--aq-w${i})"></i>${c[2]}</span>`).join('') + `<span>${R.used} days in view</span>`;
+    // banner + take
+    const bn = $('#c4-banner');
+    if (S.sector != null) { $('#c4-banner-t').innerHTML = `Filtering the breathing clock to days with wind from the <b>${AQ.SECT_LONG[S.sector]}</b>.`; bn.hidden = false; } else bn.hidden = true;
+    const full = rose(st, pol, 'all', 12), ok = d3.range(16).filter((k) => full.sec[k].n >= 5);
+    const hi = ok.reduce((a, k) => (full.sec[k].mean > full.sec[a].mean ? k : a), ok[0]), lo = ok.reduce((a, k) => (full.sec[k].mean < full.sec[a].mean ? k : a), ok[0]);
+    const dm = AQ.daily(st.id, pol); let c = [0, 0], wi = [0, 0];
+    for (let d = 0; d < 365; d++) { const v = dm[d], fg = w.fg[d]; if (v !== v || fg < 0) continue; if (fg < 20) { c[0] += v; c[1]++; } if (fg >= 60) { wi[0] += v; wi[1]++; } }
+    $('#c4-take').innerHTML = `<b>What it shows:</b> At ${AQ.esc(st.name)}, days with wind from the <b>${AQ.SECT_LONG[hi]}</b> averaged ${AQ.fv(full.sec[hi].mean)} µg/m³; from the <b>${AQ.SECT_LONG[lo]}</b> ${AQ.fv(full.sec[lo].mean)} (${(full.sec[hi].mean / full.sec[lo].mean).toFixed(1)}× apart). Days with a mean wind under 2 m/s averaged ${AQ.fv(c[0] / c[1])} (${c[1]} days), against ${AQ.fv(wi[0] / wi[1])} on days of 6 m/s or more (${wi[1]} days). East winds bring air that has crossed the continent; north-west winds bring sea air. Calm air lets local exhaust pile up.`;
+  };
+  $$('[data-season]').forEach((b) => b.addEventListener('click', () => AQ.set({season: b.dataset.season})));
+  $('#c4-wmax').addEventListener('input', (e) => AQ.set({wmax: +e.target.value}));
+  $('#c4-clear').addEventListener('click', () => AQ.set({sector: null}));
+  AQ.on(['station', 'pol', 'yard', 'season', 'wmax', 'sector', 'resize'], render);
+  AQ.on(['pol'], headline);
+  AQ.render4 = () => { headline(); render(); };
+})();
+</script>
+
+<script>
+(() => {
+  // ---------- Chapter 5: your street ----------
+  const {$, $$, S} = AQ;
+  const el = $('#c5-fig');
+  // real pairs: each traffic station + nearest same-town (non-countryside) background station measuring the same pollutant
+  const pairsFor = (pol) => AQ.ST.filter((s) => s.type === 'traffic' && AQ.has(s.id, pol) && s[pol] != null).map((t) => {
+    const b = AQ.ST.filter((s) => s.type === 'background' && s.area !== 'rural' && s.place === t.place && AQ.has(s.id, pol) && s[pol] != null).sort((a, c) => AQ.dist(a, t) - AQ.dist(c, t))[0];
+    return b ? {t, b, city: t.place, key: t.id + '|' + b.id, gap: t[pol] - b[pol], rel: t[pol] / b[pol] - 1} : null;
+  }).filter(Boolean);
+  AQ.pairsFor = pairsFor;
+
+  const headline = () => {
+    const a = d3.median(pairsFor('NO2'), (p) => p.rel), b = d3.median(pairsFor('PM25'), (p) => p.rel);
+    $('#c5-h').innerHTML = `The side street is a different city: beside a busy road NO₂ runs <b>${Math.round(a * 100)}%</b> higher, PM₂.₅ only <b>${Math.round(b * 100)}%</b>`;
+    $('#cc-pairs-fact').textContent = `${pairsFor('NO2').length} pairs for NO₂ and ${pairsFor('PM25').length} for PM₂.₅ in 2025; median gap ${Math.round(a * 100)}% and ${Math.round(b * 100)}%`;
+  };
+
+  const ensureWalk = () => {
+    const P = pairsFor(S.pol), wk = S.walk;
+    const cities = [...new Set(P.map((p) => p.city))].sort();
+    if (!cities.includes(wk.city)) { const me = AQ.byId.get(S.station); wk.city = cities.includes(me.place) ? me.place : (cities.includes('Amsterdam') ? 'Amsterdam' : cities[0]); }
+    const inCity = P.filter((p) => p.city === wk.city).sort((a, b) => b.gap - a.gap);
+    if (!inCity.find((p) => p.key === wk.pair)) { const mine = inCity.find((p) => p.t.id === S.station || p.b.id === S.station); wk.pair = (mine || inCity[0]).key; }
+    return {P, cities, inCity, pair: inCity.find((p) => p.key === wk.pair)};
+  };
+
+  const dumbbell = (P, cur) => {
+    const pol = S.pol, y = AQ.yv(), me = S.station;
+    const rows = P.slice().sort((a, b) => b.gap - a.gap);
+    const W = Math.max(280, el.clientWidth), narrow = W < 560, lw = narrow ? 0 : (W > 900 ? 330 : 250), rh = narrow ? 40 : 28, top = 20;
+    const Hh = top + rows.length * rh + 22;
+    const x = d3.scaleLinear().domain([0, Math.max(d3.max(rows, (p) => p.t[pol]), y) * 1.08]).nice().range([lw + 8, W - 40]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('class', 'aq-svg').attr('width', W).attr('height', Hh).attr('role', 'img')
+      .attr('aria-label', `Annual mean ${AQ.POL[pol]} at ${rows.length} pairs of a traffic station and a background station in the same town, 2025`);
+    const g = svg.append('g');
+    x.ticks(narrow ? 4 : 6).forEach((t) => { g.append('line').attr('class', 'grid').attr('x1', x(t)).attr('x2', x(t)).attr('y1', top - 6).attr('y2', Hh - 18); g.append('text').attr('x', x(t)).attr('y', Hh - 4).attr('text-anchor', 'middle').text(t); });
+    g.append('line').attr('class', 'ref').attr('x1', x(y)).attr('x2', x(y)).attr('y1', top - 10).attr('y2', Hh - 18);
+    g.append('text').attr('x', x(y) + 4).attr('y', top - 8).attr('class', 't-ink halo').style('font-size', '11px').text(AQ.YARD[S.yard].short + ' ' + y);
+    const C = {t: AQ.css('--aq-traffic'), b: AQ.css('--aq-bg'), ink: AQ.css('--aq-ink'), you: AQ.css('--aq-you-soft'), grey: AQ.css('--aq-axis')};
+    const tip = AQ.tip(el);
+    rows.forEach((p, k) => {
+      const yy = top + k * rh + (narrow ? rh - 12 : rh / 2), on = cur && p.key === cur.key, mine = p.t.id === me || p.b.id === me;
+      const row = g.append('g').style('cursor', 'pointer');
+      row.append('rect').attr('x', 0).attr('y', top + k * rh).attr('width', W).attr('height', rh).attr('fill', on ? C.you : 'transparent').attr('rx', 6);
+      const label = `${p.city}: ${AQ.short(p.t)} vs ${AQ.short(p.b)}`;
+      row.append('text').attr('x', narrow ? 6 : lw - 4).attr('y', narrow ? top + k * rh + 13 : yy).attr('dy', narrow ? 0 : '0.35em').attr('text-anchor', narrow ? 'start' : 'end')
+        .attr('class', (on || mine ? 't-ink t-b' : 't-ink') + (narrow ? ' halo' : '')).style('font-size', '12px').text(label.length > (narrow ? 46 : lw > 300 ? 52 : 40) ? label.slice(0, narrow ? 45 : lw > 300 ? 51 : 39) + '…' : label);
+      const ln = row.append('line').attr('y1', yy).attr('y2', yy).attr('stroke', C.grey).attr('stroke-width', 3).attr('stroke-linecap', 'round');
+      const cb = row.append('circle').attr('cy', yy).attr('r', 6).attr('fill', C.b).attr('stroke', AQ.css('--aq-card')).attr('stroke-width', 2);
+      const ct = row.append('rect').attr('y', yy - 6).attr('width', 12).attr('height', 12).attr('rx', 2).attr('fill', C.t).attr('stroke', AQ.css('--aq-card')).attr('stroke-width', 2);
+      const tx = row.append('text').attr('y', yy).attr('dy', '0.35em').attr('class', 't-ink').style('font-size', '11.5px');
+      const dur = AQ.dur(500);
+      [ln.attr('x1', x(p.b[pol])).attr('x2', x(p.b[pol]))].forEach((s) => s.transition().duration(dur).attr('x2', x(p.t[pol])));
+      cb.attr('cx', x(p.b[pol]));
+      ct.attr('x', x(p.b[pol]) - 6).transition().duration(dur).attr('x', x(p.t[pol]) - 6);
+      tx.attr('x', Math.max(x(p.t[pol]), x(p.b[pol])) + 10).text(AQ.pct(p.rel));
+      row.on('pointermove', () => tip.show(`<b>${AQ.esc(p.city)}</b><br>${AQ.esc(p.t.name)}: <b>${AQ.f1(p.t[pol])}</b><br>${AQ.esc(p.b.name)}: <b>${AQ.f1(p.b[pol])}</b><br>Busy road ${AQ.pct(p.rel)} · annual mean 2025, µg/m³<br><span class="dw-muted">Tap to walk here</span>`, x(p.t[pol]), yy))
+        .on('pointerleave', () => tip.hide())
+        .on('click', () => { S.walk.city = p.city; S.walk.pair = p.key; AQ.set({walk: S.walk}); });
+    });
+  };
+
+  // mean by local hour for a day type
+  const hourMeans = (id, pol, day) => AQ.profile(id, pol)[day].map((q) => q.mean);
+  const dose = (m, dep) => { const h = Math.floor(dep / 2); return dep % 2 ? 0.25 * m[h] + 0.25 * m[(h + 1) % 24] : 0.5 * m[h]; };
+
+  const walk = (ctx) => {
+    const wk = S.walk, pol = S.pol;
+    $('#c5-cities').innerHTML = '<span class="aq-lab">Town</span>' + ctx.cities.map((c) => `<button type="button" class="dw-chip sm" data-city="${AQ.esc(c)}" aria-pressed="${c === wk.city}">${AQ.esc(c)}</button>`).join('');
+    $$('[data-city]').forEach((b) => b.addEventListener('click', () => { S.walk.city = b.dataset.city; S.walk.pair = null; AQ.set({walk: S.walk}); }));
+    const sel = $('#c5-pair');
+    sel.innerHTML = ctx.inCity.map((p) => `<option value="${p.key}"${p.key === wk.pair ? ' selected' : ''}>${AQ.esc(AQ.short(p.t))} vs ${AQ.esc(AQ.short(p.b))}</option>`).join('');
+    sel.hidden = ctx.inCity.length < 2;
+    $$('[data-route]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.route === wk.route)));
+    $$('[data-wday]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.wday === wk.day)));
+    if (!wk.touched) wk.dep = S.guess.hour * 2;
+    $('#c5-dep').value = wk.dep; $('#c5-dep-o').textContent = AQ.hh(wk.dep / 2);
+    const p = ctx.pair, mt = hourMeans(p.t.id, pol, wk.day), mb = hourMeans(p.b.id, pol, wk.day);
+    const dt = dose(mt, wk.dep), db = dose(mb, wk.dep), mx = Math.max(...d3.range(48).map((d) => dose(mt, d)), ...d3.range(48).map((d) => dose(mb, d)));
+    const C = {t: 'var(--aq-traffic)', b: 'var(--aq-bg)'};
+    const row = (lab, v, col, on) => `<div class="row${on ? ' on' : ''}"><span>${lab}</span><span class="bar"><i style="width:${(v / mx * 100).toFixed(1)}%;background:${col}"></i></span><span class="val">${AQ.f1(v)}</span></div>`;
+    const days = ['weekday', 'Saturday', 'Sunday'];
+    $('#c5-dose').innerHTML = row('Busy road', dt, C.t, wk.route === 'busy') + row('Side street', db, C.b, wk.route === 'side') +
+      `<p class="aq-note" style="margin:0">µg/m³ × hours for 30 minutes from ${AQ.hh(wk.dep / 2)} on a ${days[wk.day]}: ${AQ.esc(p.t.name)} vs ${AQ.esc(p.b.name)}${S.walk.touched ? '' : ' · start time from your Chapter 2 guess'}.</p>`;
+    // curve: dose by departure time
+    const cel = $('#c5-curve'); cel.replaceChildren();
+    const W = Math.max(280, cel.clientWidth), Hh = 170, m = {t: 12, r: 70, b: 24, l: 34};
+    const x = d3.scaleLinear().domain([0, 47]).range([m.l, W - m.r]), yy = d3.scaleLinear().domain([0, mx * 1.1]).nice().range([Hh - m.b, m.t]);
+    const svg = d3.select(cel).append('svg').attr('class', 'aq-svg').attr('width', W).attr('height', Hh).attr('role', 'img').attr('aria-label', 'Exposure of a 30-minute walk by departure time, busy road and side street');
+    const g = svg.append('g');
+    yy.ticks(4).forEach((t) => { g.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yy(t)).attr('y2', yy(t)); g.append('text').attr('x', m.l - 6).attr('y', yy(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t); });
+    [0, 12, 24, 36].forEach((d) => g.append('text').attr('x', x(d)).attr('y', Hh - 6).attr('text-anchor', 'middle').text(AQ.hh(d / 2)));
+    const ln = d3.line().x((d) => x(d.i)).y((d) => yy(d.v)).curve(d3.curveMonotoneX);
+    [[mt, '--aq-traffic', 'Busy road', 'busy'], [mb, '--aq-bg', 'Side street', 'side']].forEach(([mm, col, lab, key]) => {
+      const pts = d3.range(48).map((i) => ({i, v: dose(mm, i)}));
+      g.append('path').attr('d', ln(pts)).attr('fill', 'none').attr('stroke', AQ.css(col)).attr('stroke-width', wk.route === key ? 2.6 : 1.6).attr('opacity', wk.route === key ? 1 : 0.7);
+      g.append('text').attr('x', W - m.r + 6).attr('y', yy(pts[47].v)).attr('dy', key === 'busy' ? '-0.2em' : '0.9em').attr('class', 't-ink').style('font-size', '11.5px').text(lab);
+    });
+    g.append('text').attr('x', m.l - 6).attr('y', m.t - 2).attr('text-anchor', 'end').style('font-size', '10.5px').text('µg/m³×h');
+    g.append('line').attr('class', 'ref').attr('x1', x(wk.dep)).attr('x2', x(wk.dep)).attr('y1', m.t).attr('y2', Hh - m.b);
+    g.append('circle').attr('cx', x(wk.dep)).attr('cy', yy(wk.route === 'busy' ? dt : db)).attr('r', 5.5).attr('fill', AQ.css('--aq-you')).attr('stroke', AQ.css('--aq-ink')).attr('stroke-width', 1.5);
+    // the comparison the blueprint asks about: shifting 30 min vs switching route
+    const sel_ = wk.route === 'busy' ? mt : mb, now = dose(sel_, wk.dep);
+    const shift = Math.max(Math.abs(dose(sel_, (wk.dep + 1) % 48) - now), Math.abs(dose(sel_, (wk.dep + 47) % 48) - now));
+    const sw = Math.abs(dt - db);
+    const best = d3.range(12, 46).reduce((a, d) => (dose(sel_, d) < dose(sel_, a) ? d : a), 12);
+    $('#c5-note').textContent = `Leaving 30 minutes earlier or later changes this walk by up to ${AQ.f1(shift)}; switching route changes it by ${AQ.f1(sw)}. Between 06:00 and 23:00 the cleanest start on this route is ${AQ.hh(best / 2)} (${AQ.f1(dose(sel_, best))}).`;
+    const med = d3.median(ctx.P, (q) => q.rel);
+    $('#c5-take').innerHTML = `<b>What it shows:</b> In ${AQ.esc(p.city)}, ${AQ.esc(p.t.name)} averaged ${AQ.f1(p.t[pol])} µg/m³ of ${AQ.POL[pol]} in 2025 against ${AQ.f1(p.b[pol])} at ${AQ.esc(p.b.name)} (${AQ.pct(p.rel)}). Across all ${ctx.P.length} pairs the busy road is a median ${Math.round(med * 100)}% higher. ${pol === 'NO2' ? 'NO₂ falls off steeply away from traffic, so the route matters most.' : 'PM₂.₅ is spread across the whole region, so the route matters far less than for NO₂.'} A background station is not your side street; it shows how much of the busy-road level comes from the road itself.`;
+  };
+
+  const render = () => { const ctx = ensureWalk(); dumbbell(ctx.P, ctx.pair); walk(ctx); };
+  $('#c5-pair').addEventListener('change', (e) => { S.walk.pair = e.target.value; AQ.set({walk: S.walk}); });
+  $$('[data-route]').forEach((b) => b.addEventListener('click', () => { S.walk.route = b.dataset.route; AQ.set({walk: S.walk}); }));
+  $$('[data-wday]').forEach((b) => b.addEventListener('click', () => { S.walk.day = +b.dataset.wday; AQ.set({walk: S.walk}); }));
+  $('#c5-dep').addEventListener('input', (e) => { S.walk.dep = +e.target.value; S.walk.touched = true; AQ.set({walk: S.walk}); });
+  AQ.on(['station', 'pol', 'yard', 'walk', 'guess', 'resize'], render);
+  AQ.render5 = () => { headline(); render(); };
+})();
+</script>
+<script>
+(() => {
+  // ---------- Chapter 6: then and now ----------
+  const {$, $$, S} = AQ;
+  const el = $('#c6-fig');
+  const LR = new Map(dash.data('longrun').data.map((r) => [r.key + '|' + r.pol, {y0: +r.y0, v: r.v.split(' ').map((x) => (x === '' ? NaN : +x)), n: r.n ? r.n.split(' ').map((x) => (x === '' ? NaN : +x)) : null}]));
+  const WD = dash.data('world').data.map((r) => ({name: r.country, iso: r.iso3, region: r.region, y0: +r.y0, v: r.pm25.split(' ').map((x) => (x === '' ? NaN : +x))}));
+  const DE = dash.data('deaths').data.map((r) => ({geo: r.geo, name: r.name, y0: +r.y0, n: r.deaths.split(' ').map((x) => (x === '' ? NaN : +x)), rt: r.rate.split(' ').map((x) => (x === '' ? NaN : +x))}));
+  const REG = ['Europe', 'North America', 'South America', 'Oceania', 'Asia', 'Africa'];
+  const lr = (key, pol) => LR.get(key + '|' + pol);
+  const val = (s, y) => (s && y >= s.y0 && y < s.y0 + s.v.length ? s.v[y - s.y0] : NaN);
+
+  const headline = () => {
+    const t = lr('NL:traffic', 'NO2'), u = lr('NL:urban', 'NO2');
+    const ch = val(t, 2025) / val(t, 1990) - 1;
+    const pm = AQ.ST.filter((s) => s.PM25 != null), above = pm.filter((s) => s.PM25 > 5).length;
+    $('#c6-h').innerHTML = `Cleaner than your parents' air, still not clean: NO₂ at Dutch traffic stations is down <b>${Math.round(-ch * 100)}%</b> since 1990, yet <b>${above} of ${pm.length}</b> PM₂.₅ stations are above the WHO guideline`;
+    $('#cc-longrun-fact').textContent = `Median NO₂ at traffic stations: ${AQ.f1(val(t, 1990))} µg/m³ in 1990, ${AQ.f1(val(t, 2025))} in 2025; city background ${AQ.f1(val(u, 1990))} → ${AQ.f1(val(u, 2025))}`;
+  };
+
+  const lineChart = (pol) => {
+    const st = AQ.cur(pol), y = AQ.YARD;
+    const series = [['NL:traffic', 'Traffic stations', '--aq-traffic', 2, 'Traffic'], ['NL:urban', 'City background', '--aq-bg', 2, 'City'], ['NL:rural', 'Countryside', '--aq-s3', 2, 'Rural']]
+      .map(([k, lab, col, w, sl]) => ({k, lab, sl, col: AQ.css(col), w, s: lr(k, pol)})).filter((q) => q.s);
+    const mine = lr(st.id, pol); if (mine) series.push({k: st.id, lab: 'Your station', sl: 'You', col: AQ.css('--aq-ink'), w: 3, s: mine, me: true});
+    const x0 = pol === 'NO2' ? 1990 : 2008, x1 = 2025;
+    const W = Math.max(280, el.clientWidth), Hh = W < 500 ? 280 : 340, m = {t: 16, r: W < 500 ? 72 : 120, b: 26, l: 34};
+    const ymax = d3.max(series, (q) => d3.max(q.s.v.filter((v, i) => q.s.y0 + i >= x0))) * 1.08;
+    const x = d3.scaleLinear().domain([x0, x1]).range([m.l, W - m.r]), yy = d3.scaleLinear().domain([0, Math.max(ymax, AQ.YARD.EU[pol].y * 1.1)]).nice().range([Hh - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('class', 'aq-svg').attr('width', W).attr('height', Hh).attr('role', 'img')
+      .attr('aria-label', `Annual mean ${AQ.POL[pol]} in the Netherlands, ${x0} to ${x1}: national medians by station type${mine ? ' and your station' : ''}`);
+    const g = svg.append('g');
+    yy.ticks(5).forEach((t) => { g.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yy(t)).attr('y2', yy(t)); g.append('text').attr('x', m.l - 6).attr('y', yy(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t); });
+    x.ticks(W < 500 ? 4 : 7).filter(Number.isInteger).forEach((t) => g.append('text').attr('x', x(t)).attr('y', Hh - 6).attr('text-anchor', 'middle').text(t));
+    ['WHO', 'EU'].forEach((k) => { const v = AQ.YARD[k][pol].y, on = S.yard === k;
+      g.append('line').attr('class', 'ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yy(v)).attr('y2', yy(v)).attr('opacity', on ? 1 : 0.45);
+      g.append('text').attr('x', m.l + 4).attr('y', yy(v) - 4).attr('class', 't-ink halo' + (on ? ' t-b' : '')).style('font-size', '11px').text(AQ.YARD[k].short + ' ' + v); });
+    const ln = d3.line().defined((d) => !isNaN(d.v)).x((d) => x(d.y)).y((d) => yy(d.v));
+    const pts = (q) => q.s.v.map((v, i) => ({y: q.s.y0 + i, v})).filter((d) => d.y >= x0);
+    const ends = [];
+    series.forEach((q) => {
+      const p = g.append('path').attr('d', ln(pts(q))).attr('fill', 'none').attr('stroke', q.col).attr('stroke-width', q.w).attr('stroke-linejoin', 'round');
+      if (AQ.dur(1)) { const L = p.node().getTotalLength(); p.attr('stroke-dasharray', L + ' ' + L).attr('stroke-dashoffset', L).transition().duration(900).attr('stroke-dashoffset', 0).on('end', () => p.attr('stroke-dasharray', null)); }
+      const last = pts(q).filter((d) => !isNaN(d.v)).pop(); if (last) ends.push({q, y: yy(last.v), x: x(last.y), v: last.v});
+    });
+    ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+    ends.forEach((e) => g.append('text').attr('x', W - m.r + 6).attr('y', e.y).attr('dy', '0.35em').attr('class', 't-ink' + (e.q.me ? ' t-b' : '')).style('font-size', '11.5px').text((W < 500 ? e.q.sl : e.q.lab) + ' ' + AQ.f1(e.v)));
+    const tip = AQ.tip(el), rule = g.append('line').attr('class', 'axis').attr('y1', m.t).attr('y2', Hh - m.b).style('opacity', 0);
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', Hh - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => { const yr = Math.round(x.invert(d3.pointer(ev)[0])); rule.attr('x1', x(yr)).attr('x2', x(yr)).style('opacity', 1);
+        tip.show(`<b>${yr}</b>` + series.map((q) => { const v = val(q.s, yr), i = yr - q.s.y0; return `<br><span class="aq-line-sw" style="background:${q.col}"></span> ${q.me ? AQ.esc(st.name) : q.lab}: <b>${AQ.f1(v)}</b>` + (q.s.n && !isNaN(v) ? ` <span class="dw-muted">(${q.s.n[i]} st.)</span>` : ''); }).join(''), x(yr), m.t + 10); })
+      .on('pointerleave', () => { tip.hide(); rule.style('opacity', 0); });
+    $('#c6-legend').innerHTML = series.map((q) => `<span><i class="aq-line-sw" style="background:${q.col}"></i>${q.me ? AQ.esc(st.name) : q.lab}</span>`).join('') + '<span><button type="button" class="cc-t" data-term="longrun" aria-haspopup="dialog" aria-expanded="false">How the lines are made</button></span>';
+    const t = lr('NL:traffic', pol), a0 = pol === 'NO2' ? 1990 : 2011;
+    $('#c6-sub').innerHTML = `Annual mean ${AQ.POL[pol]} at Dutch stations. Each line is the median of all traffic, city-background or countryside stations measuring that year${mine ? ', plus your station' : ''}. Dashed lines are the two yardsticks. ${pol === 'PM25' ? 'PM₂.₅ has only been measured widely since about 2010.' : ''}`;
+    $('#c6-take').innerHTML = `<b>What it shows:</b> The median traffic station measured ${AQ.f1(val(t, a0))} µg/m³ of ${AQ.POL[pol]} in ${a0} and ${AQ.f1(val(t, 2025))} in 2025 (${AQ.pct(val(t, 2025) / val(t, a0) - 1)}). ` + (mine ? `${AQ.esc(st.name)} went from ${AQ.f1(mine.v.find((v) => !isNaN(v)))} in ${mine.y0} to ${AQ.f1(val(mine, 2025))} in 2025. ` : '') + `Cleaner engines, fewer coal plants and EU rules all go with the fall; the WHO guideline is still ${val(t, 2025) > AQ.YARD.WHO[pol].y ? 'not' : ''} met at the median traffic station.`;
+  };
+
+  const beeswarm = (pts, x, r) => { // simple dodge: place each dot at the lowest free offset
+    const placed = []; pts.sort((a, b) => a.x - b.x);
+    pts.forEach((p) => { let k = 0; for (;;) { const off = k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2) * r * 2; if (!placed.some((q) => Math.abs(q.x - p.x) < r * 2 && Math.abs(q.off - off) < r * 2)) { p.off = off; break; } k++; } placed.push(p); });
+    return pts;
+  };
+  const strip = (world) => {
+    const yr = S.wyear, st = AQ.cur('PM25'), mine = st.PM25;
+    const rows = world ? REG : ['Europe'];
+    const W = Math.max(280, el.clientWidth), narrow = W < 560, lw = world ? (narrow ? 0 : 110) : 0, r = narrow ? 3.6 : 4.5;
+    const data = WD.filter((d) => rows.includes(d.region)).map((d) => ({...d, val: d.v[yr - d.y0]})).filter((d) => !isNaN(d.val));
+    const xmax = world ? Math.max(40, d3.max(data, (d) => d.val)) : Math.max(30, d3.max(data, (d) => d.val));
+    const x = d3.scaleLinear().domain([0, xmax * 1.03]).range([lw + 10, W - 12]);
+    const groups = rows.map((reg) => beeswarm(data.filter((d) => d.region === reg).map((d) => ({...d, x: x(d.val)})), x, r));
+    const hts = groups.map((gp) => (d3.max(gp, (p) => Math.abs(p.off)) || 0) * 2 + r * 2 + 14 + (narrow && world ? 14 : 0));
+    const top = 34, Hh = top + d3.sum(hts) + 30;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('class', 'aq-svg').attr('width', W).attr('height', Hh).attr('role', 'img')
+      .attr('aria-label', `Population-weighted PM2.5 by country in ${yr}${world ? ', by continent' : ', Europe'}. Netherlands ${AQ.f1((WD.find((d) => d.iso === 'NLD') || {v: []}).v[yr - 1998])}; your station measured ${AQ.f1(mine)} in 2025.`);
+    const g = svg.append('g');
+    x.ticks(narrow ? 5 : 8).forEach((t) => { g.append('line').attr('class', 'grid').attr('x1', x(t)).attr('x2', x(t)).attr('y1', top - 6).attr('y2', Hh - 20); g.append('text').attr('x', x(t)).attr('y', Hh - 6).attr('text-anchor', 'middle').text(t); });
+    ['WHO', 'EU'].forEach((k) => { const v = AQ.YARD[k].PM25.y; g.append('line').attr('class', 'ref').attr('x1', x(v)).attr('x2', x(v)).attr('y1', top - 6).attr('y2', Hh - 20).attr('opacity', S.yard === k ? 1 : 0.45);
+      g.append('text').attr('x', x(v) + (k === 'WHO' ? -3 : 3)).attr('y', top - 22).attr('text-anchor', k === 'WHO' ? 'end' : 'start').attr('class', 't-ink' + (S.yard === k ? ' t-b' : '')).style('font-size', '11px').text(k === 'WHO' ? 'WHO ' + v : 'EU ' + v); });
+    if (mine != null) { g.append('line').attr('x1', x(mine)).attr('x2', x(mine)).attr('y1', top - 10).attr('y2', Hh - 20).attr('stroke', AQ.css('--aq-you')).attr('stroke-width', 2.5);
+      g.append('text').attr('x', x(mine) + 4).attr('y', top - 8).attr('class', 't-ink t-b halo').style('font-size', '11px').text('Your station ' + AQ.f1(mine) + ' (2025)'); }
+    const tip = AQ.tip(el), C = {dot: AQ.css('--aq-muted'), nl: AQ.css('--aq-acc'), card: AQ.css('--aq-card')};
+    let y0 = top;
+    groups.forEach((gp, i) => {
+      const cy = y0 + hts[i] / 2 + (narrow && world ? 7 : 0);
+      if (world) g.append('text').attr('x', narrow ? 2 : lw - 4).attr('y', narrow ? y0 + 10 : cy).attr('dy', narrow ? 0 : '0.35em').attr('text-anchor', narrow ? 'start' : 'end').attr('class', 't-ink t-b').style('font-size', '12px').text(rows[i]);
+      const dots = g.append('g').selectAll('circle').data(gp, (d) => d.iso).join('circle').attr('r', (d) => (d.iso === 'NLD' ? r + 2.5 : r))
+        .attr('fill', (d) => (d.iso === 'NLD' ? C.nl : C.dot)).attr('fill-opacity', (d) => (d.iso === 'NLD' ? 1 : 0.55)).attr('stroke', C.card).attr('stroke-width', 1)
+        .attr('cx', (d) => d.x).attr('cy', (d) => cy + d.off);
+      dots.on('pointermove pointerdown', (ev, d) => tip.show(`<b>${AQ.esc(d.name)}</b><br>${yr}: <b>${AQ.f1(d.val)} µg/m³</b> PM₂.₅<br>${(d.val / 5).toFixed(1)}× the WHO guideline`, d.x, cy + d.off)).on('pointerleave', () => tip.hide());
+      const nl = gp.find((d) => d.iso === 'NLD');
+      if (nl) g.append('text').attr('x', nl.x).attr('y', cy + nl.off - r - 6).attr('text-anchor', 'middle').attr('class', 't-ink t-b halo').style('font-size', '11.5px').text('Netherlands ' + AQ.f1(nl.val));
+      y0 += hts[i];
+    });
+    g.append('text').attr('x', W - 12).attr('y', Hh - 20 - 4).attr('text-anchor', 'end').style('font-size', '11px').text('µg/m³, population-weighted');
+    $('#c6-legend').innerHTML = `<span><i class="aq-sw" style="background:var(--aq-muted);border-radius:50%"></i>One country, a <button type="button" class="cc-t" data-term="satpm" aria-haspopup="dialog" aria-expanded="false">satellite-based estimate</button></span><span><i class="aq-sw" style="background:var(--aq-acc);border-radius:50%"></i>Netherlands</span><span><i class="aq-line-sw" style="background:var(--aq-you)"></i>Your station, measured</span>`;
+    const all = data.length, below = data.filter((d) => d.val <= 5).length, nlv = (WD.find((d) => d.iso === 'NLD') || {}).v;
+    const eu = WD.filter((d) => d.region === 'Europe'), euMed = (yy) => d3.median(eu, (d) => d.v[yy - d.y0]);
+    $('#c6-sub').innerHTML = world ? `Every dot is a country's average PM₂.₅ in ${yr}, weighted by where people live and estimated from satellites; rows are continents. The orange line is your station's measured 2025 mean.` : `Every dot is a European country's average PM₂.₅ in ${yr}, weighted by where people live. Press Play to run from 1998 to 2024. The orange line is your station's measured 2025 mean.`;
+    $('#c6-take').innerHTML = world ? `<b>What it shows:</b> In ${yr}, ${below} of ${all} countries had a population-weighted PM₂.₅ at or below the WHO guideline of 5 µg/m³. The Netherlands, at ${AQ.f1(nlv[yr - 1998])}, sits among the cleaner half of the world but above the guideline; the dirtiest countries are above ${AQ.f0(d3.quantile(data.map((d) => d.val).sort(d3.ascending), 0.9))} µg/m³.`
+      : `<b>What it shows:</b> The median European country went from ${AQ.f1(euMed(1998))} µg/m³ in 1998 to ${AQ.f1(euMed(2024))} in 2024; the Netherlands from ${AQ.f1(nlv[0])} to ${AQ.f1(nlv[2024 - 1998])}. In ${yr}, ${below} of ${all} European countries were at or below the WHO guideline.`;
+  };
+
+  const render = () => {
+    $$('[data-scale]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scale === S.scale)));
+    $('#c6-yearwrap').hidden = S.scale === 'NL';
+    $('#c6-year').value = S.wyear; $('#c6-year-o').textContent = S.wyear;
+    const bn = $('#c6-banner');
+    if (S.scale !== 'NL' && S.pol === 'NO2') { bn.textContent = 'There is no comparable country-by-country NO₂ estimate here, so Europe and World show PM₂.₅.'; bn.hidden = false; } else bn.hidden = true;
+    if (S.scale === 'NL') lineChart(S.pol); else strip(S.scale === 'WORLD');
+  };
+
+  // deaths: icon arrays
+  const sel = $('#c6-geo');
+  sel.innerHTML = DE.slice().sort((a, b) => (a.geo === 'EU27_2020' ? -1 : b.geo === 'EU27_2020' ? 1 : a.name.localeCompare(b.name))).map((d) => `<option value="${d.geo}"${d.geo === S.geo ? ' selected' : ''}>${AQ.esc(d.name)}</option>`).join('');
+  sel.addEventListener('change', () => AQ.set({geo: sel.value}));
+  const icons = () => {
+    const d = DE.find((q) => q.geo === S.geo), y1 = d.y0 + d.rt.length - 1;
+    const arr = (rate) => { const n = Math.max(100, Math.ceil(rate / 10) * 10); let h = ''; for (let i = 0; i < n; i++) h += `<i class="${i < Math.round(rate) ? 'on' : ''}"></i>`; return `<div class="aq-iarr" role="img" aria-label="${Math.round(rate)} of ${n} squares filled">${h}</div>`; };
+    const cell = (y) => { const i = y - d.y0; return `<div><h4>${y}</h4>${arr(d.rt[i])}<p><b>${AQ.f0(d.rt[i])}</b> per 100,000 · ${AQ.f0(d.n[i])} deaths</p></div>`; };
+    const eu = DE.find((q) => q.geo === 'EU27_2020');
+    $('#c6-icons').innerHTML = cell(d.y0) + cell(y1) + `<div><h4>Change</h4><p style="font-size:15px;color:var(--aq-ink)"><b>${AQ.pct(d.n[d.n.length - 1] / d.n[0] - 1)}</b> deaths, ${d.y0} to ${y1}, in ${AQ.esc(d.name)}.</p><p>EU (27): ${AQ.f0(eu.n[0])} in ${eu.y0}, ${AQ.f0(eu.n[eu.n.length - 1])} in ${y1}. Estimates, not counted deaths.</p></div>`;
+  };
+  // KPI 4 uses the same table
+  AQ.deathsEU = () => { const eu = DE.find((q) => q.geo === 'EU27_2020'); return {a: eu.n[0], b: eu.n[eu.n.length - 1], y0: eu.y0, y1: eu.y0 + eu.n.length - 1}; };
+
+  $$('[data-scale]').forEach((b) => b.addEventListener('click', () => { stop(); AQ.set({scale: b.dataset.scale}); }));
+  $('#c6-year').addEventListener('input', (e) => { stop(); AQ.set({wyear: +e.target.value}); });
+  let timer = null; const playBtn = $('#c6-play');
+  const stop = () => { if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▶ Play'; playBtn.setAttribute('aria-pressed', 'false'); } };
+  playBtn.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (S.wyear >= 2024) AQ.set({wyear: 1998});
+    playBtn.textContent = '❚❚ Pause'; playBtn.setAttribute('aria-pressed', 'true');
+    timer = setInterval(() => { if (S.wyear >= 2024) { stop(); return; } AQ.set({wyear: S.wyear + 1}); }, AQ.dur(1) ? 450 : 900);
+  });
+  AQ.on(['station', 'pol', 'yard', 'scale', 'wyear', 'resize'], render);
+  AQ.on(['geo'], icons);
+  AQ.render6 = () => { headline(); render(); icons(); };
+})();
+</script>
+<script>
+(() => {
+  // ---------- KPIs, counts, resize, first render ----------
+  const {$, S} = AQ;
+  const kpis = () => {
+    const pm = AQ.ST.filter((s) => s.PM25 != null);
+    $('#k1').textContent = pm.filter((s) => s.PM25 > 5).length + ' of ' + pm.length;
+    const eu = pm.filter((s) => s.PM25 > 10).length; $('#k1e').textContent = eu ? eu + ' station' + (eu > 1 ? 's' : '') : '2025';
+    if (eu) $('#k1e').parentNode.innerHTML = `Annual mean above 5 µg/m³; ${eu} also above the EU 2030 limit of 10.`;
+    const n = AQ.national('NO2');
+    $('#k2').textContent = AQ.pct(n.trafficR8 - 1); $('#k2n').textContent = n.nTraffic;
+    const rows = AQ.nyeRows.filter((r) => r.y === 2024 && r.pol === 'PM25'); const top = rows.sort((a, b) => b.peak - a.peak)[0];
+    if (top) { const s = AQ.byId.get(top.id), HRS = [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6];
+      $('#k3').textContent = AQ.f0(top.peak) + ' µg/m³';
+      $('#k3s').textContent = `${s.name}, ${HRS[top.pi] >= 18 ? '31 Dec' : '1 Jan'} ${AQ.hh(HRS[top.pi])}–${AQ.hh(HRS[top.pi] + 1)}: one hour at ${Math.round(top.peak / 15)} times the level WHO advises as a 24-hour average (15)`; }
+    const d = AQ.deathsEU(); $('#k4').textContent = AQ.pct(d.b / d.a - 1);
+    $('#k4s').textContent = `${AQ.f0(d.a)} in ${d.y0}, ${AQ.f0(d.b)} in ${d.y1}: EEA estimates via Eurostat, EU 27`;
+    $('#d-nst').textContent = AQ.ST.length;
+    const nN = AQ.ST.filter((s) => AQ.has(s.id, 'NO2')).length, nP = AQ.ST.filter((s) => AQ.has(s.id, 'PM25')).length;
+    $('#cc-nst').textContent = `This page uses ${AQ.ST.length} stations: ${nN} measure NO₂ and ${nP} PM₂.₅, each with at least 75% of 2025's hours`;
+  };
+  try { kpis(); } catch (e) { console.error('[air] kpis', e); }
+  AQ.set({station: S.station});
+  ['render2', 'render3', 'render4', 'render5', 'render6'].forEach((f) => { try { AQ[f](); } catch (e) { console.error('[air] ' + f, e); } });
+  let lastW = innerWidth, t = null;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 8) { lastW = innerWidth; AQ.set({resize: Date.now()}); } }, 180); });
+})();
+</script>
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim (same as the other stories).
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({preventScroll: true});
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({preventScroll: true});
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>

@@ -1,0 +1,90 @@
+id,name,place,lat,lon,type,area,net,knmi,knmi_km,no2_mean,no2_ok,no2_cov,pm25_mean,pm25_ok,pm25_cov
+NL01485,Hoogvliet-Leemkuil,Hoogvliet,51.8674,4.3552,background,urban,DCMR,344,12.3,19.0,1,99.6,9.5,1,99.9
+NL01487,Rotterdam Zuid-Pleinweg,Rotterdam,51.8911,4.4807,traffic,urban,DCMR,344,8.2,24.4,1,99.7,10.4,1,99.9
+NL01488,Rotterdam Zuid-Zwartewaalstraat,Rotterdam,51.8936,4.4876,background,urban,DCMR,344,8.1,18.2,1,99.8,9.5,1,99.9
+NL01489,Ridderkerk-Hogeweg,Ridderkerk,51.8694,4.5801,traffic,urban,DCMR,344,13.8,20.9,1,94.6,9.8,1,98.7
+NL01491,Rotterdam-Oost Sidelinge A13,Rotterdam,51.9386,4.4307,traffic,urban,DCMR,344,2.8,22.3,1,99.7,10.0,1,99.9
+NL01493,Rotterdam Noord-Statenweg,Rotterdam,51.9271,4.4613,traffic,urban,DCMR,344,4.0,24.7,1,99.9,9.4,1,99.9
+NL01494,Schiedam-Alphons Arienstraat,Schiedam,51.9214,4.4014,background,urban,DCMR,344,5.5,21.9,1,99.8,10.2,1,99.9
+NL01495,Maassluis-Kwartellaan,Maassluis,51.932,4.228,background,urban,DCMR,330,9.9,22.3,1,99.7,8.9,1,99.6
+NL01496,Hoek v. Holland-Berghaven,Hoek v. Holland,51.9778,4.1219,industrial,urban,DCMR,330,1.6,22.9,1,99.6,10.1,1,99.7
+NL01497,Maasvlakte,Rotterdam,51.9335,3.9997,background,rural,DCMR,330,10.6,17.0,1,99.9,8.9,1,99.9
+NL01912,Ridderkerk-Voorweg,Ridderkerk,51.8617,4.5638,background,urban,DCMR,344,13.7,18.6,1,98.7,8.7,1,99.6
+NL01913,Sluiskil-Stroodorpestraat,Sluiskil,51.2794,3.8386,industrial,rural,DCMR,319,6.1,16.1,1,99.2,11.3,1,98.9
+NL10107,Posterholt-Vlodropperweg,Posterholt,51.1192,6.0424,background,rural,LML,377,21.4,10.6,1,99.5,,,
+NL10131,Vredepeel-Vredeweg,Vredepeel,51.5405,5.8531,background,rural,LML,392,15.3,11.2,1,99.7,9.4,1,98.2
+NL10133,Wijnandsrade-Opfergeltstraat,Wijnandsrade,50.9023,5.8817,background,rural,LML,380,8.4,7.9,1,98.4,,,
+NL10136,Heerlen-Looierstraat,Heerlen,50.888,5.9705,traffic,urban,LML,380,14.8,16.7,1,99.1,7.2,1,96.0
+NL10138,Heerlen-Jamboreepad,Heerlen,50.9003,5.9869,background,urban,LML,380,15.8,10.8,1,99.6,6.7,1,91.1
+NL10230,Biest Houtakker-Biestsestraat,Houtakker,51.5184,5.1485,background,rural,LML,350,15.6,13.2,1,99.7,9.7,1,96.1
+NL10235,Huijbergen-Vennekenstraat,Huijbergen,51.4344,4.3598,background,rural,LML,340,2.0,12.5,1,99.5,,,
+NL10236,Eindhoven-Genovevalaan,Eindhoven,51.4686,5.4723,traffic,urban,LML,370,6.9,15.0,1,98.3,,,
+NL10237,Eindhoven-Noordbrabantlaan,Eindhoven,51.4442,5.4448,traffic,urban,LML,370,4.8,16.6,1,98.8,,,
+NL10240,Breda-Tilburgseweg,Breda,51.5935,4.825,traffic,urban,LML,350,8.3,19.8,1,98.0,9.8,1,96.6
+NL10241,Breda-Bastenakenstraat,Breda,51.6031,4.781,background,urban,LML,350,11.5,13.4,1,99.5,9.2,1,97.9
+NL10246,Fijnaart-Zwingelspaansedijk,Fijnaart,51.6537,4.5153,background,rural,LML,340,25.7,14.3,1,99.6,,,
+NL10247,Veldhoven-Europalaan,Veldhoven,51.4074,5.3933,background,urban,LML,370,5.0,12.6,1,99.1,9.3,1,94.9
+NL10248,Nistelrode-Gagelstraat,Nistelrode,51.6982,5.5433,background,rural,LML,375,12.1,11.9,1,98.8,10.3,1,94.4
+NL10301,Zierikzee-Lange Slikweg,Zierikzee,51.6347,3.9166,background,rural,LML,323,12.2,11.3,1,99.1,,,
+NL10318,Philippine-Stelleweg,Braakman,51.2945,3.7494,background,rural,LML,319,10.9,11.8,1,99.6,,,
+NL10404,Den Haag-Rebecquestraat,Den Haag,52.0771,4.2892,background,urban,LML,215,12.3,18.0,1,99.1,10.1,1,96.9
+NL10418,Rotterdam-Schiedamsevest,Rotterdam,51.9142,4.48,background,urban,LML,344,5.8,20.2,1,99.4,10.2,1,97.8
+NL10437,Westmaas-Groeneweg,Westmaas,51.7866,4.4505,background,rural,LML,344,19.5,13.6,1,98.8,,,
+NL10442,Dordrecht-Bamendaweg,Dordrecht,51.8007,4.7082,background,urban,LML,348,24.0,14.2,1,99.5,,,
+NL10444,De Zilk-Vogelaarsdreef,De Zilk,52.2966,4.5108,background,rural,LML,215,18.0,10.8,1,99.7,8.5,1,98.0
+NL10445,Den Haag-Veerkade,Den Haag,52.0751,4.3159,traffic,urban,LML,215,11.1,21.0,1,99.3,,,
+NL10446,Den Haag-Bleriotlaan,Den Haag,52.039,4.3594,background,urban,LML,344,10.5,17.5,1,99.7,,,
+NL10449,Vlaardingen-Riouwlaan,Vlaardingen,51.9149,4.3294,traffic,urban,LML,344,9.6,24.9,1,98.9,12.3,1,98.6
+NL10450,Den Haag-Neherkade,Den Haag,52.0625,4.3186,traffic,urban,LML,215,11.9,24.9,1,98.8,10.5,1,98.2
+NL10538,Wieringerwerf-Medemblikkerweg,Wieringerwerf,52.8034,5.049,background,rural,LML,249,18.3,9.7,1,98.5,9.1,1,97.4
+NL10550,Haarlem-Schipholweg,Haarlem,52.3705,4.6423,traffic,urban,LML,240,11.6,15.8,1,99.0,,,
+NL10617,Biddinghuizen-Kuilweg,Biddinghuizen,52.4232,5.5934,background,rural,LML,269,6.3,7.7,1,98.5,,,
+NL10633,Zegveld-Oude Meije,Zegveld,52.1379,4.8382,background,rural,LML,348,19.6,10.1,1,96.7,,,
+NL10636,Utrecht-Kardinaal de Jongweg,Utrecht,52.1051,5.1244,traffic,urban,LML,260,3.8,15.3,1,98.6,9.1,1,98.5
+NL10639,Utrecht-Constant Erzeijstraat,Utrecht,52.0677,5.1205,traffic,urban,LML,260,5.4,16.8,1,98.2,,,
+NL10641,Breukelen-Snelweg,Nieuwersluis,52.2015,4.9874,traffic,rural,LML,260,17.3,17.9,1,98.4,8.7,1,94.7
+NL10643,Utrecht-Griftpark,Utrecht,52.1013,5.1282,background,urban,LML,260,3.5,13.4,1,98.1,8.2,0,89.7
+NL10644,Cabauw-Wielsekade,Cabauw,51.9745,4.9233,background,rural,LML,348,0.5,11.4,1,99.2,8.3,1,97.2
+NL10722,Eibergen-Lintveldseweg,Eibergen,52.0917,6.6054,background,rural,LML,283,4.3,9.2,1,98.8,,,
+NL10738,Wekerom-Riemterdijk,Wekerom,52.1116,5.7084,background,rural,LML,275,12.8,9.4,1,99.2,8.7,1,98.8
+NL10741,Nijmegen-Graafseweg,Nijmegen,51.8414,5.8578,traffic,urban,LML,375,22.8,20.9,1,99.7,8.7,1,98.2
+NL10742,Nijmegen-Ruyterstraat,Nijmegen,51.8382,5.8569,background,urban,LML,375,22.4,14.9,1,98.7,7.8,1,90.5
+NL10807,Hellendoorn-Luttenbergerweg,Hellendoorn,52.3883,6.4029,background,rural,LML,278,11.1,7.3,1,98.6,,,
+NL10818,Barsbeek-De Veenen,Barsbeek,52.6542,6.0176,background,rural,LML,273,10.3,7.7,1,95.3,,,
+NL10821,Enschede-Winkelhorst,Enschede,52.2345,6.9195,background,urban,LML,290,4.8,,,,8.3,1,98.0
+NL10918,Balk-Trophornsterweg,Balk,52.9169,5.5735,background,rural,LML,267,12.9,6.2,1,98.8,,,
+NL10929,Valthermond-Noorderdiep,Valthermond,52.8757,6.9327,background,rural,LML,279,27.9,6.7,1,98.7,,,
+NL10934,Kollumerwaard-Hooge Zuidwal,Kollumerwaard,53.3304,6.2769,background,rural,LML,277,10.5,6.1,1,98.3,7.2,1,98.2
+NL10937,Groningen-Europaweg,Groningen,53.2178,6.5789,traffic,urban,LML,280,10.3,15.1,1,98.9,6.7,1,94.8
+NL10938,Groningen-Nijensteinheerd,Groningen,53.2465,6.609,background,urban,LML,280,13.6,6.9,1,96.5,7.4,1,95.6
+NL49002,Amsterdam-Haarlemmerweg,Amsterdam,52.3854,4.8758,traffic,urban,GGDA,240,9.5,22.7,1,99.9,,,
+NL49003,Amsterdam-Nieuwendammerdijk,Amsterdam,52.3893,4.9438,background,urban,GGDA,240,13.1,14.2,1,95.2,,,
+NL49007,Amsterdam-Einsteinweg,Amsterdam,52.3813,4.8452,traffic,urban,GGDA,240,8.0,28.4,1,98.8,11.0,1,95.2
+NL49012,Amsterdam-Van Diemenstraat,Amsterdam,52.39,4.8878,traffic,urban,GGDA,240,10.4,22.1,1,97.7,9.6,1,99.9
+NL49014,Amsterdam-Vondelpark,Amsterdam,52.3597,4.8662,background,urban,GGDA,240,7.0,15.3,1,99.7,9.6,1,99.2
+NL49016,Amsterdam-Westerpark,Amsterdam,52.394,4.8702,background,urban,GGDA,240,10.0,,,,9.8,1,92.8
+NL49017,Amsterdam-Stadhouderskade,Amsterdam,52.358,4.8997,traffic,urban,GGDA,240,8.7,20.0,1,99.5,9.2,1,98.7
+NL49019,Amsterdam-Oude Schans,Amsterdam,52.3721,4.9044,background,urban,GGDA,240,9.8,17.6,1,99.8,,,
+NL49020,Amsterdam-Jan van Galenstraat,Amsterdam,52.3748,4.8603,traffic,urban,GGDA,240,7.9,22.7,1,98.8,,,
+NL49021,Amsterdam-Kantershof (Zuid Oost),Amsterdam,52.3207,4.9884,background,urban,GGDA,240,13.5,13.1,1,94.0,,,
+NL49022,Amsterdam-Sportpark Ookmeer (Osdorp),Amsterdam,52.3668,4.7933,background,urban,GGDA,240,5.4,14.7,1,99.8,,,
+NL49546,Zaanstad-Hemkade,Zaandam,52.4202,4.8321,industrial,urban,PNH,240,11.7,21.8,1,98.9,,,
+NL49551,IJmuiden-Kanaaldijk,IJmuiden,52.463,4.6018,industrial,urban,PNH,240,20.6,19.9,1,99.2,7.9,1,94.0
+NL49553,Wijk aan Zee-Burgemeester Rothestraat,Wijk aan Zee,52.494,4.6024,industrial,urban,PNH,240,23.3,15.6,1,98.6,9.8,1,99.1
+NL49556,De Rijp-Oostdijkje,De Rijp,52.5636,4.8616,background,rural,PNH,249,11.9,,,,7.2,1,98.9
+NL49557,Wijk aan Zee-Bosweg,Wijk aan Zee,52.4901,4.5993,industrial,rural,GGDA,240,23.1,,,,9.6,1,99.3
+NL49561,Badhoevedorp-Sloterweg,Badhoevedorp,52.3336,4.7735,background,urban,PNH,240,2.1,19.3,1,99.5,10.6,1,98.9
+NL49564,Hoofddorp-Hoofdweg,Hoofddorp,52.3275,4.715,background,rural,PNH,240,5.2,16.9,1,97.8,,,
+NL49565,Oude Meer-Aalsmeerderdijk,Schiphol-Rijk,52.2799,4.7707,background,rural,PNH,240,4.4,17.4,1,98.9,,,
+NL49570,Beverwijk West-Creutzberglaan,Beverwijk,52.4893,4.6405,background,urban,PNH,240,21.6,,,,10.8,1,98.7
+NL49572,Velsen-Staalstraat,Velsen-Noord,52.4744,4.6285,industrial,urban,PNH,240,20.6,,,,11.5,1,97.5
+NL49573,Velsen-Reijndersweg,Velsen-Noord,52.478,4.5788,industrial,rural,PNH,240,22.8,,,,12.6,1,98.2
+NL49680,Almere-Boomgaardweg,Almere,52.3736,5.2393,background,rural,GGDA,269,21.2,10.6,1,98.8,8.9,1,99.0
+NL49701,Zaandam-Wagenschotpad,Zaandam,52.448,4.8167,background,urban,GGDA,240,14.6,15.6,1,99.7,9.0,1,99.7
+NL49703,Amsterdam-Spaarnwoude,Halfweg NH,52.3986,4.7286,background,rural,GGDA,240,9.9,14.3,1,98.9,10.2,1,95.4
+NL49704,Amsterdam-Hoogtij,Amsterdam,52.4281,4.7732,industrial,urban,GGDA,240,12.3,21.0,1,99.0,8.4,1,99.7
+NL53001,Ossendrecht Burgermeester Voetenstraat,Ossendrecht,51.3933,4.3202,industrial,rural,OMWB,340,6.4,14.1,0,97.8,10.5,0,99.3
+NL53004,Moerdijk Julianastraat,Moerdijk,51.6994,4.6237,industrial,rural,OMWB,350,26.2,21.6,0,99.4,9.9,0,99.9
+NL53015,Klundert Kerkweg,Moerdijk,51.6688,4.5416,industrial,rural,OMWB,340,28.1,13.7,0,98.4,10.3,0,99.8
+NL53016,Zevenbergen Galgenweg,Moerdijk,51.6528,4.5945,industrial,rural,OMWB,350,25.5,15.1,0,96.8,10.3,0,99.9
+NL53020,Strijensas Buitendijk,Moerdijk,51.7134,4.5853,industrial,rural,OMWB,350,29.2,13.8,0,98.4,10.3,0,99.9
