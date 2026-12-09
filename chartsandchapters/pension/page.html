@@ -141,7 +141,7 @@
 .pv-f-p .pv-prow{display:flex;align-items:center;gap:8px}
 .pv-f-p input{flex:1;min-width:120px}
 .pv-f-p output{font-weight:700;color:var(--pv-ink);font-size:14px;min-width:5.5em}
-.pv-link{font:inherit;font-size:12.5px;color:var(--pv-flame-ink);background:none;border:0;padding:6px 2px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:32px}
+.pv-link{font:inherit;font-size:12.5px;color:var(--pv-flame-ink);background:none;border:0;padding:6px 2px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:40px;text-align:left}
 @media (max-width:760px){
   .pv-you{padding:8px 10px;border-radius:12px}
   .pv-you-edit{display:inline-flex;align-items:center}
@@ -165,6 +165,7 @@
 .pv-stat .v{font-family:var(--pv-font-serif);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
 .pv-stat .s{font-size:12px;color:var(--pv-muted)}
 .pv-stat.hot{border-color:var(--pv-flame);background:var(--pv-flame-soft)}
+@media (max-width:520px){.pv-stats{grid-template-columns:1fr 1fr;gap:8px}.pv-stat{padding:8px 10px}.pv-stat .v{font-size:21px}.pv-stat:last-child:nth-child(odd){grid-column:1/-1}}
 .pv-cite{font-size:14px;border-left:3px solid var(--pv-line);padding:4px 0 4px 12px;margin:12px 0 0;color:var(--pv-muted);max-width:78ch}
 .pv-todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
 .pv-todo>div{border:1.5px solid var(--pv-ink);border-radius:12px;padding:12px 14px;background:var(--pv-bg)}
@@ -225,7 +226,7 @@
   </header>
 
   <section class="dw-about" aria-label="About the data">
-    <div><h3>What’s counted</h3><p>How many more years people of a given age can expect to live in the <b>Netherlands</b>, and how many of those in good health, by education, income and wealth (CBS, 2007–2024). Chapter 5 adds 31 European countries (Eurostat).</p></div>
+    <div><h3>What’s counted</h3><p>How many more years people of a given age can expect to live in the <b>Netherlands</b>, and how many of those in good health, by education, income and wealth (CBS, 2007–2024). Chapter 5 adds Eurostat figures for 32 other European countries.</p></div>
     <div><h3>What it is not</h3><p>A <button type="button" class="cc-t" data-term="expectancy" aria-haspopup="dialog" aria-expanded="false">life expectancy</button> is an average built from one period’s death rates. It is not a forecast for you, and the groups’ differences do not prove that a degree or money <button type="button" class="cc-t" data-term="selection" aria-haspopup="dialog" aria-expanded="false">causes</button> a longer life.</p></div>
     <div><h3>Where it comes from</h3><p>Statistics Netherlands (CBS) open data, Eurostat, and the European Commission’s 2015 Ageing Report for pension ages abroad. All open licences; listed at the foot of the page.</p></div>
   </section>
@@ -281,7 +282,7 @@
     <p class="dw-sub">CBS splits households into five equal groups by <button type="button" class="cc-t" data-term="fifths" aria-haspopup="dialog" aria-expanded="false">income and wealth</button>. The bead on the left is the least wealthy fifth: the age a 65-year-old in that group can expect to reach. Drag the slider, or the ghost bead, to where you think the wealthiest fifth ends up, then press Reveal.</p>
     <div class="dw-guessrow">
       <label for="c2-guess">My guess: the wealthiest fifth lives</label>
-      <input type="range" id="c2-guess" min="0" max="12" step="0.1" value="2" aria-label="Guessed gap in years">
+      <input type="range" id="c2-guess" min="0" max="10" step="0.1" value="2" aria-label="Guessed gap in years">
       <output id="c2-out" for="c2-guess">—</output>
       <button type="button" class="dw-btn" id="c2-reveal">Reveal</button>
     </div>
@@ -305,6 +306,7 @@
       <span class="lab">Show</span><button type="button" class="dw-chip sm c3-m" data-v="le" aria-pressed="true">All years</button><button type="button" class="dw-chip sm c3-m" data-v="h" aria-pressed="false">Healthy years</button>
     </div>
     <div class="pv-row" style="margin:0 0 8px"><button type="button" class="dw-btn" id="c3-play">▶ Play</button><label class="pv-small" for="c3-per">Period</label><input type="range" id="c3-per" min="0" max="5" step="1" value="5" aria-label="Period" style="flex:1 1 160px;max-width:320px"><output id="c3-pout" class="pv-small" for="c3-per">—</output></div>
+    <div class="dw-legend" aria-hidden="true"><span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" style="stroke:var(--pv-g3)" stroke-width="3"/></svg>Groups, named at the line ends</span><span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" style="stroke:var(--pv-nat)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>National average (all years)</span><span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" class="pv-pline"/></svg>State pension age</span><span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" class="pv-pline fut"/></svg>set by law</span></div>
     <div class="dw-fig" id="c3-fig"></div>
     <p class="dw-result" id="c3-res" aria-live="polite"></p>
     <p class="dw-try"><b>Try this:</b> switch to “Healthy years”. The pension line climbs toward the age until which the lowest group can expect good health.</p>
@@ -394,7 +396,7 @@
         <p class="cc-src">Design note for this page; data CBS 84842NED</p></section>
       <section class="cc-term" data-k="interp" hidden><h2 id="cc-h-interp">Numbers marked ≈</h2>
         <p class="cc-txt">CBS publishes the group figures for every fifth birthday: 60, 65, 70, 75, 80. For a pension age of 67 this page draws a straight line between the values at 65 and 70 and reads off 67. Such numbers carry a ≈ sign.</p>
-        <p class="cc-txt">The method can be tested on the national life table, where CBS publishes every single age. Over 2000–2025, for men, women and both together, the straight line between 65 and 70 missed the published value at 67 by 0.03 years on average and never by more than 0.08 years.</p>
+        <p class="cc-txt">The method can be tested on the national life table, where CBS publishes every single age. Over 2000–2025, for men, women and both together, the straight line between 65 and 70 missed the published value at 67 by 0.03 years on average and never by more than 0.07 years.</p>
         <p class="cc-fact">Interpolated values also inherit the uncertainty of the group figures, which is often larger than 0.1 year</p>
         <p class="cc-src">Source: own calculation on <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/37360ned/table" target="_blank" rel="noopener">CBS 37360ned</a></p></section>
       <section class="cc-term" data-k="aow" hidden><h2 id="cc-h-aow">The AOW and the AOW age</h2>
@@ -444,4 +446,906 @@
   </div>
 </div>
 
-<!--SCRIPTS-->
+<script>
+(() => {
+  if (window.__pvBooted) return; window.__pvBooted = true;
+  const D = (id) => (dash.data(id).data || []);
+  const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const DUR = RM ? 0 : 650;
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const f1 = (v) => (v == null || !isFinite(v)) ? '—' : (Math.round(v * 10) / 10).toFixed(1);
+  const sg = (v) => (v > 0.049 ? '+' : v < -0.049 ? '−' : '±') + f1(Math.abs(v));
+  const pct = (v) => Math.round(v * 100) + '%';
+  const ageTxt = (a) => { let y = Math.floor(a + 1e-6), m = Math.round((a - y) * 12); if (m === 12) { y++; m = 0; } return m ? y + ' y ' + m + ' m' : String(y); };
+  const SX = {F: {pl: 'women', one: 'woman', Pl: 'Women', One: 'Woman'}, M: {pl: 'men', one: 'man', Pl: 'Men', One: 'Man'}};
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  const rich = (node, parts) => { node.replaceChildren(...parts.map((p) => typeof p === 'string' ? document.createTextNode(p) : (p.b != null ? el('b', null, p.b) : p))); return node; };
+
+  // ---------------- data ----------------
+  const NL = new Map();
+  D('nl').forEach((r) => { const o = {}; for (const k in r) o[k] = (k === 'lens' || k === 'sex') ? r[k] : (r[k] == null ? null : +r[k]); NL.set(o.lens + '|' + o.g + '|' + o.sex + '|' + o.age + '|' + o.per, o); });
+  const AGES = [0, 1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80];
+  const PERS = [2007, 2011, 2015, 2017, 2019, 2021];
+  const perTxt = (p) => p + '–' + (p + 3);
+  const val = (lens, g, sex, age, per, m) => { const r = NL.get(lens + '|' + g + '|' + sex + '|' + age + '|' + per); return r ? r[m] : null; };
+  const at = (lens, g, sex, a, per, m) => {
+    a = Math.max(0, Math.min(80, a));
+    if (AGES.includes(a)) return val(lens, g, sex, a, per, m);
+    let i = 0; while (AGES[i + 1] < a) i++;
+    const a0 = AGES[i], a1 = AGES[i + 1], v0 = val(lens, g, sex, a0, per, m), v1 = val(lens, g, sex, a1, per, m);
+    return (v0 == null || v1 == null) ? null : v0 + (v1 - v0) * (a - a0) / (a1 - a0);
+  };
+  const isExact = (a) => AGES.includes(a);
+  const ax = (a) => isExact(a) ? '' : '≈';
+  const perFor = (m) => m === 'mh' ? 2019 : 2021;
+  const LENS = {
+    edu: {n: 3, mid: 2, short: ['Low', 'Middle', 'High'], who: ['people with a low education', 'people with a middle education', 'people with a high education'], adj: ['low-educated', 'middle-educated', 'higher-educated']},
+    inc: {n: 5, mid: 3, short: ['Lowest 20%', '2nd 20%', 'Middle 20%', '4th 20%', 'Highest 20%'], tiny: ['1st', '2nd', '3rd', '4th', '5th'], who: ['the lowest-income fifth', 'the 2nd income fifth', 'the middle income fifth', 'the 4th income fifth', 'the highest-income fifth']},
+    wlt: {n: 5, mid: 3, short: ['Lowest 20%', '2nd 20%', 'Middle 20%', '4th 20%', 'Highest 20%'], tiny: ['1st', '2nd', '3rd', '4th', '5th'], who: ['the least wealthy fifth', 'the 2nd wealth fifth', 'the middle wealth fifth', 'the 4th wealth fifth', 'the wealthiest fifth']}
+  };
+  const gcol = (lens, g) => 'var(--pv-g' + (lens === 'edu' ? [1, 3, 5][g - 1] : g) + ')';
+  const DEFS = {gh: {name: 'feeling in good health', in: 'in good health'}, np: {name: 'no physical limitations', in: 'without physical limitations'}, ga: {name: 'no limits on daily activities', in: 'without limits on daily activities'}, mh: {name: 'no psychological complaints', in: 'without psychological complaints'}};
+  const AOW = new Map(D('aow').map((r) => [+r.year, +r.aow]));
+  const NAT = new Map(); D('nat').forEach((r) => NAT.set(r.year + '|' + r.sex, {e65: r.e65 == null ? null : +r.e65}));
+  const pv = (s) => s == null ? null : {v: parseFloat(s), b: /b/.test(s)};
+  const EUY = d3.range(2007, 2018), HY = d3.range(2004, 2025);
+  const EU = new Map(); D('edu').forEach((r) => { const o = {}; EUY.forEach((y) => { o[y] = pv(r[y]); }); EU.set(r.geo + '|' + r.sex + '|' + r.ed + '|' + r.age, o); });
+  const EU_GEOS = Array.from(new Set(D('edu').map((r) => r.geo)));
+  const HLY = new Map(); D('hly').forEach((r) => { const o = {}; HY.forEach((y) => { o[y] = pv(r[y]); }); HLY.set(r.geo + '|' + r.sex + '|' + r.m, o); });
+  const HLY_GEOS = Array.from(new Set(D('hly').map((r) => r.geo)));
+  const SRA = new Map(D('sra').map((r) => [r.geo, {M: +r.men, F: +r.women, note: r.note || ''}]));
+  const NAMES = {AT: 'Austria', BE: 'Belgium', BG: 'Bulgaria', CH: 'Switzerland', CY: 'Cyprus', CZ: 'Czechia', DE: 'Germany', DK: 'Denmark', EE: 'Estonia', EL: 'Greece', ES: 'Spain', FI: 'Finland', FR: 'France', HR: 'Croatia', HU: 'Hungary', IE: 'Ireland', IS: 'Iceland', IT: 'Italy', LT: 'Lithuania', LU: 'Luxembourg', LV: 'Latvia', MT: 'Malta', NL: 'Netherlands', NO: 'Norway', PL: 'Poland', PT: 'Portugal', RO: 'Romania', SE: 'Sweden', SI: 'Slovenia', SK: 'Slovakia', MK: 'North Macedonia', RS: 'Serbia', TR: 'Türkiye', EU27_2020: 'EU-27 average'};
+
+  // ---------------- the reader ----------------
+  const NOWY = 2026;
+  const aowInfo = (age) => {
+    const y = NOWY - age + 67;
+    if (age >= 67) return {p: AOW.get(NOWY), reached: true};
+    if (y <= 2031) return {p: AOW.get(Math.max(2024, y)), year: y, fixed: true};
+    return {p: AOW.get(2031), fixed: false};
+  };
+  const S = {age: 45, sex: 'F', edu: 1, fifth: 3, def: 'gh', pension: 67, pAuto: true};
+  S.pension = aowInfo(S.age).p;
+  const R = [];
+  const render = () => R.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+  const set = (p) => { Object.assign(S, p); if (S.pAuto) S.pension = aowInfo(S.age).p; syncBar(); render(); };
+  const youStart = () => S.age >= S.pension ? Math.min(S.age, 80) : S.pension;
+  const myG = (lens) => lens === 'edu' ? S.edu : S.fifth;
+
+  // linked highlighting: hovering a group anywhere dims the other groups of the same kind everywhere
+  const hl = (key) => { d3.selectAll('#pv [data-grp]').classed('pv-dim', function () { const k = this.getAttribute('data-grp'); return !!key && k.slice(0, 3) === key.slice(0, 3) && k !== key; }); };
+
+  // ---------------- shared chart helpers ----------------
+  let UID = 0;
+  const mkSvg = (host, H, label) => {
+    host.querySelectorAll('svg.dw-svg').forEach((n) => n.remove());
+    const W = Math.max(260, Math.floor(host.clientWidth));
+    const svg = d3.select(host).append('svg').attr('class', 'dw-svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+    const id = 'pvh' + (++UID);
+    const p = svg.append('defs').append('pattern').attr('id', id).attr('width', 6).attr('height', 6).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)');
+    p.append('rect').attr('width', 6).attr('height', 6).style('fill', 'var(--pv-wax-poor-bg)');
+    p.append('line').attr('x1', 1).attr('y1', 0).attr('x2', 1).attr('y2', 6).style('stroke', 'var(--pv-wax-poor-line)').attr('stroke-width', 2);
+    return {svg, W, H, hatch: 'url(#' + id + ')'};
+  };
+  const mkTip = (host) => {
+    let t = host.querySelector('.dw-tip');
+    if (!t) { t = el('div', 'dw-tip'); t.hidden = true; host.appendChild(t); }
+    return {
+      show(lines, x, y) {
+        t.replaceChildren(...lines.map((l, i) => { const d = el('div', i === 0 && !Array.isArray(l) ? 'h' : null); if (Array.isArray(l)) { d.append(l[0] + ' '); d.append(el('b', null, l[1])); } else d.textContent = l; return d; }));
+        t.hidden = false;
+        const W = host.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+        t.style.left = Math.max(0, Math.min(W - tw, x + 14 + tw > W ? x - tw - 14 : x + 14)) + 'px';
+        t.style.top = Math.max(0, y - th - 10) + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  };
+  const bindHover = (sel, tip, lines, key) => {
+    sel.on('pointerenter pointermove pointerdown', function (ev, d) { const [x, y] = d3.pointer(ev, tip.host || this.ownerSVGElement.parentNode); tip.show(lines(d), x, y); if (key) hl(key(d)); })
+      .on('pointerleave', function (ev) { if (ev.pointerType !== 'touch') { tip.hide(); hl(null); } });
+  };
+  document.addEventListener('pointerdown', (ev) => { if (!ev.target.closest || !ev.target.closest('.dw-fig')) { $$('#pv .dw-tip').forEach((t) => { t.hidden = true; }); hl(null); } }, true);
+  const yearTicks = (g, y, x1, x2, ticks, lab) => {
+    ticks.forEach((a) => {
+      g.append('line').attr('class', 'grid').attr('x1', x1).attr('x2', x2).attr('y1', y(a)).attr('y2', y(a));
+      g.append('text').attr('x', x1 - 6).attr('y', y(a)).attr('dy', '0.32em').attr('text-anchor', 'end').text(a);
+    });
+    if (lab) g.append('text').attr('x', x1 - 6).attr('y', y(ticks[0]) - 16).attr('text-anchor', 'end').text(lab);
+  };
+
+  // candles
+  const FLAME = 'M0,0 C-7,-7 -6,-15 0,-24 C6,-15 7,-7 0,0 Z', CORE = 'M0,-3 C-3,-6 -3,-10 0,-15 C3,-10 3,-6 0,-3 Z';
+  const candleNew = (g, hatch) => {
+    g.append('rect').attr('class', 'poor').attr('rx', 3).attr('fill', hatch);
+    g.append('rect').attr('class', 'pv-good good').attr('rx', 3);
+    g.append('rect').attr('class', 'pv-ring ring').attr('rx', 7).attr('fill', 'none');
+    g.append('line').attr('class', 'pv-wick');
+    const f = g.append('g').attr('class', 'fl').append('g').attr('class', 'pv-flick');
+    f.append('path').attr('class', 'pv-flame').attr('d', FLAME); f.append('path').attr('class', 'pv-flame-core').attr('d', CORE);
+    g.append('rect').attr('class', 'hit').attr('fill', 'transparent');
+  };
+  const candleSet = (g, d, y, x, w) => {
+    const e = d.e || 0, h = Math.min(d.h || 0, e);
+    const yt = y(d.a0), yh = y(d.a0 + h), yb = y(d.a0 + e);
+    g.select('.good').attr('x', x).attr('width', w).attr('y', yt).attr('height', Math.max(0, yh - yt - 1));
+    g.select('.poor').attr('x', x).attr('width', w).attr('y', yh + 1).attr('height', Math.max(0, yb - yh - 1));
+    g.select('.ring').attr('x', x - 4).attr('width', w + 8).attr('y', yt - 4).attr('height', Math.max(0, yb - yt + 8)).style('display', d.you ? null : 'none');
+    g.select('.pv-wick').attr('x1', x + w / 2).attr('x2', x + w / 2).attr('y1', yt).attr('y2', yt - 5);
+    g.select('.fl').attr('transform', 'translate(' + (x + w / 2) + ',' + (yt - 4) + ') scale(' + Math.min(1, w / 34).toFixed(3) + ')');
+    g.select('.hit').attr('x', x - 8).attr('width', w + 16).attr('y', yt - 26).attr('height', Math.max(30, yb - yt + 30));
+  };
+  const candleTo = (g, d, y, x, w, anim) => {
+    const node = g.node(), prev = node.__c, next = {a0: d.a0, e: d.e || 0, h: d.h || 0, x, w};
+    node.__c = next;
+    if (!anim || !prev || !DUR) { g.interrupt(); candleSet(g, d, y, x, w); return; }
+    const i = d3.interpolateObject(prev, next);
+    g.transition().duration(DUR).ease(d3.easeCubicOut).tween('c', () => (t) => { const v = i(t); candleSet(g, Object.assign({}, d, v), y, v.x, v.w); });
+  };
+  // the draggable flame line (horizontal, on an age axis that runs down)
+  const pensionLine = (svg, y, x1, x2, label) => {
+    const g = svg.append('g').attr('class', 'pline');
+    g.append('rect').attr('class', 'phit').attr('fill', 'transparent').style('cursor', 'ns-resize');
+    g.append('line').attr('class', 'pv-pline');
+    const t = g.append('text').attr('class', 'halo').style('fill', 'var(--pv-flame-ink)').style('font-weight', 700).attr('x', x2 - 16).attr('y', 12).attr('text-anchor', 'end');
+    g.append('line').attr('class', 'pv-pline').attr('x1', x2 - 11).attr('x2', x2 + 11).attr('y1', 8).attr('y2', 8);
+    const k = g.append('g').attr('class', 'knob');
+    k.append('circle').attr('r', 11).attr('class', 'pv-knob');
+    k.append('path').attr('d', 'M-4,-2 L0,-6 L4,-2 M-4,2 L0,6 L4,2').style('stroke', '#fff').style('fill', 'none').attr('stroke-width', 1.8);
+    k.append('rect').attr('x', -22).attr('y', -22).attr('width', 44).attr('height', 44).attr('fill', 'transparent').style('cursor', 'ns-resize');
+    k.style('touch-action', 'none'); g.select('.phit').style('touch-action', 'none');
+    const upd = (P) => {
+      const yy = y(P);
+      g.select('line').attr('x1', x1).attr('x2', x2).attr('y1', yy).attr('y2', yy);
+      g.select('.phit').attr('x', x1).attr('width', Math.max(0, x2 - x1)).attr('y', yy - 10).attr('height', 20);
+      t.text((label || 'Pension age ') + ageTxt(P));
+      k.attr('transform', 'translate(' + x2 + ',' + yy + ')');
+    };
+    const drag = d3.drag().container(svg.node()).on('drag', (ev) => { let P = y.invert(ev.y); P = Math.round(Math.max(65, Math.min(70, P)) * 4) / 4; if (P !== S.pension) set({pension: P, pAuto: false}); });
+    k.call(drag); g.select('.phit').call(drag);
+    upd(S.pension);
+    return upd;
+  };
+
+  // ---------------- headline numbers, dek and KPIs ----------------
+  const headRender = () => {
+    const F = (g, m) => val('edu', g, 'F', 65, 2021, m);
+    $('#d-aow').textContent = ageTxt(AOW.get(NOWY));
+    $('#d-hi-le').textContent = f1(F(3, 'le')); $('#d-hi-gh').textContent = f1(F(3, 'gh'));
+    $('#d-lo-le').textContent = f1(F(1, 'le')); $('#d-lo-gh').textContent = f1(F(1, 'gh'));
+    const s = S.sex, P = SX[s];
+    const lo = val('edu', 1, s, 65, 2021, 'gh'), hi = val('edu', 3, s, 65, 2021, 'gh');
+    $('#k1').textContent = sg(hi - lo);
+    $('#k1-s').textContent = P.Pl + ' at 65, 2021–2024: ' + f1(hi) + ' healthy years with an hbo or university degree, ' + f1(lo) + ' with a low education.';
+    $('#k2').textContent = ageTxt(AOW.get(NOWY));
+    $('#k2-s').textContent = 'Was 65 until 2012. Rises to ' + ageTxt(AOW.get(2028)) + ' in 2028; fixed up to 2031.';
+    const w = (g, m) => val('wlt', g, s, 0, 2021, m);
+    $('#k3').textContent = sg(w(5, 'gh') - w(1, 'gh'));
+    $('#k3-s').textContent = P.Pl + ', 2021–2024: against ' + sg(w(5, 'le') - w(1, 'le')) + ' years of life. “Healthy” here means feeling in good health.';
+    const a = val('inc', 1, s, 65, 2007, 'le'), b = val('inc', 1, s, 65, 2021, 'le');
+    $('#k4').textContent = sg(b - a);
+    $('#k4-s').textContent = P.Pl + ': from ' + f1(a) + ' (2007–2010) to ' + f1(b) + ' years (2021–2024), while the pension age rose from 65 to 67.';
+    hero();
+  };
+  const HERO = {el: $('#hero-fig')};
+  const hero = () => {
+    const host = HERO.el; if (!host || !host.clientWidth) return;
+    const H = host.clientHeight || 240;
+    if (!HERO.k || HERO.k.W !== Math.floor(host.clientWidth) || HERO.k.H !== H) {
+      HERO.k = mkSvg(host, H, 'Two candles: women at 65 with a low and a high education'); const k = HERO.k;
+      HERO.y = d3.scaleLinear().domain([62, 90]).range([30, H - 40]);
+      const cx = k.W / 2; HERO.xs = [cx - 62, cx + 18]; HERO.w = 44;
+      HERO.cg = k.svg.append('g');
+      HERO.gs = [0, 1].map(() => { const g = HERO.cg.append('g'); candleNew(g, k.hatch); return g; });
+      HERO.t = k.svg.append('g');
+      HERO.pl = k.svg.append('g');
+      HERO.pl.append('line').attr('class', 'pv-pline'); HERO.pl.append('text').attr('class', 'halo').style('fill', 'var(--pv-flame-ink)').style('font-weight', 700).style('font-size', '11px');
+    }
+    const y = HERO.y, k = HERO.k;
+    const ds = [1, 3].map((g, i) => ({a0: 65, e: val('edu', g, 'F', 65, 2021, 'le'), h: val('edu', g, 'F', 65, 2021, 'gh'), you: false}));
+    HERO.gs.forEach((g, i) => candleSet(g, ds[i], y, HERO.xs[i], HERO.w));
+    HERO.t.selectAll('*').remove();
+    ['Low', 'Degree'].forEach((l, i) => {
+      const cx = HERO.xs[i] + HERO.w / 2;
+      HERO.t.append('text').attr('x', cx).attr('y', H - 22).attr('text-anchor', 'middle').attr('class', 'lbl-strong').text(l);
+      HERO.t.append('text').attr('x', cx).attr('y', H - 7).attr('text-anchor', 'middle').text(f1(ds[i].e) + ' · ' + f1(ds[i].h));
+    });
+    const yy = y(S.pension);
+    HERO.pl.select('line').attr('x1', HERO.xs[0] - 16).attr('x2', HERO.xs[1] + HERO.w + 16).attr('y1', yy).attr('y2', yy);
+    HERO.pl.select('text').attr('x', HERO.xs[1] + HERO.w + 18).attr('y', yy + 4).text(ageTxt(S.pension));
+  };
+  R.push(headRender);
+
+  // ---------------- the "you" bar ----------------
+  const syncBar = () => {
+    $('#pv-age').value = S.age;
+    $$('.pv-sex').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.sex)));
+    $$('.pv-edu').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.v === S.edu)));
+    $('#pv-fifth').value = String(S.fifth);
+    const r = $('#pv-pension'); r.value = S.pension; r.setAttribute('aria-valuetext', ageTxt(S.pension) + ' years');
+    $('#pv-pout').textContent = ageTxt(S.pension);
+    $('#pv-myaow').hidden = S.pAuto;
+    $$('.pv-def').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.def)));
+    $('#c4-def').value = S.def;
+    const per = perFor(S.def), st = youStart(), info = aowInfo(S.age);
+    const e = at('edu', S.edu, S.sex, st, per, 'le'), h = at('edu', S.edu, S.sex, st, per, S.def);
+    rich($('#you-line'), ['You: ', {b: SX[S.sex].one + ', ' + S.age + ', ' + LENS.edu.short[S.edu - 1].toLowerCase() + ' education'}, ' · pension at ', {b: ageTxt(S.pension)}, (st > S.pension ? ' · from your age: ' : ' · then '), {b: ax(st) + f1(e) + ' years'}, ', ', {b: ax(st) + f1(h)}, ' healthy']);
+  };
+  const clampAge = (v) => Math.max(18, Math.min(100, Math.round(+v || 45)));
+  const ageIn = $('#pv-age'); let ageT = null;
+  ageIn.addEventListener('input', () => { clearTimeout(ageT); ageT = setTimeout(() => { if (ageIn.value !== '' && +ageIn.value >= 18 && +ageIn.value <= 100) set({age: clampAge(ageIn.value)}); }, 350); });
+  ageIn.addEventListener('change', () => set({age: clampAge(ageIn.value)}));
+  $$('[data-age]').forEach((b) => b.addEventListener('click', () => set({age: clampAge(S.age + +b.dataset.age)})));
+  $$('.pv-sex').forEach((b) => b.addEventListener('click', () => set({sex: b.dataset.v})));
+  $$('.pv-edu').forEach((b) => b.addEventListener('click', () => set({edu: +b.dataset.v})));
+  $('#pv-fifth').addEventListener('change', (e) => set({fifth: +e.target.value}));
+  $('#pv-pension').addEventListener('input', (e) => set({pension: +e.target.value, pAuto: false}));
+  $('#pv-myaow').addEventListener('click', () => set({pAuto: true}));
+  $$('.pv-def').forEach((b) => b.addEventListener('click', () => set({def: b.dataset.v})));
+  $('#c4-def').addEventListener('change', (e) => set({def: e.target.value}));
+  $('#you-edit').addEventListener('click', () => { const bar = $('#youbar'), open = bar.dataset.open !== 'true'; bar.dataset.open = String(open); $('#you-edit').setAttribute('aria-expanded', String(open)); $('#you-edit').textContent = open ? 'Done' : 'Change'; });
+
+  // ---------------- Chapter 1 · your candle ----------------
+  const C1 = {host: $('#c1-fig'), melt: 0};
+  const c1Data = () => {
+    const per = perFor(S.def), P = S.pension, a0 = 65 + C1.melt * (P - 65);
+    const out = [1, 2, 3].map((g) => ({key: 'edu' + g, grp: 'edu' + g, g, a0, e: at('edu', g, S.sex, a0, per, 'le'), h: at('edu', g, S.sex, a0, per, S.def), you: g === S.edu, name: LENS.edu.short[g - 1], sub: 'education', per}));
+    const st = youStart();
+    out.push({key: 'me', grp: 'edu' + S.edu, g: S.edu, a0: st, e: at('edu', S.edu, S.sex, st, per, 'le'), h: at('edu', S.edu, S.sex, st, per, S.def), you: true, me: true, name: 'You', sub: 'from ' + ageTxt(st), per});
+    return out;
+  };
+  const c1Build = () => {
+    const narrow = C1.host.clientWidth < 440, H = narrow ? 380 : 420;
+    const k = mkSvg(C1.host, H, 'Candles for 65-year-olds by education level: years left, and how many in good health'); C1.k = k;
+    const m = {t: 30, r: 26, b: 74, l: 34}; C1.m = m; C1.narrow = narrow;
+    C1.y = d3.scaleLinear().domain([62.5, 91]).range([m.t, H - m.b]);
+    const axg = k.svg.append('g');
+    yearTicks(axg, C1.y, m.l, k.W - m.r, [65, 70, 75, 80, 85, 90], 'Age');
+    const inner = k.W - m.l - m.r, slot = inner / 4.5; C1.w = Math.max(22, Math.min(46, slot * 0.44));
+    C1.cx = [0, 1, 2, 3.5].map((i) => m.l + slot * (i + 0.5)); C1.xs = C1.cx.map((c) => c - C1.w / 2);
+    axg.append('line').attr('x1', m.l + slot * 3.02).attr('x2', m.l + slot * 3.02).attr('y1', m.t - 22).attr('y2', H - 6).style('stroke', 'var(--pv-line)');
+    C1.cg = k.svg.append('g'); C1.lab = k.svg.append('g');
+    C1.pl = pensionLine(k.svg, C1.y, m.l, k.W - m.r + 4);
+    C1.tip = mkTip(C1.host); C1.tip.host = C1.host;
+  };
+  const c1Tip = (d) => {
+    const exact = isExact(d.a0), r = (m) => exact ? (() => { const lo = val('edu', d.g, S.sex, d.a0, d.per, m + '_lo'), hi = val('edu', d.g, S.sex, d.a0, d.per, m + '_hi'); return lo != null && hi != null ? ' (95%: ' + f1(lo) + '–' + f1(hi) + ')' : ''; })() : '';
+    return [(d.me ? 'You: ' : '') + LENS.edu.short[d.g - 1] + ' education · ' + SX[S.sex].pl + ' · ' + perTxt(d.per),
+      ['From age', ageTxt(d.a0) + (exact ? '' : ' (≈ interpolated)')],
+      ['Years left:', ax(d.a0) + f1(d.e) + r('le')],
+      ['…' + DEFS[S.def].in + ':', ax(d.a0) + f1(d.h) + r(S.def)],
+      ['…in poorer health:', ax(d.a0) + f1(d.e - d.h)],
+      ['Age reached on average:', ax(d.a0) + f1(d.a0 + d.e)]];
+  };
+  const c1Update = (anim) => {
+    if (!C1.k || C1.k.W !== Math.max(260, Math.floor(C1.host.clientWidth))) { c1Build(); anim = false; }
+    const data = c1Data(), y = C1.y;
+    const sel = C1.cg.selectAll('g.cand').data(data, (d) => d.key);
+    const all = sel.enter().append('g').attr('class', 'cand').each(function () { candleNew(d3.select(this), C1.k.hatch); }).merge(sel);
+    all.attr('data-grp', (d) => d.grp).each(function (d, i) { candleTo(d3.select(this), d, y, C1.xs[i], C1.w, anim); });
+    bindHover(all, C1.tip, c1Tip, (d) => d.grp);
+    const H = C1.k.H, fs = C1.narrow ? 11 : 12;
+    const L = C1.lab.selectAll('g.l').data(data, (d) => d.key);
+    const Le = L.enter().append('g').attr('class', 'l');
+    Le.append('text').attr('class', 'n lbl-strong'); Le.append('text').attr('class', 's'); Le.append('text').attr('class', 'v1'); Le.append('text').attr('class', 'v2').style('fill', 'var(--pv-wax-good)').style('font-weight', 700);
+    Le.merge(L).each(function (d, i) {
+      const g = d3.select(this), cx = C1.cx[i], y0 = H - C1.m.b + 22;
+      g.selectAll('text').attr('x', cx).attr('text-anchor', 'middle').style('font-size', fs + 'px');
+      g.select('.n').attr('y', y0).text(d.name);
+      g.select('.s').attr('y', y0 + 14).text(d.me ? d.sub : (C1.narrow ? 'educ.' : 'education'));
+      g.select('.v1').attr('y', y0 + 30).text(ax(d.a0) + f1(d.e) + (C1.narrow ? '' : ' yrs'));
+      g.select('.v2').attr('y', y0 + 44).text(ax(d.a0) + f1(d.h) + (C1.narrow ? '' : ' healthy'));
+    });
+    C1.lab.selectAll('.rowlab').remove();
+    if (C1.narrow) [['years', 30], ['healthy', 44]].forEach(([t, dy]) => C1.lab.append('text').attr('class', 'rowlab').attr('x', 0).attr('y', H - C1.m.b + 22 + dy).style('font-size', '11px').style('fill', dy > 40 ? 'var(--pv-wax-good)' : null).text(t));
+    C1.pl(S.pension);
+  };
+  const c1Me = () => {
+    const box = $('#c1-me'), info = aowInfo(S.age), per = perFor(S.def), st = youStart(), aNow = Math.min(S.age, 80);
+    const e0 = at('edu', S.edu, S.sex, aNow, per, 'le'), h0 = at('edu', S.edu, S.sex, aNow, per, S.def);
+    const e = at('edu', S.edu, S.sex, st, per, 'le'), h = at('edu', S.edu, S.sex, st, per, S.def);
+    const cg = S.edu === 3 ? 1 : 3, eC = at('edu', cg, S.sex, st, per, 'le'), hC = at('edu', cg, S.sex, st, per, S.def);
+    const row = (dt, parts, small) => { const d = el('div'); d.append(el('dt', null, dt)); const dd = rich(el('dd'), parts); if (small) dd.append(el('small', null, small)); d.append(dd); return d; };
+    const dl = el('dl');
+    let aowParts, aowSmall = '';
+    if (info.reached) { aowParts = ['You have reached it.']; aowSmall = 'In 2026 the AOW starts at 67. ' + (S.age > 80 ? 'CBS publishes figures up to age 80; your candle uses age 80.' : 'Your candle starts at your age now.'); }
+    else if (info.fixed) { aowParts = [{b: ageTxt(info.p)}, ', which you reach around ' + info.year + '.']; aowSmall = 'The exact date depends on your birthday.'; }
+    else { aowParts = [{b: 'Not fixed yet.'}]; aowSmall = 'Ages are fixed five years ahead and follow average life expectancy. The latest fixed age is 67 y 3 m (2028–2031); this page uses that until you move the flame line.'; }
+    if (!S.pAuto) aowSmall += ' The flame line is now set to ' + ageTxt(S.pension) + '.';
+    dl.append(row('Your state pension (AOW) age', aowParts, aowSmall));
+    dl.append(row('From your age now (' + aNow + ')', [{b: ax(aNow) + f1(e0)}, ' more years, ', {b: ax(aNow) + f1(h0)}, ' ' + DEFS[S.def].in], 'On average, to about age ' + f1(aNow + e0) + '.'));
+    dl.append(row(st > S.pension ? 'At your age, past the pension age' : 'If you reach ' + ageTxt(st), [{b: ax(st) + f1(e)}, ' years, ', {b: ax(st) + f1(h)}, ' of them ' + DEFS[S.def].in + ' (' + pct(h / e) + ')']));
+    dl.append(row(SX[S.sex].Pl + ' with a ' + (cg === 3 ? 'high' : 'low') + ' education, same age', [ax(st) + f1(eC) + ' years, ' + ax(st) + f1(hC) + ' ' + DEFS[S.def].in]));
+    const note = el('p', 'pv-small'); note.style.margin = '10px 0 0';
+    note.append('Averages for ' + perTxt(per) + ' for everyone like you, not a forecast. ');
+    const b = el('button', 'cc-t', 'What an expectancy means'); b.type = 'button'; b.dataset.term = 'expectancy'; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); note.append(b);
+    box.replaceChildren(el('h3', null, 'Your candle'), el('p', 'who', SX[S.sex].One + ', ' + S.age + ', ' + LENS.edu.short[S.edu - 1].toLowerCase() + ' education (' + ['basisonderwijs, vmbo, mbo 1', 'havo, vwo, mbo 2–4', 'hbo, wo'][S.edu - 1] + ')'), dl, note);
+  };
+  const c1Text = () => {
+    const per = perFor(S.def), m = S.def, P = SX[S.sex];
+    const lo = val('edu', 1, S.sex, 65, per, m), hi = val('edu', 3, S.sex, 65, per, m);
+    $('#h1').textContent = 'At 65, ' + P.pl + ' with a higher education can expect ' + f1(hi - lo) + ' more years ' + DEFS[m].in + ' than ' + P.pl + ' with a low education';
+    const b = S.pension - 65, hP1 = at('edu', 1, S.sex, S.pension, per, m), hP3 = at('edu', 3, S.sex, S.pension, per, m), x = ax(S.pension);
+    const t = $('#t1');
+    if (b <= 0) rich(t, [{b: 'What it shows: '}, 'with a pension at 65 nothing burns before the pension starts. Low-educated ' + P.pl + ' then have ' + f1(lo) + ' healthy years ahead, higher-educated ' + P.pl + ' ' + f1(hi) + '. Move the flame line to see what a later age takes away.']);
+    else rich(t, [{b: 'What it shows: '}, 'a pension age of ' + ageTxt(S.pension) + ' takes the same ' + f1(b) + ' years of age off every candle. That is ' + pct(b / lo) + ' of the healthy years low-educated ' + P.pl + ' can expect at 65, but ' + pct(b / hi) + ' for higher-educated ' + P.pl + '. Those who reach the pension age can expect ' + x + f1(hP1) + ' and ' + x + f1(hP3) + ' healthy years of pension.']);
+    $('#c1-note').textContent = m === 'mh' ? 'Psychological complaints: latest period 2019–2022 (CBS stopped this measure).' : 'CBS period ' + perTxt(per) + '.';
+    // table
+    const tb = $('#c1-table'); tb.replaceChildren();
+    const cols = [['le', 'Years left'], ['gh', 'Feeling healthy'], ['np', 'No physical limitations'], ['ga', 'No limits on activities'], ['mh', 'No psych. complaints*']];
+    const thr = tb.insertRow(); [P.Pl + ' at 65'].concat(cols.map((c) => c[1])).forEach((h) => { const th = el('th', null, h); thr.appendChild(th); });
+    [1, 2, 3].forEach((g) => { const tr = tb.insertRow(); tr.insertCell().textContent = LENS.edu.short[g - 1] + ' education'; cols.forEach(([c]) => { const pp = c === 'mh' ? 2019 : 2021, v = val('edu', g, S.sex, 65, pp, c), lo2 = val('edu', g, S.sex, 65, pp, c + '_lo'), hi2 = val('edu', g, S.sex, 65, pp, c + '_hi'); tr.insertCell().textContent = f1(v) + (lo2 != null ? ' (' + f1(lo2) + '–' + f1(hi2) + ')' : ''); }); });
+    const cap = tb.createCaption(); cap.textContent = 'CBS 84842NED, 2021–2024 (*2019–2022). In brackets: 95% interval.'; cap.style.captionSide = 'bottom'; cap.style.textAlign = 'left'; cap.style.paddingTop = '6px';
+  };
+  $('#melt').addEventListener('click', () => {
+    const btn = $('#melt'), from = C1.melt, to = from > 0.5 ? 0 : 1;
+    btn.setAttribute('aria-pressed', String(to === 1)); btn.textContent = to ? 'Back to age 65' : 'Melt to the pension age';
+    if (!DUR) { C1.melt = to; c1Update(false); return; }
+    d3.select(C1.host).interrupt('melt').transition('melt').duration(1700).ease(d3.easeCubicInOut).tween('melt', () => { const i = d3.interpolateNumber(from, to); return (t) => { C1.melt = i(t); c1Update(false); }; });
+  });
+  R.push(() => { c1Update(true); c1Me(); c1Text(); });
+
+  // ---------------- Chapter 2 · guess the wealth ladder ----------------
+  const C2 = {host: $('#c2-fig'), guess: 2, revealed: false, age: 65, lens: 'wlt'};
+  const c2Pts = (sex) => [1, 2, 3, 4, 5].map((g) => ({g, sex, e: val(C2.lens, g, sex, C2.age, 2021, 'le'), v: C2.age + val(C2.lens, g, sex, C2.age, 2021, 'le'), grp: C2.lens + g}));
+  // the axis also has room for the largest possible guess, so its top does not give the answer away
+  const GMAX = {65: 10, 0: 16};
+  const c2Dom = (age) => { const vs = []; ['inc', 'wlt'].forEach((l) => ['M', 'F'].forEach((s) => { [1, 2, 3, 4, 5].forEach((g) => vs.push(age + val(l, g, s, age, 2021, 'le'))); vs.push(age + val(l, 1, s, age, 2021, 'le') + GMAX[age]); })); return [Math.floor(d3.min(vs) - 1), Math.ceil(d3.max(vs) + 0.5)]; };
+  const c2Build = () => {
+    const narrow = C2.host.clientWidth < 480, H = narrow ? 320 : 350;
+    const k = mkSvg(C2.host, H, 'Ladder of five wealth groups: the age 65-year-olds can expect to reach'); C2.k = k; C2.narrow = narrow;
+    const m = {t: 26, r: narrow ? 74 : 110, b: 44, l: 36}; C2.m = m;
+    C2.x = d3.scalePoint().domain([1, 2, 3, 4, 5]).range([m.l + 10, k.W - m.r]).padding(0.3);
+    C2.y = d3.scaleLinear().domain(c2Dom(C2.age)).range([H - m.b, m.t]);
+    const g = k.svg.append('g');
+    const ticks = C2.y.ticks(6).filter(Number.isInteger);
+    ticks.forEach((a) => { g.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', k.W - m.r + 30).attr('y1', C2.y(a)).attr('y2', C2.y(a)); g.append('text').attr('x', m.l - 6).attr('y', C2.y(a)).attr('dy', '0.32em').attr('text-anchor', 'end').text(a); });
+    g.append('text').attr('x', 0).attr('y', m.t - 12).attr('text-anchor', 'start').text('Age reached');
+    [1, 2, 3, 4, 5].forEach((i) => {
+      g.append('text').attr('x', C2.x(i)).attr('y', H - m.b + 20).attr('text-anchor', 'middle').attr('class', i === 1 || i === 5 ? 'lbl-strong' : null).text(narrow ? LENS.wlt.tiny[i - 1] : LENS.wlt.short[i - 1]);
+    });
+    g.append('text').attr('x', (m.l + k.W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('Least wealthy fifth  →  wealthiest fifth');
+    C2.thr = k.svg.append('g'); C2.bead = k.svg.append('g'); C2.ann = k.svg.append('g');
+    C2.ghost = k.svg.append('g').attr('class', 'ghost');
+    C2.ghost.append('line').style('stroke', 'var(--pv-flame)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+    C2.ghost.append('circle').attr('r', 10).style('fill', 'var(--pv-flame-soft)').style('stroke', 'var(--pv-flame)').attr('stroke-width', 2).attr('stroke-dasharray', '3 3');
+    C2.ghost.append('text').attr('class', 'halo').style('fill', 'var(--pv-flame-ink)').style('font-weight', 700);
+    C2.ghost.append('circle').attr('class', 'gh-hit').attr('r', 24).attr('fill', 'transparent').style('cursor', 'ns-resize').style('touch-action', 'none');
+    C2.ghost.select('.gh-hit').call(d3.drag().container(k.svg.node()).on('drag', (ev) => {
+      if (C2.revealed) return;
+      const base = c2Pts(S.sex)[0].v; let gs = Math.round(Math.max(0, Math.min(GMAX[C2.age], C2.y.invert(ev.y) - base)) * 10) / 10;
+      C2.guess = gs; $('#c2-guess').value = gs; c2Out(); c2Update(false);
+    }));
+    C2.tip = mkTip(C2.host); C2.tip.host = C2.host;
+  };
+  const c2Out = () => { $('#c2-out').textContent = f1(C2.guess) + ' years longer'; $('#c2-guess').setAttribute('aria-valuetext', f1(C2.guess) + ' years'); };
+  const c2Update = (anim) => {
+    const sig = C2.age;
+    if (!C2.k || C2.k.W !== Math.max(260, Math.floor(C2.host.clientWidth)) || C2.sig !== sig) { C2.sig = sig; c2Build(); anim = false; }
+    const x = C2.x, y = C2.y, other = S.sex === 'F' ? 'M' : 'F';
+    const strands = [other, S.sex].map((s) => ({s, pts: c2Pts(s), cur: s === S.sex}));
+    const line = d3.line().x((d) => x(d.g)).y((d) => y(d.v));
+    const th = C2.thr.selectAll('path').data(strands, (d) => d.s);
+    th.enter().append('path').attr('fill', 'none').merge(th)
+      .style('stroke', (d) => d.cur ? 'var(--pv-ink)' : 'var(--pv-axis)').attr('stroke-width', (d) => d.cur ? 2 : 1.5)
+      .style('opacity', (d) => C2.revealed ? 1 : 0)
+      .transition().duration(anim ? DUR : 0).attr('d', (d) => line(d.pts));
+    const beads = strands.flatMap((st) => st.pts.map((p) => Object.assign({}, p, {cur: st.cur, key: st.s + p.g})));
+    const vis = (d) => C2.revealed ? 1 : (d.cur && d.g === 1 ? 1 : 0);
+    const bs = C2.bead.selectAll('g.b').data(beads, (d) => d.key);
+    const be = bs.enter().append('g').attr('class', 'b').style('opacity', 0).attr('transform', (d) => 'translate(' + x(d.g) + ',' + y(d.v) + ')');
+    be.append('circle').attr('class', 'ring').attr('r', 15).attr('fill', 'none').style('stroke', 'var(--pv-ink)').attr('stroke-width', 2).attr('stroke-dasharray', '0');
+    be.append('circle').attr('class', 'c');
+    const ba = be.merge(bs).attr('data-grp', (d) => d.cur ? d.grp : null).style('pointer-events', (d) => vis(d) ? null : 'none');
+    ba.select('.c').style('fill', (d) => d.cur ? gcol(C2.lens, d.g) : 'var(--pv-panel)').style('stroke', (d) => d.cur ? 'var(--pv-ink)' : 'var(--pv-axis)').attr('stroke-width', 1.5);
+    ba.select('.ring').style('display', (d) => d.cur && d.g === S.fifth && C2.revealed ? null : 'none');
+    ba.transition().duration(anim ? DUR : 0).delay((d) => anim && C2.revealed && C2.justRevealed ? (d.g - 1) * 180 : 0)
+      .attr('transform', (d) => 'translate(' + x(d.g) + ',' + y(d.v) + ')').style('opacity', vis);
+    ba.select('.c').transition().duration(anim ? DUR : 0).attr('r', (d) => d.cur ? 9 : 6);
+    bindHover(ba, C2.tip, (d) => [LENS[C2.lens].short[d.g - 1] + ' · ' + SX[d.sex].pl + ' · 2021–2024', ['Years left at ' + (C2.age ? '65' : 'birth') + ':', f1(d.e)], ['Age reached on average:', f1(d.v)]], (d) => d.cur ? d.grp : null);
+    // annotations
+    C2.ann.selectAll('*').remove();
+    const cur = strands[1].pts, oth = strands[0].pts, W = C2.k.W, m = C2.m;
+    const gap = cur[4].v - cur[0].v;
+    C2.ann.append('text').attr('x', x(1)).attr('y', y(cur[0].v) + 26).attr('text-anchor', 'middle').attr('class', 'lbl-strong halo').text(f1(cur[0].v));
+    if (C2.revealed) {
+      C2.ann.append('text').attr('x', x(5)).attr('y', y(cur[4].v) - 16).attr('text-anchor', 'middle').attr('class', 'lbl-strong halo').text(f1(cur[4].v));
+      const bx = x(5) + 20;
+      C2.ann.append('path').attr('d', 'M' + (bx - 5) + ',' + y(cur[0].v) + 'H' + bx + 'V' + y(cur[4].v) + 'H' + (bx - 5)).attr('fill', 'none').style('stroke', 'var(--pv-ink)').attr('stroke-width', 1.5);
+      C2.ann.append('text').attr('x', bx + 6).attr('y', (y(cur[0].v) + y(cur[4].v)) / 2 + 4).attr('class', 'lbl-strong halo').text(sg(gap) + ' yrs');
+      C2.ann.append('text').attr('x', x(1) - 12).attr('y', y(oth[0].v) + 4).attr('text-anchor', 'end').attr('class', 'halo').style('font-size', '11px').text(SX[oth[0].sex].Pl);
+      // the guess stays visible as a hollow ring
+      const gy = y(cur[0].v + C2.guess);
+      C2.ann.append('circle').attr('cx', x(5)).attr('cy', gy).attr('r', 10).attr('fill', 'none').style('stroke', 'var(--pv-flame)').attr('stroke-width', 2).attr('stroke-dasharray', '3 3');
+      C2.ann.append('text').attr('x', x(5) - 16).attr('y', gy + (Math.abs(gy - y(cur[4].v)) < 16 ? 18 : 4)).attr('text-anchor', 'end').attr('class', 'halo').style('fill', 'var(--pv-flame-ink)').style('font-size', '11px').text('your guess');
+      if (S.fifth) { const p = cur[S.fifth - 1]; C2.ann.append('text').attr('x', x(S.fifth)).attr('y', y(p.v) + (S.fifth === 5 ? 28 : S.fifth === 1 ? -20 : 28)).attr('text-anchor', 'middle').attr('class', 'lbl-strong halo').text('You'); }
+    }
+    const gv = cur[0].v + C2.guess;
+    C2.ghost.style('display', C2.revealed ? 'none' : null);
+    C2.ghost.select('line').attr('x1', x(1)).attr('y1', y(cur[0].v)).attr('x2', x(5)).attr('y2', y(gv));
+    C2.ghost.selectAll('circle').attr('cx', x(5)).attr('cy', y(gv));
+    C2.ghost.select('text').attr('x', x(5) + 16).attr('y', y(gv) + 4).text('?  ' + f1(gv));
+    C2.justRevealed = false;
+  };
+  const c2Text = () => {
+    const P = SX[S.sex], cur = c2Pts(S.sex), gap = cur[4].e - cur[0].e, from = C2.age ? 'At 65' : 'From birth';
+    const L = LENS[C2.lens];
+    $('#h2').textContent = C2.revealed ? from + ', ' + L.who[4] + ' of ' + P.pl + ' can expect ' + f1(gap) + ' more years than ' + L.who[0]
+      : 'Guess first: how many more years can ' + L.who[4] + ' of ' + (C2.age ? '65-year-old ' : 'newborn ') + P.pl + ' expect?';
+    const res = $('#c2-res');
+    if (!C2.revealed) res.textContent = 'Make your guess, then press Reveal.';
+    else {
+      const off = C2.guess - gap;
+      rich(res, [L.who[4][0].toUpperCase() + L.who[4].slice(1) + ' can expect ', {b: f1(gap) + ' more years'}, ': ' + f1(cur[4].e) + ' against ' + f1(cur[0].e) + ' (' + P.pl + ', 2021–2024). You guessed ' + f1(C2.guess) + ': ' + (Math.abs(off) <= 0.5 ? 'spot on.' : f1(Math.abs(off)) + ' years too ' + (off > 0 ? 'high.' : 'low.'))]);
+    }
+    const steps = [1, 2, 3, 4].map((i) => cur[i].e - cur[i - 1].e), big = steps.indexOf(d3.max(steps));
+    const t = $('#t2');
+    if (!C2.revealed) rich(t, [{b: 'What it shows: '}, 'reveal the ladder first.']);
+    else rich(t, [{b: 'What it shows: '}, 'every step up the ladder goes with a longer life, not only the step out of the bottom group. The steps are not equal: the biggest is between the ' + L.tiny[big] + ' and ' + L.tiny[big + 1] + ' fifth (' + sg(steps[big]) + ' years), the last adds ' + sg(steps[3]) + '. ' + (C2.age ? 'At 65 the gap is the years after an equal pension age.' : 'From birth it includes everyone who dies before the pension age.')]);
+  };
+  $('#c2-guess').addEventListener('input', (e) => { C2.guess = +e.target.value; c2Out(); c2Update(false); c2Text(); });
+  $('#c2-reveal').addEventListener('click', () => { C2.revealed = true; C2.justRevealed = true; c2Update(true); c2Text(); $('#c2-reveal').textContent = 'Revealed'; });
+  $$('.c2-age').forEach((b) => b.addEventListener('click', () => { C2.age = +b.dataset.v; $$('.c2-age').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); const mx = GMAX[C2.age]; $('#c2-guess').max = mx; if (C2.guess > mx) C2.guess = mx; c2Out(); c2Update(true); c2Text(); }));
+  $$('.c2-lens').forEach((b) => b.addEventListener('click', () => { C2.lens = b.dataset.v; $$('.c2-lens').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c2Update(true); c2Text(); }));
+  c2Out();
+  R.push(() => { c2Update(true); c2Text(); });
+
+  // ---------------- Chapter 3 · over time ----------------
+  const C3 = {host: $('#c3-fig'), lens: 'inc', m: 'le', idx: 5, timer: null};
+  const c3Key = () => C3.m === 'le' ? 'le' : S.def;
+  const c3Build = () => {
+    const narrow = C3.host.clientWidth < 520, H = narrow ? 340 : 390;
+    const k = mkSvg(C3.host, H, 'Age that 65-year-olds can expect to reach, by group and period, against the state pension age'); C3.k = k; C3.narrow = narrow;
+    const m = {t: 22, r: narrow ? 66 : 120, b: 28, l: 34}; C3.mg = m;
+    C3.x = d3.scaleLinear().domain([2006.5, 2031.5]).range([m.l, k.W - m.r]);
+    C3.y = d3.scaleLinear().domain(C3.m === 'le' ? [64, 90] : [64, 86]).range([H - m.b, m.t]);
+    const g = k.svg.append('g');
+    C3.y.ticks(6).forEach((a) => { g.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', k.W - m.r).attr('y1', C3.y(a)).attr('y2', C3.y(a)); g.append('text').attr('x', m.l - 6).attr('y', C3.y(a)).attr('dy', '0.32em').attr('text-anchor', 'end').text(a); });
+    (narrow ? [2010, 2020, 2030] : [2008, 2012, 2016, 2020, 2024, 2028]).forEach((yr) => g.append('text').attr('x', C3.x(yr)).attr('y', H - 8).attr('text-anchor', 'middle').text(yr));
+    g.append('line').attr('x1', C3.x(2026.95)).attr('x2', C3.x(2026.95)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--pv-axis)');
+    g.append('text').attr('x', C3.x(2026.95) + 4).attr('y', m.t + 10).style('font-size', '11px').text('today');
+    // pension age steps
+    const yrs = d3.range(2007, 2033).map((yr) => ({x: yr, v: AOW.get(Math.min(yr, 2031))}));
+    const step = d3.line().curve(d3.curveStepAfter).x((d) => C3.x(d.x)).y((d) => C3.y(d.v));
+    g.append('path').attr('class', 'pv-pline').attr('fill', 'none').attr('d', step(yrs.filter((d) => d.x <= 2027)));
+    g.append('path').attr('class', 'pv-pline fut').attr('fill', 'none').attr('d', step(yrs.filter((d) => d.x >= 2027)));
+    g.append('text').attr('x', C3.x(2007.2)).attr('y', C3.y(65) - 8).attr('class', 'halo').style('fill', 'var(--pv-flame-ink)').style('font-weight', 700).text('State pension age');
+    const clipId = 'pvc' + (++UID);
+    C3.clip = k.svg.append('clipPath').attr('id', clipId).append('rect').attr('x', 0).attr('y', 0).attr('height', H).attr('width', k.W);
+    C3.nat = k.svg.append('path').attr('clip-path', 'url(#' + clipId + ')').attr('fill', 'none').style('stroke', 'var(--pv-nat)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3');
+    C3.lines = k.svg.append('g').attr('clip-path', 'url(#' + clipId + ')');
+    C3.dots = k.svg.append('g'); C3.labs = k.svg.append('g');
+    C3.hover = k.svg.append('g');
+    C3.rule = C3.hover.append('line').style('stroke', 'var(--pv-ink)').attr('stroke-width', 1).style('opacity', 0);
+    C3.hit = k.svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', k.W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent');
+    C3.tip = mkTip(C3.host);
+  };
+  const c3Series = () => {
+    const L = LENS[C3.lens], mk = c3Key();
+    return d3.range(1, L.n + 1).map((g) => ({g, grp: C3.lens + g, you: g === myG(C3.lens), pts: PERS.map((p, i) => { const v = val(C3.lens, g, S.sex, 65, p, mk); return {x: p + 1.5, per: p, i, v: v == null ? null : 65 + v}; })}));
+  };
+  const c3Update = (anim) => {
+    const sig = C3.m;
+    if (!C3.k || C3.k.W !== Math.max(260, Math.floor(C3.host.clientWidth)) || C3.sig !== sig) { C3.sig = sig; c3Build(); anim = false; }
+    const x = C3.x, y = C3.y, L = LENS[C3.lens], ser = c3Series(), m = C3.mg, W = C3.k.W;
+    const line = d3.line().defined((d) => d.v != null).x((d) => x(d.x)).y((d) => y(d.v));
+    const cut = C3.idx === PERS.length - 1 ? 2031 : PERS[C3.idx] + 1.5;
+    C3.clip.transition().duration(anim ? DUR : 0).ease(d3.easeLinear).attr('width', x(cut) + 8);
+    const ps = C3.lines.selectAll('path').data(ser, (d) => d.grp);
+    ps.exit().remove();
+    ps.enter().append('path').attr('fill', 'none').attr('d', (d) => line(d.pts)).merge(ps)
+      .attr('data-grp', (d) => d.grp).style('stroke', (d) => gcol(C3.lens, d.g)).attr('stroke-width', (d) => d.you ? 4 : 2.2)
+      .transition().duration(anim ? DUR : 0).attr('d', (d) => line(d.pts));
+    const natPts = C3.m === 'le' ? d3.range(2007, 2026).map((yr) => { const n = NAT.get(yr + '|' + S.sex); return {x: yr + 0.5, v: n && n.e65 != null ? 65 + n.e65 : null}; }) : [];
+    C3.nat.transition().duration(anim ? DUR : 0).attr('d', natPts.length ? line(natPts) : null);
+    const dots = ser.flatMap((s) => s.pts.filter((p) => p.v != null && p.i <= C3.idx).map((p) => Object.assign({}, p, {g: s.g, grp: s.grp, you: s.you, key: s.grp + p.per})));
+    const ds = C3.dots.selectAll('circle').data(dots, (d) => d.key);
+    ds.exit().remove();
+    ds.enter().append('circle').attr('r', 0).attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.v)).merge(ds)
+      .attr('data-grp', (d) => d.grp).style('fill', (d) => gcol(C3.lens, d.g)).style('stroke', 'var(--pv-panel)').attr('stroke-width', 2)
+      .transition().duration(anim ? DUR : 0).attr('r', (d) => d.you ? 6 : 4.5).attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.v));
+    // end labels with simple collision avoidance
+    const ends = ser.map((s) => { const p = s.pts.filter((q) => q.v != null && q.i <= C3.idx).pop(); return p ? {s, p, ty: y(p.v)} : null; }).filter(Boolean).sort((a, b) => a.ty - b.ty);
+    for (let i = 1; i < ends.length; i++) if (ends[i].ty - ends[i - 1].ty < 14) ends[i].ty = ends[i - 1].ty + 14;
+    C3.labs.selectAll('*').remove();
+    ends.forEach((e) => {
+      const lx = x(e.p.x) + 10;
+      const t = C3.labs.append('text').attr('x', lx).attr('y', e.ty + 4).attr('class', 'halo').style('font-size', C3.narrow ? '11px' : '12px');
+      if (e.nat) { t.attr('y', e.ty - 8).text('National average'); return; }
+      t.attr('data-grp', e.s.grp).attr('class', 'halo' + (e.s.you ? ' lbl-strong' : '')).text((C3.narrow ? (L.tiny || L.short)[e.s.g - 1] : L.short[e.s.g - 1]) + ' ' + f1(e.p.v) + (e.s.you ? ' (you)' : ''));
+    });
+    // hover
+    const near = (px) => { const xv = x.invert(px); let best = 0; PERS.forEach((p, i) => { if (i <= C3.idx && Math.abs(p + 1.5 - xv) < Math.abs(PERS[best] + 1.5 - xv)) best = i; }); return best; };
+    C3.hit.on('pointermove pointerdown', (ev) => {
+      const [px, py] = d3.pointer(ev, C3.host); const i = near(d3.pointer(ev, C3.k.svg.node())[0]), p = PERS[i];
+      C3.rule.attr('x1', x(p + 1.5)).attr('x2', x(p + 1.5)).attr('y1', m.t).attr('y2', C3.k.H - m.b).style('opacity', 0.35);
+      const aw = d3.extent(d3.range(p, p + 4), (yr) => AOW.get(yr));
+      const lines = [perTxt(p) + ' · ' + SX[S.sex].pl + ' aged 65 · ' + (C3.m === 'le' ? 'all years' : DEFS[S.def].in)];
+      ser.slice().reverse().forEach((s) => { const v = s.pts[i].v; lines.push([L.short[s.g - 1] + (s.you ? ' (you)' : '') + ':', v == null ? 'not published' : 'to ' + f1(v)]); });
+      lines.push(['State pension age:', aw[0] === aw[1] ? ageTxt(aw[0]) : ageTxt(aw[0]) + ' to ' + ageTxt(aw[1])]);
+      C3.tip.show(lines, px, py);
+    }).on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') { C3.tip.hide(); C3.rule.style('opacity', 0); } });
+    $('#c3-pout').textContent = perTxt(PERS[C3.idx]);
+    $('#c3-per').value = C3.idx;
+    const p = PERS[C3.idx], first = ser[0].pts[C3.idx].v, last = ser[ser.length - 1].pts[C3.idx].v, hl2 = C3.m !== 'le';
+    rich($('#c3-res'), first == null ? [perTxt(p) + ': not published for this measure.'] : [perTxt(p) + ': 65-year-old ' + SX[S.sex].pl + ' in ' + L.who[0] + ' could expect ' + (hl2 ? 'good health ' : 'to live ') + 'to about ', {b: f1(first)}, ', in ' + L.who[L.n - 1] + ' to about ', {b: f1(last)}, '. State pension age in ' + (p + 3) + ': ', {b: ageTxt(AOW.get(p + 3))}, '.']);
+  };
+  const c3Text = () => {
+    const P = SX[S.sex], a = val('inc', 1, S.sex, 65, 2007, 'le'), b = val('inc', 1, S.sex, 65, 2021, 'le'), d = b - a, rise = AOW.get(2024) - AOW.get(2012);
+    const ph = d <= -0.05 ? 'fell ' + f1(-d) + ' years' : d < 0.05 ? 'did not change' : d < rise ? 'rose only ' + f1(d) + ' years' : 'rose ' + f1(d) + ' years';
+    $('#h3').textContent = 'The pension age rose ' + f1(rise).replace('.0', '') + ' years; life expectancy at 65 for the lowest-income fifth of ' + P.pl + ' ' + ph;
+    const L = LENS[C3.lens], mk = c3Key(), n = L.n;
+    const okP = PERS.filter((p) => val(C3.lens, 1, S.sex, 65, p, mk) != null && val(C3.lens, n, S.sex, 65, p, mk) != null);
+    const p0 = okP[0], p1 = okP[okP.length - 1];
+    const v = (g, p) => val(C3.lens, g, S.sex, 65, p, mk);
+    const what = C3.m === 'le' ? 'years of life at 65' : 'years ' + DEFS[S.def].in + ' at 65';
+    rich($('#t3'), [{b: 'What it shows: '}, 'from ' + perTxt(p0) + ' to ' + perTxt(p1) + ', ' + L.who[0] + ' (' + P.pl + ') went from ' + f1(v(1, p0)) + ' to ' + f1(v(1, p1)) + ' ' + what + ' (' + sg(v(1, p1) - v(1, p0)) + '); ' + L.who[n - 1] + ' ' + sg(v(n, p1) - v(n, p0)) + '. The gap went from ' + f1(v(n, p0) - v(1, p0)) + ' to ' + f1(v(n, p1) - v(1, p1)) + ' years. Meanwhile the pension age, which follows the national average, went from ' + ageTxt(AOW.get(p0 + 2)) + ' to ' + ageTxt(AOW.get(p1 + 3)) + '.']);
+  };
+  const c3Stop = () => { if (C3.timer) { clearInterval(C3.timer); C3.timer = null; } $('#c3-play').textContent = '▶ Play'; };
+  $('#c3-play').addEventListener('click', () => {
+    if (C3.timer) { c3Stop(); return; }
+    $('#c3-play').textContent = '❚❚ Pause';
+    C3.idx = 0; c3Update(false);
+    C3.timer = setInterval(() => { if (C3.idx >= PERS.length - 1) { c3Stop(); return; } C3.idx++; c3Update(true); }, RM ? 600 : 900);
+  });
+  $('#c3-per').addEventListener('input', (e) => { c3Stop(); C3.idx = +e.target.value; c3Update(true); });
+  $$('.c3-lens').forEach((b) => b.addEventListener('click', () => { C3.lens = b.dataset.v; $$('.c3-lens').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c3Update(true); c3Text(); }));
+  $$('.c3-m').forEach((b) => b.addEventListener('click', () => { C3.m = b.dataset.v; $$('.c3-m').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c3Update(true); c3Text(); }));
+  R.push(() => { c3Update(true); c3Text(); });
+
+  // ---------------- Chapter 4 · healthy years split wider ----------------
+  const C4 = {host: $('#c4-fig'), lens: 'wlt', age: 0};
+  const c4Build = () => {
+    const narrow = C4.host.clientWidth < 520, H = narrow ? 400 : 440;
+    const k = mkSvg(C4.host, H, 'Candles for five wealth groups: years of life and years in good health'); C4.k = k; C4.narrow = narrow;
+    const m = {t: 32, r: narrow ? 92 : 150, b: narrow ? 64 : 56, l: 34}; C4.mg = m;
+    C4.y = d3.scaleLinear().domain(C4.age ? [62.5, 91] : [-5, 90]).range([m.t, H - m.b]);
+    const g = k.svg.append('g');
+    yearTicks(g, C4.y, m.l, k.W - m.r + 8, C4.age ? [65, 70, 75, 80, 85, 90] : [0, 20, 40, 60, 80], 'Age');
+    const slot = (k.W - m.l - m.r) / 5; C4.w = Math.max(18, Math.min(44, slot * 0.46));
+    C4.cx = d3.range(5).map((i) => m.l + slot * (i + 0.5)); C4.xs = C4.cx.map((c) => c - C4.w / 2);
+    C4.cg = k.svg.append('g'); C4.ann = k.svg.append('g'); C4.lab = k.svg.append('g');
+    C4.tip = mkTip(C4.host); C4.tip.host = C4.host;
+  };
+  const c4Update = (anim) => {
+    const sig = C4.age;
+    if (!C4.k || C4.k.W !== Math.max(260, Math.floor(C4.host.clientWidth)) || C4.sig !== sig) { C4.sig = sig; c4Build(); anim = false; }
+    const per = perFor(S.def), y = C4.y, L = LENS[C4.lens];
+    const data = d3.range(1, 6).map((g) => ({key: 'c' + g, g, grp: C4.lens + g, a0: C4.age, e: val(C4.lens, g, S.sex, C4.age, per, 'le'), h: val(C4.lens, g, S.sex, C4.age, per, S.def), you: g === S.fifth, per}));
+    const sel = C4.cg.selectAll('g.cand').data(data, (d) => d.key);
+    const all = sel.enter().append('g').attr('class', 'cand').each(function () { candleNew(d3.select(this), C4.k.hatch); }).merge(sel);
+    all.attr('data-grp', (d) => d.grp).each(function (d, i) { candleTo(d3.select(this), d, y, C4.xs[i], C4.w, anim); });
+    const rng = (d, m) => { const lo = val(C4.lens, d.g, S.sex, d.a0, d.per, m + '_lo'), hi = val(C4.lens, d.g, S.sex, d.a0, d.per, m + '_hi'); return lo != null && hi != null ? ' (95%: ' + f1(lo) + '–' + f1(hi) + ')' : ''; };
+    bindHover(all, C4.tip, (d) => [L.short[d.g - 1] + (C4.lens === 'wlt' ? ' by income + wealth' : ' by income') + ' · ' + SX[S.sex].pl + ' · ' + perTxt(d.per), ['Years left at ' + (d.a0 ? '65' : 'birth') + ':', f1(d.e) + rng(d, 'le')], ['…' + DEFS[S.def].in + ':', f1(d.h) + rng(d, S.def)], ['…in poorer health:', f1(d.e - d.h) + ' (' + pct(1 - d.h / d.e) + ')']], (d) => d.grp);
+    // brackets
+    C4.ann.selectAll('*').remove();
+    const a = data[0], b = data[4], W = C4.k.W, m = C4.mg;
+    const br = (x, v1, v2, txt1, txt2, strong) => {
+      const y1 = y(v1), y2 = y(v2);
+      C4.ann.append('path').attr('d', 'M' + (x - 6) + ',' + y1 + 'H' + x + 'V' + y2 + 'H' + (x - 6)).attr('fill', 'none').style('stroke', strong ? 'var(--pv-wax-good)' : 'var(--pv-ink)').attr('stroke-width', 2);
+      C4.ann.append('text').attr('x', x + 6).attr('y', (y1 + y2) / 2 - 2).attr('class', 'lbl-strong halo').text(txt1);
+      C4.ann.append('text').attr('x', x + 6).attr('y', (y1 + y2) / 2 + 12).attr('class', 'halo').style('font-size', '11px').text(txt2);
+    };
+    const guide = (x1, v) => C4.ann.append('line').attr('x1', x1).attr('x2', W - m.r + 10).attr('y1', y(v)).attr('y2', y(v)).style('stroke', 'var(--pv-axis)').attr('stroke-dasharray', '2 3');
+    guide(C4.xs[0] + C4.w, a.a0 + a.h); guide(C4.xs[4] + C4.w, b.a0 + b.h); guide(C4.xs[0] + C4.w, a.a0 + a.e); guide(C4.xs[4] + C4.w, b.a0 + b.e);
+    br(W - m.r + 16, a.a0 + a.h, b.a0 + b.h, sg(b.h - a.h), 'healthy yrs', true);
+    br(W - m.r + 16, a.a0 + a.e, b.a0 + b.e, sg(b.e - a.e), 'yrs of life', false);
+    C4.lab.selectAll('*').remove();
+    data.forEach((d, i) => {
+      const cx = C4.cx[i], y0 = C4.k.H - m.b + 18, fs = C4.narrow ? '11px' : '12px';
+      C4.lab.append('text').attr('x', cx).attr('y', y0).attr('text-anchor', 'middle').attr('class', d.you || i === 0 || i === 4 ? 'lbl-strong' : null).style('font-size', fs).text((C4.narrow ? L.tiny : L.short)[d.g - 1] + (d.you ? ' · you' : ''));
+      if (C4.narrow) {
+        C4.lab.append('text').attr('x', cx).attr('y', y0 + 16).attr('text-anchor', 'middle').style('font-size', fs).text(f1(d.e));
+        C4.lab.append('text').attr('x', cx).attr('y', y0 + 30).attr('text-anchor', 'middle').style('font-size', fs).style('fill', 'var(--pv-wax-good)').style('font-weight', 700).text(f1(d.h));
+      } else C4.lab.append('text').attr('x', cx).attr('y', y0 + 15).attr('text-anchor', 'middle').style('font-size', fs).text(f1(d.e) + ' · ' + f1(d.h));
+    });
+    if (C4.narrow) [['years', 16], ['healthy', 30]].forEach(([t, dy]) => C4.lab.append('text').attr('x', 0).attr('y', C4.k.H - m.b + 18 + dy).style('font-size', '11px').style('fill', dy > 20 ? 'var(--pv-wax-good)' : null).text(t));
+    // stats
+    const box = $('#c4-stats'); box.replaceChildren();
+    const stat = (l, v, s, hot) => { const d = el('div', 'pv-stat' + (hot ? ' hot' : '')); d.append(el('div', 'l', l), el('div', 'v', v), el('div', 's', s)); box.append(d); };
+    const from = C4.age ? 'at 65' : 'from birth';
+    stat('Gap in years of life', sg(b.e - a.e), L.who[4] + ' vs ' + L.who[0] + ', ' + from);
+    stat('Gap in healthy years', sg(b.h - a.h), DEFS[S.def].name + ', ' + perTxt(per), true);
+    const me = data[S.fifth - 1]; stat('Your fifth (' + L.short[S.fifth - 1] + ')', f1(me.e) + ' · ' + f1(me.h), 'years of life · healthy years, ' + from);
+    rich($('#t4'), [{b: 'What it shows: '}, 'in this view the gap in healthy years (' + f1(b.h - a.h) + ') is ' + (Math.round((b.h - a.h) / (b.e - a.e) * 10) / 10).toFixed(1) + ' times the gap in years of life (' + f1(b.e - a.e) + '). The groups that die earlier also spend more of their shorter lives in poorer health: ' + pct(1 - a.h / a.e) + ' of the years ahead for ' + L.who[0] + ', against ' + pct(1 - b.h / b.e) + ' for ' + L.who[4] + '.']);
+  };
+  const c4Text = () => {
+    const P = SX[S.sex], per = perFor(S.def), w = (g, m) => val('wlt', g, S.sex, 0, per, m);
+    $('#h4').textContent = 'From birth, the wealthiest fifth of ' + P.pl + ' can expect ' + f1(w(5, S.def) - w(1, S.def)) + ' more years ' + DEFS[S.def].in + ' than the least wealthy, but only ' + f1(w(5, 'le') - w(1, 'le')) + ' more years of life';
+  };
+  $$('.c4-lens').forEach((b) => b.addEventListener('click', () => { C4.lens = b.dataset.v; $$('.c4-lens').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c4Update(true); }));
+  $$('.c4-age').forEach((b) => b.addEventListener('click', () => { C4.age = +b.dataset.v; $$('.c4-age').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c4Update(true); }));
+  R.push(() => { c4Update(true); c4Text(); });
+
+  // ---------------- Chapter 5 · Europe ----------------
+  const C5 = {host: $('#c5-fig'), mode: 'edu', age: 30, year: 2013, yearH: 2024, sort: 'gap', sortH: 'h', timer: null};
+  const nlPer = (yr) => yr <= 2010 ? 2007 : yr <= 2014 ? 2011 : yr <= 2016 ? 2015 : 2017;
+  const c5Rows = () => {
+    const s = S.sex;
+    if (C5.mode === 'edu') {
+      const a = C5.age, yr = C5.year, rows = [];
+      EU_GEOS.forEach((geo) => {
+        const lo = (EU.get(geo + '|' + s + '|lo|' + a) || {})[yr], hi = (EU.get(geo + '|' + s + '|hi|' + a) || {})[yr];
+        if (!lo || !hi) return;
+        const sra = SRA.get(geo);
+        rows.push({geo, name: NAMES[geo] || geo, lo: a + lo.v, hi: a + hi.v, gap: hi.v - lo.v, b: lo.b || hi.b, sra: sra ? sra[s] : null, note: sra ? sra.note : ''});
+      });
+      const p = nlPer(yr), nlo = val('edu', 1, s, a, p, 'le'), nhi = val('edu', 3, s, a, p, 'le'), ns = SRA.get('NL');
+      const nl = {geo: 'NL', name: 'Netherlands', sub: 'CBS ' + perTxt(p), lo: a + nlo, hi: a + nhi, gap: nhi - nlo, pin: true, sra: ns ? ns[s] : null, note: 'CBS figures for ' + perTxt(p) + '; groups close to ISCED 0–2 and 5–8'};
+      const so = C5.sort;
+      rows.sort((A, B) => so === 'name' ? A.name.localeCompare(B.name) : so === 'lo' ? A.lo - B.lo : B.gap - A.gap);
+      return [nl].concat(rows);
+    }
+    const yr = C5.yearH, rows = [];
+    HLY_GEOS.forEach((geo) => {
+      const le = (HLY.get(geo + '|' + s + '|le') || {})[yr], h = (HLY.get(geo + '|' + s + '|hly') || {})[yr];
+      if (!le || !h) return;
+      rows.push({geo, name: NAMES[geo] || geo, le: le.v, h: h.v, b: le.b || h.b, pin: geo === 'NL' || geo === 'EU27_2020'});
+    });
+    const so = C5.sortH;
+    const pins = rows.filter((r) => r.pin).sort((A, B) => A.geo === 'NL' ? -1 : 1), rest = rows.filter((r) => !r.pin);
+    rest.sort((A, B) => so === 'name' ? A.name.localeCompare(B.name) : so === 'share' ? A.h / A.le - B.h / B.le : B.h - A.h);
+    return pins.concat(rest);
+  };
+  const c5Sorts = () => {
+    const opts = C5.mode === 'edu' ? [['gap', 'Biggest gap first'], ['lo', 'Shortest life (low education) first'], ['name', 'Country name']] : [['h', 'Most healthy years first'], ['share', 'Smallest healthy share first'], ['name', 'Country name']];
+    const s = $('#c5-sort'); s.replaceChildren(...opts.map(([v, t]) => { const o = el('option', null, t); o.value = v; return o; }));
+    s.value = C5.mode === 'edu' ? C5.sort : C5.sortH;
+    const yr = $('#c5-year');
+    if (C5.mode === 'edu') { yr.min = 2007; yr.max = 2017; yr.value = C5.year; } else { yr.min = 2004; yr.max = 2024; yr.value = C5.yearH; }
+    $('#c5-yout').textContent = yr.value;
+    $('#c5-agegrp').classList.toggle('pv-hidden', C5.mode !== 'edu');
+    const lg = $('#c5-legend'); lg.replaceChildren();
+    const item = (svg, txt, term) => { const sp = el('span'); sp.innerHTML = svg; sp.append(txt); if (term) { const b = el('button', 'cc-t', term[1]); b.type = 'button'; b.dataset.term = term[0]; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); sp.append(' ', b); } lg.append(sp); };
+    if (C5.mode === 'edu') {
+      item('<svg width="14" height="14"><circle cx="7" cy="7" r="5" style="fill:var(--pv-panel);stroke:var(--pv-g2)" stroke-width="2"/></svg>', 'Low education (ISCED 0–2)');
+      item('<svg width="14" height="14"><circle cx="7" cy="7" r="5.5" style="fill:var(--pv-g5)"/></svg>', 'High education (ISCED 5–8)', ['isced', 'about these groups']);
+      item('<svg width="8" height="16"><rect x="2.5" y="1" width="3" height="14" style="fill:var(--pv-flame)"/></svg>', 'Statutory retirement age, 2013', ['sra', 'what it is']);
+    } else {
+      item('<svg width="14" height="14"><rect width="14" height="14" rx="3" class="pv-good"/></svg>', 'Healthy life years');
+      item('<svg width="14" height="14"><rect width="14" height="14" rx="3" fill="url(#lg-h)"/></svg>', 'Other years', ['hly', 'how Eurostat counts']);
+      item('<svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" class="pv-pline"/></svg>', 'Your pension age (from the bar)');
+    }
+  };
+  const c5Build = () => {
+    const narrow = C5.host.clientWidth < 560;
+    const W = Math.max(260, Math.floor(C5.host.clientWidth));
+    C5.k = mkSvg(C5.host, 100, C5.mode === 'edu' ? 'Life expectancy by education level, by country' : 'Healthy life years at 65, by country'); C5.narrow = narrow;
+    const m = {t: 34, r: narrow ? 40 : 60, b: 8, l: narrow ? 104 : 200}; C5.mg = m;
+    C5.x = d3.scaleLinear().domain(C5.mode === 'edu' ? [57, 90] : [63, 89]).range([m.l, W - m.r]);
+    C5.rowH = narrow ? 26 : 30;
+    C5.axis = C5.k.svg.append('g'); C5.rows = C5.k.svg.append('g'); C5.top = C5.k.svg.append('g');
+    C5.tip = mkTip(C5.host);
+  };
+  const c5Update = (anim) => {
+    const sig = C5.mode;
+    if (!C5.k || C5.k.W !== Math.max(260, Math.floor(C5.host.clientWidth)) || C5.sig !== sig) { C5.sig = sig; c5Build(); anim = false; }
+    const rows = c5Rows(), x = C5.x, m = C5.mg, rh = C5.rowH, W = C5.k.W;
+    const H = m.t + rows.length * rh + 6 + m.b;
+    C5.k.svg.attr('height', H);
+    // axis
+    C5.axis.selectAll('*').remove();
+    const ticks = C5.mode === 'edu' ? (C5.narrow ? [60, 70, 80, 90] : [60, 65, 70, 75, 80, 85, 90]) : (C5.narrow ? [65, 70, 75, 80, 85] : [65, 70, 75, 80, 85]);
+    ticks.forEach((t) => { C5.axis.append('line').attr('class', 'grid').attr('x1', x(t)).attr('x2', x(t)).attr('y1', m.t - 6).attr('y2', H - m.b); C5.axis.append('text').attr('x', x(t)).attr('y', m.t - 12).attr('text-anchor', 'middle').text(t); });
+    C5.axis.append('text').attr('x', m.l - 8).attr('y', m.t - 12).attr('text-anchor', 'end').text('Age reached →');
+    const sel = C5.rows.selectAll('g.r').data(rows, (d) => d.geo);
+    sel.exit().transition().duration(anim ? DUR / 2 : 0).style('opacity', 0).remove();
+    const en = sel.enter().append('g').attr('class', 'r').style('opacity', 0).attr('transform', (d, i) => 'translate(0,' + (m.t + i * rh + rh / 2) + ')');
+    en.append('rect').attr('class', 'bg').attr('x', 0).attr('y', -rh / 2).attr('height', rh).attr('fill', 'transparent');
+    en.append('text').attr('class', 'nm').attr('x', m.l - 10).attr('dy', '0.32em').attr('text-anchor', 'end');
+    en.append('line').attr('class', 'bar');
+    en.append('rect').attr('class', 'poor').attr('rx', 3);
+    en.append('rect').attr('class', 'pv-good good').attr('rx', 3);
+    en.append('rect').attr('class', 'tick').style('fill', 'var(--pv-flame)');
+    en.append('circle').attr('class', 'lo').attr('r', 6);
+    en.append('circle').attr('class', 'hi').attr('r', 6);
+    en.append('text').attr('class', 'gp').attr('dy', '0.32em').attr('text-anchor', 'start');
+    const all = en.merge(sel);
+    all.select('.bg').attr('width', W).style('fill', (d) => d.pin ? 'var(--pv-flame-soft)' : 'transparent');
+    all.select('.nm').text((d) => (C5.narrow ? (d.sub ? 'NL (CBS)' : d.geo === 'EU27_2020' ? 'EU-27' : d.name.length > 13 ? d.name.slice(0, 12) + '.' : d.name) : d.name + (d.sub ? ' (' + d.sub + ')' : '')) + (d.b ? ' ᵇ' : '')).attr('class', (d) => 'nm' + (d.pin ? ' lbl-strong' : '')).style('font-size', C5.narrow ? '11.5px' : '12.5px');
+    const t = (s) => s.transition().duration(anim ? DUR : 0);
+    t(all).style('opacity', 1).attr('transform', (d, i) => 'translate(0,' + (m.t + i * rh + rh / 2) + ')');
+    if (C5.mode === 'edu') {
+      all.selectAll('.poor,.good').style('display', 'none');
+      all.selectAll('.lo,.hi,.bar').style('display', null);
+      t(all.select('.bar').style('stroke', 'var(--pv-axis)').attr('stroke-width', 3).attr('y1', 0).attr('y2', 0)).attr('x1', (d) => x(Math.min(d.lo, d.hi))).attr('x2', (d) => x(Math.max(d.lo, d.hi)));
+      all.select('.lo').style('fill', 'var(--pv-panel)').style('stroke', 'var(--pv-g2)').attr('stroke-width', 2.5);
+      all.select('.hi').style('fill', 'var(--pv-g5)').style('stroke', 'var(--pv-panel)').attr('stroke-width', 1.5);
+      t(all.select('.lo')).attr('cx', (d) => x(d.lo));
+      t(all.select('.hi')).attr('cx', (d) => x(d.hi));
+      all.select('.tick').style('display', (d) => d.sra ? null : 'none');
+      t(all.select('.tick')).attr('x', (d) => x(d.sra || 65) - 1.5).attr('y', -9).attr('width', 3).attr('height', 18);
+      all.select('.gp').attr('x', W - m.r + 6).text((d) => sg(d.gap)).attr('class', (d) => 'gp' + (d.gap < 0 ? '' : ' lbl-strong')).style('font-size', C5.narrow ? '11px' : '12px');
+    } else {
+      all.selectAll('.lo,.hi,.bar,.tick').style('display', 'none');
+      all.selectAll('.poor,.good').style('display', null);
+      all.select('.poor').attr('fill', C5.k.hatch).attr('y', -8).attr('height', 16);
+      all.select('.good').attr('y', -8).attr('height', 16);
+      t(all.select('.good')).attr('x', x(65)).attr('width', (d) => Math.max(0, x(65 + d.h) - x(65) - 1));
+      t(all.select('.poor')).attr('x', (d) => x(65 + d.h) + 1).attr('width', (d) => Math.max(0, x(65 + d.le) - x(65 + d.h) - 1));
+      all.select('.gp').attr('x', W - m.r + 6).text((d) => f1(d.h)).attr('class', 'gp lbl-strong').style('font-size', C5.narrow ? '11px' : '12px');
+    }
+    C5.top.selectAll('*').remove();
+    if (C5.mode === 'hly') {
+      const px = x(S.pension);
+      C5.top.append('line').attr('class', 'pv-pline').attr('x1', px).attr('x2', px).attr('y1', m.t - 4).attr('y2', H - m.b);
+      C5.top.append('text').attr('x', px + 5).attr('y', m.t - 24).attr('class', 'halo').style('fill', 'var(--pv-flame-ink)').style('font-weight', 700).style('font-size', '11px').text('Pension age ' + ageTxt(S.pension));
+    }
+    C5.top.append('text').attr('x', W - m.r + 6).attr('y', m.t - 12).style('font-size', '11px').text(C5.mode === 'edu' ? 'gap' : 'healthy');
+    bindHover(all, C5.tip, (d) => C5.mode === 'edu'
+      ? [d.name + ' · ' + SX[S.sex].pl + ' · ' + (d.pin ? d.sub : C5.year), ['Low education: to', f1(d.lo) + ' (' + f1(d.lo - C5.age) + ' more years at ' + C5.age + ')'], ['High education: to', f1(d.hi) + ' (' + f1(d.hi - C5.age) + ' more)'], ['Gap:', sg(d.gap) + ' years'], ['Retirement age 2013:', d.sra ? String(d.sra) : 'not in the source']].concat(d.note ? [d.note] : []).concat(d.b ? ['Eurostat marks a break in the series here.'] : [])
+      : [d.name + ' · ' + SX[S.sex].pl + ' at 65 · ' + C5.yearH, ['Years left:', f1(d.le)], ['Healthy life years:', f1(d.h) + ' (' + pct(d.h / d.le) + ')']].concat(d.b ? ['Eurostat marks a break in the series here.'] : []));
+    c5Text(rows);
+  };
+  const c5Text = (rows) => {
+    const P = SX[S.sex], rest = rows.filter((r) => !r.pin);
+    if (!rest.length) { $('#h5').textContent = 'No figures for this choice'; $('#t5').textContent = ''; return; }
+    if (C5.mode === 'edu') {
+      const mx = rest.reduce((a, b) => (b.gap > a.gap ? b : a)), mn = rest.reduce((a, b) => (b.gap < a.gap ? b : a)), nl = rows[0];
+      const gt = (g) => g < 0 ? '−' + f1(-g) + ' years (higher-educated ' + P.pl + ' living shorter)' : f1(g) + ' years';
+      $('#h5').textContent = 'In ' + C5.year + ', the education gap in life expectancy at ' + C5.age + ' ran from ' + gt(mn.gap) + ' in ' + mn.name + ' to ' + f1(mx.gap) + ' in ' + mx.name + ' (' + P.pl + ')';
+      $('#c5-sub').replaceChildren(document.createTextNode('Each row is a country. The hollow dot is the age that people with a low education can expect to reach, counted from age ' + C5.age + '; the solid dot is for people with a higher education. The orange tick is the statutory retirement age in 2013. Only 19 countries publish these figures, for 2007–2017; the Dutch row comes from CBS. ᵇ marks a break in Eurostat’s series.'));
+      const wider = rest.filter((r) => r.gap > nl.gap).length;
+      const parts = [{b: 'What it shows: '}, wider + ' of ' + rest.length + ' countries had a wider gap than the Netherlands (' + f1(nl.gap) + ' years, CBS ' + nl.sub.slice(4) + '). '];
+      if (mx.sra) parts.push('Where the gap was widest, in ' + mx.name + ', low-educated ' + P.pl + ' could expect to reach ' + f1(mx.lo) + ', about ' + f1(mx.lo - mx.sra) + ' years past the 2013 retirement age of ' + mx.sra + '; higher-educated ' + P.pl + ' about ' + f1(mx.hi - mx.sra) + ' years. ');
+      if (C5.year >= 2014) parts.push('From 2014 some series jump; read across that year with care.');
+      rich($('#t5'), parts);
+    } else {
+      const mx = rest.reduce((a, b) => (b.h > a.h ? b : a)), mn = rest.reduce((a, b) => (b.h < a.h ? b : a)), nl = rows.find((r) => r.geo === 'NL'), eu = rows.find((r) => r.geo === 'EU27_2020');
+      $('#h5').textContent = 'In ' + C5.yearH + ', a 65-year-old ' + P.one + ' could expect ' + f1(mx.h) + ' healthy years in ' + mx.name + ' but ' + f1(mn.h) + ' in ' + mn.name;
+      $('#c5-sub').replaceChildren(document.createTextNode('Each row is a country: the years a 65-year-old can expect, with Eurostat’s Healthy Life Years as solid wax and the other years hatched. The orange line is the pension age set in the bar at the top. The Netherlands and the EU average are pinned at the top. ᵇ marks a break in the series.'));
+      const rank = nl ? rest.concat([nl]).sort((a, b) => b.h - a.h).indexOf(nl) + 1 : null;
+      rich($('#t5'), [{b: 'What it shows: '}, nl ? 'Dutch ' + P.pl + ' at 65 could expect ' + f1(nl.h) + ' healthy years out of ' + f1(nl.le) + ' (' + pct(nl.h / nl.le) + '), ' + rank + ' of ' + (rest.length + 1) + ' countries. ' : '', eu ? 'EU average: ' + f1(eu.h) + ' of ' + f1(eu.le) + '. ' : '', 'Long lives and healthy lives do not always go together: compare the length of the bars with the length of the solid part.']);
+    }
+    const tb = $('#c5-table'); tb.replaceChildren();
+    const hd = C5.mode === 'edu' ? ['Country', 'Low education: age reached', 'High education: age reached', 'Gap (years)', 'Retirement age 2013'] : ['Country', 'Years left at 65', 'Healthy life years', 'Healthy share'];
+    const tr0 = tb.insertRow(); hd.forEach((h) => tr0.appendChild(el('th', null, h)));
+    rows.forEach((r) => { const tr = tb.insertRow(); (C5.mode === 'edu' ? [r.name + (r.sub ? ' (' + r.sub + ')' : '') + (r.b ? ' (b)' : ''), f1(r.lo), f1(r.hi), sg(r.gap), r.sra ? String(r.sra) : '—'] : [r.name + (r.b ? ' (b)' : ''), f1(r.le), f1(r.h), pct(r.h / r.le)]).forEach((v) => { tr.insertCell().textContent = v; }); });
+  };
+  const c5Stop = () => { if (C5.timer) { clearInterval(C5.timer); C5.timer = null; } $('#c5-play').textContent = '▶ Play'; };
+  $$('.c5-mode').forEach((b) => b.addEventListener('click', () => { c5Stop(); C5.mode = b.dataset.v; $$('.c5-mode').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c5Sorts(); c5Update(false); }));
+  $$('.c5-age').forEach((b) => b.addEventListener('click', () => { C5.age = +b.dataset.v; $$('.c5-age').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c5Update(true); }));
+  $('#c5-sort').addEventListener('change', (e) => { if (C5.mode === 'edu') C5.sort = e.target.value; else C5.sortH = e.target.value; c5Update(true); });
+  $('#c5-year').addEventListener('input', (e) => { c5Stop(); if (C5.mode === 'edu') C5.year = +e.target.value; else C5.yearH = +e.target.value; $('#c5-yout').textContent = e.target.value; c5Update(true); });
+  $('#c5-play').addEventListener('click', () => {
+    if (C5.timer) { c5Stop(); return; }
+    const yr = $('#c5-year'), lo = +yr.min, hi = +yr.max, key = C5.mode === 'edu' ? 'year' : 'yearH';
+    $('#c5-play').textContent = '❚❚ Pause';
+    if (C5[key] >= hi) C5[key] = lo; else C5[key] = Math.max(lo, C5[key]);
+    yr.value = C5[key]; $('#c5-yout').textContent = C5[key]; c5Update(true);
+    C5.timer = setInterval(() => { if (C5[key] >= hi) { c5Stop(); return; } C5[key]++; yr.value = C5[key]; $('#c5-yout').textContent = C5[key]; c5Update(true); }, RM ? 700 : 1000);
+  });
+  c5Sorts();
+  R.push(() => c5Update(true));
+
+  // ---------------- Chapter 6 · simulator ----------------
+  const C6 = {host: $('#c6-fig'), lens: 'edu', eq: false};
+  const solveAge = (lens, g, sex, per, m, T) => {
+    let lo = 40, hi = 80;
+    if (at(lens, g, sex, lo, per, m) <= T) return lo;
+    if (at(lens, g, sex, hi, per, m) >= T) return hi;
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (at(lens, g, sex, mid, per, m) > T) lo = mid; else hi = mid; }
+    return Math.round((lo + hi) / 2 * 12) / 12;
+  };
+  const c6Data = () => {
+    const L = LENS[C6.lens], per = perFor(S.def), m = S.def, P = S.pension;
+    const T = at(C6.lens, L.mid, S.sex, P, per, m);
+    return d3.range(1, L.n + 1).map((g) => { const a0 = C6.eq ? solveAge(C6.lens, g, S.sex, per, m, T) : P; return {key: 'g' + g, g, grp: C6.lens + g, a0, e: at(C6.lens, g, S.sex, a0, per, 'le'), h: at(C6.lens, g, S.sex, a0, per, m), you: g === myG(C6.lens), per, T}; });
+  };
+  const c6Build = (lowest) => {
+    const narrow = C6.host.clientWidth < 520, H = narrow ? 400 : 440;
+    const k = mkSvg(C6.host, H, 'Pension candles per group: expected years of pension and healthy years from the pension age'); C6.k = k; C6.narrow = narrow;
+    const m = {t: 34, r: 30, b: 60, l: 34}; C6.mg = m;
+    const top = Math.min(62, Math.floor((lowest - 3) / 5) * 5);
+    C6.y = d3.scaleLinear().domain([top, 93]).range([m.t, H - m.b]);
+    const g = k.svg.append('g');
+    yearTicks(g, C6.y, m.l, k.W - m.r, d3.range(Math.ceil(top / 5) * 5, 95, 5).filter((a) => a >= top + 2), 'Age');
+    C6.cg = k.svg.append('g'); C6.lab = k.svg.append('g'); C6.marks = k.svg.append('g');
+    C6.pl = pensionLine(k.svg, C6.y, m.l, k.W - m.r + 4);
+    C6.tip = mkTip(C6.host); C6.tip.host = C6.host;
+  };
+  const c6Update = (anim) => {
+    const data = c6Data(), L = LENS[C6.lens], lowest = d3.min(data, (d) => d.a0);
+    const sig = C6.lens + '|' + Math.min(62, Math.floor((lowest - 3) / 5) * 5);
+    if (!C6.k || C6.k.W !== Math.max(260, Math.floor(C6.host.clientWidth)) || C6.sig !== sig) { C6.sig = sig; c6Build(lowest); anim = false; }
+    const y = C6.y, m = C6.mg, W = C6.k.W, n = L.n, slot = (W - m.l - m.r) / n, w = Math.max(20, Math.min(46, slot * 0.42));
+    const cx = d3.range(n).map((i) => m.l + slot * (i + 0.5));
+    const sel = C6.cg.selectAll('g.cand').data(data, (d) => d.key);
+    sel.exit().remove();
+    const all = sel.enter().append('g').attr('class', 'cand').each(function () { candleNew(d3.select(this), C6.k.hatch); }).merge(sel);
+    all.attr('data-grp', (d) => d.grp).each(function (d, i) { candleTo(d3.select(this), d, y, cx[i] - w / 2, w, anim); });
+    bindHover(all, C6.tip, (d) => [L.short[d.g - 1] + (C6.lens === 'edu' ? ' education' : '') + ' · ' + SX[S.sex].pl + ' · ' + perTxt(d.per), ['Pension from age', ageTxt(d.a0) + (C6.eq ? ' (hypothetical)' : '')], ['Years of pension:', ax(d.a0) + f1(d.e)], ['…' + DEFS[S.def].in + ':', ax(d.a0) + f1(d.h) + ' (' + pct(d.h / d.e) + ')']], (d) => d.grp);
+    C6.lab.selectAll('*').remove(); C6.marks.selectAll('*').remove();
+    const fs = C6.narrow ? '11px' : '12px';
+    data.forEach((d, i) => {
+      const y0 = C6.k.H - m.b + 18;
+      C6.lab.append('text').attr('x', cx[i]).attr('y', y0).attr('text-anchor', 'middle').attr('class', d.you ? 'lbl-strong' : null).style('font-size', fs).text((C6.narrow && L.tiny ? L.tiny : L.short)[d.g - 1] + (d.you ? ' · you' : ''));
+      C6.lab.append('text').attr('x', cx[i]).attr('y', y0 + 15).attr('text-anchor', 'middle').style('font-size', fs).text(ax(d.a0) + f1(d.e) + (C6.narrow ? '' : ' yrs'));
+      C6.lab.append('text').attr('x', cx[i]).attr('y', y0 + 30).attr('text-anchor', 'middle').style('font-size', fs).style('fill', 'var(--pv-wax-good)').style('font-weight', 700).text(ax(d.a0) + f1(d.h) + (C6.narrow ? '' : ' healthy'));
+      if (C6.eq) {
+        C6.marks.append('line').attr('x1', cx[i] - w / 2 - 8).attr('x2', cx[i] + w / 2 + 8).attr('y1', y(d.a0)).attr('y2', y(d.a0)).style('stroke', 'var(--pv-flame)').attr('stroke-width', 3);
+        C6.marks.append('text').attr('x', cx[i]).attr('y', y(d.a0) - 30).attr('text-anchor', 'middle').attr('class', 'halo').style('fill', 'var(--pv-flame-ink)').style('font-weight', 700).style('font-size', '11px').text(ageTxt(d.a0));
+      }
+    });
+    if (C6.narrow) [['years', 15], ['healthy', 30]].forEach(([t, dy]) => C6.lab.append('text').attr('x', 0).attr('y', C6.k.H - m.b + 18 + dy).style('font-size', '11px').style('fill', dy > 20 ? 'var(--pv-wax-good)' : null).text(t));
+    C6.pl(S.pension);
+    d3.select(C6.k.svg.node()).select('.pline').style('opacity', C6.eq ? 0.35 : 1);
+    // stats and text
+    const box = $('#c6-stats'); box.replaceChildren();
+    const me = data[myG(C6.lens) - 1], top = data[n - 1], bot = data[0];
+    const stat = (l, v, s, hot) => { const d = el('div', 'pv-stat' + (hot ? ' hot' : '')); d.append(el('div', 'l', l), el('div', 'v', v), el('div', 's', s)); box.append(d); };
+    stat('You (' + L.short[me.g - 1].toLowerCase() + (C6.lens === 'edu' ? ' education' : '') + ')', ax(me.a0) + f1(me.h) + ' healthy', 'of ' + ax(me.a0) + f1(me.e) + ' years of pension from ' + ageTxt(me.a0), true);
+    stat('Highest group', ax(top.a0) + f1(top.h) + ' healthy', 'of ' + ax(top.a0) + f1(top.e) + ' years from ' + ageTxt(top.a0));
+    if (C6.eq) stat('Hypothetical pension ages', ageTxt(bot.a0) + ' to ' + ageTxt(top.a0), 'for ' + ax(1) + f1(bot.T) + ' healthy pension years in every group');
+    else stat('Difference, lowest vs highest', sg(top.h - bot.h) + ' healthy', sg(top.e - bot.e) + ' years of pension');
+    const P = SX[S.sex];
+    $('#h6').textContent = C6.eq
+      ? 'For ' + ax(1) + f1(bot.T) + ' healthy pension years each, ' + L.who[0] + ' would retire at ' + ageTxt(bot.a0) + ' and ' + L.who[n - 1] + ' at ' + ageTxt(top.a0)
+      : 'At a pension age of ' + ageTxt(S.pension) + ', ' + L.who[n - 1] + ' (' + P.pl + ') can expect ' + ax(S.pension) + f1(top.h) + ' healthy years of pension; ' + L.who[0] + ' ' + ax(S.pension) + f1(bot.h);
+    const shareParts = [{b: 'What it shows: '}];
+    if (C6.eq) shareParts.push('the same healthy pension for everyone would mean a spread of ' + f1(top.a0 - bot.a0) + ' years in pension ages between ' + L.who[0] + ' and ' + L.who[n - 1] + '. Within each group people still differ a lot, which is one reason pension ages are set for everyone.' + (bot.a0 <= 40.01 || top.a0 >= 79.99 ? ' (Ages are capped at 40 and 80, the range of the data used here.)' : ''));
+    else {
+      const P1 = Math.min(70, S.pension + 1), dB = bot.h - at(C6.lens, 1, S.sex, P1, bot.per, S.def), dT = top.h - at(C6.lens, n, S.sex, P1, top.per, S.def);
+      shareParts.push(L.who[0] + ' can expect ' + pct(bot.h / bot.e) + ' of their pension years in good health, ' + L.who[n - 1] + ' ' + pct(top.h / top.e) + '. ' + (S.pension < 70 ? 'One more year on the pension age takes about ' + f1(dB) + ' healthy pension years from the first group (' + pct(dB / bot.h) + ' of what they have) and ' + f1(dT) + ' from the second (' + pct(dT / top.h) + ').' : ''));
+    }
+    rich($('#t6'), shareParts);
+    $$('.c6-p').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === 'eq' ? C6.eq : (!C6.eq && Math.abs(+b.dataset.v - S.pension) < 0.01))));
+  };
+  $$('.c6-lens').forEach((b) => b.addEventListener('click', () => { C6.lens = b.dataset.v; $$('.c6-lens').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); c6Update(true); }));
+  $$('.c6-p').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.v === 'eq') { C6.eq = !C6.eq; c6Update(true); return; }
+    C6.eq = false; set({pension: +b.dataset.v, pAuto: false});
+  }));
+  R.push(() => c6Update(true));
+
+  // ---------------- boot ----------------
+  syncBar(); render();
+  let lastW = $('#pv').clientWidth, rt = null;
+  const reflow = () => { const w = $('#pv').clientWidth; if (w !== lastW) { lastW = w; render(); } };
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(reflow, 150); });
+  setTimeout(reflow, 400);
+})();
+</script>
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      // Frames that grow to fit the page cannot pin a fixed panel to the screen: anchor it near the word instead.
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>
+

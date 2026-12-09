@@ -1,29 +1,29 @@
-geo,men,women,men_early,women_early,note
-BE,65,65,60.5,60.5,
-BG,63.7,60.7,63.7,60.7,
-CZ,62.7,59.7,59.7,56.7,women: value for women with 2 children (the age depends on the number of children)
-DK,65,65,60,60,linked to life expectancy
-DE,65.3,65.3,63,63,
-EE,63,62,60,59,
-IE,65,65,65,65,
-EL,67,67,62,62,linked to life expectancy
-ES,65,65,63,63,
-FR,65.8,65.8,60.8,60.8,
-HR,65,60.8,60,55.8,
-IT,66.3,62.3,,,women: private-sector employees (self-employed 63.8; public employees 66.3); linked to life expectancy
-CY,65,65,63,63,linked to life expectancy
-LV,62,62,60,60,
-LT,62.8,60.7,57.8,55.7,
-LU,65,65,57,57,
-HU,62,62,62,62,
-MT,62,62,61,61,
-NL,65.1,65.1,65.1,65.1,linked to life expectancy
-AT,65,60,62,58.8,
-PL,65.3,60.3,65.3,60.3,
-PT,65,65,55,55,linked to life expectancy; early retirement suspended for employees in 2013
-RO,64.7,59.7,59.7,54.7,
-SI,65,63.5,58.3,58,
-SK,62,58.3,60,56.3,linked to life expectancy
-FI,66,66,62,62,
-SE,67,67,61,61,flexible from 61 with no upper limit; right to keep working until 67
-NO,67,67,62,62,
+geo,men,women,note,source
+BE,65,65,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+BG,63.7,60.7,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+CZ,62.7,59.7,women: value for women with 2 children (the age depends on the number of children),"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+DK,65,65,linked to life expectancy,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+DE,65.3,65.3,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+EE,63,62,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+IE,65,65,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+EL,67,67,linked to life expectancy,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+ES,65,65,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+FR,65.8,65.8,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+HR,65,60.8,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+IT,66.3,62.3,women: private-sector employees (self-employed 63.8; public employees 66.3); linked to life expectancy,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+CY,65,65,linked to life expectancy,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+LV,62,62,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+LT,62.8,60.7,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+LU,65,65,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+HU,62,62,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+MT,62,62,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+NL,65.1,65.1,linked to life expectancy,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+AT,65,60,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+PL,65.3,60.3,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+PT,65,65,linked to life expectancy; early retirement suspended for employees in 2013,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+RO,64.7,59.7,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+SI,65,63.5,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+SK,62,58.3,linked to life expectancy,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+FI,66,66,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+SE,67,67,flexible from 61 with no upper limit; right to keep working until 67,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"
+NO,67,67,,"European Commission and EPC, The 2015 Ageing Report (European Economy 3/2015), Table II.1.4, printed p. 65 (PDF p. 85), 2013 columns; early age = value in brackets"

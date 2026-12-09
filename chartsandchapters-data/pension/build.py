@@ -194,8 +194,14 @@ with open(os.path.join(OUT, 'eu_hly.csv'), 'w', newline='', encoding='utf-8') as
 print('eu_hly.csv', n, 'rows')
 
 # ---------- 6. Hand-entered statutory retirement ages in 2013 (2015 Ageing Report, Table II.1.4) ----------
-shutil.copy(os.path.join(HERE, 'eu_pension_2013.csv'), os.path.join(OUT, 'eu_pension.csv'))
-print('eu_pension.csv copied')
+# The page uses only the statutory ages, so the early-retirement columns stay in the data-prep file.
+with open(os.path.join(HERE, 'eu_pension_2013.csv'), encoding='utf-8') as f_in, \
+        open(os.path.join(OUT, 'eu_pension.csv'), 'w', newline='', encoding='utf-8') as f_out:
+    w = csv.writer(f_out, lineterminator='\n')
+    w.writerow(['geo', 'men', 'women', 'note', 'source'])
+    for r in csv.DictReader(f_in):
+        w.writerow([r['geo'], r['men'], r['women'], r['note'], r['source']])
+print('eu_pension.csv written (statutory ages 2013, hand-entered with source per row)')
 for fn in sorted(os.listdir(OUT)):
     if fn.endswith('.csv'):
         print('  %-16s %7d bytes' % (fn, os.path.getsize(os.path.join(OUT, fn))))

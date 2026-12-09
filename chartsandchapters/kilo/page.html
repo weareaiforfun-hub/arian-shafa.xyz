@@ -1,0 +1,1839 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* ================= THEME TOKENS: every colour and font in this story lives here. Restyle by editing this block only. ================= */
+.kilo{
+  --k-paper:#F3F0E6;--k-card:#FFFDF7;--k-ink:#1E2B24;--k-muted:#56625A;--k-line:rgba(30,43,36,.16);--k-line2:rgba(30,43,36,.34);
+  --k-acc:#2F6B4F;--k-on-acc:#FFFFFF;--k-hl:#D08A1E;--k-grid:#E6E1D3;--k-axis:#8E8B7C;--k-tint:rgba(47,107,79,.08);
+  --k-warn-bg:#FFF4DC;--k-warn-line:#E9C98A;--k-warn-ink:#5A4413;
+  --k-bar:rgba(255,253,247,.96);--k-on-tile:#FFFFFF;--k-on-tile2:rgba(255,255,255,.9);--k-dot:rgba(30,43,36,.28);--k-wild-xl:#D4E8DA;
+  --k-shade:rgba(30,43,36,.18);--k-scrim:rgba(30,43,36,.32);--k-hatch:rgba(30,43,36,.04);
+  /* the four mammal groups */
+  --k-wild:#357A4E;--k-wild-l:#A9D2B4;--k-sea:#23788E;--k-sea-l:#9CC9D4;--k-dom:#A65C24;--k-dom-l:#E6BD95;--k-hum:#4A5B8C;--k-hum-l:#B0BADB;
+  /* birds */
+  --k-farm:#C26F1E;--k-bird:#357A4E;
+  /* tree of life kingdoms */
+  --k-plants:#4A7F3A;--k-bact:#7A5AA0;--k-arch:#9C5C88;--k-fungi:#84643F;--k-prot:#2E7F81;--k-anim:#B9472C;--k-vir:#6E747D;
+  /* farm species (chapter 4 herd, chapter 3 flocks) */
+  --k-s-cattle:#8C5A2B;--k-s-buffalo:#4E3D31;--k-s-sheep:#C8A86E;--k-s-goats:#B07A3F;--k-s-swine:#D7847F;--k-s-horses:#61789A;--k-s-camels:#9E8A3E;--k-s-other:#A3ABA6;
+  --k-s-chickens:#C26F1E;--k-s-ducks:#2F7F8F;--k-s-turkeys:#8E3B46;--k-s-geese:#6E7A2E;
+  /* foods (chapter 6) */
+  --k-f-rum:#9B3B24;--k-f-anim:#C9822E;--k-f-plant:#4A7F3A;--k-f-other:#9AA19C;
+  --k-font:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --k-serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --k-radius:14px;--k-shadow:0 1px 0 rgba(30,43,36,.05),0 10px 26px rgba(30,43,36,.06);
+}
+/* ================= end of theme tokens ================= */
+</style>
+<style>
+#dash-root{--dash-gutter:0}
+.dw.kilo{--color-fg:var(--k-ink);--color-fg-muted:var(--k-muted);--color-bg:var(--k-paper);--color-panel:var(--k-card);--color-border-line:var(--k-line2);
+  --cds-chart-grid:var(--k-grid);--cds-chart-reference:var(--k-axis);--cds-text-secondary:var(--k-muted);--cds-surface-popover:var(--k-card);--cds-border:var(--k-line2);
+  --font-anthropic-sans:var(--k-font);--font-anthropic-serif:var(--k-serif);
+  --cc-scrim:var(--k-scrim);--cc-acc:var(--k-acc);--cc-hl:rgba(47,107,79,.14);--cc-dot:var(--k-acc);--cc-edge:var(--k-ink);--cc-ring:var(--k-hl);
+  background:var(--k-paper);color:var(--k-ink);color-scheme:light;padding:clamp(16px,3vw,40px);min-height:100vh;box-sizing:border-box}
+.dw{display:grid;gap:22px;font-family:var(--k-font);color:var(--k-ink);max-width:1240px;margin:0 auto;position:relative}
+.dw *,.dw *::before,.dw *::after{box-sizing:border-box}
+.dw-brand{font-size:13px;color:var(--k-muted);margin:0;letter-spacing:.02em}
+.dw-brand b{color:var(--k-acc);font-weight:700}
+.k-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:end}
+.k-head-mark{width:clamp(96px,14vw,170px);height:auto;color:var(--k-ink)}
+@media (max-width:640px){.k-head{grid-template-columns:1fr}.k-head-mark{display:none}}
+.dw-title{font-family:var(--k-serif);font-weight:400;font-size:clamp(42px,7vw,80px);line-height:.98;letter-spacing:-.02em;margin:8px 0 14px}
+.dw-dek{font-size:clamp(17px,1.8vw,20px);line-height:1.5;max-width:64ch;margin:0}
+.dw-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.dw-about>div{background:var(--k-card);border:1px solid var(--k-line);border-radius:var(--k-radius);padding:14px 18px}
+.dw-about h3{font-size:14px;font-weight:700;margin:0 0 4px}
+.dw-about p{margin:0;font-size:14.5px;line-height:1.55}
+.dw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:14px}
+.dw-steps>span{color:var(--k-muted);margin-right:2px}
+.dw-steps a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--k-line2);border-radius:999px;color:var(--k-ink);text-decoration:none;background:var(--k-card)}
+.dw-steps a:hover{border-color:var(--k-ink)}
+.dw-steps a i{font-style:normal;font-weight:700;color:var(--k-acc);font-variant-numeric:tabular-nums}
+.dw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.dw-card{background:var(--k-card);border:1px solid var(--k-line);border-radius:var(--k-radius);padding:clamp(16px,2.4vw,28px);min-width:0;box-shadow:var(--k-shadow)}
+.dw-kpis .dw-card{padding:14px 16px;box-shadow:none;border-top:4px solid var(--c,var(--k-acc))}
+.dw-kpi-l{font-size:13px;color:var(--k-muted);font-weight:600}
+.dw-kpi-v{font-family:var(--k-serif);font-size:clamp(32px,3.6vw,42px);line-height:1.08;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.dw-kpi-s{font-size:12.5px;color:var(--k-muted);line-height:1.4}
+.dw-step{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--k-acc);margin:0 0 6px}
+.dw-h2{font-family:var(--k-serif);font-weight:400;font-size:clamp(25px,3vw,35px);line-height:1.12;letter-spacing:-.01em;margin:0 0 8px;max-width:30ch}
+.dw-sub{color:var(--k-muted);margin:0 0 16px;max-width:76ch;font-size:15.5px}
+.dw-take{margin:16px 0 0;font-size:15.5px;line-height:1.55;max-width:80ch}
+.dw-take b,.k-try b{font-weight:700}
+.k-try{margin:16px 0 0;font-size:15px;padding:10px 14px;border-left:3px solid var(--k-hl);background:var(--k-tint);border-radius:0 10px 10px 0;max-width:80ch}
+.dw-chip,.dw-btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--k-line2);background:var(--k-card);color:var(--k-ink);cursor:pointer;touch-action:manipulation}
+.dw-chip.sm{font-size:13.5px;padding:0 12px}
+.dw-chip[aria-pressed=true]{background:var(--k-ink);color:var(--k-card);border-color:var(--k-ink)}
+.dw-btn{background:var(--k-acc);color:var(--k-on-acc);border-color:var(--k-acc);font-weight:700;padding:0 20px}
+.dw-btn.k-ghost{background:transparent;color:var(--k-acc)}
+.dw-btn[hidden]{display:none}
+.dw-chip:focus-visible,.dw-btn:focus-visible,.dw input:focus-visible,.dw select:focus-visible,.dw button:focus-visible,.dw [tabindex]:focus-visible{outline:2px solid var(--k-hl);outline-offset:2px}
+.dw-result{font-size:16px;min-height:1.6em;margin:8px 0 12px;max-width:80ch}
+.dw>section[id]{scroll-margin-top:84px}
+@media (max-width:640px){.dw>section[id]{scroll-margin-top:64px}}
+.dw-foot{font-size:13px;color:var(--k-muted)}
+.dw-foot summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.dw-foot p{max-width:90ch}
+.k-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.k-lab{font-size:12.5px;color:var(--k-muted);margin-right:2px;font-weight:600}
+.k-sep{width:1px;align-self:stretch;background:var(--k-line);margin:0 4px}
+.k-fig{position:relative;width:100%;min-width:0}
+.k-svg{display:block;overflow:visible;font-family:var(--k-font);-webkit-user-select:none;user-select:none}
+.k-svg text{font-size:12px;fill:var(--k-muted)}
+.k-svg .k-grid{stroke:var(--k-grid);stroke-width:1}
+.k-svg .k-zero{stroke:var(--k-ink);stroke-width:1.5}
+.k-svg .k-halo{paint-order:stroke;stroke:var(--k-card);stroke-width:4px;stroke-linejoin:round}
+.k-svg .k-ink{fill:var(--k-ink)}
+.k-svg .k-b{font-weight:700}
+.k-tip{position:absolute;z-index:6;pointer-events:none;background:var(--k-card);border:1px solid var(--k-line2);box-shadow:0 6px 18px var(--k-shade);border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;max-width:270px;color:var(--k-ink)}
+.k-tip b{font-variant-numeric:tabular-nums}
+.k-tip .h{font-weight:700;margin-bottom:2px}
+.k-tip .m{color:var(--k-muted)}
+.k-tip i.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.k-badge{font-size:13.5px;padding:8px 12px;border-radius:10px;background:var(--k-warn-bg);border:1px solid var(--k-warn-line);color:var(--k-warn-ink);margin:0 0 12px;max-width:76ch}
+.k-badge[hidden]{display:none}
+.k-note{font-size:12.5px;color:var(--k-muted);margin:6px 0 0;line-height:1.45}
+.k-link{font:inherit;color:var(--k-acc);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.k-fig [data-k]{transition:opacity .15s}
+.k-fig.k-hlon [data-k]:not(.k-on){opacity:.2}
+.k-fig .k-on>rect,.k-fig rect.k-on{stroke:var(--k-ink);stroke-width:2px}
+.k-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--k-muted);margin:8px 0 0}
+.k-legend span{display:inline-flex;align-items:center;gap:6px}
+.k-sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.k-sw.ln{height:3px;border-radius:2px;width:16px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* range inputs */
+.dw input[type=range].k-range{-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:0;min-width:0;cursor:pointer;touch-action:pan-y}
+.dw input[type=range].k-range::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--trk,var(--k-grid))}
+.dw input[type=range].k-range::-moz-range-track{height:8px;border-radius:4px;background:var(--trk,var(--k-grid))}
+.dw input[type=range].k-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:var(--k-ink);border:3px solid var(--k-card);margin-top:-9px;box-shadow:0 1px 4px var(--k-shade)}
+.dw input[type=range].k-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--k-ink);border:3px solid var(--k-card);box-shadow:0 1px 4px var(--k-shade)}
+.dw input[type=range].k-range:disabled{opacity:.55;cursor:default}
+/* sticky "you" bar */
+.k-you{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 12px;background:var(--k-bar);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--k-line2);border-radius:var(--k-radius);box-shadow:0 6px 18px var(--k-shade)}
+.k-you-t{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--k-acc)}
+.k-you-c{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--k-muted)}
+.k-sel{font:inherit;font-size:15px;min-height:40px;max-width:220px;padding:0 8px;border:1px solid var(--k-line2);border-radius:10px;background:var(--k-card);color:var(--k-ink)}
+.k-seg{display:inline-flex;border:1px solid var(--k-line2);border-radius:999px;overflow:hidden;background:var(--k-card)}
+.k-seg button{font:inherit;font-size:13.5px;min-height:40px;padding:0 12px;border:0;background:transparent;color:var(--k-ink);cursor:pointer;white-space:nowrap}
+.k-seg button+button{border-left:1px solid var(--k-line)}
+.k-seg button[aria-pressed=true]{background:var(--k-ink);color:var(--k-card)}
+.k-yr{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
+.k-yr .k-range{flex:1;min-width:80px}
+.k-yr output{font-family:var(--k-serif);font-size:22px;font-variant-numeric:tabular-nums;min-width:2.4em}
+.k-yr .k-yl{font-size:13px;color:var(--k-muted)}
+.k-play{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--k-ink);background:var(--k-ink);color:var(--k-card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.k-play svg{width:14px;height:14px;fill:currentColor}
+.k-you .k-units-t{font-size:13px;color:var(--k-muted)}
+@media (max-width:640px){
+  .k-you{padding:6px 8px;gap:6px;border-radius:12px}
+  .k-you-t,.k-you .k-units-t,.k-you-c .k-cl{display:none}
+  .k-you-c{flex:1 1 110px;min-width:0}
+  .k-sel{max-width:none;width:100%;font-size:14px;padding:0 4px}
+  .k-seg button{padding:0 8px;font-size:12.5px}
+  .k-you>.k-yr{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);padding:0 10px;background:var(--k-bar);border:1px solid var(--k-line2);border-radius:12px;box-shadow:0 6px 18px var(--k-shade)}
+  .k-you.k-yr-on>.k-yr{display:flex}
+  .k-yr output{font-size:19px}
+}
+/* chapter 1 */
+.k-guess{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;padding:12px 14px;border-radius:12px;background:var(--k-tint)}
+.k-guess label{font-weight:600}
+.k-guess .k-range{flex:1 1 180px}
+.k-guess output{font-family:var(--k-serif);font-size:32px;min-width:2.4em;font-variant-numeric:tabular-nums;line-height:1}
+.k1-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:780px){.k1-grid{grid-template-columns:1fr}}
+.k1-inset{border:2px dashed var(--k-hl);border-radius:12px;padding:10px 12px 12px;background:var(--k-paper);min-width:0}
+.k-inset-h{margin:0 0 6px;font-size:14.5px;font-weight:700}
+.k1-ph{display:flex;align-items:center;justify-content:center;min-height:200px;text-align:center;color:var(--k-muted);font-size:14px;padding:16px;border-radius:10px;background:repeating-linear-gradient(45deg,transparent 0 10px,var(--k-hatch) 10px 20px)}
+.k1-svg .k1-beam{stroke:var(--k-ink);stroke-width:7;stroke-linecap:round}
+.k1-svg .k1-post{stroke:var(--k-ink);stroke-width:3}
+.k1-svg .k1-pan{stroke:var(--k-ink);stroke-width:5;stroke-linecap:round}
+.k1-svg .k1-fulcrum{fill:var(--k-ink)}
+.k1-svg .k1-base{fill:var(--k-ink)}
+.k1-svg .k1-pivot{fill:var(--k-hl);stroke:var(--k-card);stroke-width:2}
+.k1-svg .k1-box{stroke:var(--k-card);stroke-width:1.5}
+.k1-svg .k1-q{fill:var(--k-on-tile);font-family:var(--k-serif);text-anchor:middle;dominant-baseline:central}
+.k1-svg .k1-cap{font-size:12.5px;fill:var(--k-ink)}
+.k1-svg .k1-cap .b{font-weight:700}
+.k-tile rect{shape-rendering:geometricPrecision}
+.k-tile text.l{fill:var(--k-on-tile);font-weight:700;font-size:12.5px;pointer-events:none}
+.k-tile text.v{fill:var(--k-on-tile2);font-size:11.5px;pointer-events:none;font-variant-numeric:tabular-nums}
+.k-tile text.e{text-anchor:middle;dominant-baseline:central;pointer-events:none;opacity:.42}
+.k-tile.lt text.l{fill:var(--k-ink)}
+.k-tile.lt text.v{fill:var(--k-ink);opacity:.85}
+.k-tile.k-click{cursor:pointer}
+.k-tile.k-picked rect{stroke:var(--k-hl);stroke-width:3px}
+.k1-out{fill:none;stroke:var(--k-hl);stroke-width:3;stroke-dasharray:6 4;pointer-events:none}
+.k1-outl{font-weight:700;fill:var(--k-ink)!important;font-size:13px!important}
+/* chapter 2 */
+.k2-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:880px){.k2-grid{grid-template-columns:1fr}}
+.k-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;min-height:40px}
+.k-crumb button{font:inherit;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--k-line2);background:var(--k-card);color:var(--k-ink);cursor:pointer}
+.k-crumb button[aria-current]{font-weight:700;border-color:var(--k-ink);cursor:default}
+.k-crumb span{color:var(--k-muted)}
+.k2-leaf text.l{fill:var(--k-on-tile);font-weight:700;font-size:12.5px;pointer-events:none}
+.k2-leaf text.v{fill:var(--k-on-tile2);font-size:11.5px;pointer-events:none}
+.k2-leaf{cursor:pointer}
+.k2-leaf.k2-dim>rect{opacity:.22}
+.k2-leaf rect.k2-nounc{stroke:var(--k-card);stroke-dasharray:3 3;stroke-width:1.5}
+.k2-kout{fill:none;stroke:var(--k-card);stroke-width:2.5;pointer-events:none}
+.k2-call text{fill:var(--k-ink);font-size:12px}
+.k2-call line{stroke:var(--k-ink);stroke-width:1}
+.k2-envsum{font-size:14.5px;margin:-4px 0 10px;min-height:1.5em}
+.k-list{display:grid;gap:2px}
+.k-row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 8px;align-items:center;width:100%;text-align:left;font:inherit;font-size:13.5px;min-height:44px;padding:5px 8px;border:0;border-radius:8px;background:transparent;color:var(--k-ink);cursor:pointer}
+.k-row:hover,.k-row.k-on{background:var(--k-tint)}
+.k-row .sw{width:12px;height:12px;border-radius:3px}
+.k-row .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.k-row .v small{font-weight:400;color:var(--k-muted)}
+.k-row .bar{grid-column:2/4;height:5px;border-radius:3px;background:var(--k-grid);overflow:hidden}
+.k-row .bar i{display:block;height:100%;border-radius:3px}
+.k-row .u{grid-column:2/4;font-size:12px;color:var(--k-muted)}
+/* chapter 3 */
+.k3-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:26px;align-items:start}
+@media (max-width:840px){.k3-grid{grid-template-columns:1fr}}
+.k3-icons text{text-anchor:middle;dominant-baseline:central}
+.k-sub3{font-size:14px;font-weight:700;margin:0 0 8px}
+.k-rank{display:grid;gap:2px;margin-top:6px}
+.k-rank button{display:grid;grid-template-columns:24px minmax(0,1fr) 62px minmax(40px,90px);gap:8px;align-items:center;width:100%;min-height:40px;padding:4px 8px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:13.5px;color:var(--k-ink);text-align:left;cursor:pointer}
+.k-rank button:hover{background:var(--k-tint)}
+.k-rank button.me{background:var(--k-tint);font-weight:700}
+.k-rank .n{font-variant-numeric:tabular-nums;color:var(--k-muted)}
+.k-rank .g{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.k-rank .b{height:8px;border-radius:4px;background:var(--k-s-chickens)}
+/* chapter 4 */
+.k4-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px}
+.k4-ctl .k-yr{display:flex;flex:1 1 260px}
+.k4-read{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px 14px;align-items:end;margin:0 0 8px}
+.k4-read .yr{font-family:var(--k-serif);font-size:clamp(34px,4.6vw,48px);line-height:1;font-variant-numeric:tabular-nums}
+.k4-read div{padding:2px 0 2px 10px;border-left:4px solid var(--c,var(--k-line2));min-width:0}
+.k4-read span{display:block;font-size:12px;color:var(--k-muted);line-height:1.25}
+.k4-read b{font-family:var(--k-serif);font-weight:400;font-size:clamp(20px,2.4vw,26px);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:560px){.k4-read{grid-template-columns:repeat(3,minmax(0,1fr))}.k4-read .yr{grid-column:1/-1}}
+.k4-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:18px}
+.k4-cards>div{border:1px solid var(--k-line);border-radius:12px;padding:12px 14px;background:var(--k-paper);min-width:0}
+.k4-cards h3{font-size:14.5px;margin:0 0 2px}
+.k4-cards p{margin:0 0 6px;font-size:12.5px;color:var(--k-muted)}
+.k4-track{cursor:pointer}
+/* chapter 5 */
+.k5-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 10px}
+.k5-form label{display:grid;gap:4px;font-size:13px;color:var(--k-muted);flex:1 1 260px;position:relative;font-weight:600}
+.k-in{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--k-line2);border-radius:10px;background:var(--k-card);color:var(--k-ink);width:100%}
+.k5-opts{position:absolute;top:100%;left:0;right:0;z-index:12;margin:4px 0 0;padding:4px;list-style:none;background:var(--k-card);border:1px solid var(--k-line2);border-radius:10px;box-shadow:0 10px 24px var(--k-shade);max-height:330px;overflow:auto;font-weight:400}
+.k5-opts[hidden]{display:none}
+.k5-opts li{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;min-height:44px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--k-ink)}
+.k5-opts li[aria-selected=true],.k5-opts li:hover{background:var(--k-tint)}
+.k5-opts li i{color:var(--k-muted);font-size:12.5px}
+.k5-opts li span.t{font-variant-numeric:tabular-nums;color:var(--k-muted);font-size:12.5px;white-space:nowrap}
+.k5-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 24px;padding:16px 18px;border:1.5px solid var(--k-ink);border-radius:14px;background:var(--k-paper);margin:8px 0 14px}
+@media (max-width:760px){.k5-card{grid-template-columns:1fr}}
+.k5-name{font-family:var(--k-serif);font-size:clamp(24px,3vw,30px);line-height:1.12;margin:0}
+.k5-name i{display:block;font-family:var(--k-font);font-size:14px;color:var(--k-muted);margin-top:2px}
+.k5-meta{font-size:13px;color:var(--k-muted);margin:6px 0 0}
+.k5-big{font-family:var(--k-serif);font-size:clamp(34px,4.4vw,46px);line-height:1.05;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.k5-rng{font-size:13.5px;color:var(--k-muted)}
+.k5-cmp{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}
+.k5-cmp li{margin-bottom:4px}
+.k5-strip canvas{display:block;cursor:crosshair;touch-action:pan-y}
+/* chapter 6 */
+.k6-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:880px){.k6-grid{grid-template-columns:1fr}}
+.k6-sl{display:grid;gap:4px}
+.k6-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:6px 8px;border-radius:10px}
+.k6-row.k-on{background:var(--k-tint)}
+.k-fig.k-hlon .k6-row:not(.k-on){opacity:1}
+.k6-row label{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.k6-row output{font-variant-numeric:tabular-nums;font-size:14px;text-align:right;white-space:nowrap}
+.k6-row .k-range{grid-column:1/-1;width:100%;height:34px}
+.k6-row small{grid-column:1/-1;font-size:12px;color:var(--k-muted);font-variant-numeric:tabular-nums}
+.k6-res{font-size:17px;line-height:1.5;margin:0 0 10px;min-height:3em}
+.k6-res b{font-family:var(--k-serif);font-weight:400;font-size:26px;white-space:nowrap}
+.k6-dots{margin-top:18px}
+.k6-out{position:sticky;top:84px}
+.k6-mini{display:none}
+@media (max-width:880px){.k6-out{position:static}
+  .k6-mini{display:block;position:sticky;top:62px;z-index:5;margin:0 0 4px;padding:8px 12px;border-radius:10px;background:var(--k-ink);color:var(--k-card);font-size:14px;font-variant-numeric:tabular-nums}}
+.k6-dotrow{cursor:default}
+</style>
+<style>
+/* Explain drawer: dotted-underline terms, side drawer on desktop, bottom sheet on phone (same pattern as the other stories). */
+.dw .cc-t{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;
+  text-decoration:underline dotted 2px;text-decoration-color:var(--cc-dot,currentColor);text-underline-offset:4px;border-radius:2px}
+.dw .cc-t:hover{text-decoration-style:solid}
+.dw .cc-t:focus-visible,.cc-x button:focus-visible,.cc-x a:focus-visible{outline:2px solid var(--cc-ring,currentColor);outline-offset:2px}
+.dw .cc-t[aria-expanded="true"]{background:var(--cc-hl,rgba(127,127,127,.18))}
+.cc-x[hidden]{display:none}
+.cc-x{position:fixed;inset:0;z-index:50}
+.cc-x.ab{position:absolute;inset:0}
+.cc-scrim{position:absolute;inset:0;background:var(--cc-scrim,rgba(20,20,30,.3))}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--k-card);color:var(--k-ink);border-left:2px solid var(--cc-edge,var(--k-ink));padding:22px 26px 28px;
+  box-shadow:-12px 0 40px var(--k-shade);font-family:var(--k-font);animation:cc-in-r .22s ease-out}
+.cc-x.ab .cc-panel{bottom:auto;max-height:640px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cc-lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--k-muted)}
+.cc-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--k-line2);background:transparent;color:var(--k-ink);font:400 26px/1 var(--k-font);cursor:pointer}
+.cc-close:hover{background:var(--cc-hl,rgba(127,127,127,.15))}
+.cc-term h2{font:400 30px/1.15 var(--k-serif);margin:4px 0 14px;color:var(--k-ink)}
+.cc-txt{font-size:16.5px;line-height:1.55;margin:0 0 14px}
+.cc-fact{font-size:15px;line-height:1.45;font-weight:700;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--cc-acc,var(--k-ink))}
+.cc-src{font-size:12px;color:var(--k-muted);margin:0 0 4px}
+.cc-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cc-more{margin-top:22px;padding-top:16px;border-top:1px solid var(--k-line2)}
+.cc-gloss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cc-x .cc-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--k-line2);background:transparent;color:var(--k-ink);font:600 14px/1.2 var(--k-font);cursor:pointer;text-decoration:none}
+.cc-x .cc-chip:hover{border-color:var(--k-ink)}
+.cc-handle{display:none}
+@keyframes cc-in-r{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cc-in-b{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:0;border-top:2px solid var(--cc-edge,var(--k-ink));border-radius:24px 24px 0 0;padding:10px 20px 26px;animation-name:cc-in-b;box-shadow:0 -12px 40px var(--k-shade)}
+  .cc-x.ab .cc-panel{bottom:auto;max-height:600px}
+  .cc-handle{display:block;width:44px;height:5px;border-radius:3px;background:var(--k-line2);margin:2px auto 10px}
+  .cc-term h2{font-size:26px}
+  .cc-txt{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.cc-panel{animation:none}.k-fig [data-k]{transition:none}}
+</style>
+
+<svg class="k-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <!-- Silhouette filters for emoji icons. SVG colour matrices cannot read CSS variables: these mirror --k-on-tile, --k-farm, --k-wild and --k-ink. -->
+    <filter id="k-sil" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
+    <filter id="k-sil-farm" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.76  0 0 0 0 0.44  0 0 0 0 0.12  0 0 0 1 0"/></filter>
+    <filter id="k-sil-wild" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.21  0 0 0 0 0.48  0 0 0 0 0.31  0 0 0 1 0"/></filter>
+    <filter id="k-sil-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.17  0 0 0 0 0.14  0 0 0 1 0"/></filter>
+  </defs>
+</svg>
+
+<div class="dw kilo" id="kilo">
+  <header id="top" class="k-head">
+    <div>
+      <p class="dw-brand"><b>Charts &amp; Chapters</b> · Story 8 · The weight of life on Earth</p>
+      <h1 class="dw-title">Life by the Kilo</h1>
+      <p class="dw-dek">Put every mammal on a scale and the wild ones barely move it. Zoom out and life on Earth is mostly plants. Zoom back in and the farm has taken over the birds, kept growing since 1850, and now covers much of the land. The story ends on your own plate: what your diet weighs in land.</p>
+    </div>
+    <svg class="k-head-mark" viewBox="0 0 120 100" aria-hidden="true"><path d="M60 22 L44 92 H76 Z" fill="currentColor"/><rect x="30" y="90" width="60" height="6" rx="3" fill="currentColor"/><g transform="rotate(-14 60 24)"><rect x="8" y="21" width="104" height="6" rx="3" fill="currentColor"/><rect x="12" y="4" width="18" height="17" rx="2" style="fill:var(--k-wild)"/><rect x="74" y="-26" width="40" height="47" rx="2" style="fill:var(--k-dom)"/></g><circle cx="60" cy="24" r="4" style="fill:var(--k-hl)"/></svg>
+  </header>
+
+  <section class="dw-about" aria-label="About the data">
+    <div><h3>What's weighed</h3><p>Living things, by their <button type="button" class="cc-t" data-term="biomass" aria-haspopup="dialog" aria-expanded="false">biomass</button>: the combined weight of a whole group. One team weighed mammals in tonnes of body mass; another weighed all life in <button type="button" class="cc-t" data-term="units" aria-haspopup="dialog" aria-expanded="false">carbon</button>. A switch keeps the two apart.</p></div>
+    <div><h3>Estimates, not a census</h3><p>Nobody can count every deer or bacterium. These are <button type="button" class="cc-t" data-term="model" aria-haspopup="dialog" aria-expanded="false">model-based estimates</button> from published studies, some with very wide error bars. Where a study gives a range, this page shows it.</p></div>
+    <div><h3>Where it comes from</h3><p>Three studies from Ron Milo's lab at the Weizmann Institute (2018, 2023, 2025), <button type="button" class="cc-t" data-term="faostat" aria-haspopup="dialog" aria-expanded="false">FAOSTAT</button> counts of farm animals, food and farmland, and land-per-kilo figures from <button type="button" class="cc-t" data-term="poore" aria-haspopup="dialog" aria-expanded="false">Poore &amp; Nemecek</button>.</p></div>
+  </section>
+
+  <nav class="dw-steps" aria-label="Chapters"><span>Six chapters:</span><a href="#weigh"><i>1</i>Weigh every mammal</a><a href="#zoom"><i>2</i>Zoom out</a><a href="#birds"><i>3</i>Birds on the farm</a><a href="#since"><i>4</i>Since 1850</a><a href="#lookup"><i>5</i>Weigh a species</a><a href="#plate"><i>6</i>Your plate</a></nav>
+
+  <div class="dw-kpis" id="kpis">
+    <div class="dw-card" style="--c:var(--k-wild)"><div class="dw-kpi-l">Wild share of all mammal weight</div><div class="dw-kpi-v" id="kpi-wild">?</div><div class="dw-kpi-s" id="kpi-wild-s">Make your guess in Chapter 1 first</div></div>
+    <div class="dw-card" style="--c:var(--k-plants)"><div class="dw-kpi-l">Plants' share of all life</div><div class="dw-kpi-v" id="kpi-plants">—</div><div class="dw-kpi-s" id="kpi-plants-s">—</div></div>
+    <div class="dw-card" style="--c:var(--k-farm)"><div class="dw-kpi-l">Bird weight that is poultry</div><div class="dw-kpi-v" id="kpi-poultry">—</div><div class="dw-kpi-s" id="kpi-poultry-s">—</div></div>
+    <div class="dw-card" style="--c:var(--k-sea)"><div class="dw-kpi-l">Wild land mammals since 1850</div><div class="dw-kpi-v" id="kpi-wl">—</div><div class="dw-kpi-s" id="kpi-wl-s">—</div></div>
+    <div class="dw-card" style="--c:var(--k-dom)"><div class="dw-kpi-l">World farmland that is pasture</div><div class="dw-kpi-v" id="kpi-past">—</div><div class="dw-kpi-s" id="kpi-past-s">—</div></div>
+  </div>
+
+  <div class="k-you" id="k-you" role="region" aria-label="Your settings: country, units and year">
+    <span class="k-you-t">You</span>
+    <label class="k-you-c"><span class="k-cl">Your country</span><select class="k-sel" id="k-country" aria-label="Your country"></select></label>
+    <span class="k-units-t"><button type="button" class="cc-t" data-term="units" aria-haspopup="dialog" aria-expanded="false">Units</button></span>
+    <div class="k-seg" role="group" aria-label="Units">
+      <button type="button" data-u="mass" aria-pressed="true" title="Wet body mass in tonnes (Greenspoon et al.)">Wet mass</button><button type="button" data-u="carbon" aria-pressed="false" title="Carbon (Bar-On et al.)">Carbon</button><button type="button" data-u="humans" aria-pressed="false" title="Each number as a multiple of all humans' weight in the same study">× humans</button>
+    </div>
+    <div class="k-yr"><button type="button" class="k-play" aria-pressed="false" aria-label="Play the years"></button><input type="range" class="k-range k-year" min="1850" max="2024" step="1" value="2021" aria-label="Year"><output class="k-yo">2021</output></div>
+  </div>
+
+  <!-- ============ Chapter 1 ============ -->
+  <section class="dw-card" id="weigh">
+    <p class="dw-step">Chapter 1 · Guess first</p>
+    <h2 class="dw-h2">Weigh every mammal on Earth: the wild ones are a rounding error</h2>
+    <p class="dw-sub">Every person, farm animal, pet and wild mammal, on land and at sea, goes on one scale: wild mammals on the left, people and the mammals we keep on the right. First guess how much of the total weight is wild. Then press Reveal: the scale tips and opens into a map in which each tile's area is that group's weight.</p>
+    <div class="k-guess">
+      <label for="k1-guess">My guess: wild mammals are</label>
+      <input type="range" class="k-range" id="k1-guess" min="0" max="100" step="1" value="30" aria-describedby="k1-result">
+      <output id="k1-go" for="k1-guess">30%</output>
+      <span>of all mammal weight</span>
+      <button type="button" class="dw-btn" id="k1-reveal">Reveal</button>
+      <button type="button" class="dw-btn k-ghost" id="k1-again" hidden>Guess again</button>
+    </div>
+    <p class="dw-result" id="k1-result" aria-live="polite">Drag the slider and the scale tips to match your guess. Then press Reveal.</p>
+    <div class="k-chips" role="group" aria-label="Which study">
+      <span class="k-lab">Study</span>
+      <button type="button" class="dw-chip sm k1-paper" data-p="g" aria-pressed="true">Greenspoon et al. 2023 · wet mass</button>
+      <button type="button" class="dw-chip sm k1-paper" data-p="b" aria-pressed="false">Bar-On et al. 2018 · carbon</button>
+    </div>
+    <div class="k1-grid">
+      <div class="k-fig" id="k1-stage"></div>
+      <div class="k1-inset">
+        <p class="k-inset-h" id="k1-inset-h">Magnifier</p>
+        <div class="k-fig" id="k1-inset"></div>
+        <p class="k-note" id="k1-inset-note"></p>
+      </div>
+    </div>
+    <p class="k-try"><b>Try this:</b> after the reveal, tap <i>Rodents</i> in the magnifier to split it into its heaviest species, then switch to the other study.</p>
+    <p class="dw-take" id="k1-take"><b>What it shows:</b> make your guess first.</p>
+  </section>
+
+  <!-- ============ Chapter 2 ============ -->
+  <section class="dw-card" id="zoom">
+    <p class="dw-step">Chapter 2 · Zoom out</p>
+    <h2 class="dw-h2" id="k2-h">Zoom out: plants hold most of life's carbon, animals a sliver</h2>
+    <p class="dw-sub">All life on Earth, weighed in carbon by Bar-On et al. (2018). Each tile's area is a group's share. Tap a group to zoom in; use the path above the map to zoom back out. With uncertainty on, a fuzzier edge means a less certain estimate (the <button type="button" class="cc-t" data-term="uncertainty" aria-haspopup="dialog" aria-expanded="false">uncertainty factor</button>).</p>
+    <div class="k-badge" id="k2-badge" hidden></div>
+    <div class="k-chips" role="group" aria-label="Where it lives">
+      <span class="k-lab">Where</span>
+      <button type="button" class="dw-chip sm k2-env" data-env="all" aria-pressed="true">All life</button>
+      <button type="button" class="dw-chip sm k2-env" data-env="land" aria-pressed="false">On land</button>
+      <button type="button" class="dw-chip sm k2-env" data-env="sea" aria-pressed="false">In the ocean</button>
+      <button type="button" class="dw-chip sm k2-env" data-env="deep" aria-pressed="false">Deep underground</button>
+      <span class="k-sep" aria-hidden="true"></span>
+      <button type="button" class="dw-chip sm" id="k2-unc" aria-pressed="true">Show uncertainty</button>
+    </div>
+    <p class="k2-envsum" id="k2-envsum" aria-live="polite"></p>
+    <nav class="k-crumb" id="k2-crumb" aria-label="Zoom level"></nav>
+    <div class="k2-grid">
+      <div class="k-fig" id="k2-map"></div>
+      <div class="k-fig k-list" id="k2-list" aria-label="Groups at this zoom level, largest first"></div>
+    </div>
+    <p class="k-try"><b>Try this:</b> tap <button type="button" class="k-link" id="k2-try">Animals</button>, then find humans and wild birds. Then pick <i>Deep underground</i>: <button type="button" class="cc-t" data-term="deep" aria-haspopup="dialog" aria-expanded="false">microbes in rock</button> outweigh every animal.</p>
+    <p class="dw-take" id="k2-take"></p>
+  </section>
+
+  <!-- ============ Chapter 3 ============ -->
+  <section class="dw-card" id="birds">
+    <p class="dw-step">Chapter 3 · On the farm</p>
+    <h2 class="dw-h2" id="k3-h">Most of the world's bird weight lives on a farm</h2>
+    <p class="dw-sub">Left: all bird weight on Earth drawn as 100 birds, split between <button type="button" class="cc-t" data-term="poultry" aria-haspopup="dialog" aria-expanded="false">poultry</button> and wild birds (Bar-On et al. 2018, carbon). Right: how many birds your country keeps, counted as <button type="button" class="cc-t" data-term="stocks" aria-haspopup="dialog" aria-expanded="false">live animals</button> each year since 1961 (FAOSTAT).</p>
+    <div class="k-badge" id="k3-badge" hidden></div>
+    <div class="k3-grid">
+      <div>
+        <p class="k-sub3">All birds on Earth, as 100 birds by weight</p>
+        <div class="k-fig k3-icons" id="k3-icons"></div>
+        <div class="k-legend" id="k3-legend"></div>
+      </div>
+      <div>
+        <div class="k-chips" role="group" aria-label="Which bird">
+          <button type="button" class="dw-chip sm k3-bird" data-b="chickens" aria-pressed="true">Chickens</button>
+          <button type="button" class="dw-chip sm k3-bird" data-b="ducks" aria-pressed="false">Ducks</button>
+          <button type="button" class="dw-chip sm k3-bird" data-b="turkeys" aria-pressed="false">Turkeys</button>
+          <button type="button" class="dw-chip sm k3-bird" data-b="geese" aria-pressed="false">Geese</button>
+          <span class="k-sep" aria-hidden="true"></span>
+          <button type="button" class="dw-chip sm k3-mode" data-m="count" aria-pressed="true">Head count</button>
+          <button type="button" class="dw-chip sm k3-mode" data-m="share" aria-pressed="false">Share of world</button>
+        </div>
+        <p class="k-sub3" id="k3-title">—</p>
+        <div class="k-fig" id="k3-line"></div>
+        <p class="k-sub3" id="k3-rank-t" style="margin-top:16px">—</p>
+        <div class="k-rank" id="k3-rank"></div>
+      </div>
+    </div>
+    <p class="k-try"><b>Try this:</b> switch to ducks or turkeys and see whose flocks grew fastest. Tap a country in the list to make it yours.</p>
+    <p class="dw-take" id="k3-take"></p>
+  </section>
+
+  <!-- ============ Chapter 4 ============ -->
+  <section class="dw-card" id="since">
+    <p class="dw-step">Chapter 4 · Since 1850</p>
+    <h2 class="dw-h2" id="k4-h">Since 1850 the wild has shrunk while the herd multiplied</h2>
+    <p class="dw-sub" id="k4-sub">Wild mammals above the line, people and the mammals we keep below it, both in millions of tonnes (<button type="button" class="cc-t" data-term="since1850" aria-haspopup="dialog" aria-expanded="false">Greenspoon et al. 2025</button>). The line in the middle is the beam of the scale. Press Play or drag the year; drag across the chart to scrub.</p>
+    <p class="dw-sub" id="k4-sub2" hidden>Farm mammals alive in the world each year since 1961, counted by FAOSTAT and stacked by species, with the human population as a dashed line. Here a sheep and a cow each count as one animal, so the picture differs from the weights above.</p>
+    <div class="k4-ctl">
+      <div class="k-yr"><button type="button" class="k-play" aria-pressed="false" aria-label="Play the years"></button><input type="range" class="k-range k-year" min="1850" max="2024" step="1" value="2021" aria-label="Year"><output class="k-yo">2021</output></div>
+      <div class="k-chips" role="group" aria-label="Measure" style="margin:0">
+        <button type="button" class="dw-chip sm k4-mode" data-m="mass" aria-pressed="true">Mass 1850–2021</button>
+        <button type="button" class="dw-chip sm k4-mode" data-m="heads" aria-pressed="false">Heads 1961–2024</button>
+      </div>
+    </div>
+    <div class="k-badge" id="k4-badge" hidden></div>
+    <div class="k4-read" id="k4-read" aria-live="off"></div>
+    <div class="k-fig" id="k4-stream"></div>
+    <div class="k4-cards">
+      <div><h3 id="k4-herd-t">Your country's farm mammals</h3><p>Head counts by species, FAOSTAT live animals, 1961–2024.</p><div class="k-fig" id="k4-herd"></div><div class="k-legend" id="k4-herd-leg"></div></div>
+      <div><h3>Before people spread</h3><p>Wild mammals before humans, against today, from Bar-On et al. 2018 (carbon, a separate study). See <button type="button" class="cc-t" data-term="prehuman" aria-haspopup="dialog" aria-expanded="false">how it was estimated</button>.</p><div class="k-fig" id="k4-pre"></div></div>
+      <div><h3>Three species with long records</h3><p>Population counts used by the 2025 study. Tap one to weigh it in Chapter 5.</p><div class="k-fig" id="k4-tracks"></div></div>
+    </div>
+    <p class="k-try"><b>Try this:</b> press Play and compare how fast each side of the beam moves. Then switch to head counts and set your country: does its herd follow the world's?</p>
+    <p class="dw-take" id="k4-take"></p>
+  </section>
+
+  <!-- ============ Chapter 5 ============ -->
+  <section class="dw-card" id="lookup">
+    <p class="dw-step">Chapter 5 · Your turn</p>
+    <h2 class="dw-h2" id="k5-h">Weigh any wild species: a single kind of deer outweighs whole orders of mammals</h2>
+    <p class="dw-sub">Search any of the <b id="k5-n">4,795</b> wild land mammals that Greenspoon et al. (2023) weighed, by English or Latin name. The whisker shows the study's 95% range. The strip below places every species on one scale, from a few grams to millions of tonnes; tap it to jump to a species.</p>
+    <div class="k-badge" id="k5-badge" hidden></div>
+    <form class="k5-form" id="k5-form" autocomplete="off">
+      <label for="k5-q">Find a species
+        <input class="k-in" id="k5-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="k5-opts" placeholder="e.g. lion, red deer, Panthera" spellcheck="false">
+        <ul class="k5-opts" id="k5-opts" role="listbox" aria-label="Matching species" hidden></ul>
+      </label>
+    </form>
+    <div class="k-chips" role="group" aria-label="Ready-made species" id="k5-presets"></div>
+    <div class="k5-card" id="k5-card" aria-live="polite"></div>
+    <div class="k-fig k5-strip" id="k5-strip"></div>
+    <p class="k-try"><b>Try this:</b> look up the lion, then the house mouse's wild relatives. Pick an order in Chapter 1's magnifier and its species light up in the strip.</p>
+    <p class="dw-take" id="k5-take"></p>
+  </section>
+
+  <!-- ============ Chapter 6 ============ -->
+  <section class="dw-card" id="plate">
+    <p class="dw-step">Chapter 6 · Your plate</p>
+    <h2 class="dw-h2" id="k6-h">Beef and lamb go with far more land per kilo than anything else on the plate</h2>
+    <p class="dw-sub">Set how many portions of each food you eat in a week. The square shows the land those foods <button type="button" class="cc-t" data-term="goeswith" aria-haspopup="dialog" aria-expanded="false">go with</button> in a year, as a <button type="button" class="cc-t" data-term="range" aria-haspopup="dialog" aria-expanded="false">range</button>, using global averages per kilo. It starts at your country's average <button type="button" class="cc-t" data-term="fbs" aria-haspopup="dialog" aria-expanded="false">food supply</button>.</p>
+    <div class="k-chips" role="group" aria-label="Start from">
+      <span class="k-lab">Start from</span>
+      <button type="button" class="dw-chip sm k6-pre" data-p="country" aria-pressed="true">My country's average</button>
+      <button type="button" class="dw-chip sm k6-pre" data-p="world" aria-pressed="false">World average</button>
+      <button type="button" class="dw-chip sm k6-pre" data-p="swap" aria-pressed="false">Swap beef for chicken</button>
+      <button type="button" class="dw-chip sm k6-pre" data-p="beans" aria-pressed="false">Swap beef for beans</button>
+    </div>
+    <p class="k-note" id="k6-src" style="margin:-4px 0 12px"></p>
+    <div class="k6-grid">
+      <div class="k-fig k6-sl" id="k6-sliders"></div>
+      <div class="k6-out">
+        <p class="k6-res" id="k6-res" aria-live="polite"></p>
+        <div class="k-fig" id="k6-squares"></div>
+        <div class="k-legend" id="k6-leg"></div>
+      </div>
+    </div>
+    <div class="k6-dots">
+      <div class="k-chips" style="justify-content:space-between"><p class="k-sub3" style="margin:0">Land per kilo of food, square metres for a year (log scale)</p><button type="button" class="dw-chip sm" id="k6-all" aria-pressed="false">Show all 38 foods</button></div>
+      <div class="k-fig" id="k6-dots"></div>
+      <p class="k-note">Global mean land use per kilogram of product, from Poore &amp; Nemecek (2018), <i>Science</i> 360: 987–992, as charted by Our World in Data (2010 values). Quoted as cited figures.</p>
+    </div>
+    <p class="k-try"><b>Try this:</b> press <i>Swap beef for chicken</i> and watch the square shrink, then move the beef slider back by hand.</p>
+    <p class="dw-take" id="k6-take"></p>
+  </section>
+
+  <details class="dw-foot" id="method">
+    <summary>How this was made</summary>
+    <p>Chapter 1 uses Greenspoon et al. 2023 (wet mass: humans, 16 kinds of domesticated mammal, 4,795 wild land species grouped by order, and wild marine mammals grouped by family) or Bar-On et al. 2018 (carbon: humans, livestock, wild land and wild marine mammals). Chapter 2 is Bar-On's Table 1, with environments from its Figure 2A. Chapter 3 uses Bar-On's poultry and wild-bird figures and FAOSTAT live animal counts. Chapter 4 uses the results files of Greenspoon et al. 2025, joining the published years with straight lines as the paper's own figures do; humans and wild marine mammals carry the paper's ranges in the tooltips. Chapter 5 is the species file of Greenspoon et al. 2023. Chapter 6 combines FAOSTAT food supply (kg per person per year) with Poore &amp; Nemecek's global mean land use per kilogram: low and high use the least and most land-hungry product in each food group. The two research teams' units are never mixed in one chart. The data files and the scripts that build them are documented in the project's data folder.</p>
+  </details>
+
+  <div class="cc-x" id="cc-x" hidden>
+    <div class="cc-scrim" data-cc-close></div>
+    <aside class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-h-biomass">
+      <div class="cc-handle" aria-hidden="true"></div>
+      <div class="cc-top"><p class="cc-lab">Explain</p><button type="button" class="cc-close" data-cc-close aria-label="Close explanation">×</button></div>
+      <section class="cc-term" data-k="biomass" hidden><h2 id="cc-h-biomass">Biomass</h2><p class="cc-txt">The combined weight of every living thing in a group: all cattle, all wild boar, all bacteria in soil. It lets very different creatures be compared on one scale.</p><p class="cc-fact" data-fill="biomass">—</p><p class="cc-src">Source: <a href="https://gitlab.com/milo-lab-public/mammal_biomass" target="_blank" rel="noopener">Greenspoon et al. 2023, results files</a></p></section>
+      <section class="cc-term" data-k="units" hidden><h2 id="cc-h-units">Wet mass, carbon and “× humans”</h2><p class="cc-txt"><b>Wet mass</b> is plain body weight, water included, in Mt (million tonnes): Greenspoon et al. use it for mammals. <b>Carbon</b> counts only the carbon atoms, in Gt C (billion tonnes of carbon): Bar-On et al. use it so that bacteria, trees and whales can share one scale. The two can't be converted with one factor, so this page never mixes them in a chart. <b>× humans</b> divides each number by the same study's weight of all people, so every chart reads as “how many humanities”.</p><p class="cc-fact" data-fill="units">—</p><p class="cc-src">Sources: <a href="https://github.com/milo-lab/biomass_distribution" target="_blank" rel="noopener">Bar-On et al. 2018</a> · <a href="https://gitlab.com/milo-lab-public/mammal_biomass" target="_blank" rel="noopener">Greenspoon et al. 2023</a></p></section>
+      <section class="cc-term" data-k="model" hidden><h2 id="cc-h-model">Model-based estimates</h2><p class="cc-txt">For a few hundred well-studied wild mammals, Greenspoon et al. had published population counts. For the thousands of others, they trained a machine-learning model on those species (body size, habitat range, diet and more) to estimate how many there are, then multiplied by body mass.</p><p class="cc-fact">From population reports: 12 Mt across 393 species · inferred by the model: 10 Mt across 4,413 species</p><p class="cc-src">Source: <a href="https://gitlab.com/milo-lab-public/mammal_biomass" target="_blank" rel="noopener">Greenspoon et al. 2023, results_by_method.csv</a></p></section>
+      <section class="cc-term" data-k="faostat" hidden><h2 id="cc-h-faostat">FAOSTAT</h2><p class="cc-txt">The statistics database of the UN Food and Agriculture Organization. Countries report how many farm animals they keep, how much food is available per person and how their land is used.</p><p class="cc-fact">Live animals 1961–2024, food balances 2010–2024, land use 1961–2024</p><p class="cc-src">Source: <a href="https://www.fao.org/faostat/en/" target="_blank" rel="noopener">FAO, FAOSTAT</a> (CC BY 4.0)</p></section>
+      <section class="cc-term" data-k="poore" hidden><h2 id="cc-h-poore">Land per kilo of food</h2><p class="cc-txt">Joseph Poore and Thomas Nemecek pooled farm studies from around the world into global averages: how many square metres of land, cropland and pasture together, are used for a year to produce one kilogram of each food.</p><p class="cc-fact">Lamb &amp; mutton 369.81 m² per kg · beef from beef herds 326.21 · poultry meat 12.22 · peas 7.46</p><p class="cc-src">Source: Poore &amp; Nemecek (2018), <i>Science</i> 360: 987–992, via <a href="https://ourworldindata.org/grapher/land-use-per-kg-poore" target="_blank" rel="noopener">Our World in Data</a>. No licence is stated for the figures, so they are quoted here, not redistributed as data.</p></section>
+      <section class="cc-term" data-k="uncertainty" hidden><h2 id="cc-h-uncertainty">Uncertainty factor</h2><p class="cc-txt">Bar-On et al. give each estimate a fold range: the true value probably lies between the estimate divided by this factor and the estimate multiplied by it. A factor of 2 means “within half to double”. Large factors show up here as fuzzy tile edges.</p><p class="cc-fact" data-fill="uncertainty">—</p><p class="cc-src">Source: <a href="https://github.com/milo-lab/biomass_distribution" target="_blank" rel="noopener">Bar-On et al. 2018, results.xlsx, Table 1</a></p></section>
+      <section class="cc-term" data-k="deep" hidden><h2 id="cc-h-deep">Deep subsurface</h2><p class="cc-txt">Bacteria and archaea living in rock and sediment far below the land surface and the seafloor, where no light reaches. Few samples exist, so these are among the least certain numbers on the page.</p><p class="cc-fact" data-fill="deep">—</p><p class="cc-src">Source: <a href="https://github.com/milo-lab/biomass_distribution" target="_blank" rel="noopener">Bar-On et al. 2018, Figure 2A</a></p></section>
+      <section class="cc-term" data-k="poultry" hidden><h2 id="cc-h-poultry">Poultry</h2><p class="cc-txt">Birds kept by people for meat and eggs: mostly chickens, plus ducks, turkeys, geese and others.</p><p class="cc-fact" data-fill="poultry">—</p><p class="cc-src">Source: <a href="https://github.com/milo-lab/biomass_distribution" target="_blank" rel="noopener">Bar-On et al. 2018, “Data mentioned in MS”</a></p></section>
+      <section class="cc-term" data-k="stocks" hidden><h2 id="cc-h-stocks">Live animal counts</h2><p class="cc-txt">FAOSTAT's “stocks”: the number of animals alive on a farm on a given day each year, as reported by national statistics offices. Birds raised for meat live only weeks, so far more pass through a farm in a year than are alive on any one day.</p><p class="cc-fact" data-fill="stocks">—</p><p class="cc-src">Source: <a href="https://www.fao.org/faostat/en/#data/QCL" target="_blank" rel="noopener">FAOSTAT, Crops and livestock products</a></p></section>
+      <section class="cc-term" data-k="since1850" hidden><h2 id="cc-h-since1850">Mammals since 1850</h2><p class="cc-txt">Greenspoon et al. (2025) rebuilt four groups year by year: humans (from population and body size), domesticated mammals (livestock and pets from counts and body masses), wild land mammals (from species records and models) and wild marine mammals (from whaling and sealing catches and population models). Between published years this chart joins the points with straight lines.</p><p class="cc-fact" data-fill="since1850">—</p><p class="cc-src">Source: <a href="https://gitlab.com/milo-lab-public/mammal_biomass_since_1850" target="_blank" rel="noopener">Greenspoon et al. 2025, results files</a></p></section>
+      <section class="cc-term" data-k="prehuman" hidden><h2 id="cc-h-prehuman">Before humans</h2><p class="cc-txt">Bar-On et al. took the pre-human weight of wild land mammals from Barnosky's reconstruction of the late-Pleistocene extinctions, and of marine mammals from Christensen's estimates of whale populations before whaling. Both are rough.</p><p class="cc-fact" data-fill="prehuman">—</p><p class="cc-src">Source: <a href="https://github.com/milo-lab/biomass_distribution" target="_blank" rel="noopener">Bar-On et al. 2018, “Data mentioned in MS”</a></p></section>
+      <section class="cc-term" data-k="boar" hidden><h2 id="cc-h-boar">The wild boar's odd range</h2><p class="cc-txt">In the published species file, the wild boar's 95% range lies entirely below its central estimate. That can't be right for a single estimate, so treat this species' range with caution. The page shows both numbers exactly as published.</p><p class="cc-fact">Central 1.95 Mt · published range 0.389–0.825 Mt</p><p class="cc-src">Source: <a href="https://gitlab.com/milo-lab-public/mammal_biomass" target="_blank" rel="noopener">Greenspoon et al. 2023, wild_land_mammal_biomass.csv</a></p></section>
+      <section class="cc-term" data-k="fbs" hidden><h2 id="cc-h-fbs">Food supply</h2><p class="cc-txt">FAOSTAT's food balance: the food available per person in a year at shop level, after exports, animal feed and losses on the way. It includes food later wasted at home, so it is more than people actually eat. Meat is counted in carcass weight, milk as fresh-milk equivalent (cheese included).</p><p class="cc-fact" data-fill="fbs">—</p><p class="cc-src">Source: <a href="https://www.fao.org/faostat/en/#data/FBS" target="_blank" rel="noopener">FAOSTAT, Food Balances (2010–)</a></p></section>
+      <section class="cc-term" data-k="range" hidden><h2 id="cc-h-range">Why a range</h2><p class="cc-txt">Each food group holds products with different land needs. The low end uses the least land-hungry product in the group, the high end the most. Beef is the biggest spread: beef from dairy herds, whose cows also give milk, uses far less land per kilo than beef from herds raised only for meat.</p><p class="cc-fact">Beef: 43.24 (dairy herd) to 326.21 (beef herd) m² per kg · grains: 1.11 (barley) to 7.6 (oatmeal)</p><p class="cc-src">Source: Poore &amp; Nemecek (2018), via <a href="https://ourworldindata.org/grapher/land-use-per-kg-poore" target="_blank" rel="noopener">Our World in Data</a></p></section>
+      <section class="cc-term" data-k="goeswith" hidden><h2 id="cc-h-goeswith">“Goes with”</h2><p class="cc-txt">The square shows the land that, on global average, sits behind the food on a plate. It is not a forecast: one person's choices don't change land use directly, and farms differ a lot from the average.</p><p class="cc-fact">For scale: a doubles tennis court is 23.77 × 10.97 m, about 261 m²</p><p class="cc-src">Source: court size from the ITF Rules of Tennis</p></section>
+      <div class="cc-more"><p class="cc-lab">Other terms on this page</p><div class="cc-gloss"><button type="button" class="cc-chip" data-term="biomass">Biomass</button><button type="button" class="cc-chip" data-term="units">Wet mass, carbon, × humans</button><button type="button" class="cc-chip" data-term="model">Model-based estimates</button><button type="button" class="cc-chip" data-term="uncertainty">Uncertainty factor</button><button type="button" class="cc-chip" data-term="deep">Deep subsurface</button><button type="button" class="cc-chip" data-term="poultry">Poultry</button><button type="button" class="cc-chip" data-term="stocks">Live animal counts</button><button type="button" class="cc-chip" data-term="since1850">Mammals since 1850</button><button type="button" class="cc-chip" data-term="prehuman">Before humans</button><button type="button" class="cc-chip" data-term="boar">The wild boar's odd range</button><button type="button" class="cc-chip" data-term="fbs">Food supply</button><button type="button" class="cc-chip" data-term="range">Why a range</button><button type="button" class="cc-chip" data-term="goeswith">“Goes with”</button><button type="button" class="cc-chip" data-term="faostat">FAOSTAT</button><button type="button" class="cc-chip" data-term="poore">Land per kilo of food</button></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ===================== Core: data, state, formatting, shared helpers ===================== */
+{
+  const K = window.KILO = {};
+  const $ = K.$ = (s, r = document) => r.querySelector(s);
+  const $$ = K.$$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const RM = K.RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  K.dur = (ms) => (RM ? 0 : ms);
+  K.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const nice = K.nice = (v, n = 3) => {
+    if (v == null || !isFinite(v)) return '—';
+    if (v === 0) return '0';
+    const r = +(+v).toPrecision(n);
+    if (Math.abs(r) >= 1000) return d3.format(',')(Math.round(r));
+    const d = Math.min(8, Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(r)))));
+    let s = r.toFixed(d);
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  };
+  K.fmtMt = (mt) => nice(mt, Math.abs(mt) < 1 ? 2 : 3) + ' Mt';
+  K.fmtT = (t) => (t >= 1e6 ? nice(t / 1e6, 3) + ' Mt' : t >= 1 ? nice(t, 3) + ' t' : t >= 0.001 ? nice(t * 1000, 3) + ' kg' : nice(t * 1e6, 3) + ' g');
+  K.fmtC = (c) => nice(c, Math.abs(c) < 0.01 ? 2 : 3) + ' Gt C';
+  K.fmtH = (x) => nice(x, x < 1 ? 2 : 3) + '× humans';
+  K.short = (v) => { const a = Math.abs(v); return a >= 1e9 ? nice(v / 1e9, 3) + 'B' : a >= 1e6 ? nice(v / 1e6, 3) + 'M' : a >= 1e3 ? nice(v / 1e3, 3) + 'k' : nice(v, 3); };
+  K.count = (v) => { const a = Math.abs(v); return a >= 1e9 ? nice(v / 1e9, 3) + ' billion' : a >= 1e6 ? nice(v / 1e6, 3) + ' million' : d3.format(',')(Math.round(v)); };
+  K.pct = (x, n = 2) => nice(x * 100, n) + '%';
+  K.fit = (s, w, fs = 12) => { const max = Math.floor(w / (fs * 0.58)); return s.length <= max ? s : max < 4 ? '' : s.slice(0, max - 1) + '…'; };
+
+  /* ---------- data ---------- */
+  const D = K.D = {};
+  const get = (id) => dash.data(id).data;
+  D.mammals = get('mammals').map((r) => ({paper: r.paper, grp: r.grp, key: r.key, label: r.label, v: +r.v, n: r.n_species ? +r.n_species : null}));
+  D.baron = get('baron');
+  D.species = get('species').map((r, i) => ({b: r.b, n: r.n || r.b, o: r.o, t: +r.t, lo: +r.lo, hi: +r.hi, rank: i + 1}));
+  D.byB = new Map(D.species.map((s) => [s.b, s]));
+  D.since = get('since1850').map((r) => ({year: +r.year, wl: +r.wl, wm: +r.wm, wm_lo: +r.wm_lo, wm_hi: +r.wm_hi, dom: +r.dom, hum: +r.hum, hum_lo: +r.hum_lo, hum_hi: +r.hum_hi, pop: +r.pop_m * 1e6, obs: r.obs || ''}));
+  D.tracks = get('tracks').map((r) => ({year: +r.year, bison: +r.bison, elephant: +r.elephant, deer: +r.deer}));
+  D.herds = get('herds');
+  D.areas = new Map([[5000, {c: 5000, n: 'World', i: '', h: D.herds.world}]].concat(D.herds.areas.map((a) => [a.c, a])));
+  const nz = (v) => (v == null || v === '' ? null : +v);
+  D.diet = new Map(get('diet').map((r) => { const o = {}; Object.keys(r).forEach((k) => { o[k] = nz(r[k]); }); return [o.code, o]; }));
+  D.land = get('landuse').map((r) => ({year: +r.year, land: +r.land, agri: +r.agri, crop: +r.crop, past: +r.past}));
+  K.HUM = {g: D.mammals.find((r) => r.paper === 'g' && r.key === 'humans').v, b: D.baron.facts.humans, g25: D.since[D.since.length - 1].hum};
+  K.HUMYEAR = D.since[D.since.length - 1].year;
+  K.series = (h, item) => { const a = h && h[item]; if (!a) return []; const out = []; for (let i = 1; i < a.length; i++) if (a[i] != null) out.push({year: D.herds.y0 + a[0] + i - 1, v: a[i] * 1000}); return out; };
+  K.at = (h, item, year) => { const a = h && h[item]; if (!a) return null; const i = year - D.herds.y0 - a[0] + 1; return i >= 1 && i < a.length && a[i] != null ? a[i] * 1000 : null; };
+  K.ORD = {Cetartiodactyla: 'artiodactyla', Rodentia: 'rodentia', Proboscidea: 'proboscidea', Chiroptera: 'chiroptera', Diprotodontia: 'diprotodontia', Primates: 'primates', Carnivora: 'carnivora', Perissodactyla: 'perissodactyla', Lagomorpha: 'lagomorpha'};
+  K.grpOf = (o) => K.ORD[o] || 'other';
+  K.ORDER_NAME = {Rodentia: 'Rodents', Chiroptera: 'Bats', Eulipotyphla: 'Shrews, moles & hedgehogs', Primates: 'Primates', Cetartiodactyla: 'Even-hoofed mammals', Carnivora: 'Carnivores', Diprotodontia: 'Kangaroos, koalas & kin', Didelphimorphia: 'Opossums', Lagomorpha: 'Rabbits, hares & pikas', Dasyuromorphia: 'Quolls & dunnarts', Afrosoricida: 'Tenrecs & golden moles', Peramelemorphia: 'Bandicoots & bilbies', Scandentia: 'Treeshrews', Macroscelidea: 'Elephant shrews', Perissodactyla: 'Odd-hoofed mammals', Pilosa: 'Sloths & anteaters', Cingulata: 'Armadillos', Pholidota: 'Pangolins', Paucituberculata: 'Shrew opossums', Hyracoidea: 'Hyraxes', Monotremata: 'Echidnas & platypus', Proboscidea: 'Elephants', Dermoptera: 'Colugos', Notoryctemorphia: 'Marsupial moles', Tubulidentata: 'Aardvark', Microbiotheria: 'Monito del monte'};
+  K.ICON = {cattle: '🐄', humans: '🧍', buffalo: '🐃', sheep: '🐑', swine: '🐖', goats: '🐐', dogs: '🐕', horses: '🐎', camels: '🐪', asses: '🐴', cats: '🐈', camelids: '🦙', mules: '🐴', rabbits: '🐇', rats: '🐀', mice: '🐁',
+    rodentia: '🐿️', proboscidea: '🐘', primates: '🐒', perissodactyla: '🦓', lagomorpha: '🐇', diprotodontia: '🦘', chiroptera: '🦇', carnivora: '🦊', artiodactyla: '🦌', other: '🦔',
+    balaenopteridae: '🐋', physeteridae: '🐳', phocidae: '🦭', delphinidae: '🐬', balaenidae: '🐋', ziphiidae: '🐋', marine_other: '🦭', livestock: '🐄', wild_land: '🦌', wild_marine: '🐋'};
+  K.SPECIES_KEYS = ['cattle', 'buffalo', 'sheep', 'goats', 'swine', 'horses', 'camels', 'other'];
+  K.SPECIES_NAME = {cattle: 'Cattle', buffalo: 'Buffalo', sheep: 'Sheep', goats: 'Goats', swine: 'Pigs', horses: 'Horses', camels: 'Camels', other: 'Asses, mules & other camelids', chickens: 'Chickens', ducks: 'Ducks', turkeys: 'Turkeys', geese: 'Geese'};
+  K.scol = (k) => 'var(--k-s-' + k + ')';
+
+  /* ---------- state + tiny pub/sub: one object, every chart subscribes to the keys it uses ---------- */
+  const pickCountry = () => {
+    try { const s = +localStorage.getItem('kilo-country'); if (s && D.areas.has(s)) return s; } catch (e) { /* storage blocked */ }
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (const l of langs) { const m = /[-_]([A-Za-z]{2})$/.exec(l || ''); if (m) { const a = D.herds.areas.find((x) => x.i === m[1].toUpperCase()); if (a) return a.c; } }
+    return 150; // Netherlands
+  };
+  const S = K.S = {country: pickCountry(), unit: 'mass', paper: 'g', year: 2021, ch4: 'mass', hl: null, order: null, species: D.species[0].b, k1rev: false};
+  const subs = [];
+  K.on = (keys, fn) => { subs.push({keys: keys.split(/\s+/), fn}); };
+  K.set = (o) => {
+    const ch = new Set();
+    const put = (k, v) => { if (S[k] !== v) { S[k] = v; ch.add(k); } };
+    Object.keys(o).forEach((k) => put(k, o[k]));
+    if (ch.has('unit')) { if (S.unit === 'mass') put('paper', 'g'); if (S.unit === 'carbon') put('paper', 'b'); }
+    if (ch.has('paper') && !ch.has('unit')) { if (S.paper === 'g' && S.unit === 'carbon') put('unit', 'mass'); if (S.paper === 'b' && S.unit === 'mass') put('unit', 'carbon'); }
+    if (!ch.size) return;
+    subs.forEach((s) => { if (s.keys.some((k) => ch.has(k))) { try { s.fn(ch); } catch (e) { console.error('[kilo]', e); } } });
+  };
+  /* Units: each chapter has a native study. "g" = Greenspoon 2023 (Mt), "g25" = Greenspoon 2025 (Mt), "b" = Bar-On 2018 (Gt C). */
+  K.native = {g: 'mass', g25: 'mass', b: 'carbon'};
+  K.val = (v, src) => (S.unit === 'humans' ? v / K.HUM[src] : v);
+  K.fmt = (v, src) => (S.unit === 'humans' ? K.fmtH(v / K.HUM[src]) : src === 'b' ? K.fmtC(v) : K.fmtMt(v));
+  K.unitName = (src) => (S.unit === 'humans' ? '× all humans' : src === 'b' ? 'Gt C' : 'Mt');
+  K.badge = (el, src) => {
+    const off = S.unit !== 'humans' && K.native[src] !== S.unit;
+    el.hidden = !off;
+    if (off) el.textContent = src === 'b' ? 'Shown in carbon: Bar-On et al. (2018) weighed all life in carbon, not in body mass, so this chapter has no wet-mass version. Switch the units to “× humans” for a unit-free view.' : 'Shown in wet mass: the Greenspoon studies weighed body mass, not carbon, so this chapter has no carbon version. Switch the units to “× humans” for a unit-free view.';
+  };
+
+  /* ---------- linked highlighting: any element with data-k="key other-key" lights up when one of its keys is hovered anywhere ---------- */
+  K.hl = (key, force) => {
+    if (!force && S.hl === key) return;
+    S.hl = key;
+    $$('.k-fig').forEach((fig) => {
+      let any = false;
+      fig.querySelectorAll('[data-k]').forEach((el) => { const on = !!key && (' ' + el.getAttribute('data-k') + ' ').indexOf(' ' + key + ' ') >= 0; el.classList.toggle('k-on', on); if (on) any = true; });
+      fig.classList.toggle('k-hlon', any);
+    });
+  };
+  K.reHl = () => { if (S.hl) K.hl(S.hl, true); };
+  K.hover = (sel, keyFn) => sel.on('pointerenter.hl', (e, d) => K.hl(keyFn(d))).on('pointerleave.hl', (e) => { if (e.pointerType !== 'touch') K.hl(null); });
+  document.addEventListener('pointerdown', (e) => { if (S.hl && !e.target.closest('[data-k]')) K.hl(null); });
+
+  /* ---------- tooltips (one per figure) ---------- */
+  K.tip = (fig) => {
+    let t = fig.querySelector(':scope > .k-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'k-tip'; t.hidden = true; t.setAttribute('role', 'status'); fig.appendChild(t); }
+    return {
+      show(html, x, y) {
+        t.innerHTML = html; t.hidden = false;
+        const W = fig.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+        let lx = x + 14; if (lx + tw > W) lx = x - tw - 14; if (lx < 0) lx = Math.max(0, Math.min(W - tw, x - tw / 2));
+        let ly = y - th - 12; if (ly < -8) ly = y + 18;
+        t.style.left = lx + 'px'; t.style.top = ly + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  };
+  K.svg = (fig, W, H, label) => d3.select(fig).append('svg').attr('class', 'k-svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', label);
+  K.yLabelW = (svg, labels) => { const g = svg.append('g'); let w = 0; labels.forEach((l) => { w = Math.max(w, g.append('text').text(l).node().getComputedTextLength()); }); g.remove(); return Math.ceil(w); };
+
+  /* ---------- redraw everything when the story's width changes ---------- */
+  const resizers = [];
+  K.onResize = (fn) => resizers.push(fn);
+  let lastW = 0;
+  const root = document.getElementById('kilo');
+  const ro = new ResizeObserver((ents) => {
+    const w = Math.round(ents[0].contentRect.width);
+    if (!lastW) { lastW = w; return; }
+    if (Math.abs(w - lastW) < 2) return;
+    lastW = w; clearTimeout(K._rt);
+    K._rt = setTimeout(() => resizers.forEach((f) => { try { f(); } catch (e) { console.error('[kilo]', e); } }), 120);
+  });
+  ro.observe(root);
+
+  /* ---------- the sticky bar: country, units, year ---------- */
+  const sel = $('#k-country');
+  const opts = [{c: 5000, n: 'World'}].concat(D.herds.areas.map((a) => ({c: a.c, n: a.n})).sort((a, b) => a.n.localeCompare(b.n)));
+  opts.forEach((o) => { const op = document.createElement('option'); op.value = o.c; op.textContent = o.n; sel.appendChild(op); });
+  sel.value = S.country;
+  sel.addEventListener('change', () => { const c = +sel.value; try { localStorage.setItem('kilo-country', String(c)); } catch (e) { /* ignore */ } K.set({country: c}); });
+  K.on('country', () => { sel.value = S.country; try { localStorage.setItem('kilo-country', String(S.country)); } catch (e) { /* ignore */ } });
+  K.areaName = (c) => (D.areas.get(c) || {n: '—'}).n;
+  $$('.k-seg [data-u]').forEach((b) => b.addEventListener('click', () => K.set({unit: b.dataset.u})));
+  K.on('unit', () => $$('.k-seg [data-u]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.u === S.unit))));
+
+  K.yRange = () => (S.ch4 === 'heads' ? [1961, D.herds.y1] : [1850, K.HUMYEAR]);
+  const ICON_PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.1" y="1.5" width="3.4" height="11" rx="1"/></svg>';
+  let playT = null;
+  const playBtns = () => $$('.k-play');
+  K.stop = () => { if (playT) clearInterval(playT); playT = null; playBtns().forEach((p) => { p.setAttribute('aria-pressed', 'false'); p.setAttribute('aria-label', 'Play the years'); p.innerHTML = ICON_PLAY; }); };
+  K.play = () => {
+    if (playT) { K.stop(); return; }
+    const [a, b] = K.yRange();
+    K.set({year: S.year >= b || S.year < a ? a : S.year});
+    playBtns().forEach((p) => { p.setAttribute('aria-pressed', 'true'); p.setAttribute('aria-label', 'Pause'); p.innerHTML = ICON_PAUSE; });
+    const ms = Math.max(40, Math.round(8000 / (b - a)));
+    playT = setInterval(() => { if (S.year >= b) { K.stop(); return; } K.set({year: S.year + 1}); }, ms);
+  };
+  playBtns().forEach((p) => { p.innerHTML = ICON_PLAY; p.addEventListener('click', K.play); });
+  $$('.k-year').forEach((r) => r.addEventListener('input', () => { K.stop(); K.set({year: +r.value}); }));
+  const syncYear = () => { $$('.k-year').forEach((r) => { if (+r.value !== S.year) r.value = S.year; }); $$('.k-yo').forEach((o) => { o.textContent = S.year; }); };
+  K.paintYear = () => {
+    const [a, b] = K.yRange();
+    $$('.k-year').forEach((r) => {
+      const lo = +r.min, hi = +r.max, p = (v) => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
+      r.style.setProperty('--trk', 'linear-gradient(90deg, var(--k-grid) 0 ' + p(a) + ', var(--k-acc) ' + p(a) + ' ' + p(b) + ', var(--k-grid) ' + p(b) + ' 100%)');
+      r.setAttribute('aria-valuetext', S.year + (S.year < a || S.year > b ? ' (no data for this year in the current view)' : ''));
+    });
+  };
+  K.on('year', () => { syncYear(); K.paintYear(); });
+  K.on('ch4', K.paintYear);
+  syncYear(); K.paintYear();
+  /* On phones the year row of the bar only appears while a chapter that uses the year is on screen. */
+  const bar = $('#k-you'), yearSecs = new Set();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((ents) => { ents.forEach((e) => { if (e.isIntersecting) yearSecs.add(e.target.id); else yearSecs.delete(e.target.id); }); bar.classList.toggle('k-yr-on', yearSecs.size > 0); }, {rootMargin: '-30% 0px -30% 0px'});
+    ['birds'].forEach((id) => io.observe(document.getElementById(id)));
+  }
+}
+</script>
+
+<script>
+/* ===================== KPI cards ===================== */
+{
+  const K = window.KILO, S = K.S, D = K.D, $ = K.$, nice = K.nice, F = D.baron.facts;
+  const put = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+  const kpi1 = () => {
+    if (!S.k1rev) { put('#kpi-wild', '?'); put('#kpi-wild-s', 'Make your guess in Chapter 1 first'); return; }
+    put('#kpi-wild', K.pct(K.wildShare(S.paper)));
+    put('#kpi-wild-s', 'of all mammal weight, on land and at sea (' + (S.paper === 'g' ? 'Greenspoon et al. 2023, wet mass' : 'Bar-On et al. 2018, carbon') + ')');
+  };
+  put('#kpi-plants', Math.round(F.plants / F.total * 100) + '%');
+  put('#kpi-plants-s', nice(F.plants) + ' of ' + nice(F.total) + ' Gt C of all life; animals ' + K.pct(F.animals / F.total) + ' (Bar-On et al. 2018)');
+  const ps = F.poultry / (F.poultry + F.wild_birds);
+  put('#kpi-poultry', Math.round(ps * 100) + '%');
+  put('#kpi-poultry-s', 'Poultry ' + K.fmtC(F.poultry) + ' vs wild birds ' + K.fmtC(F.wild_birds) + ' (Bar-On et al. 2018)');
+  const a = D.since[0], b = D.since[D.since.length - 1];
+  put('#kpi-wl', '−' + Math.round((1 - b.wl / a.wl) * 100) + '%');
+  put('#kpi-wl-s', nice(a.wl) + ' Mt in ' + a.year + ' → ' + nice(b.wl) + ' Mt in ' + b.year + ' (Greenspoon et al. 2025, wet mass)');
+  const L = D.land[D.land.length - 1];
+  put('#kpi-past', Math.round(L.past / L.agri * 100) + '%');
+  put('#kpi-past-s', 'Permanent meadows and pastures: ' + Math.round(L.past / L.land * 100) + '% of all land on Earth (FAOSTAT ' + L.year + ')');
+  K.on('k1rev paper', kpi1);
+  K.kpi1 = kpi1;
+}
+</script>
+
+<script>
+/* ===================== Chapter 1: the balance, the treemap and the magnifier ===================== */
+{
+  const K = window.KILO, S = K.S, D = K.D, $ = K.$, $$ = K.$$, nice = K.nice;
+  const stage = $('#k1-stage'), inset = $('#k1-inset'), insetH = $('#k1-inset-h'), insetNote = $('#k1-inset-note');
+  const range = $('#k1-guess'), out = $('#k1-go'), btnR = $('#k1-reveal'), btnA = $('#k1-again'), res = $('#k1-result'), take = $('#k1-take');
+  const COL = {humans: 'var(--k-hum)', dom: 'var(--k-dom)', wland: 'var(--k-wild)', wmar: 'var(--k-sea)'};
+  const PAPER = {g: 'Greenspoon et al. (2023)', b: 'Bar-On et al. (2018)'};
+  const isWild = (r) => r.grp === 'wland' || r.grp === 'wmar';
+  const items = (p) => D.mammals.filter((r) => r.paper === (p || S.paper) && r.v > 0);
+  K.wildShare = (p) => { const it = items(p); return d3.sum(it.filter(isWild), (r) => r.v) / d3.sum(it, (r) => r.v); };
+  const kOf = (r) => (r.sp ? 'sp-' + r.sp.b.replace(/\s/g, '_') + ' ' + r.parent + ' wland wild' : r.key + ' ' + r.grp + (isWild(r) ? ' wild' : ''));
+  const st = {guess: +range.value, phase: 'guess', token: 0};
+  let W, H, svg, gBal, gTree, gOver, geo;
+
+  function layout(list, w, h, grouped) {
+    const kids = grouped ? [{key: '_people', children: list.filter((r) => !isWild(r))}, {key: '_wild', children: list.filter(isWild)}] : list;
+    const root = d3.hierarchy({children: kids}).sum((d) => (d.children ? 0 : d.v)).sort((a, b) => b.value - a.value);
+    d3.treemap().tile(d3.treemapSquarify.ratio(1)).size([w, h]).paddingInner(grouped ? 2 : 1).round(false)(root);
+    return root;
+  }
+  const flat = (root, ox, oy) => root.leaves().map((n) => Object.assign({}, n.data, {x: (ox || 0) + n.x0, y: (oy || 0) + n.y0, w: n.x1 - n.x0, h: n.y1 - n.y0}));
+
+  function tipFor(d) {
+    const it = items(), tot = d3.sum(it, (r) => r.v);
+    return '<div class="h">' + K.esc(d.label) + '</div><b>' + K.fmt(d.v, S.paper) + '</b> · ' + K.pct(d.v / tot) + ' of all mammal weight' + (d.n ? '<div class="m">' + d3.format(',')(d.n) + ' wild species in this group</div>' : '') + (d.grp === 'humans' ? '<div class="m">' + PAPER[S.paper] + '</div>' : '');
+  }
+  function drawTiles(g, data, dur, mini) {
+    const tip = K.tip(stage);
+    const t = g.selectAll('g.k-tile').data(data, (d) => d.key);
+    t.exit().transition().duration(dur).style('opacity', 0).remove();
+    const en = t.enter().append('g').attr('class', 'k-tile').attr('transform', (d) => 'translate(' + d.x + ',' + d.y + ')').style('opacity', 0);
+    en.append('rect').attr('rx', 2).attr('width', (d) => Math.max(0, d.w)).attr('height', (d) => Math.max(0, d.h));
+    en.append('text').attr('class', 'e').attr('filter', 'url(#k-sil)');
+    en.append('text').attr('class', 'l');
+    en.append('text').attr('class', 'v');
+    const all = en.merge(t);
+    all.attr('data-k', kOf);
+    all.transition().duration(dur).style('opacity', 1).attr('transform', (d) => 'translate(' + d.x + ',' + d.y + ')');
+    all.select('rect').style('fill', (d) => COL[d.grp]).transition().duration(dur).attr('width', (d) => Math.max(0, d.w)).attr('height', (d) => Math.max(0, d.h));
+    all.each(function (d) {
+      const s = d3.select(this), big = !mini && d.w >= 50 && d.h >= 26, m = Math.min(d.w, d.h);
+      s.select('text.l').attr('x', 6).attr('y', 16).text(big ? K.fit(d.label, d.w - 10, 12.5) : '');
+      s.select('text.v').attr('x', 6).attr('y', 31).text(big && d.h >= 42 ? K.fmt(d.v, S.paper) : '');
+      const show = !mini && ((d.h >= 64 && d.w >= 40) || (d.w >= 120 && d.h >= 40));
+      s.select('text.e').attr('x', d.w - m * 0.3).attr('y', d.h - m * 0.3).style('font-size', (show ? Math.min(70, m * 0.42) : 0) + 'px').text(show ? (K.ICON[d.key] || '') : '');
+      s.selectAll('text.l,text.v,text.e').style('opacity', 0).transition().delay(dur).duration(K.dur(250)).style('opacity', null);
+    });
+    K.hover(all, (d) => d.key);
+    all.on('pointermove.tip', function (e, d) { const p = d3.pointer(e, stage); tip.show(tipFor(d), p[0], p[1]); })
+      .on('pointerleave.tip', () => tip.hide());
+    K.reHl();
+  }
+
+  function build() {
+    stage.replaceChildren();
+    W = Math.max(280, stage.clientWidth);
+    H = Math.round(Math.max(300, Math.min(430, W * 0.62)));
+    svg = K.svg(stage, W, H, 'A balance scale weighing wild mammals against people and the mammals people keep');
+    svg.classed('k1-svg', true);
+    gBal = svg.append('g').attr('class', 'k1-bal');
+    gTree = svg.append('g').attr('class', 'k1-tree');
+    gOver = svg.append('g').attr('class', 'k1-over').style('pointer-events', 'none');
+    const L = Math.min((W - 24) / 1.42, 600), maxA = 15 * Math.PI / 180, y0 = Math.round(H * 0.66), cx = W / 2;
+    const bm = Math.max(44, Math.min(L * 0.42, y0 - 30 - (L / 2) * Math.sin(maxA)));
+    geo = {L, maxA, y0, bm, cx, panW: bm + 12};
+    const bw = Math.min(140, W * 0.3);
+    gBal.append('path').attr('class', 'k1-fulcrum').attr('d', 'M' + cx + ',' + y0 + ' L' + (cx - 28) + ',' + (H - 30) + ' L' + (cx + 28) + ',' + (H - 30) + ' Z');
+    gBal.append('rect').attr('class', 'k1-base').attr('x', cx - bw / 2).attr('y', H - 30).attr('width', bw).attr('height', 8).attr('rx', 4);
+    ['L', 'R'].forEach((s) => { gBal.append('line').attr('class', 'k1-post k1-post' + s); gBal.append('line').attr('class', 'k1-pan k1-pan' + s); });
+    gBal.append('line').attr('class', 'k1-beam');
+    gBal.append('circle').attr('class', 'k1-pivot').attr('cx', cx).attr('cy', y0).attr('r', 6);
+    gBal.append('rect').attr('class', 'k1-box k1-boxL').attr('rx', 3).style('fill', 'var(--k-wild)');
+    gBal.append('rect').attr('class', 'k1-box k1-boxR').attr('rx', 3).style('fill', 'var(--k-dom)');
+    gBal.append('text').attr('class', 'k1-q k1-qL').text('?');
+    gBal.append('text').attr('class', 'k1-q k1-qR').text('?');
+    ['L', 'R'].forEach((s) => { const t = gBal.append('text').attr('class', 'k1-cap k1-cap' + s).attr('text-anchor', s === 'L' ? 'start' : 'end'); t.append('tspan').attr('class', 'b'); t.append('tspan').attr('class', 'n'); });
+  }
+  function place(swRaw, truth) {
+    const {L, maxA, y0, bm, cx, panW} = geo, sw = Math.min(1, Math.max(0, swRaw)), sp = 1 - sw;
+    const a = maxA * (1 - 2 * swRaw);
+    const ex = (L / 2) * Math.cos(a), ey = (L / 2) * Math.sin(a);
+    const lx = cx - ex, ly = y0 - ey, rx = cx + ex, ry = y0 + ey;
+    const big = Math.max(sw, sp) || 1, sL = Math.max(3, bm * Math.sqrt(sw / big)), sR = Math.max(3, bm * Math.sqrt(sp / big)), post = 12;
+    gBal.select('.k1-beam').attr('x1', lx).attr('y1', ly).attr('x2', rx).attr('y2', ry);
+    gBal.select('.k1-postL').attr('x1', lx).attr('x2', lx).attr('y1', ly).attr('y2', ly - post);
+    gBal.select('.k1-postR').attr('x1', rx).attr('x2', rx).attr('y1', ry).attr('y2', ry - post);
+    gBal.select('.k1-panL').attr('x1', lx - panW / 2).attr('x2', lx + panW / 2).attr('y1', ly - post).attr('y2', ly - post);
+    gBal.select('.k1-panR').attr('x1', rx - panW / 2).attr('x2', rx + panW / 2).attr('y1', ry - post).attr('y2', ry - post);
+    st.boxL = {x: lx - sL / 2, y: ly - post - 3 - sL, s: sL};
+    st.boxR = {x: rx - sR / 2, y: ry - post - 3 - sR, s: sR};
+    gBal.select('.k1-boxL').attr('x', st.boxL.x).attr('y', st.boxL.y).attr('width', sL).attr('height', sL);
+    gBal.select('.k1-boxR').attr('x', st.boxR.x).attr('y', st.boxR.y).attr('width', sR).attr('height', sR);
+    gBal.select('.k1-qL').attr('x', lx).attr('y', st.boxL.y + sL / 2).style('font-size', Math.max(10, sL * 0.55) + 'px');
+    gBal.select('.k1-qR').attr('x', rx).attr('y', st.boxR.y + sR / 2).style('font-size', Math.max(10, sR * 0.55) + 'px');
+    const capL = gBal.select('.k1-capL'), capR = gBal.select('.k1-capR');
+    capL.attr('x', lx - panW / 2).attr('y', ly + 26); capR.attr('x', rx + panW / 2).attr('y', ry + 26);
+    capL.select('.b').attr('x', lx - panW / 2).text('Wild mammals');
+    capR.select('.b').attr('x', rx + panW / 2).text(W < 420 ? 'People + kept' : 'People + the mammals we keep');
+    const it = items(), tot = d3.sum(it, (r) => r.v), wv = d3.sum(it.filter(isWild), (r) => r.v);
+    capL.select('.n').attr('x', lx - panW / 2).attr('dy', '1.3em').text(truth ? K.fmt(wv, S.paper) + ' · ' + K.pct(wv / tot) : 'your guess: ' + Math.round(sw * 100) + '%');
+    capR.select('.n').attr('x', rx + panW / 2).attr('dy', '1.3em').text(truth ? K.fmt(tot - wv, S.paper) + ' · ' + K.pct(1 - wv / tot) : Math.round(sp * 100) + '%');
+  }
+  function miniTiles() {
+    const it = items(), wild = it.filter(isWild), ppl = it.filter((r) => !isWild(r));
+    return flat(layout(wild, st.boxL.s, st.boxL.s, false), st.boxL.x, st.boxL.y).concat(flat(layout(ppl, st.boxR.s, st.boxR.s, false), st.boxR.x, st.boxR.y));
+  }
+  function treeTiles() { const root = layout(items(), W, H, true); st.wildNode = root.children.find((c) => c.data.key === '_wild'); return flat(root); }
+  function overlay(dur) {
+    gOver.selectAll('*').remove();
+    const n = st.wildNode; if (!n) return;
+    const share = K.wildShare();
+    gOver.append('rect').attr('class', 'k1-out').attr('x', n.x0 - 2).attr('y', n.y0 - 2).attr('width', n.x1 - n.x0 + 4).attr('height', n.y1 - n.y0 + 4).attr('rx', 3).style('opacity', 0).transition().delay(dur).duration(K.dur(300)).style('opacity', 1);
+    const wide = stage.clientWidth >= 0 && window.matchMedia('(min-width: 781px)').matches;
+    const txt = 'Wild ' + K.pct(share) + (wide ? ' · magnified at right →' : ' · magnified below ↓');
+    const above = n.y0 > 24;
+    gOver.append('text').attr('class', 'k1-outl k-halo').attr('x', Math.min(W - 4, n.x1)).attr('y', above ? n.y0 - 8 : n.y1 + 16).attr('text-anchor', 'end').text(txt).style('opacity', 0).transition().delay(dur).duration(K.dur(300)).style('opacity', 1);
+  }
+  function renderGuess() { gTree.selectAll('*').remove(); gOver.selectAll('*').remove(); gBal.style('opacity', 1).selectAll('.k1-box,.k1-q').style('opacity', 1); place(st.guess / 100, false); }
+  function renderTree(dur) { gBal.style('opacity', 0); drawTiles(gTree, treeTiles(), dur, false); overlay(dur); }
+  function render() {
+    build();
+    if (st.phase === 'guess') renderGuess();
+    else { st.phase = 'tree'; renderTree(0); }
+    drawInset();
+  }
+
+  function reveal() {
+    if (S.k1rev) return;
+    const tok = ++st.token;
+    st.phase = 'tipped';
+    btnR.hidden = true; btnA.hidden = false; range.disabled = true;
+    K.set({k1rev: true});
+    const sw = K.wildShare();
+    gBal.selectAll('.k1-q').transition().duration(K.dur(200)).style('opacity', 0);
+    const finish = () => {
+      if (tok !== st.token) return;
+      gBal.selectAll('.k1-box').style('opacity', 0);
+      drawTiles(gTree, miniTiles(), K.dur(250), true);
+      setTimeout(() => {
+        if (tok !== st.token) return;
+        st.phase = 'tree';
+        gBal.transition().duration(K.dur(500)).style('opacity', 0);
+        drawTiles(gTree, treeTiles(), K.dur(900), false);
+        overlay(K.dur(900));
+        drawInset();
+      }, K.dur(650));
+    };
+    if (K.RM) { place(sw, true); finish(); }
+    else gBal.transition().duration(1100).ease(d3.easeBackOut.overshoot(2.2)).tween('tip', () => { const i = d3.interpolate(st.guess / 100, sw); return (t) => place(i(t), t > 0.5); }).on('end', finish);
+    writeResult(); writeTake();
+  }
+  function reset() {
+    st.token++; st.phase = 'guess';
+    btnR.hidden = false; btnA.hidden = true; range.disabled = false;
+    K.set({k1rev: false, order: null});
+    render();
+    res.textContent = 'Drag the slider and the scale tips to match your guess. Then press Reveal.';
+    take.innerHTML = '<b>What it shows:</b> make your guess first.';
+    range.focus();
+  }
+  function writeResult() {
+    if (!S.k1rev) return;
+    const other = S.paper === 'g' ? 'b' : 'g', pct = K.wildShare() * 100, off = st.guess - pct;
+    res.innerHTML = 'You guessed <b>' + st.guess + '%</b>. ' + PAPER[S.paper] + ' put wild mammals, on land and at sea, at <b>' + nice(pct, 2) + '%</b> of all mammal weight. ' +
+      (Math.abs(off) <= 2 ? 'Spot on.' : 'You were <b>' + nice(Math.abs(off), 2) + ' points too ' + (off > 0 ? 'high' : 'low') + '</b>.') + ' The other study, ' + PAPER[other] + ', says ' + K.pct(K.wildShare(other)) + '.';
+  }
+  function writeTake() {
+    if (!S.k1rev) return;
+    const g = (k) => D.mammals.find((r) => r.paper === 'g' && r.key === k).v;
+    const wl = d3.sum(D.mammals.filter((r) => r.paper === 'g' && r.grp === 'wland'), (r) => r.v), wm = d3.sum(D.mammals.filter((r) => r.paper === 'g' && r.grp === 'wmar'), (r) => r.v);
+    take.innerHTML = '<b>What it shows:</b> all wild land mammals together (' + K.fmtMt(wl) + ') weigh about as much as the world\'s pet dogs and cats (' + nice(g('dogs')) + ' + ' + nice(g('cats')) + ' Mt). Cattle alone (' + nice(g('cattle')) + ' Mt) weigh ' + nice(g('cattle') / (wl + wm), 2) + ' times as much as every wild mammal on land and at sea. The two studies use different methods and units, yet in both the wild share is small: ' + K.pct(K.wildShare('g')) + ' and ' + K.pct(K.wildShare('b')) + '. (Figures in Mt are wet mass from Greenspoon et al. 2023.)';
+  }
+
+  /* ---------- the magnifier ---------- */
+  function drawInset() {
+    inset.replaceChildren();
+    if (!S.k1rev || st.phase !== 'tree') {
+      insetH.textContent = 'Magnifier';
+      insetNote.textContent = '';
+      const ph = document.createElement('div'); ph.className = 'k1-ph'; ph.textContent = S.k1rev ? 'Opening…' : 'After the reveal, the wild share appears here, enlarged so you can read it.'; inset.appendChild(ph);
+      return;
+    }
+    const it = items(), wild = it.filter(isWild), tot = d3.sum(it, (r) => r.v), ws = d3.sum(wild, (r) => r.v);
+    insetH.textContent = 'Wild mammals, magnified ' + Math.round(tot / ws) + '× by area';
+    let land = wild.filter((r) => r.grp === 'wland'); const sea = wild.filter((r) => r.grp === 'wmar');
+    let split = null;
+    if (S.paper === 'g' && S.order) {
+      const o = land.find((r) => r.key === S.order);
+      if (o) {
+        split = o;
+        const sps = D.species.filter((s) => K.grpOf(s.o) === S.order).sort((a, b) => b.t - a.t), top = sps.slice(0, 6), rest = o.v - d3.sum(top, (s) => s.t / 1e6);
+        land = land.filter((r) => r.key !== S.order).concat(top.map((s) => ({paper: 'g', grp: 'wland', key: 'sp:' + s.b, label: s.n, v: s.t / 1e6, sp: s, parent: S.order})));
+        if (rest > 0) land.push({paper: 'g', grp: 'wland', key: 'rest:' + S.order, label: 'Other ' + o.label.toLowerCase() + ' (' + (sps.length - top.length) + ' species)', v: rest, parent: S.order, rest: true});
+      }
+    }
+    const w = Math.max(240, inset.clientWidth), h = Math.round(Math.max(260, Math.min(420, w * 0.95)));
+    const root = d3.hierarchy({children: [{key: '_land', label: 'On land', children: land}, {key: '_sea', label: 'At sea', children: sea}]}).sum((d) => (d.children ? 0 : d.v)).sort((a, b) => b.value - a.value);
+    d3.treemap().tile(d3.treemapSquarify.ratio(1)).size([w, h]).paddingInner(2).paddingTop((n) => (n.depth === 1 ? 20 : 0))(root);
+    const s = K.svg(inset, w, h, 'Wild mammals by group, enlarged');
+    const tip = K.tip(inset);
+    root.children.forEach((c) => s.append('text').attr('x', c.x0 + 2).attr('y', c.y0 + 14).attr('class', 'k-ink k-b').text(K.fit(c.data.label + ' · ' + K.fmt(c.value, S.paper), c.x1 - c.x0 - 4, 12)));
+    const lv = root.leaves();
+    const g = s.selectAll('g.k-tile').data(lv).join('g').attr('class', (d) => 'k-tile' + (d.data.sp || d.data.rest ? ' lt' : '')).attr('transform', (d) => 'translate(' + d.x0 + ',' + d.y0 + ')').attr('data-k', (d) => kOf(d.data));
+    g.append('rect').attr('rx', 2).attr('width', (d) => d.x1 - d.x0).attr('height', (d) => d.y1 - d.y0).style('fill', (d) => (d.data.sp ? 'var(--k-wild-l)' : d.data.rest ? 'var(--k-wild-xl)' : COL[d.data.grp]));
+    g.each(function (d) {
+      const t = d3.select(this), ww = d.x1 - d.x0, hh = d.y1 - d.y0, m = Math.min(ww, hh), big = ww >= 46 && hh >= 24, icon = (hh >= 60 && ww >= 36) || (ww >= 110 && hh >= 38);
+      t.append('text').attr('class', 'e').attr('filter', d.data.sp || d.data.rest ? 'url(#k-sil-ink)' : 'url(#k-sil)').attr('x', ww - m * 0.3).attr('y', hh - m * 0.3).style('font-size', (icon ? Math.min(54, m * 0.42) : 0) + 'px').text(icon ? (K.ICON[d.data.key] || K.ICON[d.data.parent] || '') : '');
+      t.append('text').attr('class', 'l').attr('x', 5).attr('y', 15).text(big ? K.fit(d.data.label, ww - 8, 12.5) : '');
+      t.append('text').attr('class', 'v').attr('x', 5).attr('y', 29).text(big && hh >= 38 ? K.fmt(d.data.v, S.paper) : '');
+    });
+    const clickable = (d) => S.paper === 'g' && d.data.grp === 'wland' && !d.data.rest;
+    g.classed('k-click', (d) => clickable(d) || (S.paper === 'b' && d.data.grp === 'wland'))
+      .classed('k-picked', (d) => d.data.sp && d.data.sp.b === S.species)
+      .attr('tabindex', (d) => (clickable(d) ? 0 : null)).attr('role', (d) => (clickable(d) ? 'button' : null))
+      .attr('aria-label', (d) => (clickable(d) ? d.data.label + ', ' + K.fmt(d.data.v, S.paper) + (d.data.sp ? '. Weigh it in Chapter 5' : '. Split into species') : null));
+    const act = (d) => {
+      if (S.paper === 'b' && d.data.grp === 'wland') { insetNote.textContent = 'Bar-On et al. (2018) give one number for all wild land mammals. Switch to Greenspoon et al. (2023) to split them by order.'; return; }
+      if (!clickable(d)) return;
+      if (d.data.sp) { K.set({species: d.data.sp.b}); return; }
+      K.set({order: S.order === d.data.key ? null : d.data.key});
+    };
+    g.on('click', (e, d) => act(d)).on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(d); } });
+    K.hover(g, (d) => (d.data.sp ? 'sp-' + d.data.sp.b.replace(/\s/g, '_') : d.data.key));
+    g.on('pointermove.tip', (e, d) => { const p = d3.pointer(e, inset); tip.show('<div class="h">' + K.esc(d.data.label) + (d.data.sp ? ' <i class="m">' + K.esc(d.data.sp.b) + '</i>' : '') + '</div><b>' + K.fmt(d.data.v, S.paper) + '</b> · ' + K.pct(d.data.v / ws) + ' of wild mammals' + (d.data.n ? '<div class="m">' + d3.format(',')(d.data.n) + ' species · tap to split</div>' : d.data.sp ? '<div class="m">Tap to weigh it in Chapter 5</div>' : ''), p[0], p[1]); })
+      .on('pointerleave.tip', () => tip.hide());
+    insetNote.innerHTML = '';
+    if (S.paper === 'b') insetNote.textContent = 'Bar-On et al. (2018) give one figure for wild land mammals and one for wild sea mammals.';
+    else if (split) {
+      insetNote.innerHTML = 'Showing the six heaviest of ' + d3.format(',')(split.n) + ' ' + K.esc(split.label.toLowerCase()) + '. Tap a species to weigh it in Chapter 5, or <button type="button" class="k-link" id="k1-unsplit">go back to all orders</button>.';
+      $('#k1-unsplit').addEventListener('click', () => K.set({order: null}));
+    } else insetNote.textContent = 'Tap an order on land to split it into its heaviest species. Sea mammals are grouped by family.';
+    K.reHl();
+  }
+
+  range.addEventListener('input', () => { st.guess = +range.value; out.textContent = st.guess + '%'; if (st.phase === 'guess' && gBal) place(st.guess / 100, false); });
+  btnR.addEventListener('click', reveal);
+  btnA.addEventListener('click', reset);
+  $$('.k1-paper').forEach((b) => b.addEventListener('click', () => K.set({paper: b.dataset.p})));
+  K.on('paper', () => $$('.k1-paper').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === S.paper))));
+  K.on('paper unit', (ch) => {
+    if (st.phase === 'tree') { if (ch.has('paper')) K.set({order: null}); renderTree(ch.has('paper') ? K.dur(700) : 0); drawInset(); }
+    else if (st.phase === 'guess' && gBal) place(st.guess / 100, false);
+    writeResult(); writeTake();
+  });
+  K.on('order species', () => { if (st.phase === 'tree') drawInset(); });
+  K.onResize(render);
+  out.textContent = st.guess + '%';
+  render();
+}
+</script>
+
+<script>
+/* ===================== Chapter 2: the zoomable tree of life ===================== */
+{
+  const K = window.KILO, S = K.S, D = K.D, $ = K.$, $$ = K.$$, nice = K.nice;
+  const fig = $('#k2-map'), list = $('#k2-list'), crumb = $('#k2-crumb'), badge = $('#k2-badge'), envsum = $('#k2-envsum');
+  const B = D.baron, F = B.facts, total = F.total;
+  const css = getComputedStyle(document.getElementById('kilo'));
+  const KC = {}; ['Plants', 'Bacteria', 'Archaea', 'Fungi', 'Protists', 'Animals', 'Viruses'].forEach((k) => { KC[k] = (css.getPropertyValue({Plants: '--k-plants', Bacteria: '--k-bact', Archaea: '--k-arch', Fungi: '--k-fungi', Protists: '--k-prot', Animals: '--k-anim', Viruses: '--k-vir'}[k]) || '#777').trim(); });
+  const ENVN = {all: 'All life', land: 'On land', sea: 'In the ocean', deep: 'Deep underground'};
+  const LK = {humans: 'humans', livestock: 'livestock dom', wild_land_mammals: 'wild_land wland wild', wild_marine_mammals: 'wild_marine wmar wild', wild_birds: 'wildbirds birds'};
+  const st = {env: 'all', unc: true, zoom: null};
+  const data = {name: 'All life', children: Object.keys(B.kingdoms).map((k) => {
+    const lv = B.leaves.filter((l) => l.k === k).map((l) => Object.assign({}, l, {name: l.label}));
+    return lv.length === 1 ? Object.assign({}, lv[0], {name: k}) : {name: k, k, unc: B.kingdoms[k].unc, children: lv};
+  })};
+  const kingdomOf = (d) => d.data.k || d.data.name;
+  const leafColor = (d) => {
+    const base = d3.color(KC[kingdomOf(d)]);
+    if (!d.parent || !d.parent.parent) return base + '';
+    const i = d.parent.children.indexOf(d);
+    return base.brighter((i % 4) * 0.22) + '';
+  };
+  const keys = (d) => (d.data.id || '') + (LK[d.data.id] ? ' ' + LK[d.data.id] : '') + ' kg-' + kingdomOf(d);
+  let W, H, root, svg, gL, gK, gC, x, y, cur;
+
+  const blurLevel = (u) => (!st.unc || u == null ? 0 : u <= 1.5 ? 0 : u <= 3 ? 1 : u <= 6 ? 2 : u <= 12 ? 3 : 4);
+  const uncText = (d) => (d.data.unc ? 'likely ' + K.fmt(d.value / d.data.unc, 'b') + ' to ' + K.fmt(d.value * d.data.unc, 'b') + ' (factor ' + nice(d.data.unc, 2) + ')' : 'no uncertainty given');
+
+  function build() {
+    fig.replaceChildren();
+    W = Math.max(280, fig.clientWidth); H = Math.round(Math.max(300, Math.min(520, W * 0.68)));
+    root = d3.hierarchy(data).sum((d) => (d.children ? 0 : d.v)).sort((a, b) => b.value - a.value);
+    d3.treemap().tile(d3.treemapSquarify.ratio(1)).size([W, H]).round(false)(root);
+    svg = K.svg(fig, W, H, 'Treemap of all life on Earth by carbon mass. Plants fill most of it.');
+    const defs = svg.append('defs');
+    [1.2, 2.6, 4.5, 7].forEach((s, i) => defs.append('filter').attr('id', 'k2-b' + (i + 1)).attr('x', '-25%').attr('y', '-25%').attr('width', '150%').attr('height', '150%').append('feGaussianBlur').attr('stdDeviation', s));
+    defs.append('clipPath').attr('id', 'k2-clip').append('rect').attr('width', W).attr('height', H).attr('rx', 6);
+    const g = svg.append('g').attr('clip-path', 'url(#k2-clip)');
+    gL = g.append('g'); gK = g.append('g'); gC = svg.append('g').attr('class', 'k2-call').style('pointer-events', 'none');
+    x = d3.scaleLinear().range([0, W]); y = d3.scaleLinear().range([0, H]);
+    cur = (st.zoom && root.children.find((c) => c.data.name === st.zoom)) || root;
+    render(0); drawCrumb(); drawList();
+  }
+
+  function render(dur) {
+    x.domain([cur.x0, cur.x1]); y.domain([cur.y0, cur.y1]);
+    const zoomed = cur !== root, tip = K.tip(fig);
+    const leaves = root.leaves();
+    const sel = gL.selectAll('g.k2-leaf').data(leaves, (d) => d.data.id);
+    const en = sel.enter().append('g').attr('class', 'k2-leaf');
+    en.append('rect'); en.append('text').attr('class', 'l'); en.append('text').attr('class', 'v');
+    const all = en.merge(sel);
+    all.attr('data-k', keys).classed('k2-dim', (d) => st.env !== 'all' && d.data.env !== st.env);
+    const X = (d) => x(d.x0), Y = (d) => y(d.y0), Wd = (d) => Math.max(0, x(d.x1) - x(d.x0)), Hd = (d) => Math.max(0, y(d.y1) - y(d.y0));
+    all.select('rect').style('fill', leafColor).attr('filter', (d) => { const b = blurLevel(d.data.unc); return b ? 'url(#k2-b' + b + ')' : null; })
+      .attr('stroke', st.unc ? null : 'var(--k-card)').attr('stroke-width', st.unc ? null : 1)
+      .classed('k2-nounc', (d) => st.unc && d.data.unc == null)
+      .transition().duration(dur).attr('x', X).attr('y', Y).attr('width', Wd).attr('height', Hd);
+    const labelled = (d) => (zoomed ? d.parent === cur : d.parent === root);
+    all.select('text.l').text((d) => (labelled(d) && Wd(d) > 56 && Hd(d) > 30 ? K.fit(d.data.name, Wd(d) - 10, 12.5) : '')).transition().duration(dur).attr('x', (d) => X(d) + 6).attr('y', (d) => Y(d) + 17);
+    all.select('text.v').text((d) => (labelled(d) && Wd(d) > 56 && Hd(d) > 46 ? K.fmt(d.value, 'b') + ' · ' + K.pct(d.value / cur.value) : '')).transition().duration(dur).attr('x', (d) => X(d) + 6).attr('y', (d) => Y(d) + 32);
+    all.on('click', (e, d) => { if (cur === root && d.parent !== root) zoom(d.parent.data.name); else K.hl(d.data.id); })
+      .on('pointermove.tip', (e, d) => { const p = d3.pointer(e, fig); tip.show('<div class="h">' + K.esc(d.parent && d.parent !== root ? d.parent.data.name + ' · ' + d.data.name : d.data.name) + '</div><b>' + K.fmt(d.value, 'b') + '</b> · ' + K.pct(d.value / total) + ' of all life<div class="m">' + ENVN[d.data.env] + (d.data.env === 'mixed' ? 'Everywhere' : '') + ' · ' + uncText(d) + '</div>' + (cur === root && d.parent !== root ? '<div class="m">Tap to zoom into ' + K.esc(d.parent.data.name) + '</div>' : ''), p[0], p[1]); })
+      .on('pointerleave.tip', () => tip.hide());
+    K.hover(all, (d) => d.data.id);
+    // kingdom outlines and labels at the top level
+    const ks = gK.selectAll('g.k2-k').data(root.children.filter((c) => c.children), (d) => d.data.name);
+    const ke = ks.enter().append('g').attr('class', 'k2-k');
+    ke.append('rect').attr('class', 'k2-kout'); ke.append('text').attr('class', 'l').style('fill', 'var(--k-on-tile)').style('font-weight', 700).style('font-size', '13px'); ke.append('text').attr('class', 'v').style('fill', 'var(--k-on-tile2)').style('font-size', '11.5px');
+    const ka = ke.merge(ks);
+    ka.select('rect').transition().duration(dur).attr('x', X).attr('y', Y).attr('width', Wd).attr('height', Hd).style('opacity', zoomed ? 0 : 1);
+    const kFits = (d) => !zoomed && Wd(d) > 60 && Hd(d) > 36;
+    ka.select('text.l').text((d) => (kFits(d) ? K.fit(d.data.name, Wd(d) - 10, 13) : '')).attr('x', (d) => X(d) + 6).attr('y', (d) => Y(d) + 18);
+    ka.select('text.v').text((d) => (kFits(d) && Hd(d) > 50 ? K.fmt(d.value, 'b') + ' · ' + K.pct(d.value / total) : '')).attr('x', (d) => X(d) + 6).attr('y', (d) => Y(d) + 33);
+    gC.selectAll('*').remove();
+    svg.attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H);
+    const tok = st.tok = (st.tok || 0) + 1;
+    const callouts = () => {
+      if (tok !== st.tok) return;
+      gC.selectAll('*').remove();
+      const kids = (zoomed ? cur.children : root.children).filter((d) => (zoomed ? !(Wd(d) > 56 && Hd(d) > 30) : !(d.children ? kFits(d) : Wd(d) > 56 && Hd(d) > 30)));
+      if (!kids.length) return;
+      const lab = (d) => d.data.name + ' · ' + K.pct(d.value / cur.value);
+      if (zoomed) {
+        // too small to label inside the map: list them in a band below it, each with a leader line up to its tile
+        kids.sort((a, b) => (X(a) + Wd(a) / 2) - (X(b) + Wd(b) / 2));
+        const band = kids.length * 17 + 10;
+        svg.attr('height', H + band).attr('viewBox', '0 0 ' + W + ' ' + (H + band));
+        kids.forEach((d, i) => {
+          const cx = X(d) + Wd(d) / 2, cy = Y(d) + Hd(d) / 2, ty = H + 18 + i * 17, txt = lab(d), tw = txt.length * 6.6;
+          const right = cx - 14 - tw < 0, tx = right ? cx + 14 : cx - 14;
+          gC.append('line').attr('x1', right ? tx - 3 : tx + 3).attr('y1', ty - 4).attr('x2', cx).attr('y2', cy);
+          gC.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 2.5).style('fill', 'var(--k-ink)');
+          gC.append('text').attr('x', tx).attr('y', ty).attr('text-anchor', right ? 'start' : 'end').text(txt);
+        });
+        return;
+      }
+      kids.sort((a, b) => (Y(a) + Hd(a) / 2) - (Y(b) + Hd(b) / 2));
+      const items = kids.slice(-8).map((d) => ({d, cy: Y(d) + Hd(d) / 2, cx: X(d) + Wd(d) / 2}));
+      let lastY = H + 20;
+      for (let i = items.length - 1; i >= 0; i--) { const t = Math.min(items[i].cy, lastY - 15); items[i].ty = Math.max(12, t); lastY = items[i].ty; }
+      const leftEdge = d3.min(items, (it) => X(it.d)), rightEdge = d3.max(items, (it) => X(it.d) + Wd(it.d));
+      items.forEach((it) => {
+        const left = it.cx > W * 0.45, lx = left ? Math.max(8, leftEdge - 10) : Math.min(W - 8, rightEdge + 10);
+        gC.append('line').attr('x1', lx + (left ? 3 : -3)).attr('y1', it.ty - 4).attr('x2', it.cx).attr('y2', it.cy);
+        gC.append('circle').attr('cx', it.cx).attr('cy', it.cy).attr('r', 2.5).style('fill', 'var(--k-ink)');
+        gC.append('text').attr('class', 'k-halo').attr('x', lx).attr('y', it.ty).attr('text-anchor', left ? 'end' : 'start').text(lab(it.d));
+      });
+    };
+    if (dur) setTimeout(callouts, dur); else callouts();
+    K.reHl();
+  }
+
+  function zoom(name) { st.zoom = name; cur = (name && root.children.find((c) => c.data.name === name)) || root; render(K.dur(650)); drawCrumb(); drawList(); }
+  function drawCrumb() {
+    crumb.replaceChildren();
+    const mk = (label, name, current) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (current) b.setAttribute('aria-current', 'location'); else b.addEventListener('click', () => zoom(name)); crumb.appendChild(b); };
+    mk('All life · ' + K.fmt(root.value, 'b'), null, cur === root);
+    if (cur !== root) { const s = document.createElement('span'); s.textContent = '›'; s.setAttribute('aria-hidden', 'true'); crumb.appendChild(s); mk(cur.data.name + ' · ' + K.fmt(cur.value, 'b'), cur.data.name, true); }
+  }
+  function drawList() {
+    list.replaceChildren();
+    const kids = (cur.children || []).slice().sort((a, b) => b.value - a.value);
+    const head = document.createElement('p'); head.className = 'k-note'; head.style.margin = '0 0 4px';
+    head.textContent = (cur === root ? 'All life' : cur.data.name) + ', largest first. Bars show each group\'s share of ' + (cur === root ? 'all life' : cur.data.name.toLowerCase()) + '.';
+    list.appendChild(head);
+    kids.forEach((d) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'k-row';
+      b.setAttribute('data-k', d.children ? 'kg-' + d.data.name : keys(d));
+      const col = d.children ? KC[d.data.name] : leafColor(d), share = d.value / cur.value;
+      b.innerHTML = '<i class="sw" style="background:' + col + '"></i><span>' + K.esc(d.data.name) + (d.children ? ' <small aria-hidden="true">›</small>' : '') + '</span><span class="v">' + K.fmt(d.value, 'b') + ' <small>' + K.pct(share) + '</small></span><span class="bar"><i style="width:' + Math.max(0.6, share * 100).toFixed(2) + '%;background:' + col + '"></i></span><span class="u">' + K.esc(uncText(d)) + '</span>';
+      b.setAttribute('aria-label', d.data.name + ', ' + K.fmt(d.value, 'b') + ', ' + K.pct(share) + (d.children ? '. Zoom in' : ''));
+      b.addEventListener('click', () => { if (d.children) zoom(d.data.name); else K.hl(d.data.id); });
+      b.addEventListener('pointerenter', () => K.hl(d.children ? 'kg-' + d.data.name : d.data.id));
+      b.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') K.hl(null); });
+      list.appendChild(b);
+    });
+    K.reHl();
+  }
+  function writeEnv() {
+    if (st.env === 'all') { envsum.textContent = ''; return; }
+    const v = d3.sum(B.leaves.filter((l) => l.env === st.env), (l) => l.v);
+    envsum.innerHTML = '<b>' + ENVN[st.env] + ':</b> ' + K.fmt(v, 'b') + ', ' + K.pct(v / total) + ' of all life' + (st.env === 'deep' ? ', about ' + nice(v / F.animals, 2) + ' times the weight of all animals together.' : st.env === 'sea' ? '. The ocean covers most of the planet but holds little of its life.' : '.');
+  }
+  function writeText() {
+    $('#k2-h').textContent = 'Zoom out: plants hold about ' + Math.round(F.plants / total * 100) + '% of life\'s carbon, animals ' + (F.animals / total < 0.01 ? 'under 1%' : K.pct(F.animals / total));
+    const deep = d3.sum(B.leaves.filter((l) => l.env === 'deep'), (l) => l.v), tds = B.leaves.find((l) => l.id === 'bacteria_terrestrial_deep_subsurface');
+    $('#k2-take').innerHTML = '<b>What it shows:</b> plants weigh ' + K.fmt(F.plants, 'b') + ' of the ' + K.fmt(total, 'b') + ' in all life. Animals together weigh about ' + K.fmt(F.animals, 'b') + ', and humans ' + K.fmt(F.humans, 'b') + ', about one ten-thousandth of all life (' + K.pct(F.humans / total) + '). Microbes deep underground (' + K.fmt(deep, 'b') + ') outweigh every animal, but the largest of those estimates, bacteria under the continents, could be ' + nice(tds.unc, 2) + ' times smaller or larger.';
+    const fd = document.querySelector('[data-fill="uncertainty"]'); if (fd) fd.textContent = 'Plants: 450 Gt C, factor ' + nice(B.leaves.find((l) => l.id === 'plants').unc, 2) + ' · bacteria deep under land: ' + nice(tds.v, 2) + ' Gt C, factor ' + nice(tds.unc, 2) + ' (anywhere from about ' + nice(tds.v / tds.unc, 2) + ' to ' + nice(tds.v * tds.unc, 2) + ' Gt C)';
+    const fdeep = document.querySelector('[data-fill="deep"]'); if (fdeep) fdeep.textContent = 'Deep microbes: ' + nice(deep, 2) + ' Gt C, ' + K.pct(deep / total) + ' of all life · all animals: ' + nice(F.animals, 2) + ' Gt C';
+  }
+
+  $$('.k2-env').forEach((b) => b.addEventListener('click', () => { st.env = b.dataset.env; $$('.k2-env').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); render(K.dur(250)); writeEnv(); }));
+  $('#k2-unc').addEventListener('click', (e) => { st.unc = !st.unc; e.currentTarget.setAttribute('aria-pressed', String(st.unc)); render(0); });
+  $('#k2-try').addEventListener('click', () => { zoom('Animals'); fig.scrollIntoView({block: 'nearest', behavior: K.RM ? 'auto' : 'smooth'}); });
+  K.on('unit', () => { render(0); drawCrumb(); drawList(); writeEnv(); writeText(); K.badge(badge, 'b'); });
+  K.onResize(build);
+  build(); writeText(); K.badge(badge, 'b');
+}
+</script>
+
+<script>
+/* ===================== Chapter 3: birds on the farm ===================== */
+{
+  const K = window.KILO, S = K.S, D = K.D, $ = K.$, $$ = K.$$, nice = K.nice, F = D.baron.facts;
+  const figI = $('#k3-icons'), figL = $('#k3-line'), rank = $('#k3-rank'), badge = $('#k3-badge');
+  const share = F.poultry / (F.poultry + F.wild_birds), nP = Math.round(share * 100);
+  const st = {bird: 'chickens', mode: 'count', shown: false};
+  const BN = {chickens: 'chickens', ducks: 'ducks', turkeys: 'turkeys', geese: 'geese'};
+
+  function drawIcons(animate) {
+    figI.replaceChildren();
+    const W = Math.max(240, Math.min(figI.clientWidth, 420)), cell = Math.floor(W / 10), S2 = cell * 10;
+    const svg = K.svg(figI, S2, S2, nP + ' of 100 bird icons are poultry and ' + (100 - nP) + ' are wild birds, by weight');
+    const g = svg.selectAll('text').data(d3.range(100)).join('text')
+      .attr('x', (i) => (i % 10) * cell + cell / 2).attr('y', (i) => Math.floor(i / 10) * cell + cell / 2)
+      .style('font-size', (cell * 0.74) + 'px').attr('filter', (i) => (i < nP ? 'url(#k-sil-farm)' : 'url(#k-sil-wild)'))
+      .attr('data-k', (i) => (i < nP ? 'poultry birds chickens' : 'wildbirds birds'))
+      .text((i) => (i < nP ? '🐔' : '🐦'));
+    if (animate && !K.RM) g.style('opacity', 0).transition().delay((i) => i * 14).duration(220).style('opacity', 1);
+    const tip = K.tip(figI);
+    g.on('pointermove', (e, i) => { const p = d3.pointer(e, figI); tip.show(i < nP ? '<div class="h">Poultry</div><b>' + K.fmt(F.poultry, 'b') + '</b> · ' + nP + ' of every 100 kilos of bird' : '<div class="h">Wild birds</div><b>' + K.fmt(F.wild_birds, 'b') + '</b> · ' + (100 - nP) + ' of every 100 kilos of bird', p[0], p[1]); })
+      .on('pointerleave', () => tip.hide());
+    K.hover(g, (i) => (i < nP ? 'poultry' : 'wildbirds'));
+    $('#k3-legend').innerHTML = '<span><i class="k-sw" style="background:var(--k-farm)"></i>Poultry: ' + K.fmt(F.poultry, 'b') + ' (' + nP + ' birds)</span><span><i class="k-sw" style="background:var(--k-bird)"></i>Wild birds: ' + K.fmt(F.wild_birds, 'b') + ' (' + (100 - nP) + ')</span>';
+    K.reHl();
+  }
+
+  function seriesFor(c) {
+    const a = D.areas.get(c); if (!a) return [];
+    const s = K.series(a.h, st.bird);
+    if (st.mode === 'count') return s;
+    const wmap = new Map(K.series(D.herds.world, st.bird).map((p) => [p.year, p.v]));
+    return s.filter((p) => wmap.get(p.year)).map((p) => ({year: p.year, v: p.v / wmap.get(p.year) * 100}));
+  }
+  function drawLine() {
+    const name = K.areaName(S.country), pts = seriesFor(S.country);
+    $('#k3-title').textContent = name + ': ' + BN[st.bird] + (st.mode === 'count' ? ' alive on farms, ' : ' as a share of the world\'s flock, ') + D.herds.y0 + '–' + D.herds.y1;
+    figL.replaceChildren();
+    if (!pts.length) { const p = document.createElement('p'); p.className = 'k-note'; p.textContent = 'FAOSTAT has no ' + BN[st.bird] + ' recorded for ' + name + '. Try another bird or country.'; figL.appendChild(p); return; }
+    const W = Math.max(260, figL.clientWidth), H = Math.round(Math.max(200, Math.min(280, W * 0.5)));
+    const fmtY = st.mode === 'count' ? K.short : (v) => nice(v, 2) + '%';
+    const x = d3.scaleLinear().domain([D.herds.y0, D.herds.y1]);
+    const y = d3.scaleLinear().domain([0, (d3.max(pts, (p) => p.v) || 1) * 1.08]).nice();
+    const svg = K.svg(figL, W, H, name + ' ' + BN[st.bird] + ' per year');
+    const yt = y.ticks(4), ml = K.yLabelW(svg, yt.map(fmtY)) + 8, m = {t: 14, r: 14, b: 24, l: ml};
+    x.range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    svg.selectAll('.k-grid').data(yt).join('line').attr('class', 'k-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.selectAll('.yt').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmtY);
+    const xt = x.ticks(Math.max(3, Math.floor((W - m.l) / 80))).filter(Number.isInteger);
+    svg.selectAll('.xt').data(xt).join('text').attr('x', x).attr('y', H - 6).attr('text-anchor', 'middle').text((d) => d);
+    svg.append('path').datum(pts).attr('data-k', st.bird + ' poultry').attr('fill', 'none').style('stroke', K.scol(st.bird)).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round')
+      .attr('d', d3.line().x((p) => x(p.year)).y((p) => y(p.v)).defined((p) => p.v != null));
+    svg.append('path').datum(pts).attr('fill', K.scol(st.bird)).style('opacity', 0.1).attr('d', d3.area().x((p) => x(p.year)).y0(y(0)).y1((p) => y(p.v)));
+    // the year from the bar
+    const yr = S.year, cp = pts.find((p) => p.year === yr);
+    if (cp) {
+      svg.append('line').attr('x1', x(yr)).attr('x2', x(yr)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--k-ink)').attr('stroke-dasharray', '3 3');
+      svg.append('circle').attr('cx', x(yr)).attr('cy', y(cp.v)).attr('r', 5).style('fill', K.scol(st.bird)).style('stroke', 'var(--k-card)').attr('stroke-width', 2);
+      svg.append('text').attr('class', 'k-halo k-ink k-b').attr('x', x(yr) + (x(yr) > W - 110 ? -8 : 8)).attr('y', Math.max(m.t + 10, y(cp.v) - 10)).attr('text-anchor', x(yr) > W - 110 ? 'end' : 'start').text(yr + ': ' + (st.mode === 'count' ? K.count(cp.v) : nice(cp.v, 2) + '%'));
+    } else if (yr < D.herds.y0) {
+      svg.append('text').attr('class', 'k-halo').attr('x', m.l + 6).attr('y', m.t + 12).text('FAOSTAT counts start in ' + D.herds.y0 + ' (year set to ' + yr + ')');
+    }
+    const tip = K.tip(figL), rule = svg.append('line').style('stroke', 'var(--k-axis)').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (e) => {
+        const yy = Math.round(x.invert(d3.pointer(e)[0])), p = pts.find((q) => q.year === yy); if (!p) return;
+        rule.attr('x1', x(yy)).attr('x2', x(yy)).style('opacity', 1);
+        tip.show('<div class="h">' + K.esc(name) + ', ' + yy + '</div><b>' + (st.mode === 'count' ? K.count(p.v) : nice(p.v, 3) + '%') + '</b> ' + BN[st.bird] + (st.mode === 'share' ? ' of the world\'s' : ''), x(yy), y(p.v));
+      })
+      .on('pointerleave', () => { tip.hide(); rule.style('opacity', 0); });
+    K.reHl();
+  }
+
+  function drawRank() {
+    const bird = st.bird, min = bird === 'chickens' ? 1e6 : 1e5, y1 = D.herds.y1;
+    const rows = [];
+    D.herds.areas.forEach((a) => {
+      const arr = a.h[bird]; if (!arr || arr[0] !== 0 || !arr[1]) return;
+      const v0 = arr[1] * 1000, v1 = K.at(a.h, bird, y1);
+      if (!v1 || v1 < min) return;
+      rows.push({c: a.c, n: a.n, v0, v1, g: v1 / v0});
+    });
+    rows.sort((p, q) => q.g - p.g);
+    $('#k3-rank-t').textContent = 'Fastest-growing ' + BN[bird] + ' flocks, ' + D.herds.y0 + ' to ' + y1 + ' (countries with at least ' + (min >= 1e6 ? '1 million' : '100,000') + ' in ' + y1 + ')';
+    rank.replaceChildren();
+    const top = rows.slice(0, 8), me = rows.findIndex((r) => r.c === S.country);
+    const show = top.map((r, i) => [r, i]);
+    if (me >= 8) show.push([rows[me], me]);
+    const lg = d3.scaleLog().domain([1, Math.max(2, d3.max(rows, (r) => r.g) || 2)]).range([4, 100]).clamp(true);
+    show.forEach(([r, i]) => {
+      const b = document.createElement('button'); b.type = 'button'; if (r.c === S.country) b.className = 'me';
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span><span>' + K.esc(r.n) + '</span><span class="g">×' + nice(r.g, r.g >= 100 ? 3 : 2) + '</span><span class="b" style="width:' + lg(Math.max(1, r.g)).toFixed(1) + '%;background:' + K.scol(bird) + '"></span>';
+      b.title = K.count(r.v0) + ' in ' + D.herds.y0 + ' → ' + K.count(r.v1) + ' in ' + y1;
+      b.setAttribute('aria-label', (i + 1) + '. ' + r.n + ': ' + nice(r.g, 2) + ' times as many ' + BN[bird] + ' (' + b.title + '). Make this your country');
+      b.addEventListener('click', () => K.set({country: r.c}));
+      rank.appendChild(b);
+    });
+    if (me < 0) { const p = document.createElement('p'); p.className = 'k-note'; p.textContent = K.areaName(S.country) + ' is not ranked: it needs a ' + D.herds.y0 + ' count and at least ' + (min >= 1e6 ? '1 million' : '100,000') + ' ' + BN[bird] + ' in ' + y1 + '.'; rank.appendChild(p); }
+  }
+  function writeText() {
+    const p = Math.round(share * 100);
+    $('#k3-h').textContent = share >= 0.7 && share < 0.75 ? 'Nearly three of every four kilos of bird live on a farm' : p + '% of the world\'s bird weight lives on a farm';
+    const s = K.series((D.areas.get(S.country) || {}).h, st.bird), a = s[0], b = s[s.length - 1];
+    $('#k3-take').innerHTML = '<b>What it shows:</b> poultry outweighs all the world\'s wild birds about ' + nice(F.poultry_over_wild_birds, 2) + ' to 1 (' + K.fmtC(F.poultry) + ' against ' + K.fmtC(F.wild_birds) + ', in carbon). ' + (a && b ? 'Your chosen country, ' + K.esc(K.areaName(S.country)) + ', had ' + BN[st.bird] + ' on farms going from ' + K.count(a.v) + ' in ' + a.year + ' to ' + K.count(b.v) + ' in ' + b.year + '. ' : '') + 'Head counts are birds alive on one day; chickens raised for meat live a few weeks, so many more pass through farms each year.';
+    const fp = document.querySelector('[data-fill="poultry"]'); if (fp) fp.textContent = 'Poultry ' + nice(F.poultry, 2) + ' Gt C vs wild birds ' + nice(F.wild_birds, 2) + ' Gt C: ' + nice(share * 100, 3) + '% of all bird carbon is poultry';
+    const wc = K.at(D.herds.world, 'chickens', D.herds.y1), fs = document.querySelector('[data-fill="stocks"]'); if (fs && wc) fs.textContent = 'Chickens alive on the world\'s farms in ' + D.herds.y1 + ': ' + K.count(wc);
+  }
+
+  $$('.k3-bird').forEach((b) => b.addEventListener('click', () => { st.bird = b.dataset.b; $$('.k3-bird').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); drawLine(); drawRank(); writeText(); }));
+  $$('.k3-mode').forEach((b) => b.addEventListener('click', () => { st.mode = b.dataset.m; $$('.k3-mode').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); drawLine(); }));
+  K.on('country', () => { drawLine(); drawRank(); writeText(); });
+  K.on('year', drawLine);
+  K.on('unit', () => { drawIcons(false); K.badge(badge, 'b'); });
+  K.onResize(() => { drawIcons(false); drawLine(); });
+  drawIcons(false); drawLine(); drawRank(); writeText(); K.badge(badge, 'b');
+  if ('IntersectionObserver' in window && !K.RM) {
+    const io = new IntersectionObserver((ents) => { if (ents.some((e) => e.isIntersecting) && !st.shown) { st.shown = true; drawIcons(true); io.disconnect(); } }, {threshold: 0.35});
+    io.observe(figI);
+  }
+}
+</script>
+
+<script>
+/* ===================== Chapter 4: since 1850 ===================== */
+{
+  const K = window.KILO, S = K.S, D = K.D, $ = K.$, $$ = K.$$, nice = K.nice, F = D.baron.facts;
+  const fig = $('#k4-stream'), read = $('#k4-read'), badge = $('#k4-badge');
+  const rows = D.since, Y0 = rows[0].year, Y1 = rows[rows.length - 1].year;
+  const byYear = new Map(rows.map((r) => [r.year, r]));
+  const LAYERS = [
+    {key: 'wl', label: 'Wild land mammals', col: 'var(--k-wild)', up: true, lo: () => 0, hi: (r) => r.wl, dk: 'wland wild wild_land'},
+    {key: 'wm', label: 'Wild sea mammals', col: 'var(--k-sea)', up: true, lo: (r) => r.wl, hi: (r) => r.wl + r.wm, dk: 'wmar wild wild_marine'},
+    {key: 'hum', label: 'Humans', col: 'var(--k-hum)', up: false, lo: () => 0, hi: (r) => r.hum, dk: 'humans'},
+    {key: 'dom', label: 'Domesticated mammals', col: 'var(--k-dom)', up: false, lo: (r) => r.hum, hi: (r) => r.hum + r.dom, dk: 'dom livestock'},
+  ];
+  const HEADS = K.SPECIES_KEYS;
+  let cur = null; // references used by the cheap year update
+
+  function clampYear(a, b) { return Math.max(a, Math.min(b, S.year)); }
+
+  function drawMass() {
+    fig.replaceChildren();
+    const W = Math.max(280, fig.clientWidth), H = Math.round(Math.max(300, Math.min(460, W * 0.56)));
+    const cv = (v) => K.val(v, 'g25');
+    const upMax = d3.max(rows, (r) => cv(r.wl + r.wm)), dnMax = d3.max(rows, (r) => cv(r.hum + r.dom));
+    const svg = K.svg(fig, W, H, 'Wild mammals above the line and people with their domesticated mammals below it, ' + Y0 + ' to ' + Y1);
+    const step = d3.tickStep(0, Math.max(upMax, dnMax), H < 340 ? 3 : 4);
+    let tUp = d3.range(step, upMax + 1e-9, step); const tDn = d3.range(step, dnMax + 1e-9, step);
+    if (!tUp.length) { const s2 = d3.tickStep(0, upMax, 2); tUp = d3.range(s2, upMax + 1e-9, s2); }
+    const fmtA = (v) => (S.unit === 'humans' ? nice(v, 2) + '×' : d3.format(',')(v));
+    const ml = K.yLabelW(svg, tUp.concat(tDn).map(fmtA).concat(['0'])) + 8, m = {t: 26, r: 12, b: 26, l: ml};
+    const x = d3.scaleLinear().domain([Y0, Y1]).range([m.l, W - m.r]);
+    const k = (H - m.t - m.b) / (upMax + dnMax), y0 = m.t + upMax * k;
+    const yv = (v, up) => (up ? y0 - v * k : y0 + v * k);
+    svg.selectAll('.gu').data(tUp).join('line').attr('class', 'k-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => yv(v, true)).attr('y2', (v) => yv(v, true));
+    svg.selectAll('.gd').data(tDn).join('line').attr('class', 'k-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => yv(v, false)).attr('y2', (v) => yv(v, false));
+    svg.selectAll('.tu').data(tUp).join('text').attr('x', m.l - 6).attr('y', (v) => yv(v, true)).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmtA);
+    svg.selectAll('.td').data(tDn).join('text').attr('x', m.l - 6).attr('y', (v) => yv(v, false)).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmtA);
+    const defs = svg.append('defs'), cid = 'k4-clip';
+    const clipR = defs.append('clipPath').attr('id', cid).append('rect').attr('x', 0).attr('y', 0).attr('height', H);
+    const area = (L) => d3.area().curve(d3.curveMonotoneX).x((r) => x(r.year)).y0((r) => yv(cv(L.lo(r)), L.up)).y1((r) => yv(cv(L.hi(r)), L.up));
+    const gFade = svg.append('g').style('opacity', 0.22), gFull = svg.append('g').attr('clip-path', 'url(#' + cid + ')');
+    LAYERS.forEach((L) => {
+      gFade.append('path').datum(rows).attr('d', area(L)).style('fill', L.col);
+      gFull.append('path').datum(rows).attr('d', area(L)).style('fill', L.col).attr('data-k', L.dk).attr('class', 'k4-layer');
+    });
+    svg.append('line').attr('class', 'k-zero').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y0).attr('y2', y0);
+    svg.append('text').attr('x', m.l - 6).attr('y', y0).attr('dy', '0.32em').attr('text-anchor', 'end').text('0');
+    const xt = d3.range(1850, Y1 + 1, W < 480 ? 50 : 25).concat(Y1 - 1850 < 1 ? [] : [Y1]).filter((v, i, a) => a.indexOf(v) === i && (v === Y1 || Y1 - v >= (W < 480 ? 36 : 12)));
+    svg.selectAll('.xt').data(xt).join('text').attr('x', x).attr('y', H - 7).attr('text-anchor', (d) => (d === Y1 ? 'end' : d === 1850 ? 'start' : 'middle')).text((d) => d);
+    svg.append('text').attr('class', 'k-halo k-ink k-b').attr('x', m.l + 6).attr('y', m.t - 10).text('▲ Wild mammals (' + K.unitName('g25') + ')');
+    svg.append('text').attr('class', 'k-halo k-ink k-b').attr('x', m.l + 6).attr('y', H - m.b - 8).text('▼ People and the mammals we keep');
+    const cg = svg.append('g').style('pointer-events', 'none');
+    const cl = cg.append('line').style('stroke', 'var(--k-ink)').attr('stroke-width', 1.5).attr('y1', m.t - 4).attr('y2', H - m.b);
+    const ct = cg.append('text').attr('class', 'k-halo k-ink k-b').attr('y', m.t - 10);
+    const tip = K.tip(fig), rule = svg.append('line').style('stroke', 'var(--k-axis)').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0).style('pointer-events', 'none');
+    let drag = false;
+    const yearAt = (e) => Math.max(Y0, Math.min(Y1, Math.round(x.invert(d3.pointer(e, svg.node())[0]))));
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent').style('touch-action', 'pan-y')
+      .on('pointerdown', (e) => { drag = true; K.stop(); K.set({year: yearAt(e)}); })
+      .on('pointerup pointercancel', () => { drag = false; })
+      .on('pointermove', (e) => {
+        const yy = yearAt(e), r = byYear.get(yy);
+        if (drag) K.set({year: yy});
+        rule.attr('x1', x(yy)).attr('x2', x(yy)).style('opacity', 1);
+        const u = (v) => K.fmt(v, 'g25');
+        tip.show('<div class="h">' + yy + (r.obs.length < 4 ? ' <span class="m">(some values between published years)</span>' : '') + '</div>' +
+          '<div><i class="sw" style="background:var(--k-wild)"></i>Wild land: <b>' + u(r.wl) + '</b></div>' +
+          '<div><i class="sw" style="background:var(--k-sea)"></i>Wild sea: <b>' + u(r.wm) + '</b> <span class="m">(' + u(r.wm_lo) + '–' + u(r.wm_hi) + ')</span></div>' +
+          '<div><i class="sw" style="background:var(--k-hum)"></i>Humans: <b>' + u(r.hum) + '</b> <span class="m">(' + u(r.hum_lo) + '–' + u(r.hum_hi) + ')</span></div>' +
+          '<div><i class="sw" style="background:var(--k-dom)"></i>Domesticated: <b>' + u(r.dom) + '</b></div>', x(yy), d3.pointer(e, fig)[1]);
+      })
+      .on('pointerleave', () => { drag = false; tip.hide(); rule.style('opacity', 0); });
+    K.hover(gFull.selectAll('path'), () => null);
+    gFull.selectAll('path').style('pointer-events', 'none');
+    cur = {mode: 'mass', x, upd(yr) {
+      const yy = clampYear(Y0, Y1);
+      clipR.attr('width', x(yy));
+      cl.attr('x1', x(yy)).attr('x2', x(yy));
+      ct.attr('x', x(yy) + (x(yy) > W - 70 ? -6 : 6)).attr('text-anchor', x(yy) > W - 70 ? 'end' : 'start').text(yr === yy ? yy : yy + ' (data ends)');
+    }};
+    cur.upd(S.year);
+    // legend chips that also drive linked highlighting
+    K.reHl();
+  }
+
+  function drawHeads() {
+    fig.replaceChildren();
+    const y0 = D.herds.y0, y1 = D.herds.y1, W = Math.max(280, fig.clientWidth), H = Math.round(Math.max(280, Math.min(420, W * 0.52)));
+    const yrs = d3.range(y0, y1 + 1);
+    const tbl = yrs.map((yy) => { const o = {year: yy}; HEADS.forEach((s) => { o[s] = K.at(D.herds.world, s, yy) || 0; }); return o; });
+    const stack = d3.stack().keys(HEADS)(tbl);
+    const pop = rows.filter((r) => r.year >= y0).map((r) => ({year: r.year, v: r.pop}));
+    const ymax = Math.max(d3.max(stack[stack.length - 1], (d) => d[1]), d3.max(pop, (p) => p.v));
+    const svg = K.svg(fig, W, H, 'World farm mammals by head count, stacked by species, with the human population, ' + y0 + ' to ' + y1);
+    const y = d3.scaleLinear().domain([0, ymax * 1.05]).nice(), yt = y.ticks(5);
+    const ml = K.yLabelW(svg, yt.map(K.short)) + 8, m = {t: 22, r: 12, b: 26, l: ml};
+    const x = d3.scaleLinear().domain([y0, y1]).range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    svg.selectAll('.k-grid').data(yt).join('line').attr('class', 'k-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.selectAll('.yt').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(K.short);
+    const xt = x.ticks(Math.max(3, Math.floor(W / 110))).filter(Number.isInteger);
+    svg.selectAll('.xt').data(xt).join('text').attr('x', x).attr('y', H - 7).attr('text-anchor', 'middle').text((d) => d);
+    const defs = svg.append('defs'), clipR = defs.append('clipPath').attr('id', 'k4-clip2').append('rect').attr('height', H);
+    const ar = d3.area().x((d) => x(d.data.year)).y0((d) => y(d[0])).y1((d) => y(d[1]));
+    const gF = svg.append('g').style('opacity', 0.22), gA = svg.append('g').attr('clip-path', 'url(#k4-clip2)');
+    stack.forEach((s) => { gF.append('path').datum(s).attr('d', ar).style('fill', K.scol(s.key)); gA.append('path').datum(s).attr('d', ar).style('fill', K.scol(s.key)).attr('data-k', s.key + ' dom livestock'); });
+    svg.append('path').datum(pop).attr('fill', 'none').style('stroke', 'var(--k-hum)').attr('stroke-width', 2.5).attr('stroke-dasharray', '6 4').attr('data-k', 'humans').attr('d', d3.line().x((p) => x(p.year)).y((p) => y(p.v)));
+    const lp = pop[pop.length - 1];
+    svg.append('text').attr('class', 'k-halo').style('fill', 'var(--k-hum)').style('font-weight', 700).attr('x', x(lp.year) - 4).attr('y', y(lp.v) - 8).attr('text-anchor', 'end').text('Humans (' + K.short(lp.v) + ' in ' + lp.year + ')');
+    svg.append('text').attr('class', 'k-halo k-ink k-b').attr('x', m.l + 6).attr('y', m.t - 8).text('Farm mammals alive, by species (heads)');
+    const cl = svg.append('line').style('stroke', 'var(--k-ink)').attr('stroke-width', 1.5).attr('y1', m.t - 4).attr('y2', H - m.b).style('pointer-events', 'none');
+    const tip = K.tip(fig);
+    let drag = false;
+    const yearAt = (e) => Math.max(y0, Math.min(y1, Math.round(x.invert(d3.pointer(e, svg.node())[0]))));
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent').style('touch-action', 'pan-y')
+      .on('pointerdown', (e) => { drag = true; K.stop(); K.set({year: yearAt(e)}); })
+      .on('pointerup pointercancel', () => { drag = false; })
+      .on('pointermove', (e) => {
+        const yy = yearAt(e), r = tbl[yy - y0]; if (drag) K.set({year: yy});
+        const pp = pop.find((p) => p.year === yy);
+        tip.show('<div class="h">World, ' + yy + '</div>' + HEADS.slice().reverse().filter((s) => r[s]).map((s) => '<div><i class="sw" style="background:' + K.scol(s) + '"></i>' + K.SPECIES_NAME[s] + ': <b>' + K.count(r[s]) + '</b></div>').join('') + (pp ? '<div><i class="sw" style="background:var(--k-hum)"></i>Humans: <b>' + K.count(pp.v) + '</b></div>' : ''), x(yy), d3.pointer(e, fig)[1]);
+      })
+      .on('pointerleave', () => { drag = false; tip.hide(); });
+    cur = {mode: 'heads', x, upd() { const yy = clampYear(y0, y1); clipR.attr('width', x(yy)); cl.attr('x1', x(yy)).attr('x2', x(yy)); }};
+    cur.upd();
+    K.reHl();
+  }
+
+  function readout() {
+    if (S.ch4 === 'heads') {
+      const yy = clampYear(D.herds.y0, D.herds.y1), tot = d3.sum(HEADS, (s) => K.at(D.herds.world, s, yy) || 0), pp = byYear.get(yy);
+      const cattle = K.at(D.herds.world, 'cattle', yy);
+      read.innerHTML = '<span class="yr">' + yy + '</span><div style="--c:var(--k-dom)"><span>Farm mammals alive</span><b>' + K.count(tot) + '</b></div><div style="--c:var(--k-s-cattle)"><span>of which cattle</span><b>' + K.count(cattle) + '</b></div><div style="--c:var(--k-hum)"><span>Humans</span><b>' + (pp ? K.count(pp.pop) : '—') + '</b></div>';
+      return;
+    }
+    const yy = clampYear(Y0, Y1), r = byYear.get(yy), w = r.wl + r.wm, p = r.hum + r.dom;
+    read.innerHTML = '<span class="yr">' + yy + '</span><div style="--c:var(--k-wild)"><span>Wild mammals</span><b>' + K.fmt(w, 'g25') + '</b></div><div style="--c:var(--k-dom)"><span>People + kept mammals</span><b>' + K.fmt(p, 'g25') + '</b></div><div style="--c:var(--k-ink)"><span>Scale tips</span><b>' + (p >= w ? nice(p / w, 2) + ' : 1' : '1 : ' + nice(w / p, 2)) + '</b></div>';
+  }
+
+  function draw() { if (S.ch4 === 'heads') drawHeads(); else drawMass(); readout(); K.badge(badge, 'g25'); if (S.ch4 === 'heads') badge.hidden = true; $('#k4-sub').hidden = S.ch4 === 'heads'; $('#k4-sub2').hidden = S.ch4 !== 'heads'; }
+
+  /* ---------- small panels ---------- */
+  const herdFig = $('#k4-herd'), preFig = $('#k4-pre'), trFig = $('#k4-tracks');
+  let herdCur = null;
+  function drawHerd() {
+    herdFig.replaceChildren();
+    const a = D.areas.get(S.country), name = K.areaName(S.country), y0 = D.herds.y0, y1 = D.herds.y1;
+    $('#k4-herd-t').textContent = name + ': farm mammals';
+    const keys = HEADS.filter((s) => K.series(a && a.h, s).length);
+    if (!keys.length) { herdFig.innerHTML = '<p class="k-note">No farm mammals recorded for ' + K.esc(name) + '.</p>'; $('#k4-herd-leg').innerHTML = ''; return; }
+    const tbl = d3.range(y0, y1 + 1).map((yy) => { const o = {year: yy}; keys.forEach((s) => { o[s] = K.at(a.h, s, yy) || 0; }); return o; });
+    const stack = d3.stack().keys(keys)(tbl);
+    const W = Math.max(240, herdFig.clientWidth), H = 190;
+    const svg = K.svg(herdFig, W, H, name + ' farm mammals by species, ' + y0 + ' to ' + y1);
+    const y = d3.scaleLinear().domain([0, d3.max(stack[stack.length - 1], (d) => d[1]) * 1.05 || 1]).nice(), yt = y.ticks(3);
+    const ml = K.yLabelW(svg, yt.map(K.short)) + 6, m = {t: 10, r: 8, b: 20, l: ml};
+    const x = d3.scaleLinear().domain([y0, y1]).range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    svg.selectAll('.k-grid').data(yt).join('line').attr('class', 'k-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.selectAll('.yt').data(yt).join('text').attr('x', m.l - 5).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(K.short);
+    [y0, 1990, y1].forEach((t) => svg.append('text').attr('x', x(t)).attr('y', H - 5).attr('text-anchor', t === y0 ? 'start' : t === y1 ? 'end' : 'middle').text(t));
+    const ar = d3.area().x((d) => x(d.data.year)).y0((d) => y(d[0])).y1((d) => y(d[1]));
+    const g = svg.append('g');
+    g.selectAll('path').data(stack).join('path').attr('d', ar).style('fill', (s) => K.scol(s.key)).attr('data-k', (s) => s.key + ' dom livestock');
+    K.hover(g.selectAll('path'), (s) => s.key);
+    const cl = svg.append('line').style('stroke', 'var(--k-ink)').attr('stroke-dasharray', '3 3').attr('y1', m.t).attr('y2', H - m.b).style('pointer-events', 'none');
+    const tip = K.tip(herdFig);
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H - m.b).attr('fill', 'transparent').lower()
+      .on('pointermove', (e) => { const yy = Math.max(y0, Math.min(y1, Math.round(x.invert(d3.pointer(e)[0])))), r = tbl[yy - y0]; tip.show('<div class="h">' + K.esc(name) + ', ' + yy + '</div>' + keys.slice().reverse().filter((s) => r[s]).map((s) => '<div><i class="sw" style="background:' + K.scol(s) + '"></i>' + K.SPECIES_NAME[s] + ': <b>' + K.count(r[s]) + '</b></div>').join(''), x(yy), 20); })
+      .on('pointerleave', () => tip.hide());
+    g.raise(); cl.raise();
+    g.selectAll('path').on('pointermove.tip', (e, s) => { const yy = Math.max(y0, Math.min(y1, Math.round(x.invert(d3.pointer(e, svg.node())[0])))); const v = tbl[yy - y0][s.key]; const p = d3.pointer(e, herdFig); tip.show('<div class="h">' + K.SPECIES_NAME[s.key] + ', ' + yy + '</div><b>' + K.count(v) + '</b> in ' + K.esc(name), p[0], p[1]); }).on('pointerleave.tip', () => tip.hide());
+    herdCur = {upd() { const yy = clampYear(y0, y1); cl.attr('x1', x(yy)).attr('x2', x(yy)).style('opacity', S.year < y0 ? 0 : 1); }};
+    herdCur.upd();
+    $('#k4-herd-leg').innerHTML = keys.slice().reverse().map((s) => '<span data-k="' + s + '"><i class="k-sw" style="background:' + K.scol(s) + '"></i>' + K.SPECIES_NAME[s] + '</span>').join('');
+    K.reHl();
+  }
+  function drawPre() {
+    preFig.replaceChildren();
+    const W = Math.max(240, preFig.clientWidth), H = 170;
+    const rowsP = [
+      {label: 'Wild land mammals', pre: F.prehuman_land_mammals, now: F.wild_land_mammals, col: 'var(--k-wild)', dk: 'wland wild wild_land'},
+      {label: 'Wild sea mammals', pre: F.prehuman_marine_mammals, now: F.wild_marine_mammals, col: 'var(--k-sea)', dk: 'wmar wild wild_marine'},
+    ];
+    const svg = K.svg(preFig, W, H, 'Wild mammals before humans compared with today, in carbon');
+    const cv = (v) => K.val(v, 'b');
+    const x = d3.scaleLinear().domain([0, d3.max(rowsP, (r) => cv(r.pre))]).range([0, W - 12]);
+    rowsP.forEach((r, i) => {
+      const y = 8 + i * 80, g = svg.append('g').attr('data-k', r.dk);
+      g.append('text').attr('x', 0).attr('y', y + 10).attr('class', 'k-ink k-b').text(r.label + ': ' + nice(r.pre / r.now, 2) + '× less today');
+      g.append('rect').attr('x', 0).attr('y', y + 18).attr('height', 18).attr('width', x(cv(r.pre))).attr('rx', 3).style('fill', r.col).style('opacity', 0.35);
+      g.append('rect').attr('x', 0).attr('y', y + 40).attr('height', 18).attr('width', Math.max(2, x(cv(r.now)))).attr('rx', 3).style('fill', r.col);
+      g.append('text').attr('x', 6).attr('y', y + 31).attr('class', 'k-ink').text('Before humans: ' + K.fmt(r.pre, 'b'));
+      g.append('text').attr('x', Math.max(2, x(cv(r.now))) + 6).attr('y', y + 53).attr('class', 'k-ink').text('Today: ' + K.fmt(r.now, 'b'));
+    });
+    K.reHl();
+  }
+  const TRACK = [{k: 'bison', b: 'Bison bison', label: 'American bison'}, {k: 'elephant', b: 'Loxodonta africana', label: 'African savanna elephant'}, {k: 'deer', b: 'Odocoileus virginianus', label: 'White-tailed deer'}];
+  let trCur = null;
+  function drawTracks() {
+    trFig.replaceChildren();
+    const W = Math.max(240, trFig.clientWidth), rowH = 56, H = rowH * TRACK.length;
+    const svg = K.svg(trFig, W, H, 'Population of American bison, African savanna elephant and white-tailed deer, 1840 to 2020');
+    const yA = D.tracks[0].year, yB = D.tracks[D.tracks.length - 1].year;
+    const x = d3.scaleLinear().domain([yA, yB]).range([4, W - 4]);
+    const marks = [];
+    TRACK.forEach((t, i) => {
+      const g = svg.append('g').attr('class', 'k4-track').attr('transform', 'translate(0,' + i * rowH + ')').attr('data-k', 'sp-' + t.b.replace(/\s/g, '_')).attr('tabindex', 0).attr('role', 'button').attr('aria-label', t.label + ': weigh it in Chapter 5');
+      const y = d3.scaleLinear().domain([0, d3.max(D.tracks, (r) => r[t.k])]).range([rowH - 6, 20]);
+      const on = S.species === t.b;
+      g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rowH - 2).attr('rx', 6).style('fill', on ? 'var(--k-tint)' : 'transparent');
+      g.append('path').datum(D.tracks).attr('fill', 'none').style('stroke', on ? 'var(--k-hl)' : 'var(--k-wild)').attr('stroke-width', on ? 3 : 2).attr('d', d3.line().x((r) => x(r.year)).y((r) => y(r[t.k])));
+      g.append('text').attr('x', 6).attr('y', 14).attr('class', 'k-ink k-b').text(t.label);
+      const lbl = g.append('text').attr('x', W - 6).attr('y', 14).attr('text-anchor', 'end');
+      const dot = g.append('circle').attr('r', 4).style('fill', 'var(--k-ink)');
+      marks.push({t, y, lbl, dot});
+      g.on('click', () => { K.set({species: t.b}); }).on('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); K.set({species: t.b}); } });
+    });
+    trCur = {upd() {
+      const yy = Math.max(yA, Math.min(yB, S.year)), dec = D.tracks.reduce((a, r) => (Math.abs(r.year - yy) < Math.abs(a.year - yy) ? r : a));
+      marks.forEach((mk) => { mk.dot.attr('cx', x(dec.year)).attr('cy', mk.y(dec[mk.t.k])); mk.lbl.text(dec.year + ': ' + K.count(dec[mk.t.k])); });
+    }};
+    trCur.upd();
+    K.reHl();
+  }
+  function writeText() {
+    const a = rows[0], b = rows[rows.length - 1], wa = a.wl + a.wm, wb = b.wl + b.wm, pa = a.hum + a.dom, pb = b.hum + b.dom;
+    $('#k4-h').textContent = 'Since ' + a.year + ' wild mammals have shrunk by ' + Math.round((1 - wb / wa) * 100) + '% while people and their herds grew ' + nice(pb / pa, 2) + '-fold';
+    let cross = null; for (const r of rows) { if (r.hum + r.dom > (r.wl + r.wm) * 1.05) { cross = r.year; break; } }
+    $('#k4-take').innerHTML = '<b>What it shows:</b> in ' + a.year + ' the two sides of the scale weighed about the same: ' + K.fmtMt(wa) + ' of wild mammals against ' + K.fmtMt(pa) + ' of people and their animals. ' + (cross ? 'From the ' + Math.floor(cross / 10) * 10 + 's the people side pulled ahead, ' : '') + 'and by ' + b.year + ' it outweighed the wild ' + Math.round(pb / wb) + ' to 1. Wild land mammals fell from ' + K.fmtMt(a.wl) + ' to ' + K.fmtMt(b.wl) + '. In a separate study, Bar-On et al. put wild land mammals before humans spread at ' + nice(F.prehuman_land_mammals / F.wild_land_mammals, 2) + ' times today\'s weight (in carbon).';
+    const f = document.querySelector('[data-fill="since1850"]'); if (f) f.textContent = 'Wild mammals ' + nice(wa) + ' Mt in ' + a.year + ' → ' + nice(wb) + ' Mt in ' + b.year + ' · people and kept mammals ' + nice(pa) + ' → ' + d3.format(',')(Math.round(pb)) + ' Mt';
+    const fp = document.querySelector('[data-fill="prehuman"]'); if (fp) fp.textContent = 'Wild land mammals: ' + nice(F.prehuman_land_mammals, 2) + ' Gt C before humans vs ' + nice(F.wild_land_mammals, 2) + ' today (' + nice(F.prehuman_land_mammals / F.wild_land_mammals, 2) + '×) · sea mammals: ' + nice(F.prehuman_marine_mammals, 2) + ' vs ' + nice(F.wild_marine_mammals, 2) + ' (' + nice(F.prehuman_marine_mammals / F.wild_marine_mammals, 2) + '×)';
+  }
+
+  $$('.k4-mode').forEach((b) => b.addEventListener('click', () => { K.stop(); $$('.k4-mode').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); K.set({ch4: b.dataset.m}); }));
+  K.on('ch4', draw);
+  K.on('year', () => { if (cur) cur.upd(S.year); if (herdCur) herdCur.upd(); if (trCur) trCur.upd(); readout(); });
+  K.on('unit', () => { draw(); drawPre(); });
+  K.on('country', drawHerd);
+  K.on('species', drawTracks);
+  K.onResize(() => { draw(); drawHerd(); drawPre(); drawTracks(); });
+  draw(); drawHerd(); drawPre(); drawTracks(); writeText();
+}
+</script>
+
+<script>
+/* ===================== Chapter 5: weigh any species ===================== */
+{
+  const K = window.KILO, S = K.S, D = K.D, $ = K.$, $$ = K.$$, nice = K.nice;
+  const q = $('#k5-q'), box = $('#k5-opts'), card = $('#k5-card'), strip = $('#k5-strip'), presets = $('#k5-presets'), badge = $('#k5-badge');
+  const SP = D.species, TOT = d3.sum(SP, (s) => s.t);
+  const gM = (k) => D.mammals.find((r) => r.paper === 'g' && r.key === k);
+  const ORDERS = D.mammals.filter((r) => r.paper === 'g' && r.grp === 'wland');
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const IDX = SP.map((s) => norm(s.n + ' | ' + s.b));
+  const TRACKS = {'Bison bison': 'bison', 'Loxodonta africana': 'elephant', 'Odocoileus virginianus': 'deer'};
+  const st = {opts: [], active: -1};
+  $('#k5-n').textContent = d3.format(',')(SP.length);
+
+  /* ---------- search box (ARIA combobox) ---------- */
+  function search(txt) {
+    const t = norm(txt.trim()); if (t.length < 2) return [];
+    const out = [];
+    for (let i = 0; i < SP.length && out.length < 60; i++) { const j = IDX[i].indexOf(t); if (j >= 0) out.push({s: SP[i], score: (j === 0 || IDX[i][j - 1] === ' ' ? 0 : 1)}); }
+    out.sort((a, b) => a.score - b.score || a.s.rank - b.s.rank);
+    return out.slice(0, 8).map((o) => o.s);
+  }
+  function showOpts() {
+    st.opts = search(q.value); st.active = -1;
+    box.replaceChildren();
+    if (!st.opts.length) { box.hidden = true; q.setAttribute('aria-expanded', 'false'); if (q.value.trim().length >= 2) { const li = document.createElement('li'); li.textContent = 'No species found'; li.setAttribute('aria-disabled', 'true'); box.appendChild(li); box.hidden = false; } return; }
+    st.opts.forEach((s, i) => { const li = document.createElement('li'); li.id = 'k5-o' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false'); li.innerHTML = '<span>' + K.esc(s.n) + ' <i>' + K.esc(s.b) + '</i></span><span class="t">' + K.fmtT(s.t) + '</span>'; li.addEventListener('mousedown', (e) => { e.preventDefault(); choose(s); }); box.appendChild(li); });
+    box.hidden = false; q.setAttribute('aria-expanded', 'true');
+  }
+  function mark() { $$('li', box).forEach((li, i) => li.setAttribute('aria-selected', String(i === st.active))); if (st.active >= 0) { q.setAttribute('aria-activedescendant', 'k5-o' + st.active); const li = $('#k5-o' + st.active); if (li) li.scrollIntoView({block: 'nearest'}); } else q.removeAttribute('aria-activedescendant'); }
+  function close() { box.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
+  function choose(s) { q.value = s.n; close(); K.set({species: s.b}); }
+  q.addEventListener('input', showOpts);
+  q.addEventListener('focus', () => { if (q.value.trim().length >= 2) showOpts(); });
+  q.addEventListener('blur', () => setTimeout(close, 120));
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (box.hidden) showOpts(); st.active = Math.min(st.opts.length - 1, st.active + 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); st.active = Math.max(-1, st.active - 1); mark(); }
+    else if (e.key === 'Enter') { e.preventDefault(); const s = st.opts[st.active >= 0 ? st.active : 0]; if (s) choose(s); }
+    else if (e.key === 'Escape') { close(); }
+  });
+  $('#k5-form').addEventListener('submit', (e) => e.preventDefault());
+
+  /* ---------- presets: the three heaviest, plus the heaviest of the order picked in Chapter 1 ---------- */
+  function drawPresets() {
+    presets.replaceChildren();
+    const lab = document.createElement('span'); lab.className = 'k-lab'; lab.textContent = 'Try'; presets.appendChild(lab);
+    const list = SP.slice(0, 3).map((s) => ({s, label: s.n}));
+    const lion = D.byB.get('Panthera leo'); if (lion) list.push({s: lion, label: lion.n});
+    if (S.order) { const o = ORDERS.find((r) => r.key === S.order), top = SP.find((s) => K.grpOf(s.o) === S.order); if (o && top && !list.some((l) => l.s === top)) list.push({s: top, label: 'Heaviest ' + o.label.toLowerCase() + ': ' + top.n}); }
+    list.forEach((l) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dw-chip sm'; b.textContent = l.label; b.setAttribute('aria-pressed', String(S.species === l.s.b)); b.addEventListener('click', () => { q.value = ''; K.set({species: l.s.b}); }); presets.appendChild(b); });
+  }
+
+  /* ---------- the scale card ---------- */
+  function drawCard() {
+    const s = D.byB.get(S.species) || SP[0];
+    const grp = K.grpOf(s.o), ord = ORDERS.find((r) => r.key === grp), inOrder = SP.filter((x) => x.o === s.o), ordT = d3.sum(inOrder, (x) => x.t);
+    const goats = gM('goats').v, mt = s.t / 1e6;
+    const odd = !(s.lo <= s.t && s.t <= s.hi);
+    const humans = S.unit === 'humans';
+    const big = humans ? K.fmtH(mt / K.HUM.g) : K.fmtT(s.t);
+    const rng = humans ? K.fmtH(s.lo / 1e6 / K.HUM.g) + ' to ' + K.fmtH(s.hi / 1e6 / K.HUM.g) : K.fmtT(s.lo) + ' to ' + K.fmtT(s.hi);
+    const beaten = ORDERS.filter((o) => o.key !== grp && o.v < mt).sort((a, b) => b.v - a.v);
+    const cmp = [];
+    cmp.push('<li><b>' + K.pct(mt / goats) + '</b> of the weight of the world\'s farmed goats (' + nice(goats) + ' Mt)</li>');
+    cmp.push('<li><b>' + K.pct(s.t / TOT) + '</b> of all wild land mammal weight (' + K.fmtMt(TOT / 1e6) + ')</li>');
+    if (beaten.length) cmp.push('<li>Outweighs all ' + beaten.slice(0, 3).map((o) => K.esc(o.label.toLowerCase()) + ' combined (' + d3.format(',')(o.n) + ' species, ' + K.fmtMt(o.v) + ')').join('; all ') + '</li>');
+    cmp.push('<li><b>' + K.pct(s.t / ordT) + '</b> of all ' + K.esc((K.ORDER_NAME[s.o] || s.o).toLowerCase()) + ' (' + d3.format(',')(inOrder.length) + ' species)</li>');
+    card.innerHTML = '<div><h3 class="k5-name">' + K.esc(s.n) + '<i>' + K.esc(s.b) + '</i></h3><p class="k5-meta">' + K.esc(K.ORDER_NAME[s.o] || s.o) + ' (' + K.esc(s.o) + ') · No. ' + d3.format(',')(s.rank) + ' of ' + d3.format(',')(SP.length) + ' by weight</p>' +
+      '<div class="k5-big">' + big + '</div><div class="k5-rng">95% range: ' + rng + (odd ? ' · <button type="button" class="cc-t" data-term="boar" aria-haspopup="dialog" aria-expanded="false">range doesn\'t contain the estimate</button>' : '') + '</div><div class="k-fig" id="k5-whisk"></div></div>' +
+      '<div><p class="k-sub3">Set against other weights</p><ul class="k5-cmp">' + cmp.join('') + '</ul>' + (TRACKS[s.b] ? '<div class="k-fig" id="k5-spark" style="margin-top:10px"></div>' : '') + '</div>';
+    drawWhisker(s);
+    if (TRACKS[s.b]) drawSpark(s);
+  }
+  const lx = d3.scaleLog().domain([1e-5, 1e7]).clamp(true);
+  const ticks = [[1e-3, '1 kg'], [1, '1 t'], [1e3, '1,000 t'], [1e6, '1 Mt']];
+  function drawWhisker(s) {
+    const f = $('#k5-whisk'); if (!f) return;
+    const W = Math.max(220, f.clientWidth), H = 64, x = lx.copy().domain([Math.max(1e-5, Math.min(s.lo, s.t) / 30), Math.max(s.hi, s.t) * 30]).range([10, W - 10]);
+    const svg = K.svg(f, W, H, 'Estimate ' + K.fmtT(s.t) + ' with 95% range ' + K.fmtT(s.lo) + ' to ' + K.fmtT(s.hi));
+    x.ticks(4).filter((t) => Math.log10(t) % 1 === 0).forEach((t) => { svg.append('line').attr('class', 'k-grid').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 8).attr('y2', 40); svg.append('text').attr('x', x(t)).attr('y', 56).attr('text-anchor', 'middle').text(K.fmtT(t)); });
+    svg.append('line').attr('x1', x(s.lo)).attr('x2', x(s.hi)).attr('y1', 24).attr('y2', 24).style('stroke', 'var(--k-ink)').attr('stroke-width', 2);
+    [s.lo, s.hi].forEach((v) => svg.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', 16).attr('y2', 32).style('stroke', 'var(--k-ink)').attr('stroke-width', 2));
+    svg.append('circle').attr('cx', x(s.t)).attr('cy', 24).attr('r', 7).style('fill', 'var(--k-wild)').style('stroke', 'var(--k-card)').attr('stroke-width', 2);
+  }
+  function drawSpark(s) {
+    const f = $('#k5-spark'); if (!f) return;
+    const k = TRACKS[s.b], W = Math.max(220, f.clientWidth), H = 90;
+    const svg = K.svg(f, W, H, 'Population of ' + s.n + ' since 1840');
+    const x = d3.scaleLinear().domain(d3.extent(D.tracks, (r) => r.year)).range([4, W - 4]), y = d3.scaleLinear().domain([0, d3.max(D.tracks, (r) => r[k])]).range([H - 18, 18]);
+    svg.append('text').attr('x', 0).attr('y', 11).attr('class', 'k-ink k-b').text('Population since ' + D.tracks[0].year + ' (also in Chapter 4)');
+    svg.append('path').datum(D.tracks).attr('fill', 'none').style('stroke', 'var(--k-hl)').attr('stroke-width', 2.5).attr('d', d3.line().x((r) => x(r.year)).y((r) => y(r[k])));
+    const a = D.tracks[0], b = D.tracks[D.tracks.length - 1];
+    svg.append('text').attr('x', 4).attr('y', H - 3).text(a.year + ': ' + K.count(a[k]));
+    svg.append('text').attr('x', W - 4).attr('y', H - 3).attr('text-anchor', 'end').text(b.year + ': ' + K.count(b[k]));
+  }
+
+  /* ---------- the strip: every species on one log scale (canvas), with whole orders as diamonds ---------- */
+  let pos = null;
+  function drawStrip() {
+    strip.replaceChildren();
+    const W = Math.max(260, strip.clientWidth), H = 150, dpr = Math.min(2, window.devicePixelRatio || 1), top = 34, bot = 26;
+    const x = lx.copy().range([10, W - 10]);
+    const cvs = document.createElement('canvas'); cvs.width = W * dpr; cvs.height = H * dpr; cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+    cvs.setAttribute('role', 'img'); cvs.setAttribute('aria-label', 'All ' + SP.length + ' wild land mammal species on one log scale of weight. Tap to choose a species.');
+    strip.appendChild(cvs);
+    const c = cvs.getContext('2d'); c.scale(dpr, dpr);
+    const css = getComputedStyle(document.getElementById('kilo'));
+    const col = (v) => css.getPropertyValue(v).trim();
+    const grey = col('--k-dot'), white = col('--k-card'), hiC = col('--k-wild'), inkC = col('--k-ink'), hlC = col('--k-hl');
+    pos = SP.map((s, i) => { const h = Math.sin(i * 12.9898) * 43758.5453; const j = h - Math.floor(h); return {s, x: x(s.t), y: top + 8 + j * (H - top - bot - 16)}; });
+    c.font = '11px ' + col('--k-font');
+    // axis
+    c.strokeStyle = col('--k-grid'); c.fillStyle = col('--k-muted'); c.lineWidth = 1; c.textAlign = 'center';
+    ticks.forEach(([t, l]) => { c.beginPath(); c.moveTo(x(t), top); c.lineTo(x(t), H - bot + 4); c.stroke(); c.fillText(l, x(t), H - 8); });
+    const sel = D.byB.get(S.species);
+    pos.forEach((p) => { const on = S.order && K.grpOf(p.s.o) === S.order; c.fillStyle = on ? hiC : grey; c.beginPath(); c.arc(p.x, p.y, on ? 2.6 : 1.8, 0, Math.PI * 2); c.fill(); });
+    // whole orders as diamonds
+    c.textAlign = 'left';
+    ORDERS.forEach((o) => { const ox = x(o.v * 1e6), on = S.order === o.key; c.fillStyle = on ? hlC : inkC; c.beginPath(); c.moveTo(ox, 6); c.lineTo(ox + 5, 12); c.lineTo(ox, 18); c.lineTo(ox - 5, 12); c.closePath(); c.fill(); });
+    c.fillStyle = col('--k-muted'); c.fillText('◆ whole orders', 10, 28);
+    if (sel) {
+      const sx = x(sel.t);
+      c.strokeStyle = hlC; c.lineWidth = 2; c.beginPath(); c.moveTo(sx, 4); c.lineTo(sx, H - bot); c.stroke();
+      const sp = pos[sel.rank - 1]; c.fillStyle = hlC; c.beginPath(); c.arc(sp.x, sp.y, 5.5, 0, Math.PI * 2); c.fill(); c.strokeStyle = white; c.lineWidth = 2; c.stroke();
+      c.fillStyle = inkC; c.font = '600 12px ' + col('--k-font'); c.textAlign = sx > W - 160 ? 'right' : 'left';
+      c.fillText(sel.n + ' →', sx + (sx > W - 160 ? -6 : 6), 28);
+    }
+    const tip = K.tip(strip);
+    const near = (ev) => { const r = cvs.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top; if (my < 22) { let best = null, bd = 12; ORDERS.forEach((o) => { const d = Math.abs(x(o.v * 1e6) - mx); if (d < bd) { bd = d; best = o; } }); return best ? {o: best, mx, my} : null; } let best = null, bd = 100; for (const p of pos) { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } } return best ? {p: best, mx, my} : null; };
+    cvs.addEventListener('pointermove', (ev) => { const n = near(ev); if (!n) { tip.hide(); return; } if (n.o) tip.show('<div class="h">All ' + K.esc(n.o.label.toLowerCase()) + '</div><b>' + K.fmtMt(n.o.v) + '</b> · ' + d3.format(',')(n.o.n) + ' species', n.mx, n.my); else tip.show('<div class="h">' + K.esc(n.p.s.n) + '</div><b>' + K.fmtT(n.p.s.t) + '</b> · No. ' + d3.format(',')(n.p.s.rank) + '<div class="m">Tap to weigh it</div>', n.mx, n.my); });
+    cvs.addEventListener('pointerleave', () => tip.hide());
+    cvs.addEventListener('click', (ev) => { const n = near(ev); if (n && n.p) { q.value = ''; K.set({species: n.p.s.b}); } else if (n && n.o) K.set({order: S.order === n.o.key ? null : n.o.key}); });
+  }
+  function writeText() {
+    const top = SP[0], beaten = ORDERS.filter((o) => o.key !== K.grpOf(top.o) && o.v < top.t / 1e6);
+    const twice = SP.filter((x) => x.lo > 0 && x.hi / x.lo >= 2).length / SP.length;
+    $('#k5-take').innerHTML = '<b>What it shows:</b> the ' + K.esc(top.n.toLowerCase()) + ' alone, at ' + K.fmtT(top.t) + ', outweighs ' + beaten.length + ' of the ' + ORDERS.length + ' groups of wild land mammals, including all ' + d3.format(',')(ORDERS.find((o) => o.key === 'primates').n) + ' wild primate species together. Most species are light: half of them weigh under ' + K.fmtT(d3.median(SP, (x) => x.t)) + ' in total, all individuals together. The ranges are wide too: for ' + Math.round(twice * 100) + '% of species the upper end of the 95% range is at least twice the lower end.';
+  }
+  K.on('species', () => { drawCard(); drawStrip(); drawPresets(); });
+  K.on('order', () => { drawStrip(); drawPresets(); });
+  K.on('unit', () => { drawCard(); K.badge(badge, 'g'); });
+  K.onResize(() => { drawCard(); drawStrip(); });
+  drawPresets(); drawCard(); drawStrip(); writeText(); K.badge(badge, 'g');
+  const fb = document.querySelector('[data-fill="biomass"]'); if (fb) { const all = d3.sum(D.mammals.filter((r) => r.paper === 'g'), (r) => r.v); fb.textContent = 'All mammals on Earth: about ' + d3.format(',')(Math.round(all)) + ' Mt (wet mass), of which wild land species ' + K.fmtMt(TOT / 1e6); }
+  const fu = document.querySelector('[data-fill="units"]'); if (fu) fu.textContent = 'All humans: ' + nice(K.HUM.g, 4) + ' Mt wet mass (Greenspoon et al. 2023) · ' + nice(K.HUM.b, 3) + ' Gt C (Bar-On et al. 2018) · ' + nice(K.HUM.g25, 4) + ' Mt in ' + K.HUMYEAR + ' (Greenspoon et al. 2025)';
+}
+</script>
+
+<script>
+/* ===================== Chapter 6: your plate ===================== */
+{
+  const K = window.KILO, S = K.S, D = K.D, $ = K.$, $$ = K.$$, nice = K.nice;
+  /* Poore & Nemecek (2018), Science 360: 987-992: global mean land use, m² per kg of product (for one year), 2010,
+     as charted by Our World in Data (grapher "land-use-per-kg-poore"). No licence is stated for the underlying data,
+     so these 38 values are quoted here as cited figures rather than shipped as a data file. */
+  const POORE = [['Apples', 0.63], ['Bananas', 1.93], ['Barley', 1.11], ['Beef (beef herd)', 326.21], ['Beef (dairy herd)', 43.24], ['Beet Sugar', 1.83], ['Berries & Grapes', 2.41], ['Brassicas', 0.55], ['Cane Sugar', 2.04], ['Cassava', 1.81], ['Cheese', 87.79], ['Citrus Fruit', 0.86], ['Coffee', 21.62], ['Dark Chocolate', 68.96], ['Eggs', 6.27], ['Fish (farmed)', 8.41], ['Groundnuts', 9.11], ['Lamb & Mutton', 369.81], ['Maize', 2.94], ['Milk', 8.95], ['Nuts', 12.96], ['Oatmeal', 7.6], ['Onions & Leeks', 0.39], ['Other Fruit', 0.89], ['Other Pulses', 15.57], ['Other Vegetables', 0.38], ['Peas', 7.46], ['Pig Meat', 17.36], ['Potatoes', 0.88], ['Poultry Meat', 12.22], ['Prawns (farmed)', 2.97], ['Rice', 2.8], ['Root Vegetables', 0.33], ['Soy milk', 0.66], ['Tofu', 3.52], ['Tomatoes', 0.8], ['Wheat & Rye', 3.85], ['Wine', 1.78]];
+  const PV = new Map(POORE);
+  const CAT = [
+    {k: 'beef', label: 'Beef', foods: ['Beef (dairy herd)', 'Beef (beef herd)'], g: 100, unit: 'portions of 100 g', fbs: 'beef', max: 21, hk: 'cattle', type: 'rum'},
+    {k: 'lamb', label: 'Lamb & mutton', foods: ['Lamb & Mutton'], g: 100, unit: 'portions of 100 g', fbs: 'lamb', max: 21, hk: 'sheep goats', type: 'rum'},
+    {k: 'dairy', label: 'Milk & dairy', foods: ['Milk'], g: 250, unit: 'glasses of milk (250 g), cheese counted as its milk', fbs: 'milk', max: 35, hk: 'cattle', type: 'anim'},
+    {k: 'pork', label: 'Pork', foods: ['Pig Meat'], g: 100, unit: 'portions of 100 g', fbs: 'pork', max: 21, hk: 'swine', type: 'anim'},
+    {k: 'poultry', label: 'Chicken & poultry', foods: ['Poultry Meat'], g: 100, unit: 'portions of 100 g', fbs: 'poultry', max: 21, hk: 'chickens poultry', type: 'anim'},
+    {k: 'eggs', label: 'Eggs', foods: ['Eggs'], g: 60, unit: 'eggs (60 g)', fbs: 'eggs', max: 21, hk: 'chickens poultry', type: 'anim'},
+    {k: 'pulses', label: 'Beans, lentils & peas', foods: ['Peas', 'Other Pulses'], g: 100, unit: 'portions of 100 g (dry)', fbs: 'pulses', max: 21, hk: '', type: 'plant'},
+    {k: 'grains', label: 'Grains', foods: ['Barley', 'Maize', 'Rice', 'Wheat & Rye', 'Oatmeal'], g: 100, unit: 'portions of 100 g (grain weight)', fbs: 'cereals', max: 50, hk: '', type: 'plant'},
+  ];
+  CAT.forEach((c) => { const v = c.foods.map((f) => PV.get(f)); c.lo = Math.min(...v); c.hi = Math.max(...v); });
+  const FOOD_CAT = new Map(); CAT.forEach((c) => c.foods.forEach((f) => FOOD_CAT.set(f, c)));
+  const COURT = 23.77 * 10.97;
+  const st = {v: {}, preset: 'country', all: false};
+  const slBox = $('#k6-sliders'), sqFig = $('#k6-squares'), res = $('#k6-res'), dotFig = $('#k6-dots');
+
+  const perWeek = (kgYr, g) => Math.round(kgYr * 1000 / 52 / g * 2) / 2;
+  function dietOf(code) { const d = D.diet.get(code); return d && d.fy ? d : null; }
+  function applyPreset(p) {
+    st.preset = p;
+    let d = dietOf(S.country), src;
+    if (p === 'world' || !d) d = dietOf(5000);
+    CAT.forEach((c) => { st.v[c.k] = Math.min(c.max, perWeek(d[c.fbs] || 0, c.g)); });
+    if (p === 'swap') { st.v.poultry = Math.min(21, st.v.poultry + st.v.beef); st.v.beef = 0; }
+    if (p === 'beans') { st.v.pulses = Math.min(21, st.v.pulses + st.v.beef); st.v.beef = 0; }
+    const own = dietOf(S.country);
+    src = (p === 'world' ? 'World average' : own ? 'Average for ' + K.areaName(S.country) : 'World average (FAOSTAT has no food balance for ' + K.areaName(S.country) + ')') + ', FAOSTAT food supply ' + d.fy + (p === 'swap' ? ', with beef portions moved to chicken' : p === 'beans' ? ', with beef portions moved to beans' : '') + '.';
+    $('#k6-src').textContent = 'Starting point: ' + src;
+    $$('.k6-pre').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === p)));
+    syncSliders(); update();
+  }
+  const kgYr = (c) => st.v[c.k] * c.g / 1000 * 52;
+  function totals() { let lo = 0, hi = 0; CAT.forEach((c) => { lo += kgYr(c) * c.lo; hi += kgYr(c) * c.hi; }); return {lo, hi}; }
+  const m2 = (v) => d3.format(',')(Math.round(+(+v).toPrecision(v >= 1000 ? 2 : 2)));
+
+  function buildSliders() {
+    slBox.replaceChildren();
+    const mini = document.createElement('div'); mini.className = 'k6-mini'; mini.id = 'k6-mini'; mini.setAttribute('aria-hidden', 'true'); slBox.appendChild(mini);
+    CAT.forEach((c) => {
+      const row = document.createElement('div'); row.className = 'k6-row'; row.setAttribute('data-k', ('food-' + c.k + ' ' + c.hk).trim());
+      row.innerHTML = '<label for="k6-' + c.k + '"><i class="k-sw" style="background:var(--k-f-' + c.type + ')"></i>' + c.label + '</label><output id="k6-o-' + c.k + '" for="k6-' + c.k + '"></output>' +
+        '<input type="range" class="k-range" id="k6-' + c.k + '" min="0" max="' + c.max + '" step="0.5" aria-label="' + c.label + ', ' + c.unit + ' per week"><small id="k6-s-' + c.k + '"></small>';
+      slBox.appendChild(row);
+      const r = row.querySelector('input');
+      r.addEventListener('input', () => { st.v[c.k] = +r.value; if (st.preset !== 'custom') { st.preset = 'custom'; $$('.k6-pre').forEach((b) => b.setAttribute('aria-pressed', 'false')); } update(); });
+      row.addEventListener('pointerenter', () => K.hl('food-' + c.k));
+      row.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') K.hl(null); });
+      r.addEventListener('focus', () => K.hl('food-' + c.k));
+    });
+  }
+  function syncSliders() { CAT.forEach((c) => { const r = $('#k6-' + c.k); if (r) r.value = st.v[c.k]; }); }
+  function update() {
+    CAT.forEach((c) => {
+      $('#k6-o-' + c.k).textContent = nice(st.v[c.k], 3) + ' a week';
+      const lo = kgYr(c) * c.lo, hi = kgYr(c) * c.hi;
+      $('#k6-s-' + c.k).textContent = c.unit + ' · ' + nice(kgYr(c), 2) + ' kg a year · ' + (lo === hi ? m2(lo) : m2(lo) + '–' + m2(hi)) + ' m² of land';
+    });
+    drawSquares();
+  }
+  function farmPer(code) { const d = D.diet.get(code); if (!d || !d.agri || !(d.lpop || d.pop)) return null; return d.agri * 1000 * 1e4 / ((d.lpop || d.pop) * 1000); }
+  function drawSquares() {
+    sqFig.replaceChildren();
+    const t = totals(), world = farmPer(5000), ctry = S.country !== 5000 ? farmPer(S.country) : null, cname = K.areaName(S.country), wy = (D.diet.get(5000) || {}).ly;
+    const mini = $('#k6-mini'); if (mini) mini.textContent = 'Your plate: ' + m2(t.lo) + (Math.round(t.hi) !== Math.round(t.lo) ? '–' + m2(t.hi) : '') + ' m² a year · ' + nice(t.lo / COURT, 2) + '–' + nice(t.hi / COURT, 2) + ' tennis courts';
+    res.innerHTML = 'Your plate goes with about <b>' + m2(t.lo) + (Math.round(t.hi) !== Math.round(t.lo) ? '–' + m2(t.hi) : '') + ' m²</b> of land a year, ' + (t.hi < COURT * 1.5 ? 'up to about ' + nice(t.hi / COURT, 2) : nice(t.lo / COURT, 2) + ' to ' + nice(t.hi / COURT, 2)) + ' tennis courts. For scale, the world has ' + m2(world) + ' m² of farmland per person (FAOSTAT ' + wy + ').';
+    const W = Math.max(240, sqFig.clientWidth), H = Math.round(Math.min(340, Math.max(220, W * 0.78)));
+    const refs = [{k: 'world', label: 'World farmland per person', v: world, dash: '7 4'}].concat(ctry ? [{k: 'ctry', label: cname + ': farmland per person', v: ctry, dash: '2 3'}] : []);
+    const maxV = Math.max(t.hi, ...refs.map((r) => r.v), COURT * 4);
+    const side = Math.min(W - 16, H - 16), sc = (v) => Math.sqrt(v / maxV) * side, ox = 8, oy = H - 8;
+    const svg = K.svg(sqFig, W, H, 'Squares comparing your plate\'s land with farmland per person');
+    const g = svg.append('g'), gRef = svg.append('g');
+    refs.forEach((r) => gRef.append('rect').attr('x', ox).attr('y', oy - sc(r.v)).attr('width', sc(r.v)).attr('height', sc(r.v)).attr('fill', 'none').style('stroke', 'var(--k-ink)').attr('stroke-width', 1.5).attr('stroke-dasharray', r.dash));
+    gRef.raise();
+    const hiR = g.append('rect').attr('x', ox).attr('fill', 'var(--k-dom-l)').style('opacity', 0.75);
+    const loR = g.append('rect').attr('x', ox).attr('fill', 'var(--k-dom)');
+    [[hiR, t.hi], [loR, t.lo]].forEach(([r, v]) => r.transition().duration(K.dur(350)).attr('y', oy - sc(v)).attr('width', sc(v)).attr('height', sc(v)));
+    const pxm = side / Math.sqrt(maxV), cw = 23.77 * pxm, ch = 10.97 * pxm;
+    const cx = ox + side - cw;
+    svg.append('rect').attr('x', cx).attr('y', oy - ch).attr('width', cw).attr('height', ch).attr('fill', 'none').style('stroke', 'var(--k-acc)').attr('stroke-width', 1.5);
+    svg.append('text').attr('class', 'k-halo').attr('x', cx + cw).attr('y', oy - ch - 5).attr('text-anchor', 'end').style('fill', 'var(--k-acc)').text('tennis court');
+    $('#k6-leg').innerHTML = '<span><i class="k-sw" style="background:var(--k-dom)"></i>Your plate, low estimate</span><span><i class="k-sw" style="background:var(--k-dom-l)"></i>high estimate</span>' + refs.map((r) => '<span><svg width="18" height="12" aria-hidden="true"><rect x="1" y="1" width="16" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="' + (r.dash === '7 4' ? '5 3' : '2 2') + '"/></svg>' + K.esc(r.label) + ' (' + m2(r.v) + ' m²)</span>').join('') + '<span><i class="k-sw" style="background:none;border:1.5px solid var(--k-acc)"></i>Tennis court (' + m2(COURT) + ' m²)</span>';
+    const fb = document.querySelector('[data-fill="fbs"]'); const d = dietOf(S.country) || dietOf(5000);
+    if (fb && d) fb.textContent = (dietOf(S.country) ? K.areaName(S.country) : 'World') + ', ' + d.fy + ': beef ' + nice(d.beef, 3) + ' kg, milk ' + nice(d.milk, 3) + ' kg, cereals ' + nice(d.cereals, 3) + ' kg per person per year';
+  }
+  function drawDots() {
+    dotFig.replaceChildren();
+    const keep = new Set(['Cheese', 'Tofu', 'Potatoes', 'Fish (farmed)', 'Nuts', 'Dark Chocolate']);
+    const foods = POORE.filter(([n]) => st.all || FOOD_CAT.has(n) || keep.has(n)).sort((a, b) => b[1] - a[1]);
+    const W = Math.max(260, dotFig.clientWidth), rowH = 22, H = foods.length * rowH + 30;
+    const svg = K.svg(dotFig, W, H, 'Land per kilogram for ' + foods.length + ' foods, log scale');
+    const lw = Math.min(W * 0.42, K.yLabelW(svg, foods.map(([n]) => n)) + 10);
+    const x = d3.scaleLog().domain([0.25, 500]).range([lw, W - 44]);
+    [1, 10, 100].forEach((t) => { svg.append('line').attr('class', 'k-grid').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 20); svg.append('text').attr('x', x(t)).attr('y', H - 4).attr('text-anchor', 'middle').text(t + ' m²'); });
+    const typeOf = (n) => (FOOD_CAT.get(n) || {type: n === 'Cheese' ? 'anim' : n === 'Fish (farmed)' ? 'anim' : 'other'}).type;
+    const g = svg.selectAll('g.k6-dotrow').data(foods).join('g').attr('class', 'k6-dotrow').attr('transform', (d, i) => 'translate(0,' + (i * rowH + 4) + ')')
+      .attr('data-k', ([n]) => { const c = FOOD_CAT.get(n); return c ? ('food-' + c.k + ' ' + c.hk).trim() : 'food-x'; });
+    g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rowH).attr('fill', 'transparent');
+    g.append('text').attr('x', lw - 8).attr('y', rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'end').attr('class', ([n]) => (FOOD_CAT.has(n) ? 'k-ink' : '')).text(([n]) => n);
+    g.append('line').attr('x1', lw).attr('x2', ([, v]) => x(v)).attr('y1', rowH / 2).attr('y2', rowH / 2).style('stroke', 'var(--k-grid)').attr('stroke-width', 2);
+    g.append('circle').attr('cx', ([, v]) => x(v)).attr('cy', rowH / 2).attr('r', ([n]) => (FOOD_CAT.has(n) ? 6 : 4.5)).style('fill', ([n]) => 'var(--k-f-' + typeOf(n) + ')').style('stroke', ([n]) => (FOOD_CAT.has(n) ? 'var(--k-ink)' : 'none'));
+    g.append('text').attr('x', ([, v]) => x(v) + 9).attr('y', rowH / 2).attr('dy', '0.32em').text(([, v]) => nice(v, 3));
+    K.hover(g, ([n]) => { const c = FOOD_CAT.get(n); return c ? 'food-' + c.k : null; });
+    K.reHl();
+  }
+  function writeText() {
+    const beefH = PV.get('Beef (beef herd)'), lamb = PV.get('Lamb & Mutton'), pork = PV.get('Pig Meat'), poultry = PV.get('Poultry Meat');
+    const lo = Math.min(beefH, lamb) / Math.max(pork, poultry), hi = Math.max(beefH, lamb) / Math.min(pork, poultry);
+    $('#k6-h').textContent = 'Beef from beef herds and lamb go with ' + Math.round(lo) + ' to ' + Math.round(hi) + ' times more land per kilo than pork or chicken';
+    const L = D.land[D.land.length - 1];
+    $('#k6-take').innerHTML = '<b>What it shows:</b> per kilo, lamb (' + nice(lamb) + ' m²) and beef from beef herds (' + nice(beefH) + ' m²) sit far above everything else; beef from dairy herds (' + nice(PV.get('Beef (dairy herd)')) + ' m²) is much lower because those cows also give milk. Most of that land is grazing land: meadows and pastures cover ' + Math.round(L.past / L.agri * 100) + '% of the world\'s farmland, ' + Math.round(L.past / L.land * 100) + '% of all land (FAOSTAT ' + L.year + '). These are global averages; real farms vary widely, and the plate only “goes with” this land, it does not set it.';
+  }
+
+  $$('.k6-pre').forEach((b) => b.addEventListener('click', () => applyPreset(b.dataset.p)));
+  $('#k6-all').addEventListener('click', (e) => { st.all = !st.all; e.currentTarget.setAttribute('aria-pressed', String(st.all)); e.currentTarget.textContent = st.all ? 'Show fewer foods' : 'Show all 38 foods'; drawDots(); });
+  K.on('country', () => { if (st.preset === 'country' || st.preset === 'swap' || st.preset === 'beans') applyPreset(st.preset); else drawSquares(); });
+  K.onResize(() => { drawSquares(); drawDots(); });
+  buildSliders(); applyPreset('country'); drawDots(); writeText();
+}
+</script>
+
+<script>
+  // Explain drawer: open from any [data-term]; close with ×, Esc or the scrim. Only hidden/aria/class/style change here.
+  (() => {
+    const X = document.getElementById('cc-x'); if (!X) return;
+    const P = X.querySelector('.cc-panel'); let back = null;
+    const focusables = () => [...P.querySelectorAll('button,a[href]')].filter((n) => !n.closest('[hidden]'));
+    const open = (k, from) => {
+      if (!X.querySelector('.cc-term[data-k="' + k + '"]')) return;
+      X.querySelectorAll('.cc-term').forEach((s) => { s.hidden = s.dataset.k !== k; });
+      X.querySelectorAll('.cc-chip').forEach((c) => { c.hidden = c.dataset.term === k; });
+      P.setAttribute('aria-labelledby', 'cc-h-' + k);
+      document.querySelectorAll('.cc-t').forEach((b) => b.setAttribute('aria-expanded', String(b === from)));
+      if (from && !X.contains(from)) back = from;
+      const se = document.scrollingElement || document.documentElement;
+      const grows = se.scrollHeight <= window.innerHeight + 4 && window.innerHeight > 1200;
+      X.classList.toggle('ab', grows);
+      if (grows && back) { const root = X.parentElement.getBoundingClientRect(), r = back.getBoundingClientRect(); P.style.top = Math.max(0, r.top - root.top - 140) + 'px'; }
+      else P.style.top = '';
+      X.hidden = false; P.scrollTop = 0;
+      if (!grows) document.documentElement.style.overflow = 'hidden';
+      X.querySelector('.cc-close').focus({preventScroll: true});
+    };
+    const close = () => {
+      if (X.hidden) return;
+      X.hidden = true; document.documentElement.style.overflow = '';
+      document.querySelectorAll('.cc-t[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (back) back.focus({preventScroll: true});
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-term]');
+      if (t) { e.preventDefault(); e.stopPropagation(); open(t.dataset.term, t); return; }
+      if (e.target.closest('[data-cc-close]')) close();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (X.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+    });
+  })();
+</script>
