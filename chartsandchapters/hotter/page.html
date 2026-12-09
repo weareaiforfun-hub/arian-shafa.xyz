@@ -443,7 +443,7 @@
   H.decName = (d) => 'the ' + d + 's';
   H.dayFmt = (s) => +s.slice(6, 8) + ' ' + MONTHS[+s.slice(4, 6) - 1] + ' ' + s.slice(0, 4);
   const esc = H.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  H.words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  H.words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   H.Words = H.words.map((w) => w[0].toUpperCase() + w.slice(1));
 
   // colour ramps read from the THEME block, so restyling the variables restyles the charts
@@ -996,7 +996,7 @@
     H.put('m_leg', '<span><i class="dw-sw" style="background:var(--ht-m3)"></i>' + H.esc(H.The(C.name)) + '</span><span><i class="dw-sw" style="background:var(--ht-now)"></i>Month that warmed most</span><span><i style="display:inline-block;width:16px;height:3px;background:var(--ht-world)"></i>World</span>');
     const pos = mg.filter((v) => v > 0).length;
     const W = monthGap('OWID_WRL', d), wi = d3.maxIndex(W);
-    H.put('t5', '<b>What it shows:</b> ' + (pos === 12 ? 'every month of the year' : H.words[pos] + ' of the twelve months') + ' got warmer in ' + H.esc(H.the(C.name)) + ' between ' + H.decName(d) + ' and 2016–2025, but not evenly. For the world as a whole the biggest change was in ' + H.MONTHS[wi] + ' (' + H.sgn(W[wi]) + '). Look down the calendar: the blue blocks thin out and the red ones crowd the bottom rows.');
+    H.put('t5', '<b>What it shows:</b> ' + (pos === 12 ? 'every month of the year' : (pos === 0 ? 'none' : H.words[pos]) + ' of the twelve months') + ' got warmer in ' + H.esc(H.the(C.name)) + ' between ' + H.decName(d) + ' and 2016–2025, but not evenly. For the world as a whole the biggest change was in ' + H.MONTHS[wi] + ' (' + H.sgn(W[wi]) + '). Look down the calendar: the blue blocks thin out and the red ones crowd the bottom rows.');
   });
 
   H.chart(document.getElementById('ht-cal'), (el) => {

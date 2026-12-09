@@ -156,6 +156,7 @@
 .dw-result{font-size:16px;min-height:3em;margin:8px 0}
 .dw-result b{font-variant-numeric:tabular-nums}
 .dw-note{font-size:13px;color:var(--fl-muted);margin:8px 0 0;max-width:80ch}
+.dw-note:empty{display:none}
 .dw-muted{color:var(--fl-muted)}
 .fl-warn{font-size:13.5px;margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--fl-acc);background:var(--fl-acc-soft);border-radius:0 8px 8px 0;max-width:80ch}
 
@@ -382,6 +383,7 @@
     </div>
     <div class="fl-map" id="fl-map4" role="img" aria-label="Map of where the chosen trawler fleet fished in the chosen month of 2024"></div>
     <div class="fl-mapcap"><span class="fl-ramp"><span data-k="m4_lo">—</span><i></i><span data-k="m4_hi">—</span></span><span class="fl-key"><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" style="fill:var(--fl-trail)"/></svg>Fished in other months</span><span class="fl-key"><svg width="32" height="14" aria-hidden="true"><rect width="32" height="14" rx="3" style="fill:var(--fl-sea)"/><line x1="4" y1="7" x2="28" y2="7" style="stroke:var(--fl-eu)" stroke-width="2" stroke-dasharray="4 3"/></svg>EU waters</span></div>
+    <p class="dw-note" data-k="m4_out"></p>
     <div class="dw-two" style="margin-top:14px">
       <div>
         <h3 class="dw-h3">Fishing hours, month by month in 2024</h3>
@@ -1053,7 +1055,16 @@
     let mx = 0; for (let m = 1; m <= 12; m++) mx = Math.max(mx, d3.max(month(g, m).vals) || 0);
     const hi = Math.max(1, Math.ceil(Math.log10(mx) * 2) / 2 - 0.5), lo = Math.max(-1, hi - 3);
     const [a, b] = FL.rampLabels(lo, hi); FL.put('m4_lo', a); FL.put('m4_hi', b);
-    if (!el._spec || el._specG !== g) { el._spec = FL.fitCells(fp, 40, 26); el._specG = g; }
+    if (!el._spec || el._specG !== g) {
+      // the European groups get a North-East Atlantic and West Africa view (their scattered far-off squares would
+      // otherwise shrink the map to a world view); the 100 m+ group, spread worldwide, gets the world
+      const yr = new Map(); for (let m = 1; m <= 12; m++) { const q = month(g, m); q.ids.forEach((id, k) => yr.set(id, (yr.get(id) || 0) + q.vals[k])); }
+      const cells = [...yr], tot = d3.sum(cells, (c) => c[1]);
+      const sp = g === 'all100' ? FL.VIEWS.world : { c: -14, b: [-62, 8, 34, 82] }; let out = 0;
+      cells.forEach(([id, v]) => { const la = Math.floor(id / 360) - 89.5, lo = ((id % 360) - 179.5 - sp.c + 540) % 360 - 180; if (lo < sp.b[0] - sp.c || lo > sp.b[2] - sp.c || la < sp.b[1] || la > sp.b[3]) out += v; });
+      el._spec = sp; el._specG = g;
+      FL.put('m4_out', out > 0 ? FL.pct0(FL.share(out, tot)) + ' of the group’s 2024 hours were in squares outside this view.' : '');
+    }
     const lut = new Map(d.ids.map((id, k) => [id, d.vals[k]]));
     const W = el.clientWidth;
     FL.drawMap(el, el._spec, [{ type: 'fill', ids: fp, color: FL.COL.trail }, { type: 'cells', ids: d.ids, vals: d.vals, lo, hi }, { type: 'outline', zv: new Set(FL.euZones.map((i) => i + 1)), color: FL.COL.eu, width: 1.2 }],
