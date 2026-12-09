@@ -122,10 +122,10 @@ These are hard-coded in `page.html` and were checked against `fullprec_<lang>.np
 the raw total counts) rather than the rounded files:
 
 - German `fich` (a misread long-s `ſich`): average 237 per million 1800–1849, 264 in 1918, 0.05 in 2019.
-- `teil` overtook `theil` in 1902; Russian `как` overtook `какъ` in 1918; French `était` led `étoit` every year from 1811; German `dass` led `daß` 1865–1902, lost the lead after 1901 and took it back in 2003.
+- `teil` overtook `theil` in 1902; Russian `как` overtook `какъ` in 1918; French `était` led `étoit` every year from 1811; German `dass` led `daß` every year 1865–1902 (and in 1860 and 1863), lost the lead from 1903, after the 1901 spelling conference, and took it back in 2003.
 - Russian `кпсс` in books dated 1917: about 49 per million. German `seyn`: 83 per million in 1968 against 18 in 1918.
 - Chinese corpus: 0.75 million tokens dated 1968, 433 million dated 1988, under 14 million dated 2015. Hebrew: 2.7 million dated 2012, 163 million dated 2000.
-- The `coffee`/`tea` crossing: full precision gives coffee ahead every year from 1940, with 1939 within 1%. The page treats years where two words are within 2% as level, so rounding cannot flip a lead.
+- The `coffee`/`tea` crossing: at full precision coffee is ahead every year from 1939, but only by 0.9% in 1939 and 0.3% in 1948. The page treats years where two words are within 2% as level, so rounding cannot flip a lead.
 
 Everything else on the page (peaks, ratios, birth-year lists, fading words) is computed in
 the browser from the shipped files.

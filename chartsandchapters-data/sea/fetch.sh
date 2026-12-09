@@ -21,7 +21,7 @@ get "$Z/ar6-regional-confidence.zip/content" "ar6-regional-confidence/regional/c
 # sea-level milestones (one gzip tarball; listed then the regional p-boxes extracted)
 [ -s "$RAW/ar6-milestones.tgz" ] || curl -sSfL https://zenodo.org/api/records/7098142/files/ar6-milestones.tgz/content -o "$RAW/ar6-milestones.tgz"
 mkdir -p "$RAW/ms"
-tar -xzf "$RAW/ar6-milestones.tgz" -C "$RAW/ms" \
+tar --warning=no-unknown-keyword -xzf "$RAW/ar6-milestones.tgz" -C "$RAW/ms" \
   milestones/regional/pb_1f_ssp126_milestone_figuredata.nc milestones/regional/pb_1f_ssp245_milestone_figuredata.nc milestones/regional/pb_1f_ssp585_milestone_figuredata.nc \
   milestones/global/pb_1f_ssp126_milestone_figuredata.nc milestones/global/pb_1f_ssp245_milestone_figuredata.nc milestones/global/pb_1f_ssp585_milestone_figuredata.nc
 # observed global mean sea level: Our World in Data grapher "sea-level" (NOAA Climate.gov)
