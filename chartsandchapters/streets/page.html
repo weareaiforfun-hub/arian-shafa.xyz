@@ -484,6 +484,7 @@
   ST.city = () => ST.byId.get(S.city);
   ST.median = (arr) => { const a = arr.filter((v) => v != null && isFinite(v)).sort((x, y) => x - y); if (!a.length) return null; const k = a.length >> 1; return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2; };
   ST.pool = (list) => { const w = d3.sum(list, (c) => c.w), m = d3.sum(list, (c) => c.m); return {w, m, share: w + m ? w / (w + m) : null}; };
+  ST.pname = (p) => (/^Q\d+$/.test(p.label) ? 'someone with no name label in Wikidata' : p.label);
   ST.fy = (y) => (y == null ? '?' : y < 0 ? -y + ' BC' : String(y));
   ST.inC = (country) => (['Netherlands', 'United Kingdom', 'United States', 'Philippines'].includes(country) ? 'the ' : '') + country;
   ST.partTag = (c) => (c.well ? '' : ' (partly checked: ' + Math.round(c.link * 100) + '% of names linked)');
@@ -1037,8 +1038,8 @@
     let who;
     if (!ppl.length) who = '<p class="who m">Gender from the project’s own list for this city; no Wikidata entry is attached to the street.</p>';
     else who = '<p class="who">' + (s.g === '?' ? '<span class="m">Its links disagree (for example a person on one segment and a place on another). Linked to: </span>' : 'Named after ') +
-      ppl.map((p) => '<b>' + ST.esc(p.label) + '</b>' + ST.esc(yrs(p)) + (ppl.length > 1 || s.g === '+' ? ' <span class="m">(' + (ST.GLABEL[p.g] || 'gender not recorded').toLowerCase() + ')</span>' : '') + ' <span class="m">· ' + ST.esc(ST.ROLE[p.role].l) + '</span>').join('; ') + '</p>';
-    const links = ppl.slice(0, 3).map((p) => '<a href="https://www.wikidata.org/wiki/' + p.q + '" target="_blank" rel="noopener" aria-label="Wikidata entry for ' + ST.esc(p.label) + ' (opens in a new tab)">Wikidata' + (ppl.length > 1 ? ': ' + ST.esc(ST.fit(p.label, 110, 13)) : '') + ' ↗</a>').join('');
+      ppl.map((p) => '<b>' + ST.esc(ST.pname(p)) + '</b>' + ST.esc(yrs(p)) + (ppl.length > 1 || s.g === '+' ? ' <span class="m">(' + (ST.GLABEL[p.g] || 'gender not recorded').toLowerCase() + ')</span>' : '') + ' <span class="m">· ' + ST.esc(ST.ROLE[p.role].l) + '</span>').join('; ') + '</p>';
+    const links = ppl.slice(0, 3).map((p) => '<a href="https://www.wikidata.org/wiki/' + p.q + '" target="_blank" rel="noopener" aria-label="Wikidata entry for ' + ST.esc(ST.pname(p)) + ' (opens in a new tab)">Wikidata' + (ppl.length > 1 ? ': ' + ST.esc(ST.fit(ST.pname(p), 110, 13)) : '') + ' ↗</a>').join('');
     const map = s.lines.length ? '<button type="button" data-hl="' + ST.esc(s.name) + '">Show on map</button>' : '<span class="s-note" style="margin:0">Not drawn on the map: no street shape in the data</span>';
     return '<li class="s-res"><div><span class="nm">' + ST.esc(s.name) + '</span><span class="s-gtag"><i style="background:' + col + '"></i>' + (ST.GLABEL[s.g] || s.g) + '</span>' + who + '</div><div class="acts">' + links + map + '</div></li>';
   };
@@ -1201,7 +1202,7 @@
   const tipHTML = (s) => {
     const ppl = s.refs.map((ix) => ST.D.people[ix]).filter(Boolean);
     return '<div class="h">' + ST.esc(s.name) + '</div><div><i class="sw" style="background:' + ST.COL[s.grp] + '"></i>' + (ST.GLABEL[s.g] || s.g) + '</div>' +
-      ppl.slice(0, 3).map((p) => '<div class="m">' + ST.esc(p.label) + (p.b != null ? ' (' + (p.b < 0 ? -p.b + ' BC' : p.b) + (p.x != null ? '–' + (p.x < 0 ? -p.x + ' BC' : p.x) : '') + ')' : '') + '</div>').join('') + (ppl.length > 3 ? '<div class="m">and ' + (ppl.length - 3) + ' more</div>' : '');
+      ppl.slice(0, 3).map((p) => '<div class="m">' + ST.esc(ST.pname(p)) + (p.b != null ? ' (' + (p.b < 0 ? -p.b + ' BC' : p.b) + (p.x != null ? '–' + (p.x < 0 ? -p.x + ' BC' : p.x) : '') + ')' : '') + '</div>').join('') + (ppl.length > 3 ? '<div class="m">and ' + (ppl.length - 3) + ' more</div>' : '');
   };
   const applyFilter = () => {
     $$('#m-filter [data-mf]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mf === S.mf)));

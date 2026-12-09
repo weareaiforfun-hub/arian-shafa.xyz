@@ -521,6 +521,8 @@
   SA.thLab = (h) => (S.unit === 'in' ? d3.format('.1f')(h / 25.4) + ' in' : S.unit === 'mm' ? d3.format(',')(h) + ' mm' : h / 10 + ' cm');
   SA.yr = (y) => (y >= 2300 ? '2300 or later' : y > 2150 ? 'after 2150 (~' + y + ')' : String(y));
   SA.yrS = (y) => (y > 2150 ? 'after 2150' : String(y));
+  SA.yrR = (a, b) => (a > 2150 ? 'all after 2150' : SA.yrS(a) + '–' + SA.yrS(b));
+  SA.plY = (n) => n + (n === 1 ? ' year' : ' years');
 
   // ----- shared chart helpers -----
   SA.css = (name) => getComputedStyle(document.querySelector('.dw.sa')).getPropertyValue(name).trim();
@@ -665,12 +667,12 @@
     const m = SA.ms(null, null, 500);
     SA.put('k3l', '+' + SA.thLab(500) + ' at ' + SA.gn());
     SA.put('k3', SA.yrS(m[1]));
-    SA.put('k3s', 'As likely as not by then (' + SA.sName[S.ssp] + ' path) · likely ' + SA.yrS(m[0]) + '–' + SA.yrS(m[2]));
+    SA.put('k3s', m[0] > 2150 ? 'Even the early end of the likely range is after 2150 (' + SA.sName[S.ssp] + ' path)' : 'As likely as not by then (' + SA.sName[S.ssp] + ' path) · likely ' + SA.yrR(m[0], m[2]));
     SA.put('k4l', 'Land motion at ' + SA.gn());
     if (g.v50 == null) { SA.put('k4', '—'); SA.put('k4s', 'Not available for this gauge'); }
     else {
       SA.put('k4', SA.f(g.v50, { sign: true }));
-      SA.put('k4s', Math.abs(g.v50) < 20 ? 'The land here barely moves (by 2100)' : g.v50 > 0 ? 'Sinking land adds to the rise by 2100' : 'Rising land offsets part of the rise by 2100');
+      SA.put('k4s', Math.abs(g.v50) < 20 ? 'The land here barely moves (by 2100)' : g.v50 > 0 ? 'Sinking land adds to the rise by 2100' : p[1][I] < 0 ? 'Rising land more than cancels the sea’s rise by 2100' : 'Rising land offsets part of the rise by 2100');
     }
     // drawer facts
     const gl = (s) => SA.gp(s)[1][I];
@@ -828,7 +830,10 @@
     if (C2.revealed) res.innerHTML = verdict();
     const ps = SA.SSP.map((s) => SA.p(null, s, 't')[1][I]);
     const gw = SA.gp('2')[1][I], gm = SA.p(null, '2', 't')[1][I];
-    SA.put('t2', '<b>What it shows:</b> even on the low path the sea at ' + SA.gn() + ' keeps rising: ' + SA.f(ps[0], { sign: true }) + ' by 2100, against ' + SA.f(ps[2], { sign: true }) + ' on the high path. On the middle path it is ' + (Math.abs(gm - gw) < 30 ? 'close to' : gm > gw ? 'about ' + SA.fr(gm - gw) + ' more than' : 'about ' + SA.fr(gw - gm) + ' less than') + ' the world average of ' + SA.f(gw, { sign: true }) + '.');
+    const gq = SA.g();
+    SA.put('t2', '<b>What it shows:</b> ' + (ps[0] > 0 ? 'even on the low path the sea at ' + SA.gn() + ' keeps rising: ' + SA.f(ps[0], { sign: true }) + ' by 2100, against ' + SA.f(ps[2], { sign: true }) + ' on the high path.'
+      : ps[2] > 0 ? 'on the low path the sea at ' + SA.gn() + ' ends 2100 at ' + SA.f(ps[0], { sign: true }) + ', no higher than its 1995–2014 level; on the high path it reaches ' + SA.f(ps[2], { sign: true }) + '.'
+      : 'on every path the sea at ' + SA.gn() + ' ends 2100 below its 1995–2014 level: ' + SA.f(ps[0], { sign: true }) + ' on the low path, ' + SA.f(ps[2], { sign: true }) + ' on the high one' + (gq.v50 != null && gq.v50 < ps[2] ? ', because the land here is rising faster than the sea (Chapter 5)' : '') + '.') + ' On the middle path it is ' + (Math.abs(gm - gw) < 30 ? 'close to' : gm > gw ? 'about ' + SA.fr(gm - gw) + ' more than' : 'about ' + SA.fr(gw - gm) + ' less than') + ' the world average of ' + SA.f(gw, { sign: true }) + '.');
   });
   range.addEventListener('input', () => { C2.guess = +range.value; out.textContent = SA.f(C2.guess, { sign: true }); range.setAttribute('aria-valuetext', SA.f(C2.guess, { sign: true })); if (C2.revealed) res.innerHTML = verdict(); SA.refresh(['sa-guess-fig']); });
   rev.addEventListener('click', () => { C2.revealed = true; rev.hidden = true; again.hidden = false; res.innerHTML = verdict(); SA.refresh(['sa-guess-fig']); again.focus({ preventScroll: true }); });
@@ -913,9 +918,9 @@
     SA.put('h3', ratio >= 1.5 ? lead + (ratio >= 2 ? 'about ' + Math.round(ratio) : d3.format('.1f')(ratio)) + ' times as fast as the world’s did in the 20th century'
       : ratio >= 0.75 ? lead + 'at about the pace the world’s did in the 20th century'
       : ratio > 0 ? lead + 'more slowly than the world’s did in the 20th century'
-      : 'At ' + SA.gn() + ', rising land outpaces the sea: on ' + SA.pathName() + ' the local level is still falling in 2100');
+      : 'At ' + SA.gn() + ', ' + (g.v50 != null && g.v50 < 0 ? 'rising land outpaces the sea: ' : '') + 'on ' + SA.pathName() + ' the local sea level is still falling in 2100');
     const w = SA.gp(), oldP = SA.trOld.at(2100) - B, newP = SA.trNew.at(2100) - B;
-    SA.put('t3', '<b>What it shows:</b> on ' + SA.pathName() + ', the middle line at ' + SA.gn() + ' climbs about <b>' + d3.format('.1f')(r) + ' mm a year</b> in 2080–2100, against <b>' + d3.format('.1f')(r0) + ' mm a year</b> for the world in 1900–1990 and ' + d3.format('.1f')(SA.trNew.b) + ' mm a year since 1993. ' +
+    SA.put('t3', '<b>What it shows:</b> on ' + SA.pathName() + ', the middle line at ' + SA.gn() + (r >= 0 ? ' climbs' : ' falls') + ' about <b>' + d3.format('.1f')(Math.abs(r)) + ' mm a year</b> in 2080–2100, against <b>' + d3.format('.1f')(r0) + ' mm a year</b> for the world in 1900–1990 and ' + d3.format('.1f')(SA.trNew.b) + ' mm a year since 1993. ' +
       'Had the 1993–2020 pace simply continued, the world would reach ' + SA.f(newP, { sign: true }) + ' by 2100; the IPCC’s middle estimate for the world is ' + SA.f(w[1][I], { sign: true }) + ', and for ' + SA.gn() + ' ' + SA.f(p[1][I], { sign: true }) + '.');
     accB.setAttribute('aria-pressed', String(C3.acc)); worldB.setAttribute('aria-pressed', String(C3.world));
     leg.innerHTML = '<span>' + SA.legendLine('var(--sa-obs)') + 'Measured, world average</span><span>' + SA.legendLine('var(--sa-water)', null, 22, 'var(--sa-water-soft)') + SA.gn() + ' (' + SA.sName[S.ssp] + ' path)</span>' +
@@ -1010,10 +1015,15 @@
     const m = SA.ms(null, null, C4.h), lab = '+' + SA.thLab(C4.h);
     SA.put('h4', m[1] <= 2150
       ? 'On ' + SA.pathName() + ', ' + lab + ' arrives at ' + SA.gn() + ' around ' + m[1]
-      : 'On ' + SA.pathName() + ', ' + lab + ' is unlikely to reach ' + SA.gn() + ' before 2150');
+      : m[1] < 2300 ? 'On ' + SA.pathName() + ', ' + lab + ' probably reaches ' + SA.gn() + ' only after 2150, around ' + m[1]
+      : 'On ' + SA.pathName() + ', the sea at ' + SA.gn() + ' probably does not pass ' + lab + ' before 2300');
     const r = SA.SSP.map((s) => SA.ms(null, s, C4.h)[1]), w = SA.ms(0, null, C4.h)[1];
     const gapY = r[0] - r[2];
-    SA.put('t4', '<b>What it shows:</b> ' + lab + ' arrives around ' + SA.yr(r[2]) + ' on the high path and ' + SA.yr(r[0]) + ' on the low one' + (r[0] <= 2150 && r[2] <= 2150 ? ': cutting emissions buys about ' + gapY + ' years' : '') + '. For the world average, on ' + SA.pathName() + ', the middle year is ' + SA.yr(w) + '; at ' + SA.gn() + ' it is ' + SA.yr(m[1]) + (m[1] < w ? ', ' + (w - m[1]) + ' years sooner.' : m[1] > w ? ', ' + (m[1] - w) + ' years later.' : '.') + ' Years come from the IPCC’s milestone data and are approximate.');
+    const when = (y) => (y >= 2300 ? 'only after 2300' : 'around ' + y);
+    const first = r[2] >= 2300 && r[0] >= 2300 ? 'on every path, the sea at ' + SA.gn() + ' probably does not pass ' + lab + ' before 2300.'
+      : lab + ' arrives ' + when(r[2]) + ' on the high path and ' + when(r[0]) + ' on the low one' + (r[0] < 2300 && gapY > 0 ? ': cutting emissions buys about ' + SA.plY(gapY) : '') + '.';
+    const cmp = m[1] >= 2300 || w >= 2300 ? '' : m[1] < w ? ', ' + SA.plY(w - m[1]) + ' sooner' : m[1] > w ? ', ' + SA.plY(m[1] - w) + ' later' : '';
+    SA.put('t4', '<b>What it shows:</b> ' + first + ' For the world average, on ' + SA.pathName() + ', the middle year is ' + SA.yr(w) + '; at ' + SA.gn() + ' it is ' + SA.yr(m[1]) + cmp + '. Years come from the IPCC’s milestone data and are approximate.');
   });
 
   SA.chart(el, () => {
@@ -1059,7 +1069,7 @@
       SA.T(g.select('.ml').text(md > 2150 ? (ph ? '>2150' : 'after 2150') : String(md))).attr('x', xo(md)).attr('y', yy - 13);
       g.on('pointermove', (ev) => {
         const [mx, my] = d3.pointer(ev, el);
-        SA.showTip(el, tip, '<div class="t">+' + SA.thLab(C4.h) + ' at ' + SA.gn() + '</div><div><i class="sw" style="background:' + col + '"></i>' + SA.sShort[d.s] + ' path (' + SA.sCode[d.s] + ')</div><div>As likely as not by <b>' + SA.yr(md) + '</b></div><div class="m">likely ' + SA.yr(a) + ' to ' + SA.yr(b) + '</div><div class="m">World average: ' + SA.yr(d.w[1]) + '</div>', mx, my);
+        SA.showTip(el, tip, '<div class="t">+' + SA.thLab(C4.h) + ' at ' + SA.gn() + '</div><div><i class="sw" style="background:' + col + '"></i>' + SA.sShort[d.s] + ' path (' + SA.sCode[d.s] + ')</div><div>As likely as not by <b>' + SA.yr(md) + '</b></div><div class="m">likely ' + (a >= 2300 ? '2300 or later' : SA.yr(a) + ' to ' + SA.yr(b)) + '</div><div class="m">World average: ' + SA.yr(d.w[1]) + '</div>', mx, my);
       }).on('pointerleave', () => { tip.hidden = true; });
     });
   });
@@ -1194,7 +1204,7 @@
       const g = SA.g(id), rows = SA.SSP.map((s) => { const p = SA.p(id, s, 't'); const m = SA.ms(id, s, 500); return { s, p, m }; });
       return '<div class="sa-card"><h3>' + mk + SA.esc(g.label) + '</h3><p class="meta">' + SA.esc(g.country) + ' · PSMSL station ' + g.id + ' · ' + d3.format('.2f')(Math.abs(g.lat)) + '°' + (g.lat >= 0 ? 'N' : 'S') + ', ' + d3.format('.2f')(Math.abs(g.lon)) + '°' + (g.lon >= 0 ? 'E' : 'W') + '</p>' +
         '<table><thead><tr><th>Path</th><th>2050</th><th>2100</th><th>+' + SA.thLab(500) + ' by</th></tr></thead><tbody>' +
-        rows.map((r) => '<tr class="' + (r.s === S.ssp ? 'on' : '') + '"><td><i class="sw" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:' + SA.sCol[r.s] + '"></i>' + SA.sShort[r.s] + '</td><td>' + SA.f(r.p[1][3], { sign: true }) + '<small>' + SA.range(r.p[0][3], r.p[2][3]) + '</small></td><td>' + SA.f(r.p[1][I], { sign: true }) + '<small>' + SA.range(r.p[0][I], r.p[2][I]) + '</small></td><td>' + SA.yrS(r.m[1]) + '<small>' + SA.yrS(r.m[0]) + '–' + SA.yrS(r.m[2]) + '</small></td></tr>').join('') +
+        rows.map((r) => '<tr class="' + (r.s === S.ssp ? 'on' : '') + '"><td><i class="sw" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:' + SA.sCol[r.s] + '"></i>' + SA.sShort[r.s] + '</td><td>' + SA.f(r.p[1][3], { sign: true }) + '<small>' + SA.range(r.p[0][3], r.p[2][3]) + '</small></td><td>' + SA.f(r.p[1][I], { sign: true }) + '<small>' + SA.range(r.p[0][I], r.p[2][I]) + '</small></td><td>' + SA.yrS(r.m[1]) + '<small>' + SA.yrR(r.m[0], r.m[2]) + '</small></td></tr>').join('') +
         '</tbody></table><p class="dw-note">Land motion by 2100: <b>' + (g.v50 == null ? 'n/a' : SA.f(g.v50, { sign: true })) + '</b>' + (g.v50 == null ? '' : ' (likely ' + SA.range(g.v17, g.v83) + ')') + '. Ranges are the likely range.</p></div>';
     };
     const mkA = '<svg class="sa-mk" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--sa-water)" stroke-width="2.5"/></svg>';

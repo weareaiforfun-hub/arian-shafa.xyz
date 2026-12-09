@@ -1063,7 +1063,7 @@
     document.getElementById('bd-conc-you').innerHTML = '<span class="ic">You · estimate</span><p>Born on <b>' + BD.esc(BD.dname(S.m, S.d)) + '</b>? Then you were probably conceived around <b>' + BD.esc(BD.dname(c.m, c.d)) + '</b>, most likely between ' + BD.esc(BD.dname(lo.m, lo.d)) + ' and ' + BD.esc(BD.dname(hi.m, hi.d)) + ' (38 weeks earlier, give or take two). If you were born early or late, shift it by the same amount.</p>';
     sel.value = String(cm());
     const tb = [...BD.US].sort((a, b) => a.rank - b.rank)[0];
-    BD.put('h5', 'America’s busiest birthdays, in ' + BD.MON[tb.m - 1] + ', point back to conceptions in ' + BD.MON[WK.a.m - 1] + ': the busiest week for estimated conceptions runs from ' + BD.esc(BD.dname(WK.a.m, WK.a.d)) + ' to ' + BD.esc(BD.dname(WK.b.m, WK.b.d)));
+    BD.put('h5', 'US birthdays peak in ' + BD.MON[tb.m - 1] + ', so the busiest week for estimated conceptions is ' + (WK.a.m === WK.b.m ? BD.esc(BD.dname(WK.a.m, WK.a.d)) + '–' + WK.b.d : BD.esc(BD.dname(WK.a.m, WK.a.d)) + ' to ' + BD.esc(BD.dname(WK.b.m, WK.b.d))));
     const g = S.g, e = BD.win(g, 'early'), lw = BD.win(g, 'late');
     BD.put('cw_early', 'Earliest ten years (' + BD.winLabel(e) + ')'); BD.put('cw_late', 'Latest ten years (' + BD.winLabel(lw) + ')');
     const ce = BD.concMonths(g, e), cl = BD.concMonths(g, lw);
