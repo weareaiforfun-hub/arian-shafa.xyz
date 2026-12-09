@@ -47,7 +47,19 @@
       document.documentElement.classList.add('cc-ready');
       // Chapter jumps land below the story's sticky control bar: keep its live height in --cc-sticky-h (used by help.css).
       var bar = [].slice.call(root.querySelectorAll('*')).filter(function (e) { var s = getComputedStyle(e); return s.position === 'sticky' && parseFloat(s.top) <= 1; })[0];
-      if (bar) { var setH = function () { document.documentElement.style.setProperty('--cc-sticky-h', Math.ceil(bar.getBoundingClientRect().height) + 'px'); }; setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(bar); }
+      if (bar) {
+        // If the bar changes height just after a chapter jump (some bars add a control for the chapter in view), re-align the target.
+        var jump = null;
+        root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); var t = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1)); if (t) jump = {el: t, at: Date.now()}; });
+        var lastH = 0;
+        var setH = function () {
+          var h = Math.ceil(bar.getBoundingClientRect().height);
+          document.documentElement.style.setProperty('--cc-sticky-h', h + 'px');
+          if (lastH && h !== lastH && jump && Date.now() - jump.at < 2000) { var el = jump.el; requestAnimationFrame(function () { el.scrollIntoView({block: 'start'}); }); }
+          lastH = h;
+        };
+        setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(bar);
+      }
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 350); }
     }).catch(function (e) {
       root.innerHTML = '<p class="cc-fail">This story could not load. Please refresh the page.</p>'; report(e.message);

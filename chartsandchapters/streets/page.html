@@ -677,7 +677,7 @@
     const W = Math.max(280, fig.clientWidth), phone = W < 560;
     const rows = ST.scoped().filter((c) => c.n > 0 && (S.cc === 'all' || c.cc === S.cc)).sort(SORT[S.sort]);
     const rowH = 26, top = 26, H = top + rows.length * rowH + 6;
-    const svg = ST.svg(fig, W, H, 'Women’s share of person-named streets in ' + rows.length + ' cities, ' + sortSel.options[sortSel.selectedIndex].text.toLowerCase());
+    const svg = ST.svg(fig, W, H, 'Women’s share of person-named streets in ' + rows.length + ' cities, ' + sortSel.options[sortSel.selectedIndex].text.toLowerCase()).attr('role', 'group');
     const labW = phone ? 112 : Math.min(210, ST.textW(svg, rows.map((c) => c.city + (c.well ? '' : ' ○'))) + 30), valW = 50;
     const x = d3.scaleLinear([0, 1], [labW, W - valW]);
     let ax = svg.select('g.ax'); if (ax.empty()) ax = svg.append('g').attr('class', 'ax');
@@ -835,7 +835,7 @@
     const labW = phone ? 92 : 150, rowH = phone ? 66 : 70, top = 8, H = top + rows.length * rowH + 30;
     const all = rows.flatMap((r) => r.list);
     const xmax = Math.max(0.3, (d3.max(all, (c) => c.share) || 0) + 0.04);
-    const svg = ST.svg(fig, W, H, 'Women’s share of person-named streets by city, grouped by country: ' + rows.map((r) => r.country + ' ' + r.list.map((c) => c.city + ' ' + ST.pct(c.share)).join(', ')).join('; '));
+    const svg = ST.svg(fig, W, H, 'Women’s share of person-named streets by city, grouped by country: ' + rows.map((r) => r.country + ' ' + r.list.map((c) => c.city + ' ' + ST.pct(c.share)).join(', ')).join('; ')).attr('role', 'group');
     const x = d3.scaleLinear([0, xmax], [labW + 10, W - 16]);
     const rr = d3.scaleSqrt([0, d3.max(ST.cities, (c) => c.n)], [3, phone ? 13 : 16]);
     const ticks = x.ticks(phone ? 4 : 6);
@@ -937,7 +937,7 @@
     const W = Math.max(260, figR.clientWidth), phone = W < 460;
     const rows = A.role.filter((r) => r.n > 0).sort((a, b) => (a.k === 'other') - (b.k === 'other') || b.share - a.share);
     const rowH = phone ? 40 : 30, top = 20, H = top + rows.length * rowH + 4, by = phone ? 20 : 8;
-    const svg = ST.svg(figR, W, H, 'Women’s share by role: ' + rows.map((r) => ST.ROLE[r.k].l + ' ' + ST.pct(r.share)).join(', '));
+    const svg = ST.svg(figR, W, H, 'Women’s share by role: ' + rows.map((r) => ST.ROLE[r.k].l + ' ' + ST.pct(r.share)).join(', ')).attr('role', 'group');
     const labW = phone ? 0 : 214, valW = 46, x = d3.scaleLinear([0, 1], [labW, W - valW]);
     const ticks = [0, 0.5, 1];
     svg.selectAll('line.s-grid').data(ticks).join('line').attr('class', 's-grid').attr('x1', x).attr('x2', x).attr('y1', top - 4).attr('y2', H);
