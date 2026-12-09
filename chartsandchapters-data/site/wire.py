@@ -53,8 +53,26 @@ for i, st in enumerate(STORIES):
     write(p, t2)
 
 # 2) cards on the home page and the 404 page
+def _lum(h):
+    h = h.lstrip('#'); f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (f(int(h[k:k + 2], 16) / 255) for k in (0, 2, 4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b
+def _contrast(a, b):
+    x, y = sorted((_lum(a), _lum(b)), reverse=True); return (x + 0.05) / (y + 0.05)
+def accent_text(colours):
+    # The card's number and "Read the story" use the accent colour as text: keep it at 4.5:1 or better on the card.
+    v = dict(kv.split(':') for kv in ('--g:' + colours).split(';'))
+    bg, a = v['--g'], v['--a']
+    if _contrast(a, bg) >= 4.5: return colours
+    dark_bg = _lum(bg) < 0.2; c = a.lstrip('#'); rgb = [int(c[k:k + 2], 16) for k in (0, 2, 4)]
+    for step in range(1, 40):
+        t = step / 40; m = [round(x + (255 - x) * t) if dark_bg else round(x * (1 - t)) for x in rgb]
+        h = '#' + ''.join(f'{x:02X}' for x in m)
+        if _contrast(h, bg) >= 4.5: return colours + ';--at:' + h
+    return colours
+
 def card(i, prefix, with_chapters):
     slug, title, kick, colours, status = STORIES[i]
+    colours = accent_text(colours)
     ch = chapters(slug)
     lst = ''.join(f'<li>{esc(c)}</li>' for c in ch)
     return (f'    <a class="story" href="{prefix}{slug}/" style="--g:{colours}">\n'

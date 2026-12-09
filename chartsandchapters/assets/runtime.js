@@ -45,6 +45,9 @@
       scripts.forEach(function (s) { var el = document.createElement('script'); el.textContent = s; document.body.appendChild(el); });
       runAll(); setTimeout(runAll, 300);
       document.documentElement.classList.add('cc-ready');
+      // Chapter jumps land below the story's sticky control bar: keep its live height in --cc-sticky-h (used by help.css).
+      var bar = [].slice.call(root.querySelectorAll('*')).filter(function (e) { var s = getComputedStyle(e); return s.position === 'sticky' && parseFloat(s.top) <= 1; })[0];
+      if (bar) { var setH = function () { document.documentElement.style.setProperty('--cc-sticky-h', Math.ceil(bar.getBoundingClientRect().height) + 'px'); }; setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(bar); }
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 350); }
     }).catch(function (e) {
       root.innerHTML = '<p class="cc-fail">This story could not load. Please refresh the page.</p>'; report(e.message);

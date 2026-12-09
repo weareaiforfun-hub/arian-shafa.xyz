@@ -107,3 +107,12 @@
 .cc-bar nav.cc-nav .cc-menu ol a[aria-current]{background:#1a1a1a;color:#fff}
 .cc-bar nav.cc-nav .cc-menu ol a[aria-current] i{background:#fff;color:#1a1a1a}
 @media (max-width:520px){.cc-bar nav.cc-nav .cc-all{display:none}.cc-bar nav.cc-nav .cc-menu ol{position:fixed;left:16px;right:16px;top:64px;width:auto}}
+
+/* Chapter jumps and #links stop below the story's sticky control bar (height set by runtime.js). */
+#dash-root [id]{scroll-margin-top:calc(var(--cc-sticky-h, 0px) + 12px)}
+
+/* Touch screens: every story control is at least 40px to tap (the team's minimum). Buttons inside running text are exempt. */
+@media (pointer: coarse){
+  #dash-root button:not(.cc-t):not(p button), #dash-root select, #dash-root summary, #dash-root [role=tab], #dash-root .dw-steps a{min-height:40px}
+  #dash-root button:not(.cc-t):not(p button){min-width:40px}
+}

@@ -1475,7 +1475,7 @@
   function drawTracks() {
     trFig.replaceChildren();
     const W = Math.max(240, trFig.clientWidth), rowH = 56, H = rowH * TRACK.length;
-    const svg = K.svg(trFig, W, H, 'Population of American bison, African savanna elephant and white-tailed deer, 1840 to 2020');
+    const svg = K.svg(trFig, W, H, 'Population of American bison, African savanna elephant and white-tailed deer, 1840 to 2020').attr('role', 'group'); // holds tappable tracks, so not role=img
     const yA = D.tracks[0].year, yB = D.tracks[D.tracks.length - 1].year;
     const x = d3.scaleLinear().domain([yA, yB]).range([4, W - 4]);
     const marks = [];

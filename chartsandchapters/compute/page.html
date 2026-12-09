@@ -1597,7 +1597,7 @@
   $('#cm-bchips').innerHTML = BM.map((b) => '<button type="button" class="dw-chip cm-bchip" data-b="' + b.key + '" aria-pressed="true"><i class="cm-sw" style="background:' + COL[b.key] + '"></i>' + SHORT[b.key] + '</button>').join('') + '<button type="button" class="dw-chip" id="cm-ball" aria-pressed="false">All five</button>';
   $$('.cm-bchip').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.b;
-    if (C6.on.size === BM.length) { C6.on = new Set([k]); } else if (C6.on.has(k) && C6.on.size > 1) C6.on.delete(k); else C6.on.add(k);
+    if (C6.on.size === BM.length) { C6.on = new Set([k]); } else if (C6.on.has(k) && C6.on.size === 1) { C6.on = new Set(BM.map((x) => x.key)); } else if (C6.on.has(k)) C6.on.delete(k); else C6.on.add(k);
     CM.refresh(['cm-bench']);
   }));
   $('#cm-ball').addEventListener('click', () => { C6.on = new Set(BM.map((b) => b.key)); CM.refresh(['cm-bench']); });

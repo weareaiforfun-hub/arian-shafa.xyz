@@ -16,6 +16,7 @@
   --tc-cha:#B5452B;          /* words from cha */
   --tc-te:#1E6FB5;           /* words from te */
   --tc-other:#8A8577;        /* languages with their own word */
+  --tc-other-ink:#6E695D;    /* the same, dark enough for white text on badges */
   --tc-you:#E0A100;          /* "your language" halo (always with an ink outline) */
   --tc-grown:#3D7F3A;        /* tea grown */
   --tc-drunk:#8E5BB8;        /* tea drunk */
@@ -90,7 +91,7 @@
 .tc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--tc-muted);margin:8px 0 0}
 .tc-legend span{display:inline-flex;align-items:center;gap:6px}
 .tc-legend svg{overflow:visible}
-.tc-badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;color:#fff;background:var(--tc-other);vertical-align:middle}
+.tc-badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;color:#fff;background:var(--tc-other-ink);vertical-align:middle}
 .tc-badge.cha{background:var(--tc-cha)}.tc-badge.te{background:var(--tc-te)}
 /* sticky "you" bar */
 .tc-you{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;background:rgba(255,253,248,.96);border:1.5px solid var(--tc-ink);border-radius:var(--tc-radius);box-shadow:0 4px 14px rgba(31,36,32,.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -178,7 +179,7 @@
 .tc-table{width:100%;border-collapse:collapse;font-size:14px}
 .tc-table th{text-align:left;font-size:12px;color:var(--tc-muted);font-weight:700;padding:0;border-bottom:1.5px solid var(--tc-ink);white-space:nowrap}
 .tc-table th button{font:inherit;background:none;border:0;color:inherit;padding:8px 6px;min-height:40px;cursor:pointer;text-align:left}
-.tc-table th button[aria-sort]::after{content:" ↕";opacity:.5}
+.tc-table th[aria-sort] button::after{content:" ↕";opacity:.5}
 .tc-table td{padding:7px 6px;border-bottom:1px solid var(--tc-line);vertical-align:middle}
 .tc-table tbody tr{cursor:pointer}
 .tc-table tbody tr:hover{background:rgba(31,36,32,.04)}
@@ -403,7 +404,7 @@
     <p class="tc-note" data-k="c6_count" aria-live="polite" style="margin:0 0 6px"></p>
     <div class="tc-scroll"><table class="tc-table">
       <caption class="sr">All 230 languages in the WALS tea map. Select a row to make it your language.</caption>
-      <thead><tr><th><button type="button" data-sort="name" aria-sort="none">Language</button></th><th><button type="button" data-sort="word" aria-sort="none">Word</button></th><th><button type="button" data-sort="type" aria-sort="none">Type</button></th><th class="hide-s"><button type="button" data-sort="family" aria-sort="none">Family</button></th><th class="hide-s"><button type="button" data-sort="coast" aria-sort="none">Km to sea</button></th><th><button type="button" data-sort="country" aria-sort="none">Country</button></th><th><button type="button" data-sort="kg" aria-sort="none">Tea kg/person, <span data-k="c5_year">—</span></button></th></tr></thead>
+      <thead><tr><th aria-sort="none"><button type="button" data-sort="name">Language</button></th><th aria-sort="none"><button type="button" data-sort="word">Word</button></th><th aria-sort="none"><button type="button" data-sort="type">Type</button></th><th class="hide-s" aria-sort="none"><button type="button" data-sort="family">Family</button></th><th class="hide-s" aria-sort="none"><button type="button" data-sort="coast">Km to sea</button></th><th aria-sort="none"><button type="button" data-sort="country">Country</button></th><th aria-sort="none"><button type="button" data-sort="kg">Tea kg/person, <span data-k="c5_year">—</span></button></th></tr></thead>
       <tbody id="tc-rows"></tbody>
     </table></div>
     <p><button type="button" class="tc-chip sm" id="tc-more">Show all</button></p>
@@ -1373,7 +1374,7 @@
     let d = rowsData().filter((r) => (T.ty === 'all' || r.l.type === T.ty) && (!T.q || [r.l.name, r.l.word, r.l.family, r.l.genus, r.country, r.l.area].join(' ').toLowerCase().includes(T.q)));
     const key = {name: (r) => r.l.name, word: (r) => r.l.word, type: (r) => r.l.type, family: (r) => r.l.family, coast: (r) => r.l.coast, country: (r) => r.country, kg: (r) => r.kg};
     d.sort((a, b) => { const x = key[T.sort](a), y = key[T.sort](b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * T.dir; });
-    document.querySelectorAll('#you th [data-sort]').forEach((b) => b.setAttribute('aria-sort', b.dataset.sort === T.sort ? (T.dir > 0 ? 'ascending' : 'descending') : 'none'));
+    document.querySelectorAll('#you th [data-sort]').forEach((b) => b.parentElement.setAttribute('aria-sort', b.dataset.sort === T.sort ? (T.dir > 0 ? 'ascending' : 'descending') : 'none'));
     const n = d.length, show = T.all ? d : d.slice(0, 15);
     tb.innerHTML = show.map((r) => '<tr tabindex="0" data-id="' + r.l.id + '"' + (r.l.id === S.lang ? ' class="me" aria-current="true"' : '') + '><td>' + TC.esc(r.l.name) + '</td><td class="w">' + TC.esc(r.l.word) + '</td><td>' + TC.badge(r.l.type) + '</td><td class="hide-s">' + TC.esc(r.l.family) + '</td><td class="hide-s num">' + TC.fmt(r.l.coast) + '</td><td>' + TC.esc(r.country) + '</td><td class="num">' + (r.kg == null ? '—' : TC.kg(r.kg)) + '</td></tr>').join('') ||
       '<tr><td colspan="7">No language matches. Try a shorter search.</td></tr>';
