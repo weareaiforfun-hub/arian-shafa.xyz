@@ -89,9 +89,10 @@ year × 1,000,000, as the Ngram Viewer does. Google's totals include punctuation
 numbers, so the shares are of all tokens, not only words.
 
 **Years shown.** Where the corpus is big enough to be stable: English, German, French,
-Spanish, Italian 1800–2019; Russian 1840–2019 (before 1840 tens of millions of tokens a
-year at most, very noisy); Hebrew 1850–2011 (2.7 million tokens in 2012 against 163 million
-in 2000); Chinese 1974–2009 (0.75 million tokens in 1968, 433 million in 1988, under 14
+Spanish, Italian 1800–2019; Russian 1840–2019 (before the mid-1830s mostly under 2 million
+tokens and a few hundred volumes a year; from 1840 about 10 million and growing); Hebrew
+1850–2011 (under 5 million tokens a year before 1850; 2.7 million tokens in 2012 against
+163 million in 2000); Chinese 1974–2009 (0.75 million tokens in 1968, 433 million in 1988, under 14
 million in 2015; in the 1950s–60s a few single characters dominate). Inside those ranges,
 any year under 3 million tokens would be stored as a gap; none is.
 
