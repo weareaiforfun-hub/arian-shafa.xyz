@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070b">
+<title>Make the Star Vanish</title>
+<meta name="claude:search" content="An interactive mock-up of a space telescope coronagraph: block a star's glare, dig a dark hole with deformable mirrors, and find a hidden planet. Every image is computed in the browser from wave optics for a telescope shaped like NASA's Roman. A step-by-step explorable explainer with a guess-first question, a depth meter and a drift slider, in the style of a science-museum interactive.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Find a planet hidden in a star's glare, the way NASA's Roman Space Telescope does. Every image is computed on your device from the physics of light.">
+<style>
+/* VOICE everyday learning: quiet, precise, a little awe
+   IDEA the instrument's own screen: a camera readout with the optical train that made it
+   PICTURE the computed camera image of one star, square and as large as the screen allows
+   COLOUR space black ground, starlight ink, the camera's inferno scale for light, ice blue for the planet and controls
+   TYPE Charts & Chapters' book serif for titles, system sans for text and figures
+   LAYOUT laptop: title row, camera + meter left, step card + optical train right. phone: title, camera, meter, card, train */
+:root{color-scheme:dark;--bg:#06070b;--panel:#0d1017;--panel2:#141823;--ink:#eeebe3;--muted:#a6a3ad;--line:rgba(238,235,227,.14);--ice:#9fd8ff;--ice-ink:#04121c;--good:#9fe0a8;--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--ice);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{padding-block:clamp(18px,3vw,34px) 16px}
+.brand{margin:0 0 8px;font-size:14px;color:var(--muted)}
+h1{margin:0;font:400 clamp(36px,5.6vw,58px)/1.02 var(--serif);letter-spacing:-.02em}
+.lede{margin:10px 0 0;max-width:62ch;font-size:17px;color:var(--muted)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:36px}
+@media(min-width:880px){.stage{grid-template-columns:auto minmax(320px,1fr);gap:clamp(24px,3vw,44px);align-items:start}.scope{width:clamp(380px,calc(100svh - 340px),620px)}}
+.cam{position:relative;aspect-ratio:1/1;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line);outline:none}
+.cam:focus-visible{box-shadow:0 0 0 3px var(--ice)}
+.cam canvas,.cam svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cam.tap{cursor:crosshair}
+.chip{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;background:rgba(6,7,11,.72);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.scale{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--ink);text-shadow:0 0 4px #000}
+.scale i{display:block;height:2px;background:var(--ink);margin-bottom:4px;box-shadow:0 0 3px #000}
+.plabel{position:absolute;font-size:13px;color:var(--ice);transform:translate(-50%,-100%);white-space:nowrap;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px}
+.meter{position:relative;height:100px;margin-top:10px}
+.meter svg{position:absolute;inset:0;width:100%;height:100%}
+.meter text{font-size:13px;fill:var(--muted)}
+.meter text.now{fill:var(--ink);font-weight:700}
+.meter text.ref{fill:var(--ink)}
+.readout{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.readout b{color:var(--ink);font-weight:700;white-space:nowrap}
+.side{display:grid;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:5px}
+.dots i{width:18px;height:4px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--ice)}
+.card h2{margin:8px 0 8px;font:400 clamp(26px,3vw,32px)/1.08 var(--serif);letter-spacing:-.01em}
+.card p{margin:0 0 12px}
+.card p.note{color:var(--muted);font-size:15px}
+.reveal{border-left:3px solid var(--ice);padding:2px 0 2px 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+button{font:inherit;font-size:16px;min-height:44px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:hover{border-color:rgba(238,235,227,.34)}
+button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--ice);border-color:var(--ice);color:var(--ice-ink);font-weight:700}
+button[aria-pressed=true]{border-color:var(--ice);box-shadow:inset 0 0 0 1px var(--ice);background:#16222d}
+button.picked{border-color:var(--ice);background:#16222d}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.slider{display:grid;gap:4px;margin:0 0 12px}
+.slider label{font-size:15px;color:var(--muted)}
+.slider output{color:var(--ink);font-weight:700}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--ice);margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.vis{display:grid;gap:6px;margin:0 0 12px;padding:0;list-style:none;font-size:15px}
+.vis li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:var(--panel2)}
+.vis b{white-space:nowrap}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--muted)}
+.check input{width:20px;height:20px;accent-color:var(--ice)}
+.real{display:grid;place-items:center;aspect-ratio:16/10;margin:0 0 12px;border-radius:12px;border:1px solid var(--line);background:repeating-linear-gradient(135deg,#0b0d13 0 10px,#0e1118 10px 20px);text-align:center;padding:16px;color:var(--muted);font-size:15px}
+.real b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.train{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.train li{display:grid}
+.train button,.train .fixed{display:grid;justify-items:center;gap:6px;padding:8px 4px;min-height:0;border-radius:12px;font-size:13px;line-height:1.2;text-align:center;background:var(--panel)}
+.train .fixed{border:1px solid var(--line)}
+.train canvas{width:100%;max-width:64px;aspect-ratio:1/1;border-radius:8px;background:#000}
+.train button[aria-pressed=false] canvas{opacity:.3}
+.train small{color:var(--muted);font-size:13px}
+.trainhead{margin:0 0 8px;font-size:15px;color:var(--muted)}
+.below{border-top:1px solid var(--line);padding-block:28px 48px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.below{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.below h2{margin:0 0 10px;font:400 26px/1.1 var(--serif)}
+.below ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.below li{margin:0 0 8px}
+.below li b{color:var(--ink)}
+@media(max-width:879px){.scope{position:sticky;top:0;z-index:4;background:var(--bg);margin-inline:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)));padding:max(8px,env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 4px max(5vw,16px,env(safe-area-inset-left,0px));box-shadow:0 10px 18px -12px #000}.cam{width:min(100%,44svh);margin-inline:auto}.meter{height:66px;margin-top:4px}.readout{display:none}}
+@media(max-width:600px){.train{gap:6px}.card{padding:16px 14px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <p class="brand">Charts &amp; Chapters, space special edition (mock-up)</p>
+  <h1>Make the star vanish</h1>
+  <p class="lede">Find a planet hidden in a star's glare, the way NASA's Roman Space Telescope does. Every image here is computed on your device from the physics of light.</p>
+</div>
+
+<main class="wrap stage">
+  <section class="scope" aria-label="Telescope camera">
+    <div class="cam" id="cam" tabindex="0" role="img" aria-label="Computed camera image of a star">
+      <canvas id="camc"></canvas>
+      <svg id="over" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <span class="chip">Computed, not a photo</span>
+      <span class="plabel" id="plabel" hidden>planet</span>
+      <span class="scale" id="scale"><i></i>0.1″</span>
+      <div class="loading" id="loading">Computing the telescope…</div>
+    </div>
+    <div class="meter" id="meter" aria-hidden="true"><svg id="msvg"></svg></div>
+    <p class="readout" id="readout" aria-live="polite"></p>
+  </section>
+
+  <section class="side">
+    <div class="card" id="card" aria-live="polite"></div>
+    <div>
+      <p class="trainhead">Inside the telescope: light passes left to right, then reaches the camera.</p>
+      <ol class="train" id="train">
+        <li><div class="fixed"><canvas id="t-mirror" width="74" height="74"></canvas>Mirror<small>2.4 m</small></div></li>
+        <li><button id="b-dm1" data-el="dms" aria-pressed="false"><canvas id="t-dm1" width="74" height="74"></canvas>Mirror 1<small>bends</small></button></li>
+        <li><button id="b-dm2" data-el="dms" aria-pressed="false"><canvas id="t-dm2" width="74" height="74"></canvas>Mirror 2<small>bends</small></button></li>
+        <li><button id="b-occ" data-el="occ" aria-pressed="false"><canvas id="t-occ" width="74" height="74"></canvas>Mask<small>blocks</small></button></li>
+        <li><button id="b-lyot" data-el="lyot" aria-pressed="false"><canvas id="t-lyot" width="74" height="74"></canvas>Lyot stop<small>catches</small></button></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<section class="wrap below">
+  <div>
+    <h2>What's real here</h2>
+    <ul>
+      <li><b>Computed.</b> Every image is worked out on your device from the wave optics of light, for a telescope shaped like Roman: a 2.4 m mirror with a central obstruction and six struts.</li>
+      <li><b>Simplified.</b> One colour of light (575 nm, Roman's first coronagraph band). A plain Lyot mask instead of Roman's own masks. Mirrors with 24 × 24 pistons. No vibration, no camera noise, no stray light.</li>
+      <li><b>Mirror shapes.</b> The shapes for each round of digging were found in advance with electric field conjugation, the method Roman uses. The images are recomputed from them here.</li>
+      <li><b>Colour.</b> The camera shows brightness on a logarithmic scale. The bar under the image is that scale, and the camera shortens or lengthens its exposure as the glare changes, the way a real camera would.</li>
+      <li><b>Drift.</b> The drift slider adds a slow, smooth warp to the optics (low-order aberrations), the kind a telescope gets as it warms and cools.</li>
+      <li><b>Planets.</b> Seen from afar, an Earth twin reflects about a ten-billionth of its star's light, and a Jupiter twin about a billionth. These are standard round figures.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://roman-docs.ipac.caltech.edu/roman-instruments/roman-coronagraph-instrument/coronagraph-observing-modes">Roman Coronagraph observing modes (IPAC)</a>: required contrast of 10⁻⁷ at 6–9 λ/D; Band 1 at 575 nm.</li>
+      <li><a href="https://arxiv.org/abs/2508.08063">Riggs, Bailey et al. 2025, Flight masks of the Roman Coronagraph Instrument</a> (JATIS 11, 021403): the 3–9 λ/D dark hole and its goal of 10⁻⁸ or better.</li>
+      <li><a href="https://arxiv.org/abs/2309.16012">Krist et al. 2023, End-to-end numerical modeling of the Roman Space Telescope coronagraph</a> (JATIS 9, 045002): the full version of what this page simplifies.</li>
+      <li>Give'on et al. 2007, Proc. SPIE 6691: electric field conjugation.</li>
+      <li><a href="https://arxiv.org/abs/2607.02773">The Habitable Worlds Observatory Technology Development Plan</a> (2026): about 10⁻¹⁰ raw contrast for Earth twins.</li>
+      <li><a href="https://arxiv.org/abs/2609.22556">WaveDriver feasibility study</a> (2026): wavefront drift held below about 10 pm over 10 minutes.</li>
+      <li><a href="https://science.nasa.gov/blogs/roman/2026/09/30/nasa-checks-roman-guidance-system-takes-first-coronagraph-observation/">NASA Roman blog, 30 Sept 2026</a>: the coronagraph's first starlight, on 22 September.</li>
+    </ul>
+  </div>
+</section>
+
+<script src="cgi-engine.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SUP = {'-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹'};
+const pow10 = e => '10' + String(e).split('').map(c => SUP[c]).join('');
+const sci = x => { const e = Math.floor(Math.log10(x)), m = x / 10 ** e; return (m.toFixed(1) === '1.0' ? '' : m.toFixed(1) + ' × ') + pow10(e); };
+const words = x => x >= 1e9 ? Math.round(x / 1e9) + ' billion' : x >= 1e6 ? Math.round(x / 1e6) + ' million' : x >= 1e3 ? Math.round(x).toLocaleString('en-GB') : Math.round(x) + '';
+const LAM = 575, NM = LAM / (4 * Math.PI);           // mirror surface (nm) per radian of phase, on reflection
+const ARCSEC = LAM * 1e-9 / 2.4 * 206264.8;          // one lambda/D in arcseconds for a 2.4 m mirror
+
+// inferno colour scale (CC0 polynomial fit), used for the camera and the meter
+const IC = [[0.0002189403691192265,0.001651004631001012,-0.01948089843709184],[0.1065134194856116,0.5639564367884091,3.932712388889277],[11.60249308247187,-3.972853965665698,-15.9423941062914],[-41.70399613139459,17.43639888205313,44.35414519872813],[77.162935699427,-33.40235894210092,-81.80730925738993],[-71.31942824499214,32.62606426397723,73.20951985803202],[25.13112622477341,-12.24266895238567,-23.07032500287172]];
+const inferno = t => [0, 1, 2].map(c => { let v = IC[6][c]; for (let k = 5; k >= 0; k--) v = v * t + IC[k][c]; return clamp(Math.round(v * 255), 0, 255); });
+const LUT = new Uint8Array(1024 * 3);
+for (let i = 0; i < 1024; i++) LUT.set(inferno(i / 1023), i * 3);
+const rgb = t => 'rgb(' + inferno(clamp(t, 0, 1)).join(',') + ')';
+
+const PLANETS = {
+  giant: { c: 1e-8, name: 'giant planet', label: 'Giant planet', ratio: '100 million' },
+  jupiter: { c: 1e-9, name: 'Jupiter twin', label: 'Jupiter twin', ratio: 'a billion' },
+  earth: { c: 1e-10, name: 'Earth twin', label: 'Earth twin', ratio: '10 billion' }
+};
+const S = { step: 0, occ: false, lyot: false, dms: false, round: 0, drift: 0, kind: 'giant', u: 6 * Math.SQRT1_2, v: -6 * Math.SQRT1_2,
+            marker: true, guess: null, dug: false, digging: false, tried: { occ: false, lyot: false } };
+let eng = null, res = null, judged = null, maxStroke = 0, RAW_DH = 5e-4, timer = 0, hi = -0.7, hiTarget = -0.7;
+
+const cam = $('#cam'), camc = $('#camc'), ctx = camc.getContext('2d');
+const off = document.createElement('canvas'); let octx = null, idata = null;
+
+/* ---------- compute and paint ---------- */
+function exposureFor(dh) {
+  // the camera sets its exposure for the glare where planets hide; once digging starts it settles on a long exposure
+  if (S.occ && S.lyot && S.dms && S.round >= 1) return clamp(Math.log10(eng.hist[S.round]) + 2.6, -4.5, -1.5);
+  return clamp(Math.log10(dh) + 2.6, -4.5, 0);
+}
+let pending = false;
+function update() { if (!pending && eng) { pending = true; requestAnimationFrame(() => { pending = false; compute(); }); } }
+function compute() {
+  eng.setRound(S.dms ? S.round : 0);
+  const p = PLANETS[S.kind];
+  res = eng.render({ occ: S.occ, lyot: S.lyot, dms: S.dms, drift: S.drift, planet: { u: S.u, v: S.v, c: p.c } });
+  judged = judge(res, p.c);
+  hiTarget = exposureFor(res.dh);
+  if (reduce || Math.abs(hiTarget - hi) < 0.05) { hi = hiTarget; paint(); } else easeExposure();
+  drawOverlay(); drawMeter(); drawReadout(); drawTrainDMs(); syncCard();
+}
+let easing = 0;
+function easeExposure() {
+  cancelAnimationFrame(easing);
+  const from = hi, t0 = performance.now();
+  const stepE = now => { const k = Math.min(1, (now - t0) / 420); hi = from + (hiTarget - from) * (1 - (1 - k) ** 3); paint(); drawMeter(); if (k < 1) easing = requestAnimationFrame(stepE); };
+  easing = requestAnimationFrame(stepE);
+}
+function paint() {
+  if (!res) return;
+  const M = eng.M, img = res.img, lo = hi - 7, span = 7, px = idata.data;
+  for (let i = 0; i < M * M; i++) {
+    const v = img[i]; let t = v > 0 ? (Math.log10(v) - lo) / span : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const k = (t * 1023) | 0; px[i * 4] = LUT[k * 3]; px[i * 4 + 1] = LUT[k * 3 + 1]; px[i * 4 + 2] = LUT[k * 3 + 2]; px[i * 4 + 3] = 255;
+  }
+  octx.putImageData(idata, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(off, 0, 0, camc.width, camc.height);
+}
+function sizeCam() {
+  const r = cam.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+  camc.width = Math.round(r.width * d); camc.height = Math.round(r.height * d);
+  $('#scale i').style.width = (0.1 / ARCSEC / eng.du / eng.M * r.width) + 'px';
+  paint();
+}
+
+/* does the planet stand out from the speckles at its own distance from the star? */
+function judge(r, c) {
+  const M = eng.M, du = eng.du, rp = Math.hypot(S.u, S.v);
+  let pk = 0; const ring = [];
+  for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
+    const i = y * M + x, u = (x - (M - 1) / 2) * du, v = (y - (M - 1) / 2) * du, dp = Math.hypot(u - S.u, v - S.v);
+    if (dp < 1) pk = Math.max(pk, r.planet[i]);
+    else if (dp > 1.8 && Math.abs(Math.hypot(u, v) - rp) < 1.2) ring.push(r.star[i]);
+  }
+  ring.sort((a, b) => a - b);
+  const bg = ring.length ? ring[Math.floor(0.95 * (ring.length - 1))] : 1;
+  const thru = pk / c;                                    // how much of the planet's light the coronagraph lets through
+  const cat = ratio => ratio >= 3 ? 'clear' : ratio >= 1.5 ? 'faint' : ratio >= 0.7 ? 'lost' : 'buried';
+  const all = {}; for (const k in PLANETS) all[k] = cat(PLANETS[k].c * thru / bg);
+  return { rp, cat: cat(pk / bg), all, inHole: rp >= eng.dh[0] && rp <= eng.dh[1], behind: rp < eng.occ + 0.4 };
+}
+
+/* ---------- overlay: dark-hole edges and the planet marker ---------- */
+function drawOverlay() {
+  const du = eng.du, c = 100, sv = $('#over');
+  let h = '';
+  if (S.step >= 3) {
+    for (const r of eng.dh) h += `<circle cx="${c}" cy="${c}" r="${r / du}" fill="none" stroke="rgba(159,216,255,.38)" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  }
+  const show = S.marker && (S.step > 0 || S.guess);
+  if (show) h += `<circle cx="${c + S.u / du}" cy="${c + S.v / du}" r="${1.7 / du}" fill="none" stroke="#9fd8ff" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
+  sv.innerHTML = h;
+  const lab = $('#plabel');
+  lab.hidden = !show;
+  lab.style.left = ((c + S.u / du) / 2) + '%'; lab.style.top = ((c + S.v / du - 1.9 / du) / 2) + '%';
+  cam.setAttribute('aria-label', 'Computed camera image. ' + describe());
+}
+function describe() {
+  if (!S.occ && !S.lyot) return 'A bright star with rings and a wide glare. The planet is hidden in it.';
+  if (!S.dms || S.round === 0) return 'The star is blocked; a field of speckles remains around it.';
+  return 'A dark ring has been cleared around the blocked star. The planet is ' + ({ clear: 'clearly visible', faint: 'faintly visible', lost: 'as bright as the speckles', buried: 'hidden' })[judged.cat] + '.';
+}
+
+/* ---------- depth meter: also the camera's colour scale ---------- */
+function drawMeter() {
+  const el = $('#meter'), W = el.clientWidth, H = el.clientHeight, svg = $('#msvg');
+  if (!W || !res) return;
+  const compact = matchMedia('(max-width: 879px)').matches;
+  const L = 8, R = W - 8, E0 = 0, E1 = -12, x = e => L + (E0 - e) / (E0 - E1) * (R - L), narrow = W < 460;
+  const ty = compact ? 34 : 48, th = 12, lo = hi - 7;
+  const stops = [];
+  for (let k = 0; k <= 12; k++) { const e = hi - 7 * k / 12; stops.push(`<stop offset="${((x(e) - L) / (R - L) * 100).toFixed(2)}%" stop-color="${rgb(1 - k / 12)}"/>`); }
+  let s = `<defs><linearGradient id="g" x1="${L}" x2="${R}" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="${rgb(1)}"/>${stops.join('')}<stop offset="100%" stop-color="#000"/></linearGradient></defs>`;
+  s += `<rect x="${L}" y="${ty}" width="${R - L}" height="${th}" rx="3" fill="url(#g)" stroke="rgba(238,235,227,.22)"/>`;
+  const tiny = W < 440, wide = W >= 600;
+  const refs = [[-7, wide ? 'Roman: required' : 'required'], [-8, wide ? 'Roman: goal' : 'goal'], [-9, tiny ? 'Jupiter' : 'Jupiter twin'], [-10, tiny ? 'Earth' : 'Earth twin']];
+  refs.forEach(([e, t], i) => {
+    const xx = x(e), yy = compact ? (i % 2 ? 28 : 13) : (i % 2 ? 34 : 16);
+    s += `<line x1="${xx}" x2="${xx}" y1="${yy + 4}" y2="${ty + th}" stroke="rgba(238,235,227,.55)" stroke-width="1"/>`;
+    s += `<text class="ref" x="${xx}" y="${yy}" text-anchor="middle">${t}</text>`;
+  });
+  if (!compact) for (let e = 0; e >= -12; e -= narrow ? 3 : 2) s += `<text x="${x(e)}" y="${ty + th + 16}" text-anchor="${e === 0 ? 'start' : e === -12 ? 'end' : 'middle'}">${e === 0 ? '1' : pow10(e)}</text>`;
+  const xn = x(Math.log10(res.dh));
+  s += `<path d="M${xn} ${ty - 2} l-6 -9 h12 z" fill="var(--ice)"/><line x1="${xn}" x2="${xn}" y1="${ty}" y2="${ty + th}" stroke="var(--ice)" stroke-width="2"/>`;
+  const label = 'now ' + sci(res.dh), anchor = xn < 70 ? 'start' : xn > W - 70 ? 'end' : 'middle';
+  s += `<text class="now" x="${xn}" y="${ty + th + (compact ? 16 : 34)}" text-anchor="${anchor}">${label}</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+function drawReadout() {
+  const f = 1 / res.dh;
+  $('#readout').innerHTML = `Glare where planets hide (3–9 λ/D from the star): <b>${sci(res.dh)}</b> of the star's peak, ${words(f)} times fainter. The bar is the camera's colour scale; its ticks mark Roman's required and goal levels and how faint Jupiter and Earth twins are.`;
+}
+
+/* ---------- optical train thumbnails ---------- */
+function thumb(id, fn) { const c = $(id), g = c.getContext('2d'), im = g.createImageData(c.width, c.height); fn(im.data, c.width); g.putImageData(im, 0, 0); }
+function planeThumb(id, A) {
+  const N = eng.N, pos = eng.pos;
+  thumb(id, (px, W) => {
+    for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
+      const py = Math.round((y + 0.5) / W * 37 - 18.5), pxx = Math.round((x + 0.5) / W * 37 - 18.5);
+      const v = A[((py + N) % N) * N + ((pxx + N) % N)], k = (y * W + x) * 4, g = Math.round(255 * clamp(v, 0, 1));
+      px[k] = g; px[k + 1] = g; px[k + 2] = g; px[k + 3] = 255;
+    }
+  });
+}
+const dmBuf = new Float64Array(128 * 128);
+function dmThumb(id, which) {
+  const N = eng.N, r = S.dms ? S.round : 0;
+  eng.dmPhase(r, which, dmBuf);
+  const lim = Math.max(20, maxStroke);
+  thumb(id, (px, W) => {
+    for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
+      const py = Math.round((y + 0.5) / W * 37 - 18.5), pxx = Math.round((x + 0.5) / W * 37 - 18.5), q = ((py + N) % N) * N + ((pxx + N) % N);
+      const inside = Math.hypot(py, pxx) <= 16.6, h = clamp(dmBuf[q] * NM / lim, -1, 1), k = (y * W + x) * 4;
+      // surface height: amber up, blue down, dark grey flat
+      const base = [36, 39, 48], up = [255, 179, 71], dn = [110, 190, 255], t = Math.abs(h) ** 0.7, to = h >= 0 ? up : dn;
+      const c = base.map((b, j) => Math.round((b + (to[j] - b) * t) * (inside ? 1 : 0.25)));
+      px[k] = c[0]; px[k + 1] = c[1]; px[k + 2] = c[2]; px[k + 3] = 255;
+    }
+  });
+}
+function drawTrainDMs() {
+  dmThumb('#t-dm1', 1); dmThumb('#t-dm2', 2);
+  for (const b of document.querySelectorAll('#train button')) b.setAttribute('aria-pressed', String(!!S[b.dataset.el]));
+}
+function occThumb() {
+  const c = $('#t-occ'), g = c.getContext('2d'), W = c.width, gr = g.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, W / 2);
+  gr.addColorStop(0, rgb(1)); gr.addColorStop(0.35, rgb(0.75)); gr.addColorStop(0.7, rgb(0.42)); gr.addColorStop(1, rgb(0.12));
+  g.fillStyle = gr; g.fillRect(0, 0, W, W);
+  g.fillStyle = '#000'; g.beginPath(); g.arc(W / 2, W / 2, W / 2 * eng.occ / 8, 0, Math.PI * 2); g.fill();
+}
+
+/* ---------- the story ----------
+   each step: enter() sets the instrument, body() is drawn once, live() refreshes after every computed image */
+const STEPS = [
+  { t: 'How faint is a planet?', enter() { set({ occ: false, lyot: false, dms: false, round: 0, drift: 0, kind: 'giant' }); }, body() {
+      const opts = [[1e3, '1,000 times'], [1e6, 'A million times'], [1e9, 'A billion times'], [1e10, '10 billion times']];
+      let h = `<p>Somewhere beside this star is a planet like Earth. From far away it shines only by the starlight it reflects. How much fainter than its star is it?</p><div class="grid2">`;
+      h += opts.map(([v, t]) => `<button data-guess="${v}" ${S.guess ? 'disabled' : ''} class="${S.guess === v ? 'picked' : ''}">${t}</button>`).join('') + '</div>';
+      if (S.guess) {
+        const k = 1e10 / S.guess;
+        h += `<p class="reveal">About <b>10 billion times</b> fainter: ${pow10(-10)}. A Jupiter twin is about a billion times fainter. ${k === 1 ? 'Spot on.' : `Your guess made the planet ${words(k)} times too bright.`}</p>`;
+      }
+      return h;
+    }, ready: () => !!S.guess },
+  { t: 'Lost in the glare', enter() { set({ occ: false, lyot: false, dms: false }); }, body() {
+      return `<p>This is one star as a telescope shaped like Roman sees it, computed from the shape of its mirror. The rings come from light travelling as a wave. Tiny bumps on the mirrors spread the rest into a wide, mottled glare.</p>
+      <p>The planet sits in the blue circle, ${(6 * ARCSEC).toFixed(1)} arcseconds from the star: the width of a small coin seen from 13 km away.</p>`;
+    } },
+  { t: 'Block the star', enter() { set({ dms: false }); }, body() {
+      return `<div id="live"></div><div class="row"><button data-tog="occ" aria-pressed="${S.occ}">Mask</button><button data-tog="lyot" aria-pressed="${S.lyot}">Lyot stop</button></div><div id="live2"></div>`;
+    }, live() {
+      let msg;
+      if (!S.occ && !S.lyot) msg = 'A coronagraph blocks a star inside the telescope, like a thumb held up to the Sun. Add its two parts:';
+      else if (S.occ && !S.lyot) msg = 'The mask is a tiny dark dot on the star’s image. It hides the core, but the rings and glare around it stay. Now add the Lyot stop.';
+      else if (!S.occ && S.lyot) msg = 'The Lyot stop is a ring that trims the edges of the beam. On its own it does little. Add the mask.';
+      else msg = `Together they work: the mask throws the star’s light to the edges of the beam, and the Lyot stop catches it there. The glare where planets hide drops about ${Math.round(RAW_DH / eng.hist[0])} times.`;
+      return [`<p>${msg}</p>`, S.occ && S.lyot ? `<p class="note">What’s left are speckles. Bumps on the mirrors a few nanometres high, about 20,000 times thinner than a hair, scatter starlight into blobs that look just like planets.</p>` : ''];
+    }, ready: () => S.occ && S.lyot },
+  { t: 'Dig a dark hole', enter() { set({ occ: true, lyot: true, dms: true, kind: 'giant', drift: 0 }); if (!S.dug) S.round = 0; }, body() {
+      const n = eng.rounds - 1;
+      let h = `<p>Roman’s coronagraph has two deformable mirrors, each pushed into shape by a grid of tiny pistons. A computer measures the speckles, then bends the mirrors so that the light they scatter cancels them out: noise-cancelling headphones for starlight.</p>`;
+      if (!S.dug && !S.digging) return h + `<div class="row"><button class="primary" data-act="dig">Dig</button></div><p class="note">Watch the blue circle: a giant planet, 100 million times fainter than its star, is hiding there.</p>`;
+      return h + `<div class="slider"><label for="rnd">Round <output id="rndo">${S.round}</output> of ${n}</label><input id="rnd" type="range" min="0" max="${n}" step="1" value="${S.round}" ${S.digging ? 'disabled' : ''}></div><div id="live"></div>`;
+    }, live() {
+      const n = eng.rounds - 1;
+      return [S.dug && !S.digging ? `<p class="reveal">In ${n} rounds the leftover starlight fell about <b>${words(eng.hist[0] / eng.hist[n])} times</b>. No part of either mirror moved more than ${Math.round(maxStroke)} nanometres.</p>` : ''];
+    }, ready: () => S.dug },
+  { t: 'Find the planet', enter() { set({ occ: true, lyot: true, dms: true, round: eng.rounds - 1, drift: 0 }); S.dug = true; }, body() {
+      let h = `<p>Pick a planet, then tap the image (or use the arrow keys) to move it.</p><div class="row">`;
+      h += Object.keys(PLANETS).map(k => `<button data-kind="${k}" aria-pressed="${S.kind === k}">${PLANETS[k].label}</button>`).join('') + '</div>';
+      return h + `<div id="live"></div><label class="check"><input type="checkbox" id="mk" ${S.marker ? 'checked' : ''}> Show where it is</label>`;
+    }, live() {
+      const p = PLANETS[S.kind], j = judged;
+      let m;
+      if (j.behind) m = `Too close: the ${p.name} is behind the mask.`;
+      else if (!j.inHole) m = `Out here the mirrors haven’t cleaned the glare, so the ${p.name} is lost. They clear a ring from 3 to 9 λ/D: ${(3 * ARCSEC).toFixed(2)} to ${(9 * ARCSEC).toFixed(2)} arcseconds from the star.`;
+      else m = ({ clear: `The ${p.name}, ${p.ratio} times fainter than its star, stands out clearly.`,
+                  faint: `The ${p.name} is there, but only a little brighter than the brightest speckles.`,
+                  lost: `The ${p.name} is about as bright as the brighter speckles around it. Which dot is the planet? From one picture, you can’t tell.`,
+                  buried: `The ${p.name} is buried in leftover starlight.` })[j.cat];
+      return [`<p class="reveal">${m}</p>`];
+    } },
+  { t: 'Now hold it still', enter() { set({ occ: true, lyot: true, dms: true, round: eng.rounds - 1, kind: S.kind === 'earth' ? 'jupiter' : S.kind }); S.dug = true; }, body() {
+      const v = S.drift === 0 ? 0 : Math.round(20 * Math.log10(S.drift));
+      return `<p>Real telescopes drift. As one side warms by a fraction of a degree, the mirrors shift by less than the width of an atom. Drag to add that drift.</p>
+      <div class="slider"><label for="drift">Drift: <output id="drifto"></output></label>
+      <input id="drift" type="range" min="0" max="60" step="1" value="${v}"><div class="ticks"><span>0</span><span>10 pm</span><span>100 pm</span><span>1 nm</span></div></div>
+      <div id="live"></div>
+      <p class="note">In this model the Earth twin is lost among speckles even when nothing moves, and about 150 pm, one and a half atoms wide, loses the Jupiter twin too. NASA’s next big telescope, the Habitable Worlds Observatory, is being designed to dig deeper and to hold its optics steady to about 10 pm for minutes at a time.</p>`;
+    }, live() {
+      const W = { clear: '✓ stands out', faint: '✓ faint', lost: '✗ lost in speckles', buried: '✗ buried' };
+      let h = '<ul class="vis">';
+      for (const k in PLANETS) h += `<li><span>${PLANETS[k].label}</span><b>${judged.inHole && !judged.behind ? W[judged.all[k]] : 'outside the dark hole'}</b></li>`;
+      return [h + '</ul>'];
+    } },
+  { t: 'Seeing it for real', enter() { set({ drift: 0 }); }, body() {
+      return `<div class="real"><div><b>Real image goes here</b>Roman’s own coronagraph images. They can’t be downloaded until the NASA image sites are allowed in this project’s settings.</div></div>
+      <p>Roman’s coronagraph saw its first starlight in September 2026. It is a technology demonstration, built to show that deformable mirrors can dig a dark hole in space.</p>
+      <p>To photograph an Earth twin, the next telescope must dig about a hundred times deeper than Roman’s goal and keep its optics steadier than the width of an atom. Even then, the planet would be a single dot of light. Spread that dot into a rainbow, and gases such as oxygen, water vapour and methane would each leave their mark. What would you want one dot to tell us?</p>
+      <div class="row"><button data-act="again">Start again</button></div>`;
+    } }
+];
+const fmtPm = pm => pm === 0 ? '0 pm' : pm >= 999 ? '1 nm' : (pm < 10 ? pm.toFixed(1) : Math.round(pm)) + ' pm';
+const atomWords = pm => { const r = pm / 100; return r < 0.9 ? 'about 1/' + Math.round(1 / r) + ' of an atom’s width' : r < 1.5 ? 'about one atom’s width' : 'about ' + Math.round(r) + ' atoms wide'; };
+
+function set(o) { Object.assign(S, o); }
+function go(i) {
+  clearTimeout(timer); S.digging = false;
+  S.step = clamp(i, 0, STEPS.length - 1);
+  STEPS[S.step].enter();
+  cam.classList.toggle('tap', S.step >= 4);
+  renderCard(); update();
+}
+function renderCard() {
+  const st = STEPS[S.step];
+  $('#card').innerHTML = `<div class="prog"><span>Step ${S.step + 1} of ${STEPS.length}</span><span class="dots" aria-hidden="true">${STEPS.map((_, i) => `<i class="${i <= S.step ? 'on' : ''}"></i>`).join('')}</span></div>
+    <h2>${st.t}</h2>${st.body()}
+    <div class="nav"><button data-act="back" ${S.step === 0 ? 'disabled' : ''}>Back</button>${S.step < STEPS.length - 1 ? '<button data-act="next" id="next">Next</button>' : ''}</div>`;
+  syncCard();
+}
+function syncCard() {
+  const st = STEPS[S.step];
+  if (st.live && res) {
+    const parts = st.live();
+    [['#live', 0], ['#live2', 1]].forEach(([id, k]) => { const el = $(id); if (el && el.innerHTML !== (parts[k] || '')) el.innerHTML = parts[k] || ''; });
+  }
+  for (const b of document.querySelectorAll('#card [data-tog]')) b.setAttribute('aria-pressed', String(!!S[b.dataset.tog]));
+  for (const b of document.querySelectorAll('#card [data-kind]')) b.setAttribute('aria-pressed', String(S.kind === b.dataset.kind));
+  const rnd = $('#rnd'); if (rnd) { if (+rnd.value !== S.round) rnd.value = S.round; rnd.disabled = S.digging; $('#rndo').textContent = S.round; }
+  const dro = $('#drifto'); if (dro) dro.textContent = fmtPm(S.drift) + (S.drift ? ' (' + atomWords(S.drift) + ')' : '');
+  const dr = $('#drift'); if (dr) dr.setAttribute('aria-valuetext', fmtPm(S.drift));
+  const nx = $('#next'); if (nx) { const ready = st.ready ? st.ready() : true; nx.textContent = ready ? 'Next' : 'Skip'; nx.classList.toggle('primary', ready); }
+}
+
+function dig() {
+  S.digging = true; S.round = 0; renderCard();
+  const n = eng.rounds - 1, every = reduce ? 6 : 1;
+  const tick = () => {
+    S.round = Math.min(n, S.round + every); update();
+    if (S.round < n) timer = setTimeout(tick, reduce ? 300 : 420);
+    else { S.digging = false; S.dug = true; renderCard(); update(); }
+  };
+  timer = setTimeout(tick, 250);
+}
+
+/* ---------- events ---------- */
+$('#card').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.guess) { S.guess = +b.dataset.guess; renderCard(); drawOverlay(); return; }
+  if (b.dataset.tog) { S[b.dataset.tog] = !S[b.dataset.tog]; update(); return; }
+  if (b.dataset.kind) { S.kind = b.dataset.kind; update(); return; }
+  const a = b.dataset.act;
+  if (a === 'next') go(S.step + 1); else if (a === 'back') go(S.step - 1);
+  else if (a === 'dig') dig();
+  else if (a === 'again') { Object.assign(S, { guess: null, dug: false, marker: true, u: 6 * Math.SQRT1_2, v: -6 * Math.SQRT1_2 }); go(0); }
+});
+$('#card').addEventListener('input', e => {
+  if (e.target.id === 'rnd') { S.round = +e.target.value; update(); }
+  if (e.target.id === 'drift') { const v = +e.target.value; S.drift = v === 0 ? 0 : 10 ** (v / 20); update(); }
+});
+$('#card').addEventListener('change', e => { if (e.target.id === 'mk') { S.marker = e.target.checked; drawOverlay(); } });
+$('#train').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const el = b.dataset.el; S[el] = !S[el];
+  if (el === 'dms' && S[el] && S.round === 0 && S.dug) S.round = eng.rounds - 1;
+  update();
+});
+function movePlanet(u, v) {
+  const r = Math.hypot(u, v), lim = 11.5;
+  if (r > lim) { u *= lim / r; v *= lim / r; }
+  S.u = u; S.v = v; update();
+}
+cam.addEventListener('click', e => {
+  if (S.step < 4 || !eng) return;
+  const r = cam.getBoundingClientRect(), k = eng.M * eng.du;
+  movePlanet(((e.clientX - r.left) / r.width - 0.5) * k, ((e.clientY - r.top) / r.height - 0.5) * k);
+});
+cam.addEventListener('keydown', e => {
+  if (S.step < 4 || !eng) return;
+  const d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, -0.5], ArrowDown: [0, 0.5] }[e.key];
+  if (d) { e.preventDefault(); movePlanet(S.u + d[0], S.v + d[1]); }
+});
+const ro = new ResizeObserver(() => { if (eng) { sizeCam(); drawMeter(); } });
+ro.observe(cam); ro.observe($('#meter'));
+
+/* ---------- start ---------- */
+fetch('cgi-data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  eng = CGI(d, { M: 200, du: 0.125 });
+  off.width = off.height = eng.M; octx = off.getContext('2d'); idata = octx.createImageData(eng.M, eng.M);
+  // largest mirror movement (surface, nm) over all rounds, inside the beam
+  const buf = new Float64Array(eng.N * eng.N);
+  for (const w of [1, 2]) { eng.dmPhase(eng.rounds - 1, w, buf); for (let q = 0; q < buf.length; q++) if (eng.P[q] > 0) maxStroke = Math.max(maxStroke, Math.abs(buf[q] * NM)); }
+  RAW_DH = eng.pass({ occ: false, lyot: false, dms: false }).dh;
+  planeThumb('#t-mirror', eng.P); planeThumb('#t-lyot', eng.L); occThumb();
+  $('#loading').hidden = true;
+  sizeCam(); go(0);
+}).catch(err => { $('#loading').textContent = 'The telescope could not load. Please refresh the page.'; console.error(err); });
+}
+</script>
+</body>
+</html>
