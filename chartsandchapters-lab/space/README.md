@@ -6,7 +6,8 @@ Kept outside the wired site on purpose: nothing here is linked from the live sto
 | Mock-up | Folder | State |
 |---|---|---|
 | Make the star vanish (coronagraph) | `vanish/` | Working. Everything computed; one slot waits for Roman's real coronagraph image. |
-| Bend the light (gravitational lensing, microlensing) | not started | Needs Roman's Abell 3128 and Galactic Center images. |
+| Catch a planet you can't see (microlensing) | `microlens/` | Working. Everything computed live (lens equation + ray shooting, checked in `microlens/model/`); one slot waits for Roman's real image of the Milky Way's centre. |
+| Bend the light (galaxy-cluster lensing) | not started | Needs Roman's Abell 3128 image. |
 | Step into the deep field | not started | Needs the Hubble Ultra Deep Field image and the MUSE redshift catalogue. |
 
 Real images and catalogues can't be downloaded from this environment until these hosts are allowed
@@ -15,4 +16,4 @@ science.nasa.gov, assets.science.nasa.gov, www.stsci.edu, stsci-opo.org, esahubb
 cdn.esahubble.org, cdsarc.cds.unistra.fr.
 
 Run a mock-up locally: `python3 -m http.server` in its folder, then open http://localhost:8000/.
-(It fetches its data file, so opening index.html straight from disk will not work.)
+(The coronagraph fetches its data file, so opening its index.html straight from disk will not work.)

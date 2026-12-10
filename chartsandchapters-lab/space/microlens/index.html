@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070b">
+<title>Catch a Planet You Can't See</title>
+<meta name="claude:search" content="An interactive mock-up of gravitational microlensing, the way NASA's Roman Space Telescope will find planets: a near star bends a far star's light into two images, a planet adds a brief flicker, and a light curve shows what the telescope measures. Computed live in the browser from the lens equation, with a guess-first question, a play control, a planet picker, a sampling toggle and a path slider, in the style of a science-museum explainer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Find a planet by the way its gravity bends a far star's light, the method NASA's Roman Space Telescope will use. Everything is computed on your device from the physics of bent light.">
+<style>
+/* VOICE everyday learning: quiet, precise, a little awe
+   IDEA three linked views of one event: an impossibly sharp picture, the planet's footprint, and the brightness Roman measures
+   PICTURE the computed images of the far star around the red dwarf's Einstein ring, 4:3, as large as the screen allows
+   COLOUR space black ground, starlight ink, warm gold for the planet's light, blue and rose for the two ways of looking
+   TYPE Charts & Chapters' book serif for titles, system sans for text and figures
+   LAYOUT laptop: title row, picture + light curve left, step card + side view right. phone: title, picture + light curve (sticky), card, side view */
+:root{color-scheme:dark;--bg:#06070b;--panel:#0d1017;--panel2:#141823;--ink:#eeebe3;--muted:#a6a3ad;--line:rgba(238,235,227,.14);--gold:#ffc96b;--gold-ink:#1d1203;--amber:#cc8f24;--blue:#4a9ade;--rose:#df5f7f;--ref:#8f8c97;--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--gold);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{padding-block:clamp(18px,3vw,34px) 16px}
+.brand{margin:0 0 8px;font-size:14px;color:var(--muted)}
+h1{margin:0;font:400 clamp(36px,5.6vw,58px)/1.02 var(--serif);letter-spacing:-.02em}
+.lede{margin:10px 0 0;max-width:62ch;font-size:17px;color:var(--muted)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:36px}
+@media(min-width:880px){.stage{grid-template-columns:auto minmax(320px,1fr);gap:clamp(24px,3vw,44px);align-items:start}.scope{width:clamp(440px,calc((100svh - 330px)*4/3),700px)}}
+.sky{position:relative;aspect-ratio:4/3;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line);outline:none;touch-action:none;cursor:grab}
+.sky:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.sky canvas,.sky>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky canvas.glow{filter:blur(5px);opacity:.8;mix-blend-mode:screen;pointer-events:none}
+.sky svg text{font:12px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round}
+.sky svg text.m{fill:var(--muted)}
+.chip{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;background:rgba(6,7,11,.72);border:1px solid var(--line);font-size:13px;color:var(--ink);pointer-events:none}
+.slow{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;background:rgba(29,18,3,.8);border:1px solid var(--gold);font-size:13px;color:var(--gold);pointer-events:none}
+.scale{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--ink);text-shadow:0 0 4px #000;pointer-events:none;text-align:right}
+.scale i{display:block;height:2px;background:var(--ink);margin:0 0 4px auto;box-shadow:0 0 3px #000}
+.loupe{position:absolute;left:10px;bottom:10px;width:34%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid rgba(255,201,107,.55);background:#05060a;pointer-events:none}
+.loupe canvas,.loupe svg{position:absolute;inset:0;width:100%;height:100%}
+.loupe svg text{font:12px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#05060a;stroke-width:3px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px;background:#000}
+.curve{position:relative;height:158px;margin-top:10px;touch-action:none;cursor:ew-resize}
+.curve svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.curve text{font:12px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:var(--muted)}
+.curve text.t{fill:var(--ink)}
+.curve text.v{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:4px}
+.ctl output{min-width:7.5em;font-size:14px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.side{display:grid;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:5px}
+.dots i{width:18px;height:4px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--gold)}
+.card h2{margin:8px 0 8px;font:400 clamp(26px,3vw,32px)/1.08 var(--serif);letter-spacing:-.01em}
+.card p{margin:0 0 12px}
+.card p.note{color:var(--muted);font-size:15px}
+.reveal{border-left:3px solid var(--gold);padding:2px 0 2px 12px}
+.live{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--panel2);font-size:15px;color:var(--muted)}
+.live b{color:var(--ink);font-weight:700;white-space:nowrap}
+.live p{margin:0}
+.live p+p{margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.row button{flex:1 1 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+button{font:inherit;font-size:16px;min-height:44px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:hover{border-color:rgba(238,235,227,.34)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:700}
+button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#2a2110}
+button.picked{border-color:var(--gold);background:#2a2110}
+button.play{flex:0 0 44px;width:44px;padding:0;display:grid;place-items:center;border-radius:999px}
+button.play svg{width:18px;height:18px;fill:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.slider{display:grid;gap:4px;margin:0 0 12px}
+.slider label{font-size:15px;color:var(--muted)}
+.slider output{color:var(--ink);font-weight:700}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--gold);margin:0}
+.ctl input[type=range]{flex:1}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.real{display:grid;place-items:center;aspect-ratio:16/10;margin:0 0 12px;border-radius:12px;border:1px solid var(--line);background:repeating-linear-gradient(135deg,#0b0d13 0 10px,#0e1118 10px 20px);text-align:center;padding:16px;color:var(--muted);font-size:15px}
+.real b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.facts li{padding:8px 10px;border-radius:10px;background:var(--panel2);font-size:14px;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font:400 22px/1.1 var(--serif)}
+.sidev{margin:0}
+.sidev svg{display:block;width:100%;height:auto;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.sidev svg text{font:12px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:var(--muted)}
+.sidev svg text.t{fill:var(--ink)}
+.sidev figcaption{margin-top:6px;font-size:14px;color:var(--muted)}
+.below{border-top:1px solid var(--line);padding-block:28px 48px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.below{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.below h2{margin:0 0 10px;font:400 26px/1.1 var(--serif)}
+.below ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.below li{margin:0 0 8px}
+.below li b{color:var(--ink)}
+@media(max-width:879px){.scope{position:sticky;top:0;z-index:4;background:var(--bg);margin-inline:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)));padding:max(8px,env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 2px max(5vw,16px,env(safe-area-inset-left,0px));box-shadow:0 10px 18px -12px #000}.sky{width:min(100%,calc(31svh*4/3));margin-inline:auto}.curve{height:112px;margin-top:6px}.ctl{margin-top:0}}
+@media(max-width:600px){.card{padding:16px 14px 14px}.facts b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <p class="brand">Charts &amp; Chapters, space special edition (mock-up)</p>
+  <h1>Catch a planet you can't see</h1>
+  <p class="lede">Find a planet by the way its gravity bends a far star's light, the method NASA's Roman Space Telescope will use on hundreds of millions of stars. Everything here is computed on your device from the physics of bent light.</p>
+</div>
+
+<main class="wrap stage">
+  <section class="scope" aria-label="The event">
+    <div class="sky" id="sky" tabindex="0" role="img" aria-label="Computed picture of a far star lensed by a nearer star">
+      <canvas id="skyc"></canvas>
+      <canvas id="glow" class="glow" aria-hidden="true"></canvas>
+      <svg id="over" aria-hidden="true"></svg>
+      <span class="chip">Computed, not a photo</span>
+      <span class="slow" id="slow" hidden>slow motion</span>
+      <div class="loupe" id="loupe" hidden aria-hidden="true"><canvas id="loupec"></canvas><svg id="loupeo"></svg></div>
+      <span class="scale" id="scale"><i id="scalebar"></i><span id="scalet"></span></span>
+      <div class="loading" id="loading">Computing the lens…</div>
+    </div>
+    <div class="curve" id="curve"><svg id="csvg" role="img" aria-label="Light curve: how bright the far star looks over time"></svg></div>
+    <div class="ctl">
+      <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playi" d="M7 4.5v15l13-7.5z"/></svg></button>
+      <input type="range" id="time" min="-45" max="45" step="0.01" value="-45" aria-label="Time, in days from the moment of closest line-up">
+      <output id="timeo" for="time">day −45</output>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="card" id="card"></div>
+    <figure class="sidev">
+      <svg id="side" viewBox="0 0 360 132" role="img" aria-label="Side view of the line-up: Roman, the red dwarf with its planet, and the far star"></svg>
+      <figcaption>Side view, not to scale. The real bend is less than a thousandth of an arcsecond.</figcaption>
+    </figure>
+  </section>
+</main>
+
+<section class="wrap below">
+  <div>
+    <h2>What's real here</h2>
+    <ul>
+      <li><b>Computed.</b> For every moment, the lens equation for a star and a planet is solved exactly (a fifth-degree polynomial), and the light of the far star's whole disk is added up by tracing rays through the lens. An independent ray-tracing check agrees to better than 0.1%.</li>
+      <li><b>A typical event.</b> A red dwarf of half the Sun's mass, about 20,000 light-years away, passes in front of a sun-like star about 26,000 light-years away in the Milky Way's bulge. Its Einstein ring is 0.41 thousandths of an arcsecond across in radius, 2.5 times the Earth–Sun distance at the red dwarf, and the far star takes 30 days to cross that radius. The planet sits 3.2 times the Earth–Sun distance from its star, as seen from here.</li>
+      <li><b>Drawn bigger.</b> In the big picture, both stars are drawn 60 times larger than life so you can see them. The zoom box and the lone planet show the far star at its true size.</li>
+      <li><b>Simplified.</b> Straight-line motion; the planet does not move during the event; no light from the red dwarf in the brightness; no measurement noise. The far star's disk darkens toward its edge by a simple law.</li>
+      <li><b>Chances.</b> "About 1 in 90" and the like come from 2,000 to 6,000 random paths across the ring for each planet, each light curve computed in full, counting a flicker of 5% or more.</li>
+      <li><b>Colour.</b> Star colours roughly follow their temperatures. This is not a photograph.</li>
+      <li><b>Not yet.</b> The real Roman image is a placeholder until it can be downloaded.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://doi.org/10.1126/science.84.2188.506">Einstein 1936, Lens-like action of a star by the deviation of light in the gravitational field</a> (Science 84, 506): he thought there was "no great chance" of seeing it.</li>
+      <li><a href="https://ui.adsabs.harvard.edu/abs/1986ApJ...304....1P">Paczyński 1986</a> (ApJ 304, 1): the brightening curve of one star lensing another.</li>
+      <li><a href="https://ui.adsabs.harvard.edu/abs/1991ApJ...374L..37M">Mao &amp; Paczyński 1991</a> and <a href="https://ui.adsabs.harvard.edu/abs/1992ApJ...396..104G">Gould &amp; Loeb 1992</a>: finding planets this way.</li>
+      <li><a href="https://ui.adsabs.harvard.edu/abs/1990A%26A...236..311W">Witt 1990</a> (A&amp;A 236, 311): the lens equation of a star and planet as a polynomial. <a href="https://ui.adsabs.harvard.edu/abs/2006ApJ...638.1080H">Han 2006</a> (ApJ 638, 1080): the size of a planet's caustic.</li>
+      <li><a href="https://arxiv.org/abs/1002.0332">Gaudi 2012, Microlensing surveys for exoplanets</a> (ARA&amp;A 50, 411): a review.</li>
+      <li><a href="https://arxiv.org/abs/1808.02490">Penny et al. 2019</a> (ApJS 241, 3): about 1,400 bound planets predicted for Roman, down to a tenth of Earth's mass.</li>
+      <li><a href="https://arxiv.org/abs/2006.10760">Johnson et al. 2020</a> (AJ 160, 123): about 250 free-floating planets predicted, down to the mass of Mars.</li>
+      <li><a href="https://arxiv.org/abs/2009.12377">Mróz et al. 2020</a> (ApJL 903, L11): a candidate rogue planet from a 42-minute event.</li>
+      <li><a href="https://roman-docs.stsci.edu/roman-community-defined-surveys/galactic-bulge-time-domain-survey">Roman Galactic Bulge Time-Domain Survey (STScI)</a>: a look every 12 minutes for about 70 days at a stretch; <a href="https://science.nasa.gov/mission/roman-space-telescope/galactic-bulge-time-domain-survey/">NASA</a>: hundreds of millions of stars.</li>
+    </ul>
+  </div>
+</section>
+
+<script src="lens-engine.js"></script>
+<script>
+(() => {
+'use strict';
+const ML = window.MicroLens;
+const $ = id => document.getElementById(id);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const minus = s => String(s).replace(/-/g, '−');
+
+/* ---------- the event (see "What's real here") ---------- */
+const SYS = { s: 1.3, ang: Math.PI / 6, rho: 0.0014, tE: 30, limb: 0.5, vis: 60, rhoL: 9.0e-4, RE_AU: 2.47 };
+const XC = SYS.s - 1 / SYS.s, CA = Math.cos(SYS.ang), SA = Math.sin(SYS.ang);
+const TB = XC * CA * SYS.tE;          // the day the far star crosses the planet's caustic
+const B0 = -XC * SA;                  // path offset that runs through the caustic's centre
+const PL = {
+  earth:   { q: 6.0e-6,  name: 'Earth',   zoomH: 10, loupe: 0.014, ffpH: 5,  chance: 'about 1 in 90' },
+  neptune: { q: 1.03e-4, name: 'Neptune', zoomH: 30, loupe: 0.05,  ffpH: 18, chance: 'about 1 in 16' },
+  jupiter: { q: 1.91e-3, name: 'Jupiter', zoomH: 90, loupe: 0.21,  ffpH: 72, chance: 'about 3 in 10' },
+};
+const STAR = [255, 241, 222], LENS = [255, 178, 110], BRIGHT = [255, 201, 107], DIM = [111, 168, 255], LBG = [5, 6, 10];
+
+const S = { step: 0, planet: null, pick: 'earth', ffp: false, u0: -B0, d: 0, t: -45, playing: false, sampling: 'night', guess: null, toggled: false, moved: false };
+
+/* ---------- scene: what is in front of what ---------- */
+function scene() {
+  if (S.ffp) {
+    const P = PL[S.pick], sq = Math.sqrt(P.q);
+    return { kind: 'ffp', key: 'ffp:' + S.pick, masses: [{ m: 1, x: 0, y: 0 }], vx: 0, vy: 0, vh: 2.4, rDraw: SYS.rho / sq, tE: SYS.tE * sq, b: -0.25, zc: 0, zh: P.ffpH, slowC: 0, slowH: P.ffpH, P };
+  }
+  if (!S.planet) {
+    const u0 = S.u0;
+    return { kind: 'single', key: 'single', masses: [{ m: 1, x: 0, y: 0 }], vx: 0.15, vy: 0, vh: 2.0, rDraw: SYS.rho * SYS.vis, tE: SYS.tE, b: -u0, zc: null, zh: 0, slowC: 0, slowH: Math.max(4, 2.5 * u0 * SYS.tE * 24) };
+  }
+  const P = PL[S.planet], q = P.q;
+  return { kind: 'planet', key: 'planet:' + S.planet, masses: [{ m: 1 / (1 + q), x: 0, y: 0 }, { m: q / (1 + q), x: SYS.s, y: 0 }], vx: 0.15, vy: 0, vh: 2.0, rDraw: SYS.rho * SYS.vis, tE: SYS.tE, b: B0 + S.d, zc: TB, zh: P.zoomH, slowC: TB, slowH: P.zoomH, P };
+}
+const srcAt = (sc, t) => { const u = t / sc.tE; return [-sc.b * SA + u * CA, sc.b * CA + u * SA]; };
+
+/* ---------- light curves ---------- */
+const curves = new Map(), lenses = {}, lastFor = {};
+let curveJob = null, curveIds = 0;
+function pack(T, A, A0) {
+  const n = T.length, t = Float64Array.from(T), a = Float64Array.from(A), a0 = Float64Array.from(A0);
+  let peak = 0, tp = 0, amax = 1; const dur = { 1: 0, 5: 0, 10: 0 };
+  for (let i = 0; i < n; i++) {
+    const dv = a[i] / a0[i] - 1;
+    if (Math.abs(dv) > Math.abs(peak)) { peak = dv; tp = t[i]; }
+    if (a[i] > amax) amax = a[i];
+    if (i) { const d1 = Math.abs(a[i - 1] / a0[i - 1] - 1), dt = t[i] - t[i - 1]; for (const k in dur) if (Math.abs(dv) > k / 100 && d1 > k / 100) dur[k] += dt; }
+  }
+  return { T: t, A: a, A0: a0, peak, tp, dur, amax, id: ++curveIds };
+}
+function singleCurve(u0) {
+  const T = [], A = [];
+  for (let u = -1.6; u <= 1.6;) {
+    const r = Math.hypot(u0, u);
+    T.push(u * SYS.tE); A.push(ML.singleLens(r, SYS.rho, SYS.limb));
+    u += Math.max(SYS.rho / 6, Math.min(0.002, 0.06 * r));
+  }
+  return pack(T, A, A);
+}
+function ffpCurve(sc) {
+  const T = [], A = [], u0 = Math.abs(sc.b), rho = sc.rDraw;
+  for (let t = -48; t <= 48;) {
+    const r = Math.hypot(u0, t / sc.tE);
+    T.push(t); A.push(ML.singleLens(r, rho, SYS.limb));
+    t += Math.min(0.05, Math.max(rho / 8, 0.04 * r) * sc.tE);
+  }
+  return pack(T, A, A.map(() => 1));
+}
+const keyOf = sc => sc.kind === 'single' ? 'single:' + sc.b.toFixed(5) : sc.kind === 'ffp' ? sc.key : sc.key + ':' + sc.b.toFixed(6);
+function planetCurve(p, b, then) {
+  const key = 'planet:' + p + ':' + b.toFixed(6);
+  if (curves.has(key)) return (lastFor[p] = curves.get(key));
+  if (curveJob && curveJob.key === key) return null;
+  const L = lenses[p] || (lenses[p] = ML.Lens(PL[p].q, SYS.s));
+  curveJob = { key };
+  runJob('curve', ML.lightCurveGen(L, { rho: SYS.rho, angle: SYS.ang, cx: -b * SA, cy: b * CA, U: 1.6 }), r => {
+    curves.set(key, pack(r.pts.map(x => x[0] * SYS.tE), r.pts.map(x => x[1]), r.pts.map(x => x[2])));
+    if (curveJob && curveJob.key === key) curveJob = null;
+    if (then) then(); chartSig = ''; invalidate(); renderCard(false);
+  });
+  return null;
+}
+function curveFor(sc) {
+  const key = keyOf(sc);
+  if (curves.has(key)) return curves.get(key);
+  if (sc.kind === 'single') { const c = singleCurve(-sc.b); curves.set(key, c); return c; }
+  if (sc.kind === 'ffp') { const c = ffpCurve(sc); curves.set(key, c); return c; }
+  const c = planetCurve(S.planet, sc.b);
+  if (c) return c;
+  const old = lastFor[S.planet];          // while the new path computes, show the last one, faded
+  return old ? Object.assign({}, old, { stale: true, id: old.id + 0.5 }) : null;
+}
+function valueAt(c, t) {
+  const T = c.T, n = T.length;
+  if (t <= T[0]) return [c.A[0], c.A0[0]];
+  if (t >= T[n - 1]) return [c.A[n - 1], c.A0[n - 1]];
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] < t) lo = m; else hi = m; }
+  const f = (t - T[lo]) / (T[hi] - T[lo]);
+  return [c.A[lo] + f * (c.A[hi] - c.A[lo]), c.A0[lo] + f * (c.A0[hi] - c.A0[lo])];
+}
+
+/* ---------- slices of work between frames ---------- */
+const jobs = new Map(); let pumping = false;
+function runJob(name, it, done) { jobs.set(name, { it, done }); if (!pumping) { pumping = true; setTimeout(pump, 0); } }
+function pump() {
+  const t0 = performance.now();
+  for (const [name, j] of jobs) {
+    let r;
+    while (performance.now() - t0 < 14) { r = j.it.next(); if (r.done) break; }
+    if (r && r.done) { jobs.delete(name); j.done(r.value); }
+    if (performance.now() - t0 >= 14) break;
+  }
+  if (jobs.size) setTimeout(pump, 0); else pumping = false;
+}
+
+/* ---------- the planet's footprint and caustic ---------- */
+const feet = {}, caus = {};
+function footFor(p) {
+  if (feet[p]) return feet[p];
+  const P = PL[p], N = 168, cv = document.createElement('canvas');
+  cv.width = cv.height = N;
+  const cx = cv.getContext('2d'), img = cx.createImageData(N, N), buf = new Float32Array(N * N);
+  const f = feet[p] = { N, cv, rows: 0 };
+  const it = ML.footprintGen(ML.Lens(P.q, SYS.s), XC, 0, P.loupe, N, buf);
+  const colour = dv => {
+    let c = null, k = 0;
+    if (dv > 0) { k = clamp(Math.log10(dv / 0.01) / 2, 0, 1); c = BRIGHT; }
+    else if (dv < 0) { k = clamp(Math.log10(-dv / 0.01) / Math.log10(20), 0, 1); c = DIM; }
+    return c ? [LBG[0] + k * (c[0] - LBG[0]), LBG[1] + k * (c[1] - LBG[1]), LBG[2] + k * (c[2] - LBG[2])] : LBG;
+  };
+  const rowIt = (function* () {
+    let r;
+    while (!(r = it.next()).done) {
+      const j = r.value;
+      for (let i = 0; i < N; i++) { const c = colour(buf[j * N + i]), o = 4 * (j * N + i); img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255; }
+      cx.putImageData(img, 0, 0, 0, j, N, 1); f.rows = j + 1;
+      if (j % 6 === 5) loupeDirty = true, invalidate();
+      yield j;
+    }
+  })();
+  runJob('foot:' + p, rowIt, () => { f.done = true; loupeDirty = true; invalidate(); });
+  return f;
+}
+function causticFor(p) {
+  if (caus[p]) return caus[p];
+  const q = PL[p].q, w = 4 * Math.sqrt(q) / (SYS.s * Math.sqrt(SYS.s * SYS.s - 1));
+  return (caus[p] = ML.causticLines(ML.Lens(q, SYS.s), 4000, 0.25 * w));
+}
+
+/* ---------- the picture ---------- */
+const sky = $('sky'), skyC = $('skyc'), glowC = $('glow'), over = $('over'), loupe = $('loupe'), loupeC = $('loupec'), loupeO = $('loupeo');
+const sctx = skyC.getContext('2d'), gctx = glowC.getContext('2d'), lctx = loupeC.getContext('2d');
+let skyCss = 0, skyImg = null, skyMap = null, skyKey = '', loupeDirty = true;
+function sizeSky() {
+  const w = Math.round(sky.getBoundingClientRect().width);
+  if (w < 20 || w === skyCss) return false;
+  skyCss = w;
+  skyC.width = Math.min(1400, 2 * w); skyC.height = Math.round(skyC.width * 0.75);
+  glowC.width = Math.round(w / 2); glowC.height = Math.round(w * 0.375);
+  skyImg = sctx.createImageData(skyC.width, skyC.height); skyKey = '';
+  const lw = Math.round(w * 0.34) * 2; loupeC.width = loupeC.height = lw; loupeDirty = true;
+  return true;
+}
+function renderSky(sc, src) {
+  const W = skyC.width, H = skyC.height, key = sc.key + '|' + W;
+  if (key !== skyKey) { skyMap = ML.lensMap(sc.masses, sc.vx, sc.vy, sc.vh, W, H); skyKey = key; }
+  const d = skyImg.data, map = skyMap, inv = 1 / (sc.rDraw * sc.rDraw), g = SYS.limb, sx = src[0], sy = src[1];
+  for (let p = 0, k = 0, o = 0, n = W * H; p < n; p++, k += 2, o += 4) {
+    const dx = map[k] - sx, dy = map[k + 1] - sy, q = (dx * dx + dy * dy) * inv;
+    if (q < 1) { const I = 1 - g * (1 - Math.sqrt(1 - q)); d[o] = STAR[0] * I; d[o + 1] = STAR[1] * I; d[o + 2] = STAR[2] * I; }
+    else { d[o] = d[o + 1] = d[o + 2] = 0; }
+    d[o + 3] = 255;
+  }
+  sctx.putImageData(skyImg, 0, 0);
+  if (sc.kind !== 'ffp') {                        // the red dwarf, in front: its own light, not lensed
+    const k = W / (2 * sc.vh), x = (0 - sc.vx + sc.vh) * k, y = (sc.vy + 0.75 * sc.vh) * k, r = Math.max(2.5, SYS.rhoL * SYS.vis * k);
+    const gr = sctx.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, 'rgba(255,190,130,.95)'); gr.addColorStop(0.75, 'rgba(255,160,90,.75)'); gr.addColorStop(1, 'rgba(255,140,70,0)');
+    sctx.fillStyle = gr; sctx.beginPath(); sctx.arc(x, y, r, 0, 7); sctx.fill();
+  }
+  gctx.clearRect(0, 0, glowC.width, glowC.height);
+  gctx.drawImage(skyC, 0, 0, glowC.width, glowC.height);
+}
+const f1 = x => Math.round(x * 10) / 10;
+function renderOverlay(sc, src) {
+  const W = skyCss, H = Math.round(W * 0.75), k = W / (2 * sc.vh);
+  const X = x => f1((x - sc.vx + sc.vh) * k), Y = y => f1((sc.vy + 0.75 * sc.vh - y) * k);
+  over.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let s = `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(255,201,107,.75)"/></marker></defs>`;
+  s += `<circle cx="${X(0)}" cy="${Y(0)}" r="${f1(k)}" fill="none" stroke="rgba(238,235,227,.28)" stroke-dasharray="3 5"/>`;
+  const a = srcAt(sc, -2.4 * sc.tE), b = srcAt(sc, 2.4 * sc.tE);
+  s += `<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="rgba(255,201,107,.42)" stroke-dasharray="5 5"/>`;
+  const e = srcAt(sc, (S.ffp ? 1.9 : 1.55) * sc.tE), e0 = srcAt(sc, (S.ffp ? 1.6 : 1.3) * sc.tE);
+  s += `<line x1="${X(e0[0])}" y1="${Y(e0[1])}" x2="${X(e[0])}" y2="${Y(e[1])}" stroke="rgba(255,201,107,.75)" marker-end="url(#ar)"/>`;
+  const ra = 2.2;                                   // ring label angle
+  s += `<text x="${X(Math.cos(ra) * 1.04)}" y="${Y(Math.sin(ra) * 1.04)}" text-anchor="end" class="m">Einstein ring</text>`;
+  if (sc.kind === 'planet') {
+    const lines = causticFor(S.planet);
+    for (const l of lines) {
+      const pts = l.filter(p => p[0] > sc.vx - sc.vh && p[0] < sc.vx + sc.vh).map(p => X(p[0]) + ',' + Y(p[1]));
+      if (pts.length > 1) s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#ffc96b" stroke-width="1.2"/>`;
+    }
+    const P = sc.P, hw = Math.max(5, P.loupe * k);
+    s += `<rect x="${f1(X(XC) - hw)}" y="${f1(Y(0) - hw)}" width="${f1(2 * hw)}" height="${f1(2 * hw)}" fill="none" stroke="rgba(255,201,107,.7)"/>`;
+    const lw = Math.round(W * 0.34);
+    s += `<line x1="${f1(X(XC) - hw)}" y1="${f1(Y(0) + hw)}" x2="${10 + lw}" y2="${H - 10 - lw}" stroke="rgba(255,201,107,.45)"/>`;
+    s += `<circle cx="${X(SYS.s)}" cy="${Y(0)}" r="4.5" fill="none" stroke="#eeebe3" stroke-width="1.2"/>`;
+    s += `<text x="${f1(X(SYS.s) + 10)}" y="${f1(Y(0) + 4)}">planet</text>`;
+  }
+  if (sc.kind === 'ffp') {
+    s += `<circle cx="${X(0)}" cy="${Y(0)}" r="4.5" fill="none" stroke="#eeebe3" stroke-width="1.2"/>`;
+    s += `<text x="${X(0)}" y="${f1(Y(0) + 20)}" text-anchor="middle">lone planet</text>`;
+  } else s += `<text x="${X(0)}" y="${f1(Y(0) + 18)}" text-anchor="middle">red dwarf</text>`;
+  // where the far star really is
+  const r = sc.rDraw * k, sx = X(src[0]), sy = Y(src[1]);
+  const inside = sx > -r && sx < W + r && sy > -r && sy < H + r;
+  if (inside) {
+    s += `<circle cx="${sx}" cy="${sy}" r="${f1(Math.max(r, 3))}" fill="none" stroke="rgba(255,255,255,.6)" stroke-dasharray="2 3"/>`;
+    const near = Math.hypot(src[0], src[1]) < (sc.kind === 'ffp' ? sc.rDraw + 0.9 : 0.35);
+    if ((S.step <= 1 || sc.kind === 'ffp') && !near) s += `<text x="${f1(sx + Math.max(r, 3) + 5)}" y="${f1(sy + 4)}" class="m">${sc.kind === 'ffp' ? 'far star, true size' : 'where the far star really is'}</text>`;
+  } else {
+    const cx = clamp(sx, 14, W - 14), cy = clamp(sy, 14, H - 14), ang = Math.atan2(sy - cy, sx - cx);
+    s += `<g transform="translate(${f1(cx)} ${f1(cy)}) rotate(${f1(ang * 180 / Math.PI)})"><path d="M6 0L-4 -5L-4 5z" fill="rgba(255,241,222,.8)"/></g>`;
+    const tx = clamp(cx, 70, W - 70), ty = cy < H / 2 ? cy + 18 : cy - 10;
+    const t = S.t, dt = t < 0 ? 'arriving' : 'leaving';
+    s += `<text x="${f1(tx)}" y="${f1(ty)}" text-anchor="middle" class="m">far star (${dt})</text>`;
+  }
+  over.innerHTML = s;
+  // scale bar: the Earth–Sun distance at the red dwarf, or a smaller length around the lone planet
+  let len, label;
+  if (sc.kind === 'ffp') {
+    const RE_km = Math.sqrt(sc.P.q) * SYS.RE_AU * 1.496e8;
+    const opts = [[384400, 'Earth–Moon distance'], [1e6, '1 million km'], [5e6, '5 million km'], [1.496e7, '0.1 Earth–Sun distance']];
+    let best = opts[0]; for (const o of opts) { const f = o[0] / RE_km / (2 * sc.vh); if (f > 0.08 && f < 0.3) best = o; }
+    len = best[0] / RE_km * k; label = best[1] + ', at the planet';
+  } else { len = k / SYS.RE_AU; label = 'Earth–Sun distance, at the red dwarf'; }
+  $('scalebar').style.width = f1(len) + 'px'; $('scalet').innerHTML = label.replace(', ', '<br>');
+}
+function renderLoupe(sc, src) {
+  const show = sc.kind === 'planet' && S.step >= 2;
+  loupe.hidden = !show;
+  if (!show) return;
+  const P = sc.P, f = footFor(S.planet), N = loupeC.width, css = N / 2;
+  lctx.imageSmoothingEnabled = true;
+  lctx.fillStyle = '#05060a'; lctx.fillRect(0, 0, N, N);
+  lctx.drawImage(f.cv, 0, 0, f.N, f.N, 0, 0, N, N);
+  loupeDirty = false;
+  const k = css / (2 * P.loupe), X = x => f1((x - XC + P.loupe) * k), Y = y => f1((P.loupe - y) * k);
+  let s = '';
+  for (const l of causticFor(S.planet)) {
+    const pts = l.filter(p => Math.abs(p[0] - XC) < 1.2 * P.loupe && Math.abs(p[1]) < 1.2 * P.loupe).map(p => X(p[0]) + ',' + Y(p[1]));
+    if (pts.length > 1) s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#fff6e4" stroke-width="1"/>`;
+  }
+  const a = srcAt(sc, (TB / SYS.tE - 2 * P.loupe) * sc.tE), b = srcAt(sc, (TB / SYS.tE + 2 * P.loupe) * sc.tE);
+  s += `<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="rgba(255,255,255,.55)" stroke-dasharray="4 4"/>`;
+  const r = Math.max(1.6, SYS.rho * k);
+  if (Math.abs(src[0] - XC) < 1.3 * P.loupe && Math.abs(src[1]) < 1.3 * P.loupe)
+    s += `<circle cx="${X(src[0])}" cy="${Y(src[1])}" r="${f1(r)}" fill="rgb(${STAR})" stroke="#000" stroke-width=".8"/>`;
+  const zoom = Math.round((2 * sc.vh) / (2 * P.loupe) * 0.34);
+  s += `<text x="7" y="16">zoom ×${zoom}</text>`;
+  if (!f.done) s += `<text x="7" y="${f1(css - 8)}" style="fill:var(--muted)">mapping…</text>`;
+  loupeO.setAttribute('viewBox', `0 0 ${css} ${css}`);
+  loupeO.innerHTML = s;
+}
+
+/* ---------- the light curve ---------- */
+const csvg = $('csvg'), curveEl = $('curve');
+let chartSig = '', CG = null;
+const nightTimes = c0 => { const out = []; for (let t = c0 - 0.5 - 60; t <= 45; t += 1) if (t >= -45) out.push(t); return out; };
+function geom(sc) {
+  const r = curveEl.getBoundingClientRect(), W = Math.max(220, Math.round(r.width)), H = Math.max(90, Math.round(r.height));
+  const zoom = sc.zc != null && S.step >= 2;
+  const gap = 14, narrow = W < 460;
+  const mw = zoom ? Math.round((W - gap) * 0.58) : W;
+  return { W, H, zoom, narrow, m: { x0: 34, x1: mw - 4, y0: 20, y1: H - 18 }, z: zoom ? { x0: mw + gap + (narrow ? 30 : 34), x1: W - 4, y0: 20, y1: H - 18 } : null };
+}
+function logTicks(top) {
+  const all = [1, 1.5, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
+  let t = all.filter(v => v <= top);
+  if (t.length > 5) t = t.filter(v => [1, 2, 5].includes(v / Math.pow(10, Math.floor(Math.log10(v) + 1e-9))));
+  if (t.length > 5) t = t.filter(v => Math.log10(v) % 1 === 0);
+  return t;
+}
+function spaced(ticks, Y) { const out = []; let last = Infinity; for (const v of ticks) { const y = Y(v); if (Math.abs(last - y) >= 15) { out.push(v); last = y; } } return out; }
+function niceLin(lo, hi, n) {
+  const step0 = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(step0))), m = step0 / p;
+  const step = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p, out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+function pathOf(T, Y, i0, i1, X, Yf) {
+  let s = '', col = null, mn = 0, mx = 0, imn = 0, imx = 0;
+  const flush = () => { const a = imn <= imx ? [mn, mx] : [mx, mn]; s += (s ? 'L' : 'M') + col + ' ' + f1(a[0]); if (a[1] !== a[0]) s += 'L' + col + ' ' + f1(a[1]); };
+  for (let i = i0; i < i1; i++) {
+    const px = Math.round(X(T[i]) * 2) / 2, py = Yf(Y[i]);
+    if (px !== col) { if (col !== null) flush(); col = px; mn = mx = py; imn = imx = i; }
+    else { if (py < mn) { mn = py; imn = i; } if (py > mx) { mx = py; imx = i; } }
+  }
+  if (col !== null) flush();
+  return s;
+}
+const lb = (T, t) => { let lo = 0, hi = T.length; while (lo < hi) { const m = (lo + hi) >> 1; if (T[m] < t) lo = m + 1; else hi = m; } return lo; };
+function renderChart(sc, c) {
+  const g = geom(sc), sig = [keyOf(sc), c ? c.id : 0, S.step, g.W, g.H, g.zoom].join('|');
+  if (sig === chartSig) return;
+  chartSig = sig; CG = null;
+  if (!c) { csvg.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`); csvg.innerHTML = `<text class="t" x="${g.W / 2}" y="${g.H / 2}" text-anchor="middle">Computing the light curve…</text>`; return; }
+  const m = g.m, two = sc.kind !== 'single';
+  const top = Math.max(2.2, c.amax * 1.12), ly = Math.log10(top);
+  const Xm = t => m.x0 + (t + 45) / 90 * (m.x1 - m.x0), Ym = A => m.y1 - Math.log10(Math.max(1, A)) / ly * (m.y1 - m.y0);
+  let s = `<defs><clipPath id="cm"><rect x="${m.x0}" y="${m.y0 - 4}" width="${m.x1 - m.x0}" height="${m.y1 - m.y0 + 8}"/></clipPath>`;
+  if (g.z) s += `<clipPath id="cz"><rect x="${g.z.x0}" y="${g.z.y0 - 4}" width="${g.z.x1 - g.z.x0}" height="${g.z.y1 - g.z.y0 + 8}"/></clipPath>`;
+  s += `</defs>`;
+  // main panel
+  for (const v of spaced(logTicks(top), Ym)) s += `<line x1="${m.x0}" x2="${m.x1}" y1="${f1(Ym(v))}" y2="${f1(Ym(v))}" stroke="rgba(238,235,227,.08)"/><text x="${m.x0 - 5}" y="${f1(Ym(v) + 4)}" text-anchor="end">${v}×</text>`;
+  const dt = g.narrow ? 30 : 15;
+  for (let t = -45 + (45 % dt); t <= 45; t += dt) s += `<text x="${f1(Xm(t))}" y="${g.H - 3}" text-anchor="middle">${t === 0 ? 'day 0' : minus((t > 0 ? '+' : '') + t + ' d')}</text>`;
+  const i0 = 0, i1 = c.T.length;
+  if (two) s += `<path d="${pathOf(c.T, c.A0, i0, i1, Xm, Ym)}" fill="none" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="4 3" clip-path="url(#cm)"/>`;
+  s += `<path d="${pathOf(c.T, c.A, i0, i1, Xm, Ym)}" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cm)"/>`;
+  // title / legend row
+  if (two) {
+    const lab = sc.kind === 'ffp' ? 'with lone planet' : 'with planet', lab0 = sc.kind === 'ffp' ? 'no lens' : 'star alone';
+    s += `<line x1="${m.x0}" x2="${m.x0 + 16}" y1="8" y2="8" stroke="var(--amber)" stroke-width="2"/><text class="t" x="${m.x0 + 21}" y="12">${lab}</text>`;
+    const off = m.x0 + 30 + lab.length * 6.4;
+    s += `<line x1="${off}" x2="${off + 16}" y1="8" y2="8" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="4 3"/><text class="t" x="${off + 21}" y="12">${lab0}</text>`;
+  } else s += `<text class="t" x="${m.x0}" y="12">How bright the far star looks</text>`;
+  // zoom panel
+  let Xz = null, Yz = null;
+  if (g.z) {
+    const z = g.z, h = sc.zh, days = h >= 48;
+    const ta = sc.zc - h / 24, tb = sc.zc + h / 24, j0 = Math.max(0, lb(c.T, ta) - 1), j1 = Math.min(c.T.length, lb(c.T, tb) + 1);
+    let lo = Infinity, hi = -Infinity;
+    for (let i = j0; i < j1; i++) { lo = Math.min(lo, c.A[i], c.A0[i]); hi = Math.max(hi, c.A[i], c.A0[i]); }
+    const pad = (hi - lo) * 0.1 + 0.02; lo -= pad; hi += pad;
+    Xz = t => z.x0 + (t - ta) / (tb - ta) * (z.x1 - z.x0); Yz = A => z.y1 - (A - lo) / (hi - lo) * (z.y1 - z.y0);
+    for (const v of spaced(niceLin(lo, hi, 3), Yz)) s += `<line x1="${z.x0}" x2="${z.x1}" y1="${f1(Yz(v))}" y2="${f1(Yz(v))}" stroke="rgba(238,235,227,.08)"/><text x="${z.x0 - 5}" y="${f1(Yz(v) + 4)}" text-anchor="end">${v}×</text>`;
+    const unit = days ? 24 : 1, ticks = [-h, 0, h];
+    for (const v of ticks) s += `<text x="${f1(Xz(sc.zc + v / 24))}" y="${g.H - 3}" text-anchor="${v < 0 ? 'start' : v > 0 ? 'end' : 'middle'}">${v === 0 ? '0' : minus((v > 0 ? '+' : '-') + Math.abs(v / unit)) + (days ? ' d' : ' h')}</text>`;
+    s += `<rect x="${z.x0}" y="${z.y0}" width="${z.x1 - z.x0}" height="${z.y1 - z.y0}" fill="none" stroke="rgba(255,201,107,.25)"/>`;
+    if (two) s += `<path d="${pathOf(c.T, c.A0, j0, j1, Xz, Yz)}" fill="none" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="4 3" clip-path="url(#cz)"/>`;
+    s += `<path d="${pathOf(c.T, c.A, j0, j1, Xz, Yz)}" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cz)"/>`;
+    s += `<text class="t" x="${z.x0}" y="12">Zoom: ${days ? (2 * h / 24).toFixed(0) + ' days' : 2 * h + ' hours'}</text>`;
+    // mark the zoom window on the main panel
+    s += `<rect x="${f1(Xm(ta))}" y="${m.y0}" width="${f1(Math.max(2, Xm(tb) - Xm(ta)))}" height="${m.y1 - m.y0}" fill="rgba(255,201,107,.07)" stroke="rgba(255,201,107,.25)"/>`;
+  }
+  s += `<path id="cs-night" fill="none" stroke="var(--rose)" stroke-width="6" stroke-linecap="round"/><path id="cs-roman" fill="none" stroke="var(--blue)" stroke-width="3.4" stroke-linecap="round"/>`;
+  s += `<g id="cs-cur"></g>`;
+  csvg.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`);
+  csvg.innerHTML = s;
+  csvg.style.opacity = c.stale ? .45 : 1;
+  CG = { g, Xm, Ym, Xz, Yz, sc, c, night: sc.zc != null ? nightTimes(sc.zc) : [], ta: g.z ? sc.zc - sc.zh / 24 : 0, tb: g.z ? sc.zc + sc.zh / 24 : 0 };
+}
+function renderCursor() {
+  if (!CG) return;
+  const { g, Xm, Ym, Xz, Yz, c } = CG, t = S.t, v = valueAt(c, t)[0];
+  let s = `<line x1="${f1(Xm(t))}" x2="${f1(Xm(t))}" y1="${g.m.y0}" y2="${g.m.y1}" stroke="rgba(238,235,227,.45)"/><circle cx="${f1(Xm(t))}" cy="${f1(Ym(v))}" r="4" fill="var(--amber)" stroke="var(--bg)" stroke-width="2"/>`;
+  const lx = Xm(t) > (g.m.x0 + g.m.x1) / 2 ? Xm(t) - 6 : Xm(t) + 6, anchor = Xm(t) > (g.m.x0 + g.m.x1) / 2 ? 'end' : 'start';
+  s += `<text class="v" x="${f1(lx)}" y="${g.m.y0 + 12}" text-anchor="${anchor}">${fmtX(v)}</text>`;
+  if (Xz && t >= CG.ta && t <= CG.tb) s += `<line x1="${f1(Xz(t))}" x2="${f1(Xz(t))}" y1="${g.z.y0}" y2="${g.z.y1}" stroke="rgba(238,235,227,.45)"/><circle cx="${f1(Xz(t))}" cy="${f1(Yz(v))}" r="4" fill="var(--amber)" stroke="var(--bg)" stroke-width="2"/>`;
+  $('cs-cur').innerHTML = s;
+  // the looks so far
+  const showS = S.step === 3 && CG.sc.kind === 'planet' && !c.stale;
+  let n = '', r = '';
+  if (showS && S.sampling === 'night') {
+    for (const tk of CG.night) { if (tk > t) break; const a = valueAt(c, tk)[0]; n += `M${f1(Xm(tk))} ${f1(Ym(a))}h0`; if (Xz && tk >= CG.ta && tk <= CG.tb) n += `M${f1(Xz(tk))} ${f1(Yz(a))}h0`; }
+  }
+  if (showS && S.sampling === 'roman' && Xz) {
+    for (let tk = CG.ta; tk <= Math.min(t, CG.tb); tk += 12 / 1440) { const a = valueAt(c, tk)[0]; r += `M${f1(Xz(tk))} ${f1(Yz(a))}h0`; }
+  }
+  $('cs-night').setAttribute('d', n); $('cs-roman').setAttribute('d', r);
+}
+function looks(c, kind) {
+  const memo = c._looks || (c._looks = {});
+  if (memo[kind]) return memo[kind];
+  let n = 0, hit = 0;
+  if (kind === 'night') { for (const tk of nightTimes(TB)) { n++; const v = valueAt(c, tk); if (Math.abs(v[0] / v[1] - 1) >= 0.05) hit++; } }
+  else { for (let tk = -45; tk <= 45; tk += 12 / 1440) { n++; const v = valueAt(c, tk); if (Math.abs(v[0] / v[1] - 1) >= 0.05) hit++; } }
+  return (memo[kind] = { n, hit });
+}
+
+/* ---------- side view ---------- */
+function renderSide(sc, src) {
+  const W = 360, ax = 64, xR = 26, xL = 222, xS = 334;
+  const u = Math.hypot(src[0], src[1]), lone = sc.kind === 'ffp';
+  const shown = Math.min(u, 2.2), ys = ax - 9 - shown * 15;
+  const tp = (shown + Math.sqrt(shown * shown + 4)) / 2, tm = (Math.sqrt(shown * shown + 4) - shown) / 2;
+  const hp = ax - 8 - tp * 9, hm = ax + 8 + tm * 9;
+  let s = `<line x1="${xR}" x2="${xS}" y1="${ax}" y2="${ax}" stroke="rgba(238,235,227,.18)" stroke-dasharray="2 4"/>`;
+  const bright = Math.min(1, 0.35 + 0.65 * (1 - Math.min(u, 1.5) / 1.5));
+  s += `<path d="M${xS} ${f1(ys)}L${xL} ${f1(hp)}L${xR + 12} ${ax}" fill="none" stroke="rgba(255,241,222,${bright.toFixed(2)})" stroke-width="1.2"/>`;
+  s += `<path d="M${xS} ${f1(ys)}L${xL} ${f1(hm)}L${xR + 12} ${ax}" fill="none" stroke="rgba(255,241,222,${(bright * 0.6).toFixed(2)})" stroke-width="1.2"/>`;
+  s += `<rect x="${xR - 12}" y="${ax - 7}" width="24" height="14" rx="3" fill="#2a2f3d" stroke="#8f8c97"/><text class="t" x="${xR - 12}" y="${ax + 26}">Roman</text>`;
+  if (!lone) s += `<circle cx="${xL}" cy="${ax}" r="6" fill="rgb(${LENS})"/>`;
+  if (lone || sc.kind === 'planet') s += `<circle cx="${xL + (lone ? 0 : 11)}" cy="${ax - (lone ? 0 : 11)}" r="${lone ? 3.5 : 2.6}" fill="#05060a" stroke="#eeebe3" stroke-width="1.2"/>`;
+  s += `<text class="t" x="${xL}" y="${ax + 30}" text-anchor="middle">${lone ? 'lone planet' : sc.kind === 'planet' ? 'red dwarf + planet' : 'red dwarf'}</text><text x="${xL}" y="${ax + 45}" text-anchor="middle">20,000 light-years</text>`;
+  s += `<circle cx="${xS}" cy="${f1(ys)}" r="5.5" fill="rgb(${STAR})"/><text class="t" x="${xS + 4}" y="${ax + 30}" text-anchor="end">far star</text><text x="${xS + 4}" y="${ax + 45}" text-anchor="end">26,000 ly</text>`;
+  $('side').innerHTML = s;
+}
+
+/* ---------- formatting ---------- */
+function fmtX(A) { return (A < 10 ? A.toFixed(2) : A < 100 ? A.toFixed(1) : Math.round(A).toLocaleString('en')) + '×'; }
+function fmtDur(days) {
+  const h = days * 24;
+  if (h < 1) return Math.max(5, Math.round(h * 60 / 5) * 5) + ' minutes';
+  if (h < 1.5) return 'about an hour';
+  if (h < 48) return 'about ' + Math.round(h) + ' hours';
+  return 'about ' + (days < 10 ? days.toFixed(1) : Math.round(days)) + ' days';
+}
+const pct = x => (x >= 0 ? '+' : '−') + Math.round(Math.abs(x) * 100) + '%';
+
+/* ---------- the steps ---------- */
+const GUESS = ['About 10 minutes', 'A few hours', 'A few days', 'A few weeks'];
+const picker = () => `<div class="row" role="group" aria-label="Planet mass">${Object.keys(PL).map(p => `<button data-planet="${p}" aria-pressed="${S.pick === p}">${PL[p].name}</button>`).join('')}</div>`;
+function earthDefault() { return curves.get('planet:earth:' + B0.toFixed(6)); }
+const STEPS = [
+  { title: 'Guess first',
+    enter() { S.planet = null; S.ffp = false; S.u0 = -B0; S.t = -45; pause(); },
+    body: () => `<p>A planet as massive as Earth drifts in front of a star 26,000 light-years away. For a moment, its gravity makes the star look brighter. How long does that flicker last?</p>
+      <div class="grid2" role="group" aria-label="Your guess">${GUESS.map((g, i) => `<button data-guess="${i}" class="${S.guess === i ? 'picked' : ''}">${g}</button>`).join('')}</div><div id="live"></div>`,
+    live() {
+      if (S.guess == null) return '';
+      const c = earthDefault(), h = c ? fmtDur(c.dur[10]) : '…';
+      return `<p class="reveal"><b>${S.guess === 1 ? 'Right: a' : 'A'} few hours.</b> In the example on this page, the flicker stays above 10% for ${h}, while the star as a whole takes about two months to brighten and fade. To catch an Earth you have to be watching at the right moment, and nobody knows in advance when that will be.</p>`;
+    },
+    ready: () => S.guess != null },
+  { title: 'One star lenses another',
+    enter() { S.planet = null; S.ffp = false; S.t = -45; autoplay(); },
+    body: () => `<p>Gravity bends light. When a nearer star, here a red dwarf, drifts in front of a farther one, it acts as a lens. You would see two stretched images of the far star. Together they gather more of its light, so it looks brighter.</p>
+      <div class="live" id="live"></div>
+      <div class="slider"><label for="u0">How close is the line-up? <output id="u0o"></output></label><input type="range" id="u0" min="0" max="100" step="0.5" value="${Math.round(Math.sqrt(S.u0) * 200) / 2}"><div class="ticks"><span>dead centre</span><span>a ring's width off</span></div></div>
+      <p class="note">Press play, or drag across the picture to move the far star. The whole picture is about 1/600 of an arcsecond wide; one of Roman's pixels is 67 times wider. No telescope can see these images. Roman sees only the brightening.</p>`,
+    live() {
+      const c = curveFor(scene()), v = c ? valueAt(c, S.t)[0] : 1, sc = scene(), src = srcAt(sc, S.t), u = Math.hypot(src[0], src[1]);
+      const ring = u < sc.rDraw;
+      return `<p>Now <b>${fmtX(v)}</b> as bright as usual, ${ring ? 'spread into <b>a ring</b>' : '<b>two</b> images'}.</p><p>At closest line-up: <b>${c ? fmtX(c.amax) : '…'}</b>${S.u0 < 0.02 ? '. Lined up this well, the light spreads into a full circle: an Einstein ring.' : ''}</p>`;
+    },
+    ready: () => true },
+  { title: 'Add a planet',
+    enter() { S.ffp = false; S.planet = S.pick; S.d = 0; S.t = 4; autoplay(); },
+    body: () => `<p>Now give the red dwarf a planet. When one of the far star's images sweeps past it, the planet bends that light a little more, and the star flickers.</p>${picker()}<div class="live" id="live"></div>
+      <p class="note">The zoom box shows the far star at its true size, crossing the planet's footprint: gold where the planet makes a passing star brighter, blue where it makes it dimmer. The thin line is the caustic, where the brightening peaks.</p>`,
+    live() {
+      const c = curveFor(scene());
+      if (!c) return '<p>Computing the flicker…</p>';
+      return `<p>Flicker: up to <b>${pct(c.peak)}</b>, above 10% for <b>${c.dur[10] > 0 ? fmtDur(c.dur[10]).replace('about ', '') : 'no time at all'}</b>.</p><p>Planet: ${PL[S.planet].name} mass, ${(SYS.s * SYS.RE_AU).toFixed(1)} times the Earth–Sun distance from its star.</p>`;
+    },
+    ready: () => true },
+  { title: 'Look once a night',
+    enter() { S.ffp = false; S.planet = S.pick; S.d = 0; S.sampling = 'night'; S.t = 4; autoplay(); },
+    body: () => `<p>Now watch like a telescope that can check this star only once a night.</p>
+      <div class="row" role="group" aria-label="How often to look"><button data-samp="night" aria-pressed="${S.sampling === 'night'}">Once a night</button><button data-samp="roman" aria-pressed="${S.sampling === 'roman'}">Every 12 minutes</button></div>${picker()}<div class="live" id="live"></div>
+      <p class="note">From the ground, daylight, weather and the Moon get in the way, and the air blurs crowded stars together; survey networks put telescopes on three continents to look more often. Roman, 1.5 million kilometres from Earth, can look at the same patch of sky every 12 minutes, day and night, for about 70 days at a stretch.</p>`,
+    live() {
+      const c = curveFor(scene());
+      if (!c) return '<p>Computing…</p>';
+      const L = looks(c, S.sampling);
+      const msg = S.sampling === 'night' ? `Once a night: <b>${L.hit} of ${L.n}</b> looks caught the flicker (5% or more).` : `Every 12 minutes: <b>${L.hit.toLocaleString('en')}</b> looks caught the flicker.`;
+      const hint = S.sampling === 'night' && L.hit === 0 ? '<p>The flicker fell between two looks. Try Jupiter, or look every 12 minutes.</p>' : S.sampling === 'night' ? '<p>A big planet\'s flicker is long enough to catch even once a night. An Earth\'s is not.</p>' : '';
+      return `<p>${msg}</p>${hint}`;
+    },
+    ready: () => true },
+  { title: 'Most paths miss',
+    enter() { S.ffp = false; S.planet = S.pick; S.sampling = 'roman'; S.t = TB; pause(); },
+    body: () => `<p>The footprint is tiny. Move the far star's path sideways and watch the flicker shrink or vanish, though the planet is still there.</p>
+      <div class="slider"><label for="off">Move the path <output id="offo"></output></label><input type="range" id="off" min="-100" max="100" step="1" value="${Math.round(S.d / (0.8 * PL[S.pick].loupe) * 100)}"><div class="ticks"><span>one side</span><span>other side</span></div></div>${picker()}<div class="live" id="live"></div>
+      <p class="reveal">Of all the paths that cross the Einstein ring, only <b>${PL[S.pick].chance}</b> would show this ${PL[S.pick].name}'s flicker at 5% or more. So most events show no planet even when one is there. That is why Roman watches hundreds of millions of stars at once.</p>`,
+    live() {
+      const c = curveFor(scene());
+      if (!c || c.stale) return '<p>Computing this path…</p>';
+      return Math.abs(c.peak) >= 0.01 ? `<p>This path: flicker up to <b>${pct(c.peak)}</b>${c.dur[10] > 0 ? `, above 10% for <b>${fmtDur(c.dur[10]).replace('about ', '')}</b>` : ''}.</p>` : `<p>This path: <b>no flicker</b> bigger than 1%.</p>`;
+    },
+    ready: () => true },
+  { title: 'A planet with no star',
+    enter() { S.ffp = true; S.planet = null; S.t = -1.2 * PL[S.pick].ffpH / 24; autoplay(); },
+    body: () => `<p>Some planets have been flung out of their solar systems and drift alone. With no star to announce them, the flicker is the whole event.</p>${picker()}<div class="live" id="live"></div>
+      <p class="note">${ffpNote()} In 2020, astronomers reported a candidate rogue planet about a third of Earth's mass, from an event with a timescale of just 42 minutes.</p>`,
+    live() {
+      const c = curveFor(scene());
+      return `<p>Whole event: above 10% for <b>${fmtDur(c.dur[10]).replace('about ', '')}</b>, peak <b>${fmtX(c.amax)}</b>.</p>`;
+    },
+    ready: () => true },
+  { title: 'Seeing it for real',
+    enter() { S.ffp = false; S.planet = S.pick; S.d = 0; S.sampling = 'roman'; S.t = TB; pause(); },
+    body: () => `<div class="real"><div><b>Real image goes here</b>Roman's view of the crowded stars toward the centre of the Milky Way. Waiting for approval to download NASA images.</div></div>
+      <ul class="facts"><li><b>12 min</b>between looks</li><li><b>100s of millions</b>of stars watched</li><li><b>~1,400</b>planets with stars, predicted</li><li><b>~250</b>lone planets, predicted</li></ul>
+      <p>Roman's Galactic Bulge Time-Domain Survey will watch the Milky Way's crowded centre for months at a time. The predictions come from Penny et al. 2019 and Johnson et al. 2020, and reach down to planets a tenth of Earth's mass.</p>
+      <div class="row"><button id="again">Start again</button></div>`,
+    live: () => '', ready: () => true },
+];
+function ffpNote() {
+  const r = SYS.rho / Math.sqrt(PL[S.pick].q);
+  const how = r > 0.4 ? 'about half as wide as' : r > 0.1 ? 'about a seventh as wide as' : 'about 1/30 as wide as';
+  return `Here the far star is drawn at its true size: it is ${how} the planet's own Einstein ring${r > 0.4 ? ', which blunts the peak' : ''}.`;
+}
+
+/* ---------- card ---------- */
+const card = $('card');
+function renderCard(full) {
+  const st = STEPS[S.step];
+  if (full !== false) {
+    card.innerHTML = `<div class="prog"><span class="dots">${STEPS.map((_, i) => `<i class="${i <= S.step ? 'on' : ''}"></i>`).join('')}</span>Step ${S.step + 1} of ${STEPS.length}</div>
+      <h2>${st.title}</h2>${st.body()}
+      <div class="nav"><button id="back" ${S.step === 0 ? 'hidden' : ''}>Back</button><button id="next" class="primary" ${S.step === STEPS.length - 1 ? 'hidden' : ''}>Next</button></div>`;
+  }
+  syncCard();
+}
+function syncCard() {
+  const st = STEPS[S.step], live = $('live');
+  if (live) { const h = st.live(); if (live.innerHTML !== h) live.innerHTML = h; live.hidden = !h; }
+  const nx = $('next'); if (nx) nx.disabled = !st.ready();
+  const u0o = $('u0o'); if (u0o) u0o.textContent = S.u0 === 0 ? 'dead centre' : S.u0 < 0.01 ? 'missed by ' + (S.u0 * 1000).toFixed(1) + ' thousandths of a ring radius' : 'missed by ' + S.u0.toFixed(2) + ' ring radii';
+  const offo = $('offo'); if (offo) { const w = Math.abs(S.d) / (2 * SYS.rho); offo.textContent = S.d === 0 ? 'right through the footprint' : w.toFixed(1) + ' star-widths to the ' + (S.d > 0 ? 'left' : 'right'); }
+  card.querySelectorAll('[data-planet]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.planet === S.pick)));
+  card.querySelectorAll('[data-samp]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.samp === S.sampling)));
+}
+card.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'next') return go(S.step + 1);
+  if (b.id === 'back') return go(S.step - 1);
+  if (b.id === 'again') { S.guess = null; S.pick = 'earth'; return go(0); }
+  if (b.dataset.guess) { S.guess = +b.dataset.guess; card.querySelectorAll('[data-guess]').forEach(x => x.classList.toggle('picked', x === b)); syncCard(); return; }
+  if (b.dataset.planet) {
+    S.pick = b.dataset.planet;
+    if (S.ffp) { S.t = -1.2 * PL[S.pick].ffpH / 24; autoplay(); } else { S.planet = S.pick; if (S.step === 4) { S.d = 0; const o = $('off'); if (o) o.value = 0; } }
+    chartSig = ''; loupeDirty = true; renderCard(S.step === 4 || S.step === 5); invalidate(); return;
+  }
+  if (b.dataset.samp) { S.sampling = b.dataset.samp; if (S.t > TB + 1) S.t = TB - 1.2; autoplay(); syncCard(); invalidate(); }
+});
+card.addEventListener('input', e => {
+  if (e.target.id === 'u0') { const v = +e.target.value / 100; S.u0 = v * v; chartSig = ''; syncCard(); invalidate(); }
+  if (e.target.id === 'off') { S.d = +e.target.value / 100 * 0.8 * PL[S.pick].loupe; chartSig = ''; syncCard(); invalidate(); }
+});
+function go(i) {
+  S.step = clamp(i, 0, STEPS.length - 1);
+  STEPS[S.step].enter();
+  chartSig = ''; loupeDirty = true;
+  renderCard(); invalidate();
+  if (i > 0 && innerWidth < 880) { card.style.scrollMarginTop = (document.querySelector('.scope').offsetHeight + 8) + 'px'; card.scrollIntoView({ block: 'start', behavior: REDUCE ? 'auto' : 'smooth' }); }
+}
+
+/* ---------- time ---------- */
+const timeEl = $('time'), timeO = $('timeo'), playB = $('play');
+let raf = 0, lastTs = 0;
+function rate(sc, t) {
+  const base = 9;
+  const dz = Math.abs(t - sc.slowC) * 24 / sc.slowH, slow = Math.min(base, (2 * sc.slowH / 24) / 7);
+  return slow * Math.pow(base / slow, clamp((dz - 1) / 2.5, 0, 1));
+}
+function play() { if (S.t >= 44.9) S.t = -45; S.playing = true; lastTs = 0; playB.setAttribute('aria-label', 'Pause'); $('playi').setAttribute('d', 'M6 4.5h4v15H6zM14 4.5h4v15h-4z'); invalidate(); }
+function pause() { S.playing = false; playB.setAttribute('aria-label', 'Play'); $('playi').setAttribute('d', 'M7 4.5v15l13-7.5z'); $('slow').hidden = true; }
+function autoplay() { if (!REDUCE) play(); else pause(); }
+playB.addEventListener('click', () => S.playing ? pause() : play());
+timeEl.addEventListener('input', () => { S.t = +timeEl.value; pause(); invalidate(); });
+function invalidate() { if (!raf) raf = requestAnimationFrame(frame); }
+function frame(ts) {
+  raf = 0;
+  const sc = scene();
+  if (S.playing) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0; lastTs = ts;
+    const r = rate(sc, S.t); S.t += r * dt;
+    $('slow').hidden = !(r < 2);
+    if (S.t >= 45) { S.t = 45; pause(); }
+  }
+  draw(sc);
+  if (S.playing) raf = requestAnimationFrame(frame);
+}
+function draw(sc) {
+  sc = sc || scene();
+  if (sizeSky()) chartSig = '';
+  const src = srcAt(sc, S.t), c = curveFor(sc);
+  renderSky(sc, src); renderOverlay(sc, src); renderLoupe(sc, src);
+  renderChart(sc, c); renderCursor(); renderSide(sc, src);
+  timeEl.value = S.t.toFixed(2);
+  const inZoom = sc.zc != null && Math.abs(S.t - sc.zc) * 24 < sc.zh && sc.zh < 48;
+  timeO.textContent = inZoom ? `day ${minus(Math.floor(S.t))}, ${Math.round((S.t - Math.floor(S.t)) * 24)} h` : `day ${minus(S.t.toFixed(1))}`;
+  syncCard();
+  $('loading').hidden = true;
+}
+
+/* ---------- direct manipulation ---------- */
+function scrubSky(e) {
+  const sc = scene(), r = sky.getBoundingClientRect(), k = r.width / (2 * sc.vh);
+  const x = (e.clientX - r.left) / k + sc.vx - sc.vh, y = sc.vy + 0.75 * sc.vh - (e.clientY - r.top) / k;
+  const u = (x + sc.b * SA) * CA + (y - sc.b * CA) * SA;
+  S.t = clamp(u * sc.tE, -45, 45); pause(); invalidate();
+}
+let drag = null;
+sky.addEventListener('pointerdown', e => { drag = 'sky'; sky.setPointerCapture(e.pointerId); sky.style.cursor = 'grabbing'; scrubSky(e); });
+sky.addEventListener('pointermove', e => { if (drag === 'sky') scrubSky(e); });
+sky.addEventListener('pointerup', () => { drag = null; sky.style.cursor = ''; });
+function scrubCurve(e) {
+  if (!CG) return;
+  const r = curveEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * CG.g.W, g = CG.g;
+  if (g.z && x >= g.z.x0 - 10) S.t = clamp(CG.ta + (x - g.z.x0) / (g.z.x1 - g.z.x0) * (CG.tb - CG.ta), CG.ta, CG.tb);
+  else S.t = clamp(-45 + (x - g.m.x0) / (g.m.x1 - g.m.x0) * 90, -45, 45);
+  pause(); invalidate();
+}
+curveEl.addEventListener('pointerdown', e => { drag = 'curve'; curveEl.setPointerCapture(e.pointerId); scrubCurve(e); });
+curveEl.addEventListener('pointermove', e => { if (drag === 'curve') scrubCurve(e); });
+curveEl.addEventListener('pointerup', () => { drag = null; });
+sky.addEventListener('keydown', e => {
+  const sc = scene(), fine = sc.zc != null && Math.abs(S.t - sc.zc) * 24 < sc.zh;
+  const step = fine ? sc.zh / 24 / 20 : 0.5;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { S.t = clamp(S.t + (e.key === 'ArrowRight' ? step : -step), -45, 45); pause(); invalidate(); e.preventDefault(); }
+  if (e.key === ' ') { S.playing ? pause() : play(); e.preventDefault(); }
+});
+new ResizeObserver(() => { chartSig = ''; invalidate(); }).observe(curveEl);
+new ResizeObserver(() => invalidate()).observe(sky);
+
+// start: compute the Earth example in the background (the guess needs it), then show step 1
+planetCurve('earth', B0, () => syncCard());
+go(0);
+})();
+</script>
+</body>
+</html>
